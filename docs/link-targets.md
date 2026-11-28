@@ -57,6 +57,17 @@ Given in return: AdaptlyPost as #12 (entry + table row, dofollow to adaptlypost.
 `/top-best-marketing-automation-platforms`, 13 Nov 2026. Keep them: removing a swapped link is how
 partners notice and pull theirs.
 
+## 28 Nov 2026 (MentionAgent)
+- **postoria.io** (DR 30): their article https://postoria.io/blog/best-affordable-b2b-lead-gen-tools is live with a
+  dofollow link to `/kaspr-alternative` (anchor "LinkFinder AI as a Kaspr alternative", checked in the page: rel=noopener only).
+  Given: section "Schedule the post once it's formatted" on `/linkedin-post-formatter` (generator
+  `seo_2026_11/pages_d_tools.py`), dofollow to https://postoria.io/. Proposed a second swap → `/wiza-alternative`.
+- **zeroado.com** (DR 39, ~3.3k/mo): link swap accepted. Asked for an entry in their "21 Best SaaS Marketing Tools in 2026"
+  (https://zeroado.com/blog/saas-marketing-tools, Automation and CRM section) → `/clearbit-alternative`, anchor
+  "Clearbit alternative" (priority-2 page, 862 impressions / pos 56 over 28 days). Their page is the most relevant one on
+  their blog (no lead-gen or data tools list exists there); Semrush via RankerFox needs the Kloow desktop browser, so
+  their traffic per page was not measured. They will name the ZeroAdo page they want linked; we pick our spot.
+
 ## Swaps proposed 12 Nov 2026 (MentionAgent, waiting on their answer)
 
 SEMrush (US) checked before replying. Nothing on our side is published until they confirm.
