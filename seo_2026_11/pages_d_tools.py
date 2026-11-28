@@ -190,6 +190,8 @@ PAGES = [
       <p>The counter tracks LinkedIn's 3,000-character limit for posts.</p>"""),
             ("Use formatting sparingly", """
       <p>Bold a few words that carry the point, not whole paragraphs. Screen readers can read Unicode-styled letters oddly, and LinkedIn search does not match them as normal words, so keep keywords and names in plain text. Bullets and short paragraphs do more for readability than any style.</p>"""),
+            ("Schedule the post once it's formatted", """
+      <p>The formatted text pastes into any scheduler as well as into LinkedIn itself, because the bold and italic letters are ordinary Unicode characters. If you post on a regular rhythm, <a href="https://postoria.io/">Postoria</a> is a social media scheduler built around LinkedIn: you plan posts on a content calendar, schedule them for one or several brands, and read the post analytics afterwards. Write and format here, then paste the result into the scheduler.</p>"""),
             ("Turn the people who engage into leads", """
       <p>A well-formatted post gets reactions. The people who react are your warmest prospects: the <a href="https://linkfinderai.com/linkedin-post-likers-export">LinkedIn post likers export</a> lists them with their profile URLs, and the <a href="https://linkfinderai.com/linkedin-email-finder">LinkedIn email finder</a> adds their work emails.</p>"""),
         ],
