@@ -62,6 +62,8 @@ partners notice and pull theirs.
   dofollow link to `/kaspr-alternative` (anchor "LinkFinder AI as a Kaspr alternative", checked in the page: rel=noopener only).
   Given: section "Schedule the post once it's formatted" on `/linkedin-post-formatter` (generator
   `seo_2026_11/pages_d_tools.py`), dofollow to https://postoria.io/. Proposed a second swap → `/wiza-alternative`.
+  Second swap accepted 28 Nov 20:20: Postoria #13 (entry + table row, dofollow to postoria.io/features/instagram-post-scheduler)
+  on `/best-instagram-api-for-automations`; they add "Wiza alternative" → `/wiza-alternative` in postoria.io/blog/linkedin-seo.
 - **zeroado.com** (DR 39, ~3.3k/mo): link swap accepted. Asked for an entry in their "21 Best SaaS Marketing Tools in 2026"
   (https://zeroado.com/blog/saas-marketing-tools, Automation and CRM section) → `/clearbit-alternative`, anchor
   "Clearbit alternative" (priority-2 page, 862 impressions / pos 56 over 28 days). Their page is the most relevant one on
