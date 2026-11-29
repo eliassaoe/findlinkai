@@ -205,3 +205,19 @@ task was turned back on at `next 10`, which keeps about a week ahead and leaves
 room to re-run `reprioritize.py` on fresh numbers. Re-check by family on ~15 Dec.
 Next to build: more Best-series videos (alternatives and "Free X 2026"), since
 only the alt family is left of that shape after ~3 weeks.
+
+### Impact read-out, 29 Nov 2026 (owner asked: is YouTube worth it?)
+
+YouTube Analytics, daily average, 15 Oct–14 Nov vs 15–26 Nov (5 videos a day):
+views 51 → 170 (×3.3), engaged views 29 → 70 (×2.5), minutes watched 31 → 60,
+subscribers 8 in 31 days → 14 in 12 days. 57% of views since 14 Nov come from
+YouTube search; shorts are 31% of views but watched for 16 s on average.
+
+Site (PostHog, `utm_source=youtube` or a youtube referrer): 68 visitors from
+1 Oct to 13 Nov, 332 from 14 to 28 Nov. But only 28 of the 332 (8%) stayed 30 s
+or more, against 32 of 68 (47%) before. Most of the jump is one-page hits,
+spread at 4–5 per video, including videos with almost no views: link checkers
+and bots, not people. Real visitors: about 5 a week before, about 14 a week after.
+Signups: 11 before (6 weeks), 6 after (2 weeks); 3 used the app, 2 uploaded a
+CSV, **0 payments** in either period. Visitors after 14 Nov: IN 127, US 63, PK 26,
+FR 24.
