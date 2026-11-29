@@ -179,3 +179,29 @@ YouTube allows ~10 thumbnail changes per ~15 minutes. State:
 `data/thumbs_applied.json`.
 `wave.py` only picks posts not in `data/uploaded360.json`, so always `git pull`
 before a manual wave to avoid uploading a video twice.
+
+### 29 Nov 2026: the wave had stopped; restarted, best performers first
+
+The daily task was switched off on 14 Nov evening after 74 uploads (reason not
+recorded), so from 25 Nov the channel got 0–2 videos a day instead of 5. The
+channel follows the cadence: ~50 views/day before 15 Nov, **~180/day while 5 a
+day went out (15–24 Nov)**, back down to ~117 on 26 Nov.
+
+What performed, views per video 14–28 Nov (YouTube Analytics):
+
+| Family | Avg views | Best |
+| --- | --- | --- |
+| Best series long ("Best … (Free)", "Free … 2026", "X Alternative") | ~37 | Apollo.io Alternative 85, Free Email Finder Tool 2026 53, Free Phone Number Finder 2026 46 |
+| SEO shorts of 13–14 Nov (person/brand lookup) | ~50 | Find Someone on LinkedIn With Just a Name and Company 78, Email of Any Shop or Brand 65 |
+| ideas500 head long / short | ~11 | Cold Email Outreach 28 |
+| 360 industry shorts "How to Find <industry> Leads With Phone Numbers (Bulk)" | **0** | — |
+
+Owner (29 Nov): 3 to 5 videos a day, more of what worked. `tools/reprioritize.py
+2026-11-30` re-dated the 776 posts not yet uploaded: 3 long (12/16/20 UTC) + 2
+shorts (10/18 UTC) a day, order Best series → alt (X Alternative) → head
+email/phone → clients → head linkedin/website → industry; the 0-view industry
+shorts go last. 10 uploaded by hand the same day (30 Nov – 2 Dec); the daily
+task was turned back on at `next 10`, which keeps about a week ahead and leaves
+room to re-run `reprioritize.py` on fresh numbers. Re-check by family on ~15 Dec.
+Next to build: more Best-series videos (alternatives and "Free X 2026"), since
+only the alt family is left of that shape after ~3 weeks.
