@@ -595,3 +595,8 @@ and to the Black Friday email, create their utm link, send them our copy.
 - OutlierKit (Aditi, MentionAgent): yes to a cross-promo. Their BFCM40 deal (40% off, through 5 Dec) is on
   the new `/black-friday-deals` page; sent them our copy, banner and tracked link
   `utm_source=outlierkit&utm_medium=partner`; asked for a newsletter swap (their list size and next send).
+- 29 Nov 10:20: a small business in India (came via SaaS Pirate) asked 30% off Tier 2. Owner: yes.
+  Dodo live discount `SRIGA30` (30%, 1 use total, all products, no expiry set) — Dodo id dsc_0NszMOrqobin91bB25Uh6.
+  The buyer types it on the Dodo checkout ("Have a discount code?"): `?discount_code=` in the /buy link is NOT applied.
+  Tier 2 = Dodo product "Lifetime Deal Tier 2" (pdt_0Np6hjktXBH06Wqf5OT5o, $299 → ~$209). India is blocked at signup,
+  so if the payment email has no account, attach by hand (`ltd_purchase_unmatched`). Deactivate SRIGA30 after 1 Dec.
