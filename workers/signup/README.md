@@ -132,5 +132,7 @@ The live Worker refuses every country outside `ALLOWED_COUNTRIES`. Lifetime-deal
    → `const startingCredits = (PAID_ONLY_COUNTRIES.has(country) || (ltdIntent && isBlockedCountry(country))) ? 0 : giftCode`
 3. `if (isBlockedCountry(country)) {` → `if (isBlockedCountry(country) && !ltdIntent) {`
 
+**Live since 29 Nov 2026 10:55 Paris (version 924bddd1, dashboard editor, bindings kept; checked with the Cloudflare connector).**
+
 Outside the allowlist an ltd signup starts at **0 credits**, so `intent=ltd` is worthless
 to a farm; every other rule (disposable, gmail→Google, per-IP, per-domain) still applies.
