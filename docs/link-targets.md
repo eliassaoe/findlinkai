@@ -291,3 +291,8 @@ Why: 452 keywords left, last 5 runs drafted 16/17/9/23/36 (≈49/day over 7 days
   `/best-lead-generation-tools`. Theirs: LinkFinder AI's LinkedIn email finder in oneup.today/best-cold-dm-tools — check it.
 - 27 Nov: **automationflow.at** (Maksym) — we still owe the newsletter mention (his UTM link is in the thread). Promised for
   "our next email to users, week of 7 December". Note: their site shows ~3 visits/month in MentionAgent.
+
+## 30 Nov 2026 — Saleshandy (DR 76)
+Saleshandy confirmed (contribute@, 30 Nov): remove the BookYourData link from `/best-b2b-data-providers`.
+Done: link removed from the #3 entry and from the ItemList schema; the entry text stays. They will send one
+replacement link request; the Elastic Email link for us moves to the next exchange.
