@@ -62,3 +62,28 @@ MCP server's error handling, `linkfinderai-mcp` project).
   out-of-memory restarts.
 - Long term: replacing n8n lookups with plain code (one small service) would
   remove the Worker, Webhook processor, Redis and most of Postgres.
+
+## Inventory of the second n8n, `scalelinkfinderai` (30 Nov 2026)
+
+n8n 2.28.5, 165 workflows, **65 active**: 29 started by a webhook, 36 by a
+schedule or a Google Sheets trigger. Credentials used: Postgres (17 workflows,
+the Supabase DB), Google Sheets OAuth (23) + Sheets trigger OAuth (22), OpenAI
+(14), SMTP (6), query auth (3), Telegram, GitHub, LinkedIn OAuth, Twitter OAuth.
+
+Business webhooks on it (callers keep the URL
+`scalelinkfinderai-production.up.railway.app`): signup (`751f84b6…`, signup
+Worker), login, reset password (`b4899fb0…`), update password (`f53e5a95…`),
+referral / CRM sync (`a30d8fea…`), credits, top-up, manage plan, upgrade
+(Paddle / Stripe / Dodo `9ffa2c7e…`), paypal affiliate, feature requests.
+
+Executions seen (last ~2 weeks): six workflows fail on every run and make most
+of the traffic — Outbound listicles links (868 errors), My workflow 20 (868),
+Skool influencers copy (862), company finder + enrichment (803), Clone TikTok
+Videos (390), Batch Lead Finder (113). Real business runs are small: top-up 28,
+credits 24, signup 10, login 4.
+
+**Why the merge was not done:** n8n credentials are encrypted with each
+instance's own key, so the ~90 credentials (Google OAuth, SMTP passwords,
+OpenAI keys…) would have to be re-entered by the owner in the primary n8n, and
+signups, logins, passwords and the payment webhook all move at once — for about
+$12 a month. See the owner's decision below.
