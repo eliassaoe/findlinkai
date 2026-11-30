@@ -87,3 +87,11 @@ instance's own key, so the ~90 credentials (Google OAuth, SMTP passwords,
 OpenAI keys…) would have to be re-entered by the owner in the primary n8n, and
 signups, logins, passwords and the payment webhook all move at once — for about
 $12 a month. See the owner's decision below.
+
+**Owner decision, 30 Nov 2026: no merge; switch off what fails.** Deactivated on
+`scalelinkfinderai` (kept, one click to turn back on): Outbound listicles links
+(`LHaUcC6IyKFraXrY`), My workflow 20 (`GHEDh5nm3y1nN2Uf`), Skool influencers copy
+(`tCWvxQAfNHKrcqgp`), company finder + enrichment (`MgViQH7t2rNseAe1`), Clone
+TikTok Videos (`eVAEhaGkIvcCP0vz`), Batch Lead Finder - Names to LinkedIn
+Profiles (`7wuxRtu1N34vv9qv`). 59 workflows stay active, including every
+business webhook. The second n8n goes away when signups/payments move to code.
