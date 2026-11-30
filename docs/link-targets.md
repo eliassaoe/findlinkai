@@ -296,3 +296,10 @@ Why: 452 keywords left, last 5 runs drafted 16/17/9/23/36 (≈49/day over 7 days
 Saleshandy confirmed (contribute@, 30 Nov): remove the BookYourData link from `/best-b2b-data-providers`.
 Done: link removed from the #3 entry and from the ItemList schema; the entry text stays. They will send one
 replacement link request; the Elastic Email link for us moves to the next exchange.
+- **fastlancer.org** (DR 29, ~8.7k/mo): agreed to feature the lifetime deal on their Black Friday / deals pages through
+  30 Nov. Sent 30 Nov ~11:10: tracked link `/lifetime-deal?utm_source=fastlancer&utm_medium=referral&utm_campaign=bf2026`
+  + copy (Core $149 one-time, 2,500 credits/month; Plus and Agency tiers; ends 1 Dec 08:59 CET). Offered to mention their
+  Black Friday page in return if they send the URL.
+- **moneywisehub.org** (DR 0): asked what kind of collaboration. Answered with the affiliate offer (25% recurring,
+  90-day cookie, free credits), no paid placement.
+- **getaob.com** (DR 13, ~3 visits/mo): closed the swap on their side (we never placed their link). Not pursued.
