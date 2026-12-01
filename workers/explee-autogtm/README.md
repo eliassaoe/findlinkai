@@ -742,3 +742,8 @@ Deal (Sébastien Marin, sebastien@digithelp.fr): qualified = e-commerce ≥ €5
 15+ min call; he asks the prospect for Google/Meta Ads access by email once the meeting is booked; he confirms each meeting;
 test = 3 meetings max. Calendly link: asked, not received yet. Still to do: targeting = French e-commerce with ≥ €5k/month
 ads (the preview lead was Dutch), budget is $0 and balance -$18.
+- 1 Dec 12:25: owner "ne cite pas de marque": all client/brand names removed (email line is now "Chez DigitHelp, on pilote
+  les pubs Google et Meta de boutiques en ligne.", rule "Jamais de nom de client ni de marque" added to the instructions,
+  docs and proof facts anonymised). New campaign "E-commerces France qui dépensent 5 000 €+ par mois en pub Google ou Meta"
+  (segment 534134, France only) started; project daily budget $20; the 6 Prescient campaigns stay paused.
+  Booking link already in the project defaults: Sébastien's cal.com "rendez-vous-audit-ads".
