@@ -50,3 +50,28 @@ Google Maps new openings 1/5, headcount growth 2), funding & M&A (2–4).
 - Agency mode on? one space per client.
 - Success criteria: reply rate of Rodz leads vs our usual Explee leads on the same offer.
 
+
+## Le P'tit Logiciel (Samuel, Explee 39965) — picking the signal (1 Dec 2026)
+Offer: custom software that replaces Excel files that don't talk to each other, starting with one process.
+Explee so far: 42,979 emails, 0.8% reply, 22 hot leads, $78 per hot lead, ICP nearly exhausted; replies mostly
+"on a déjà un ERP" / not interested / out of office. So the lever is **timing**: reach a company when the Excel pain is visible.
+
+Ranking (for this offer):
+1. **Job offers that mention Excel** (2 credits/company, +1 per persona found, +0.5 email): ADV / planning / quoting jobs
+   whose description asks for Excel = the process runs on spreadsheets and they are adding a person to carry it.
+   Free preview, 1 Dec: France, 11-500 employees, Manufacturing, last 30 days, title contains planificateur / ordonnanceur /
+   deviseur / chiffreur / ADV / administration des ventes / gestionnaire de production / responsable de production,
+   description contains "Excel" → **92 companies, 122 offers** (~3 a day). Examples: Quipment (Assistant ADV), Boréal,
+   Laboratoires FILLMED (Responsable ADV Export), Lemarié Pâtissier, HYPROMAT. Some non-industrial ones slip in
+   (CFL cargo, Lunii): tick "Secteurs exacts uniquement" / exclude unknown sector before activating.
+   Saved as a **draft** "Le P'tit Logiciel - offres ADV/planif avec Excel (test)" (stage/alternance excluded). Not active, 0 credits spent.
+   The email hook writes itself: "vous recrutez un(e) [poste] qui passera ses journées sur Excel…".
+2. **New decision-makers** (2 credits): new directeur industriel / des opérations / DAF in industrial SMEs, in their first
+   months, while they review tools.
+3. **Headcount growth / service growth** (2 credits): a company growing 20%+ outgrows its spreadsheets.
+4. **Competitor sales-team connections** (5 credits): needs the competitors from Samuel (production-management / small-ERP
+   vendors, custom-dev shops). Catches companies already shopping for a tool, but more expensive and they may be
+   comparing ERPs (the exact objection we hear).
+Not for this offer: funding (industrial SMEs rarely raise), tenders, Google Maps.
+
+Preview note: the "Aperçu des résultats" is free but rate-limited (429 after a burst of edits); wait a minute and retry.
