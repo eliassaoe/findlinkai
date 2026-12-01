@@ -319,3 +319,11 @@ replacement link request; the Elastic Email link for us moves to the next exchan
 - **1 Dec 18:02 — Maham (SEO freelancer, Gmail) wants a link exchange** ("high quality sites", none named). Owner: OK.
   Asked for: their page + anchor for our link ("Kaspr alternative" → `/kaspr-alternative`) and the URL/anchor they want on
   our site. Paid placements on top are invoiced through **PayPal** (owner, 1 Dec): we send a PayPal invoice, live within 48h of payment.
+
+## 1 Dec 2026, ~22:30 — MentionAgent inbox (5 waiting)
+- Archived without reply (under the ~4,000 visits/month bar): thesponsorshipguy.com (DR 21, ~134/mo, "not going to
+  follow up"), zoye.io (DR 18, ~300/mo, their CRM roundup doesn't fit us), recruitmenttools.org (DR 5, ~49/mo, paid list
+  spots $300–$1,300: we don't pay).
+- Drafts waiting on the owner's go: automationflow.at (Maksym confirms his side is live, asks the exact send date + a
+  screenshot of our newsletter mention, still due week of 7 Dec) and moneywisehub.org (wants site, affiliate signup link
+  `/affiliate`, test credits: free signup credits only).
