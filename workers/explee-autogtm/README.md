@@ -747,3 +747,13 @@ ads (the preview lead was Dutch), budget is $0 and balance -$18.
   docs and proof facts anonymised). New campaign "E-commerces France qui dépensent 5 000 €+ par mois en pub Google ou Meta"
   (segment 534134, France only) started; project daily budget $20; the 6 Prescient campaigns stay paused.
   Booking link already in the project defaults: Sébastien's cal.com "rendez-vous-audit-ads".
+
+## 1 Dec 2026 — manual date-proposal relances (owner)
+Owner: relance interested leads silent 2+ days, propose dates (Wed 2 / Thu 3 Dec, 10h or 14h), never anyone with a call booked.
+Booked lists = the two CRMs the owner shared for isbecologis (Google Sheet "PLANNING DES RENDEZ-VOUS LEADS", Noam; OneDrive
+"SUIVI PROSPECT"); never commit their content. isbecologis (56317) sent 12:32-12:50 Paris from each thread's persona:
+clinique de la Borde, Cap'devant, Merigous, Normandie Roto, ADIMC 35, Argonne Bois Energie, EFP Industrie, Sotubema.
+Blocked by Explee's cap (3 replies per lead message): Juno France, Bananair, SDE, AERIS GreenTec → phone only.
+Skipped: in a CRM (Scatair, Dupuis/Belrise, Berthillot, ICM-BAM/Alu Masue, Generation Piscine, Dodard/Godary), replied
+in the last 2 days, wrong fit (granulés bois), ACPPA (sent to the owner's personal email), mwanavillages (asked WhatsApp).
+leptitlogiciel (39965): not sent — bookings go to rdv.leptitlogiciel.fr, which neither CRM covers.
