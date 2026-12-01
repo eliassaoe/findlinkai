@@ -757,3 +757,8 @@ Blocked by Explee's cap (3 replies per lead message): Juno France, Bananair, SDE
 Skipped: in a CRM (Scatair, Dupuis/Belrise, Berthillot, ICM-BAM/Alu Masue, Generation Piscine, Dodard/Godary), replied
 in the last 2 days, wrong fit (granulés bois), ACPPA (sent to the owner's personal email), mwanavillages (asked WhatsApp).
 leptitlogiciel (39965): not sent — bookings go to rdv.leptitlogiciel.fr, which neither CRM covers.
+- 1 Dec 13:55: old Prescient hot leads recycled for DigitHelp (owner). Only e-commerce leads (DigitHelp qualifies e-commerce
+  ≥ €5k/month ads): Beesdream, Beauvence, One Supplements got "c'est désormais Sébastien Marin, de l'agence DigitHelp, qui
+  réalise ces audits" + his cal.com link, signed by the thread persona (Tom). Domaine Sainte-Marie and Your Healthy Fix:
+  Explee reply cap. Not sent: schools/training, works and coaching leads (not e-commerce), Vitamoon (complained about the
+  translation), Soyana (declined). The new DigitHelp campaign already produced a hot reply (Minérasève, 1 Dec 13:00).
