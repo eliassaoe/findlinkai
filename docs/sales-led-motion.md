@@ -214,3 +214,15 @@ Explee reply (429 `reply_rate_limited`, or unsubscribed): phone them.
 - Total today: 29 ad agencies + 34 import-export/sourcing = 63 emails from the owner's Gmail.
 - The test account used for lead search has ~270 credits left; adding credits by SQL was refused by the agent's guard —
   the owner tops it up himself if more founder emails are needed.
+
+### 30 Nov – 1 Dec — third import-export / sourcing wave (owner: "continue with my personal Gmail")
+- 30 Nov: 6 sourcing agencies (Onesource, DTL Sourcing, Falzon Apparel, Sourcing Agent Vietnam, MWT Sourcing, SINO Shipping).
+  MWT replied → meeting booked Wed 2 Dec 10:30 Paris (their cal "MWT MEETING (Hong Kong Time)"); DTL answered "commission
+  on sales" (owner to decide); R&E Energies declined.
+- 1 Dec 13:15–14:10: 80 export-development firms from the OSCI member directory (osci.trade/annuaire-sitemap.xml, 144
+  profiles, each with the director's email). Excluded: firms already emailed, lawyers, translators, banks, HR/mobility,
+  accounting, wine. Same body as the wave above ("un ou deux cabinets de développement international qui savent closer…").
+  ⚠️ EAStrategies (office@eastrategies.fr) was emailed although the 26 Nov note says to leave it out (owner's own example).
+- Sending trick that holds: the body builder is stored once in the Gmail origin's localStorage (`_lfx`) and called after each
+  compose-URL load; it refuses to send if the To chip differs from the expected address. Names of the firms contacted are
+  kept in the session scratchpad only (personal data stays out of git).
