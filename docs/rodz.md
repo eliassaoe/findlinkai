@@ -75,3 +75,12 @@ Ranking (for this offer):
 Not for this offer: funding (industrial SMEs rarely raise), tenders, Google Maps.
 
 Preview note: the "Aperçu des résultats" is free but rate-limited (429 after a burst of edits); wait a minute and retry.
+
+**1 Dec 12:20 — signal ACTIVE** (owner: "active le signal et lance la campagne sur Explee"). Job Offers #1 "Le P'tit Logiciel -
+offres ADV/planif avec Excel (test)": 30 companies/day cap, 30-day backfill, exact sectors only (unknown sector excluded),
+contact = "probable manager du recrutement" then CEO (best-ranked only), email found by Rodz (0.5), only companies where a
+contact is found are delivered and billed (~3.5 credits/lead → 600 credits ≈ 170 leads).
+Route to Explee: no connector. Explee project 39965 → New campaign → "Import leads" takes a CSV (email, first name,
+last name, company domain, job title; max 30,000). So: export the leads from Rodz Prospects → CSV → import as a new
+campaign whose campaign-level instructions say the list is companies recruiting ADV/planning/quoting people who will work in Excel.
+Explee balance was -$18 on 1 Dec (owner tops up).

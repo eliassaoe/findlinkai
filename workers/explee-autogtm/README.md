@@ -731,3 +731,14 @@ from lead sourcing, fixed by confirmations and reminders, not by better data.
 | `leadsource_test.py overlap` | what share of another source's list Explee cannot reach |
 | `brief.json` | the campaign copy both arms share - per-record project, not the subscription |
 | `test_explee_autogtm.py` | 82 tests, offline |
+
+## prescient.studio (37293) now sells DigitHelp (1 Dec 2026, owner)
+Owner: "remplace Prescient par DigitHelp… on n'est plus des mecs de Google, on est des mecs de DigitHelp".
+Changed: first-email project defaults (the "On vient de Google, où on a fait grandir six cents annonceurs." line →
+"Chez DigitHelp, on pilote les pubs de marques comme Columbia ou Decathlon Travel."), Project docs (name, what you do,
+industry, Annecy) and the proof facts (Prescient's Nutravya / VIPP / Allianz cases removed; DigitHelp's AEC Vacances
+Meta Ads ROAS 1.5 → 9.02 in 6 months and its client logos, all from digithelp.fr). Offer unchanged: free audit of current ads.
+Deal (Sébastien Marin, sebastien@digithelp.fr): qualified = e-commerce ≥ €5k/month ad spend, real need to outsource ads,
+15+ min call; he asks the prospect for Google/Meta Ads access by email once the meeting is booked; he confirms each meeting;
+test = 3 meetings max. Calendly link: asked, not received yet. Still to do: targeting = French e-commerce with ≥ €5k/month
+ads (the preview lead was Dutch), budget is $0 and balance -$18.
