@@ -226,3 +226,7 @@ Explee reply (429 `reply_rate_limited`, or unsubscribed): phone them.
 - Sending trick that holds: the body builder is stored once in the Gmail origin's localStorage (`_lfx`) and called after each
   compose-URL load; it refuses to send if the To chip differs from the expected address. Names of the firms contacted are
   kept in the session scratchpad only (personal data stays out of git).
+- 1 Dec 22:15: Comptoir de Canton (sourcing France-Chine) asked in writing for price, qualification criteria and a sample
+  meeting → answered from the owner's Gmail: 200 € HT per held meeting (no-shows and off-criteria meetings not billed),
+  criteria set with them (defined product, project within 3-6 months, first order above their minimum e.g. 10 000 €, MOQ-
+  compatible volume, decision-maker on the call), sample meeting, + video link `/avant-votre-appel`. Waiting for their answer.
