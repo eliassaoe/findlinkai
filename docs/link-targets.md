@@ -316,3 +316,6 @@ replacement link request; the Elastic Email link for us moves to the next exchan
   alternative" → `/kaspr-alternative`, theirs first, then we add one B2B link of their choice within 48h; the others paid
   ($150 guest post / $100 insertion).
 - **1 Dec 14:04 — Rajesh Jhamb / OutreachMantra (agency)** asked prices: quoted guest post $150, link insertion $100, same terms.
+- **1 Dec 18:02 — Maham (SEO freelancer, Gmail) wants a link exchange** ("high quality sites", none named). Owner: OK.
+  Asked for: their page + anchor for our link ("Kaspr alternative" → `/kaspr-alternative`) and the URL/anchor they want on
+  our site. Paid placements on top are invoiced through **PayPal** (owner, 1 Dec): we send a PayPal invoice, live within 48h of payment.
