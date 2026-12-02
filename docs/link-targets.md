@@ -349,3 +349,6 @@ replacement link request; the Elastic Email link for us moves to the next exchan
   owner: none worth it → skip.
 - 2 Dec 10:47: Barbara (customoutreachpro, SEO agency) countered $80 guest post / $60 insertion (do-follow, no sponsored
   tag, live 1 year+). Owner: our floor is **$100 guest post / $80 insertion** → sent 10:55.
+- 2 Dec 12:05 — **reachingly.ai** (MentionAgent says DR 50, ~12k visits) asked $80 per sponsored post / link. Semrush (US,
+  via RankerFox → Standard plan → **Semrush Pro option 1**, which works): AS 22, ~470 organic visits/month, ~95% on their
+  temp-mail tool pages; the blog (incl. the Reply.io alternatives post) gets ~0 search traffic. Not worth paying → archived.
