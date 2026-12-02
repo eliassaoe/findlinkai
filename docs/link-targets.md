@@ -327,3 +327,11 @@ replacement link request; the Elastic Email link for us moves to the next exchan
 - Drafts waiting on the owner's go: automationflow.at (Maksym confirms his side is live, asks the exact send date + a
   screenshot of our newsletter mention, still due week of 7 Dec) and moneywisehub.org (wants site, affiliate signup link
   `/affiliate`, test credits: free signup credits only).
+
+## 2 Dec 2026, ~10:00 — support inbox, guest-post requests (owner: send our prices to all)
+- Sent our standard rates (guest post $150, link insertion $100, B2B topic, 1,000+ words, clean link, we review before
+  payment, PayPal invoice upfront, live within 48h, permanent, no sponsored tag) to **Barbara Graham (customoutreachpro)**
+  and **Pathfinderz** (also told them a swap needs one named relevant page with real traffic).
+- Not answered: Jp Post and Ali Jan sell placements on *other* sites (we'd pay: paid-visibility rule) → ignored.
+  Maham sent her swap list (motocms, viewri, discovermybusiness, aiagentsdirectory, empmonitor, vizologi, fintechzoom):
+  owner: none worth it → skip.

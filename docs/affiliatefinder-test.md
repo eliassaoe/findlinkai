@@ -87,3 +87,10 @@ On these 308 sites, 111 of 280 emails were on an unrelated domain (b2bpowerhour.
 - AI Made For (Apollo review, Outreach vs Salesloft vs Apollo): affiliate only with paid placement ($350–$900). Declined paid, affiliate left open.
 - Fahim Joharder: sponsored only. Closed politely.
 - Work-Management Team: "will look at the program". Acknowledged.
+
+## 2 Dec 2026
+- Zara Khan (TikTok, ~15k followers, ~315 avg views) refuses commission-only work. Owner's line, sent: first video =
+  commission (25% recurring) to de-risk, plus a small fixed fee on top so it isn't a bad deal for her (asked what works
+  for her); a real budget on the next videos if the first one brings sales. Long-term.
+- Still waiting in the inbox: Maya / ToolJunction (listing fee + affiliate, "hybrid"), Nathan Hodgson, Support AIChief,
+  Jake Dawson, Fahim Joharder.
