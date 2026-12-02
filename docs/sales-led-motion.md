@@ -230,3 +230,8 @@ Explee reply (429 `reply_rate_limited`, or unsubscribed): phone them.
   meeting → answered from the owner's Gmail: 200 € HT per held meeting (no-shows and off-criteria meetings not billed),
   criteria set with them (defined product, project within 3-6 months, first order above their minimum e.g. 10 000 €, MOQ-
   compatible volume, decision-maker on the call), sample meeting, + video link `/avant-votre-appel`. Waiting for their answer.
+- 2 Dec 11:35: Comptoir de Canton proposed a 3-meeting test: 200 € HT/meeting for first orders ≥ 30 000 €, or 80 € HT for
+  ≥ 10 000 €, criteria written first, a qualification summary per meeting, right to refuse off-criteria meetings.
+  Owner: OK. Answered: both tiers accepted; we answer for meeting quality, not closing; he validates each held meeting
+  and only validated meetings are billed; asked for a call to set the criteria. Billing name + SIREN promised "dans la
+  journée" (owner gets them from Pappers).
