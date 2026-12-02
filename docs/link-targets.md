@@ -17,6 +17,10 @@ bot noise (`docs/gsc-seo-2026-10.md`); the position is what matters here.
 - **Cap: 3-4 paid placements a month**, all on-topic (B2B sales, prospecting, data, SaaS), published under `/resources`
   or the blog, never on tool / alternative pages. Above the cap, quote the next month, don't stack.
 - Refuse: casino, betting, crypto, forex, loans, CBD, adult, pharma, dating, link farms, spun/AI-filler text.
+- Keep few buyers (2-3 loyal agencies, not everyone who asks): each new agency spreads the site in its resale lists.
+- No public "write for us" / price page; never sitewide or footer links; one commercial link per article.
+- Why the cap: Google has no safe number; risk comes from patterns (off-topic, >~20% paid content, many agencies,
+  public price lists). Worst realistic case = manual action on outbound links, fixed by switching them to rel="sponsored".
 - Log every paid placement here (date, buyer, page, target domain, price) so the monthly count is checkable.
 
 ## Priority 1 — page 2-3, mid-size competitor: links move these most
