@@ -356,3 +356,8 @@ replacement link request; the Elastic Email link for us moves to the next exchan
   (our target: their "best email lookup tools for beginners" guide). Semrush: AS 34, ~1.3k US organic; top pages are
   Indian consumer filler (Free Fire names, friendship calculator, celebrity net worth, "fake credit card generator").
   Off-topic audience + bad neighbourhood → archived.
+- 2 Dec 19:30 — **zeroado.com** (DR 39, ~3.3k visits) swap agreed. Ours: LinkFinder AI entry in their "21 Best SaaS
+  Marketing Tools" (Automation and CRM tools, 4th/5th spot), anchor "Clearbit alternative" → `/clearbit-alternative`;
+  write-up sent as a Google Doc (owner's Drive, link-shared, viewer), pricing confirmed ($29/$59/$149 annual, $49/$99/$249
+  monthly). Theirs: **ZeroAdo added at #5** on `/best-b2b-lead-generation-agencies` (list now 11, table + section +
+  JSON-LD, dofollow to zeroado.com) — live. Waiting for them to publish ours.
