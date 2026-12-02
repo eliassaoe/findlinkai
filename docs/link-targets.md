@@ -352,3 +352,7 @@ replacement link request; the Elastic Email link for us moves to the next exchan
 - 2 Dec 12:05 — **reachingly.ai** (MentionAgent says DR 50, ~12k visits) asked $80 per sponsored post / link. Semrush (US,
   via RankerFox → Standard plan → **Semrush Pro option 1**, which works): AS 22, ~470 organic visits/month, ~95% on their
   temp-mail tool pages; the blog (incl. the Reply.io alternatives post) gets ~0 search traffic. Not worth paying → archived.
+- 2 Dec 12:15 — **oflox.com** (Indian agency; MentionAgent DR 69, ~19k visits): paid only, guest post $180 / insertion $130
+  (our target: their "best email lookup tools for beginners" guide). Semrush: AS 34, ~1.3k US organic; top pages are
+  Indian consumer filler (Free Fire names, friendship calculator, celebrity net worth, "fake credit card generator").
+  Off-topic audience + bad neighbourhood → archived.
