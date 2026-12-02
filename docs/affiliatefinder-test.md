@@ -118,3 +118,5 @@ A rough 1 paying customer per ~20k views → a fixed fee is worth ~$10 per 1,000
     AI Insider (44k) $250, average views not given. At ~3.9k views, $400 needs ~2 paying customers to break even. Verdict: no,
     unless a channel shows ≥ 10k average views for ≤ $100.
   - Tin (Fuel Your Digital): paid-only, closed the door politely. Fahim: not interested. Both can be archived.
+  - 2 Dec 21:00, TalenTube answered (owner's line): we want to start with them, but $400 is far off; first video at
+    **$100 max fixed + 25% recurring commission**, 4-video package with a real budget if it brings paying customers.
