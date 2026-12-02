@@ -11,6 +11,14 @@ the next: one page with three links climbs, ten pages with one link each don't.
 Source: Search Console, 11 Aug – 8 Nov 2026 (90 days). Impressions include some
 bot noise (`docs/gsc-seo-2026-10.md`); the position is what matters here.
 
+
+## Selling guest posts / link insertions (owner, 2 Dec 2026)
+- Floor: **$100 guest post, $80 link insertion** (listed price $150 / $100). PayPal invoice upfront, live within 48h.
+- **Cap: 3-4 paid placements a month**, all on-topic (B2B sales, prospecting, data, SaaS), published under `/resources`
+  or the blog, never on tool / alternative pages. Above the cap, quote the next month, don't stack.
+- Refuse: casino, betting, crypto, forex, loans, CBD, adult, pharma, dating, link farms, spun/AI-filler text.
+- Log every paid placement here (date, buyer, page, target domain, price) so the monthly count is checkable.
+
 ## Priority 1 — page 2-3, mid-size competitor: links move these most
 
 | Page | Impressions | Avg. position | Anchor to ask for |
