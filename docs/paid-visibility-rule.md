@@ -299,3 +299,9 @@ Sent 26 Nov (Paris time; names kept, no other personal data):
 Skipped: John Muller ($35), Haider Ali ($40). Next: answer replies, invoice before publishing, log each sale here.
 - 26 Nov 11:51: Fatima held at $60 / $40 ("our client has a fixed budget") → declined, $100 floor left open.
   She is a reseller: no sale below $100, the monthly paid-link quota goes to direct brands first.
+
+### Microsoft Ads stopped (owner, 2 Dec 2026: "je veux plus faire ça pour le moment, stop tout")
+Checked 2 Dec 12:20: manager account LinkFinderAI (J1070038Q6, ad account 189363551) has **no campaign at all**
+(setup never finished, nothing active or paused); the older manager account Linkfinder AI (K145007EUD, 254661010) is
+**blocked by Microsoft** ("activité inhabituelle", access suspended). Nothing can spend. The €600 → €1,200 offer is
+dropped; don't create a campaign unless the owner asks again.
