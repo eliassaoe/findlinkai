@@ -110,3 +110,11 @@ A rough 1 paying customer per ~20k views → a fixed fee is worth ~$10 per 1,000
 - Fahim Joharder: not interested, left as is.
 - Incident: a reply typed while the reply box wasn't focused fired the inbox keyboard shortcuts and archived 32
   threads; all 32 moved back to the inbox the same minute. Always confirm focus (document.activeElement) before typing.
+- 2 Dec 20:50 replies (not answered, owner asked for a read only):
+  - ToolJunction: listing fee **$199 one-time, mandatory**, on their ZoomInfo alternatives page; "40-50k MAU" site-wide, no
+    category figure. Semrush US: AS 33, ~890 organic visits/mo, top pages are AI-image tools and off-topic blog posts; the
+    ZoomInfo alternatives page shows no measurable search traffic. Verdict: not worth $199.
+  - TalenTube: single pilot on Top SaaS & AI Tools at $400 (from $420); or AI Daily (29k subs) $250, AI Lab (49k) $270,
+    AI Insider (44k) $250, average views not given. At ~3.9k views, $400 needs ~2 paying customers to break even. Verdict: no,
+    unless a channel shows ≥ 10k average views for ≤ $100.
+  - Tin (Fuel Your Digital): paid-only, closed the door politely. Fahim: not interested. Both can be archived.
