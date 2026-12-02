@@ -94,3 +94,19 @@ On these 308 sites, 111 of 280 emails were on an unrelated domain (b2bpowerhour.
   for her); a real budget on the next videos if the first one brings sales. Long-term.
 - Still waiting in the inbox: Maya / ToolJunction (listing fee + affiliate, "hybrid"), Nathan Hodgson, Support AIChief,
   Jake Dawson, Fahim Joharder.
+
+## 2 Dec 2026, evening — sponsorship offers renegotiated (owner: first deal = commission + small fixed, ROI first)
+Rule of thumb used: a paying customer ≈ $250 lifetime (ARPU ~$56, ~22% monthly churn), ≈ $190 after the 25% commission.
+A rough 1 paying customer per ~20k views → a fixed fee is worth ~$10 per 1,000 expected views at most.
+| Who | Audience (AffiliateFinder) | Their ask | Our counter (sent) |
+| --- | --- | --- | --- |
+| YTRanker agency → Review Insider | 17.1k subs, 9.7k avg views (9.6% engagement, looks high) | 5 videos $1,600 / 10 for $2,700 | 1 tutorial, $120 fixed + 25% recurring; pack if it sells |
+| TalenTube → Top SaaS & AI Tools | 130k subs, 3.9k avg views | 4 videos $960 / 8 for $1,800; refuses commission | 1 video $100 flat as a test |
+| Tin Explains AI (Fuel Your Digital) | 1.5k subs, 174 avg views | UGC ads $300–450 | declined (we run no ads); affiliate offer left open |
+| ToolJunction (directory) | ~122k visits/mo, DR 52 | listing fee (amount not given) + affiliate | asked fee + category traffic; proposed listing paid by commission or fee deducted from commissions |
+| Nathan Hodgson (TikTok) | 119k followers, 52k avg views | from $4,000 | 1 TikTok + link in bio 30 days, $300 + 25% recurring |
+| AIChief | 7.1k subs, ~270 avg views | $250 review / $180 integration | $50 integration + 25% + directory listing |
+| Jake Dawson | 68k subs, ~380 avg views | $6,500 | declined politely, door open for commission-first |
+- Fahim Joharder: not interested, left as is.
+- Incident: a reply typed while the reply box wasn't focused fired the inbox keyboard shortcuts and archived 32
+  threads; all 32 moved back to the inbox the same minute. Always confirm focus (document.activeElement) before typing.
