@@ -762,3 +762,9 @@ leptitlogiciel (39965): not sent — bookings go to rdv.leptitlogiciel.fr, which
   réalise ces audits" + his cal.com link, signed by the thread persona (Tom). Domaine Sainte-Marie and Your Healthy Fix:
   Explee reply cap. Not sent: schools/training, works and coaching leads (not e-commerce), Vitamoon (complained about the
   translation), Soyana (declined). The new DigitHelp campaign already produced a hot reply (Minérasève, 1 Dec 13:00).
+
+### 2 Dec 2026, ~10:25 — ISB Ecologis relances (owner: 2-3 lines max)
+- Clémentine (Domaine des Diamants Blancs, Croix): asked again for her technical director's name + number.
+- Marino (Clinique de la Borde): back from Germany, asked for 15 min this week + a number (3rd reply in thread = Explee cap reached; next contact by phone).
+- Jérôme (Génération Piscine, asked to be called on 23 Nov; our first answer wrongly said "Michel"): offered Thu 3 10:00 / Fri 4 14:00.
+- New hot leads waiting in the inbox: Hervé Deboisanger (Brut de Bois, wants a site visit) and Maxime Leclercq (Cousin Group, wants a meeting).
