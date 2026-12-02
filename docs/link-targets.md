@@ -361,3 +361,11 @@ replacement link request; the Elastic Email link for us moves to the next exchan
   write-up sent as a Google Doc (owner's Drive, link-shared, viewer), pricing confirmed ($29/$59/$149 annual, $49/$99/$249
   monthly). Theirs: **ZeroAdo added at #5** on `/best-b2b-lead-generation-agencies` (list now 11, table + section +
   JSON-LD, dofollow to zeroado.com) — live. Waiting for them to publish ours.
+- 2 Dec 21:05 — **CompanyData.com swap complete.** Theirs (verified live): LinkFinder AI #2 in the Contact Data view of
+  companydata.com/b2b-data-provider-comparisons/best-b2b-data-providers/ (after ZoomInfo), anchor "Kaspr alternative" →
+  `/kaspr-alternative`, no nofollow (only visible after picking "Contact Data", JS-rendered). Ours: CompanyData.com **#2** on
+  `/best-b2b-data-api` (now "13 Best…"), table + section with their text, dofollow → companydata.com/company-data-api/.
+  Daan offered an API key with 100 free credits; accepted.
+- 2 Dec 21:04 — William Brown (Backlinkers.com agency) asked rates for guest post / insert / homepage / banners → sent
+  $150 / $100, no homepage links or banners. Pathfinderz asked if insertions stay live and can be revised → yes, permanent,
+  one free revision after publication.
