@@ -369,3 +369,10 @@ replacement link request; the Elastic Email link for us moves to the next exchan
 - 2 Dec 21:04 — William Brown (Backlinkers.com agency) asked rates for guest post / insert / homepage / banners → sent
   $150 / $100, no homepage links or banners. Pathfinderz asked if insertions stay live and can be revised → yes, permanent,
   one free revision after publication.
+- 2 Dec 23:21 — William (Backlinkers.com) sent their standard questionnaire; answered point by point. Our standard
+  answers, reuse them: sponsored article $150, link insertion $100, add to an existing listicle $150 (only if it fits),
+  no homepage/footer/sidebar/banner links; permanent; dofollow; no "sponsored"/"guest post" label; indexable page
+  submitted to Search Console (indexing not guaranteed); published in Resources under the relevant topic; no other
+  external/paid links added later (internal links may be); no gambling, dating, CBD, crypto, trading; 1,000–2,500 words;
+  B2B sales/prospecting/marketing/data/SaaS topic, original, plagiarism-checked, human-written or human-edited, one
+  client do-follow link + optional authoritative sources; reviewed before payment; PayPal invoice upfront, live within 48h.
