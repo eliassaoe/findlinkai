@@ -33,10 +33,18 @@ def summary(line):
             f.write(line + "\n")
 
 
+def instantly_key():
+    k = (os.environ.get("INSTANTLY_API_KEY") or "").strip().strip('"').strip()
+    if k.lower().startswith("bearer "):
+        k = k[7:].strip()
+    print("Instantly key: length %d, looks base64 %s" % (len(k), k.endswith("=") or k.isalnum()))
+    return k
+
+
 def instantly(method, path, body=None):
     req = urllib.request.Request("https://api.instantly.ai" + path, method=method,
                                  data=json.dumps(body).encode() if body is not None else None,
-                                 headers={"Authorization": "Bearer " + os.environ["INSTANTLY_API_KEY"],
+                                 headers={"Authorization": "Bearer " + instantly_key(),
                                           "Content-Type": "application/json",
                                           "User-Agent": "linkfinderai-ab-isb/1.0"})
     try:
