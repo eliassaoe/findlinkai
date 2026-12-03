@@ -38,3 +38,27 @@ measured, not estimated. Validated by the owner 3 Dec 21:20.
    before arm B uses LinkFinder for emails.
 
 Sender assumption (owner did not answer): same first name as Explee's ISB persona, "Clément Moreau", on neutral domains.
+
+## Step 1 done (3 Dec 22:45): the leads Explee actually emailed, studied (workflow `ab-isb-pull.yml`, aggregates only)
+
+| | Santé (315146) | PME industrielles (322338) |
+|---|---|---|
+| Prospects emailed | 4,336 | 17,463 |
+| Emails sent | 7,860 (**1.8 per prospect**) | 30,506 (**1.75 per prospect**) |
+| Spend at $0.04 | ≈ $314 | ≈ $1,220 |
+| Replied / bounced | 1.5% / 1.6% | 1.1% / 1.1% |
+| Hot + call booked | 11 → **≈ $29 per hot lead** | 25 → **≈ $49 per hot lead** |
+| Hot leads by touch | touch 2-5 only, none at touch 1 | touch 2-8, 1 at touch 2 |
+| LinkedIn URL | 77% of leads | 64% |
+| Best pockets | 20-49 employees (2.2% replied, 5 of 10 hot) | 20-49 employees (10 of 20 hot) |
+
+Corrections to earlier notes:
+- Sequences are short (~1.8 emails per prospect), not 7.5: the 7-day "5,702 follow-ups" was a follow-up wave, not the norm.
+  Explee costs ≈ $0.07 per prospect.
+- Follow-ups are where the hot leads come from (none at touch 1): do NOT cut them.
+
+What it means for the cost comparison: own system ≈ lead $0.015-0.025 + 1.8 × ~$0.009 sending ≈ $0.03-0.04 per prospect,
+so **≈ 2x cheaper at full scale, not 3x**, at equal reply rates. The lead price, not the sending, is now the bigger part.
+Test sizing at Santé's hot rate (0.25%): 10 mailboxes × ~25/day × 4 weeks ≈ 7,000 emails ≈ 4,000 prospects ≈ 10 hot
+leads; reply rate (≈ 60 replies expected) is the earlier, steadier signal for inbox placement.
+The run also uploads an encrypted export (7-day artifact); it is not downloadable from the agent sandbox.
