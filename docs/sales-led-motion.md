@@ -235,3 +235,7 @@ Explee reply (429 `reply_rate_limited`, or unsubscribed): phone them.
   Owner: OK. Answered: both tiers accepted; we answer for meeting quality, not closing; he validates each held meeting
   and only validated meetings are billed; asked for a call to set the criteria. Billing name + SIREN promised "dans la
   journée" (owner gets them from Pappers).
+- 3 Dec 2026: **price per held qualified meeting raised to 350 € HT** (owner) for new clients and renewals; existing
+  deals keep their terms (Comptoir de Canton 3-meeting test 200 €/80 €, DigitHelp). Market check: ToClose (FR) 200 € +
+  500 € setup; US pay-per-qualified-held $600–900 (Prospeo, Belkins). `/avant-votre-appel` FAQ text updated; the main
+  video (49 s, 2:42–3:14) and FAQ 2 video still say 200 € in voice and on screen — owner to re-record those lines.
