@@ -384,3 +384,7 @@ replacement link request; the Elastic Email link for us moves to the next exchan
   The Min DR / Max DR / minimum traffic controls are **no longer shown** in the dashboard (the code is still in the page,
   not rendered), so the DR and traffic floors cannot be lowered from the UI: ask MentionAgent support. Recent autopilot
   runs also end "timed_out, 0 drafts" (3 of the last 5), 4/40 sent today; worth raising with support at the same time.
+- 3 Dec 19:45 — **saasylinks.com** (Vikas, link-building agency; MentionAgent DR 45, ~1.8k visits) asked for an **annual
+  Professional plan** (~$713 list) for an inclusion in https://saasylinks.com/blog/backlink-monitoring-tools/. Semrush US:
+  AS 32, ~395 organic/month site-wide; that article ~6 visits/month; topic (backlink monitoring) is off our niche.
+  Owner's condition (real traffic, authority, relevant page) not met → not answered, waiting for the owner.

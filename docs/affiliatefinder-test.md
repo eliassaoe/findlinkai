@@ -126,3 +126,6 @@ A rough 1 paying customer per ~20k views → a fixed fee is worth ~$10 per 1,000
     and pinned comment; more videos and a bigger budget per video if the first one brings sign-ups.
   - TalenTube: refuses commission too; lowest pilot $250 on AI Daily. Not answered yet (waiting for the owner).
   - Nathan Hodgson (assistant): needs to be closer to his minimum rates; door open if budget grows. Closed for now.
+- 3 Dec 19:40 — YTRanker (Review Insider) refused $50 and restated $370 (link in a Linktree). Owner: final offer, 100 € max.
+  Sent: **$100 final**, tracking link directly in description + pinned comment, more videos at a higher budget if it
+  brings sign-ups, no hard feelings if not.
