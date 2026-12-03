@@ -237,5 +237,6 @@ Explee reply (429 `reply_rate_limited`, or unsubscribed): phone them.
   journée" (owner gets them from Pappers).
 - 3 Dec 2026: **price per held qualified meeting raised to 350 € HT** (owner) for new clients and renewals; existing
   deals keep their terms (Comptoir de Canton 3-meeting test 200 €/80 €, DigitHelp). Market check: ToClose (FR) 200 € +
-  500 € setup; US pay-per-qualified-held $600–900 (Prospeo, Belkins). `/avant-votre-appel` FAQ text updated; the main
-  video (49 s, 2:42–3:14) and FAQ 2 video still say 200 € in voice and on screen — owner to re-record those lines.
+  500 € setup; US pay-per-qualified-held $600–900 (Prospeo, Belkins). `/avant-votre-appel` FAQ text updated; the 200 €
+  passages were cut out of the main video and FAQ 2 video (`*-v2.mp4`, self-hosted), so the videos now state no price.
+  Correction: Comptoir de Canton has NOT signed — the 3-meeting test was agreed by email, no call or billing yet.
