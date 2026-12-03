@@ -78,6 +78,8 @@ def main():
     if DRY:
         summary("DRY_RUN: stop before any paid call")
         return 0
+    lst = instantly("POST", "/api/v2/lead-lists", {"name": LIST_NAME})   # fails before any credit is spent
+    summary("- Instantly list ready")
 
     got, credits, cursor, seen = [], 0.0, None, set()
     while len(got) < TARGET and credits < MAX_CREDITS:
@@ -111,8 +113,9 @@ def main():
     summary("- with LinkedIn URL: %d / %d" % (sum(1 for c in got if c.get("linkedin_url")), len(got)))
     summary("- cost: %.0f credits = $%.2f, $%.4f per lead" % (credits, credits / 100, credits / 100 / max(1, len(got))))
 
-    lst = instantly("POST", "/api/v2/lead-lists", {"name": LIST_NAME})
-    ok = 0
+    with open("leads.json", "w", encoding="utf-8") as fh:   # encrypted by the workflow, backup if Instantly refuses
+        json.dump(got, fh, ensure_ascii=False)
+    ok, errs = 0, Counter()
     for c in got:
         try:
             instantly("POST", "/api/v2/leads", {
@@ -122,9 +125,9 @@ def main():
                 "custom_variables": {"title": c.get("title") or "", "linkedin": c.get("linkedin_url") or "",
                                      "email_status": c.get("email_status") or ""}})
             ok += 1
-        except Exception:  # noqa: BLE001
-            pass
-    summary("- Instantly list '%s': %d / %d leads added" % (LIST_NAME, ok, len(got)))
+        except Exception as e:  # noqa: BLE001
+            errs[str(getattr(e, "code", type(e).__name__))] += 1
+    summary("- Instantly list '%s': %d / %d leads added; errors %s" % (LIST_NAME, ok, len(got), dict(errs)))
     return 0
 
 
