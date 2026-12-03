@@ -6,6 +6,13 @@
 > use a domain I already own? Not yet". Support bot, asked 3 Dec 20:49: connecting existing mailboxes (Google / Microsoft /
 > IMAP-SMTP) **is not possible**, and "the per-email price is the same whichever way the email goes out", so no lower BYO
 > rate. Asked for a human on volume pricing (~$1,500/month sending); answer pending.
+>
+> **Verdict 3 Dec (owner's rule: move only if at least 3x cheaper): stay on Explee.** Explee API leads + own copy (LLM)
+> + Instantly Hypergrowth ($97) + Zapmail inboxes ($3.25, ~600 cold/month each, 3 per domain, ~15%/month replaced), at
+> the current ~37,500 emails/month: **2.6x cheaper at best** (4-email sequence, API lead $0.025), 1.8–2.0x if the API lead
+> costs $0.05 (the owner's earlier trial came out more expensive than Explee), before any setup or reply-handling time.
+> The lead price does not shrink, so the ratio cannot reach 3x on cost alone. Only a proven reply-rate lift from own
+> mailboxes (seed test) would change this.
 
 **Neither alternative to the shared pool is live.** The app shows three modes
 under *Choose how you send*, and only the first one works today:
