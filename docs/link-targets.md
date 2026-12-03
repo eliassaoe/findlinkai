@@ -376,3 +376,11 @@ replacement link request; the Elastic Email link for us moves to the next exchan
   external/paid links added later (internal links may be); no gambling, dating, CBD, crypto, trading; 1,000–2,500 words;
   B2B sales/prospecting/marketing/data/SaaS topic, original, plagiarism-checked, human-written or human-edited, one
   client do-follow link + optional authoritative sources; reviewed before payment; PayPal invoice upfront, live within 48h.
+- **3 Dec 11:15, owner: sends are drying up (~80/day until 20 Nov, single digits since), widen the targeting.** "Who to
+  target" rewritten from a narrow B2B list + long avoid list to: any B2B business site (sales, lead gen, prospecting,
+  cold email, LinkedIn, contact data, CRM/RevOps, recruiting/HR tech, B2B SaaS, sales/marketing automation, email and
+  growth marketing, martech, no-code automation, AI for business, startups, agencies/freelancers, data/scraping,
+  productivity; B2B newsletters/podcasts with a blog; review/comparison sites), avoiding only clearly off-topic niches.
+  The Min DR / Max DR / minimum traffic controls are **no longer shown** in the dashboard (the code is still in the page,
+  not rendered), so the DR and traffic floors cannot be lowered from the UI: ask MentionAgent support. Recent autopilot
+  runs also end "timed_out, 0 drafts" (3 of the last 5), 4/40 sent today; worth raising with support at the same time.
