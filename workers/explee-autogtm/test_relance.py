@@ -231,8 +231,8 @@ class GapAndToday(unittest.TestCase):
 
     def test_slots_start_tomorrow_and_skip_weekend(self):
         ctx = {"hour": 10, "hour2": 17, "lang": "fr", "wait_until": None}
-        self.assertEqual(R.fresh_slots(ctx, date(2026, 11, 9)), ("demain mardi à 10h", "mercredi 11 à 17h"))
-        self.assertEqual(R.fresh_slots(ctx, date(2026, 11, 13)), ("lundi 16 à 10h", "mardi 17 à 17h"))
+        self.assertEqual(R.fresh_slots(ctx, date(2026, 11, 9)), ("demain mardi à 10h", "mercredi à 17h"))
+        self.assertEqual(R.fresh_slots(ctx, date(2026, 11, 13)), ("lundi à 10h", "mardi à 17h"))
         self.assertEqual(R.fresh_slots(dict(ctx, wait_until="2026-11-20"), date(2026, 11, 9)),
                          ("vendredi 20 novembre à 10h", "lundi 23 novembre à 17h"))
 

@@ -134,8 +134,9 @@ def en_day(d, ref=None):
     ref = ref or now().date()
     if d == ref + timedelta(days=1):
         return f"tomorrow ({EN_DAYS[d.weekday()]})"
+    # 3 déc. 2026, règle du propriétaire : le jour seul, sans numéro (« Tuesday », pas « Tuesday the 8th »).
     if (d - ref).days < 7:
-        return f"{EN_DAYS[d.weekday()]} the {d.day}{'th' if 10 < d.day % 100 < 14 else {1: 'st', 2: 'nd', 3: 'rd'}.get(d.day % 10, 'th')}"
+        return EN_DAYS[d.weekday()]
     return f"{EN_DAYS[d.weekday()]} {EN_MONTHS[d.month - 1]} {d.day}"
 
 
@@ -150,8 +151,10 @@ def fr_day(d, ref=None):
     ref = ref or now().date()
     if d == ref + timedelta(days=1):
         return f"demain {JOURS[d.weekday()]}"
+    # 3 déc. 2026, règle du propriétaire : le jour seul, sans numéro (« mardi », pas « mardi 8 »).
+    # Au-delà d'une semaine, la date complète avec le mois reste (le jour seul serait ambigu).
     if (d - ref).days < 7:
-        return f"{JOURS[d.weekday()]} {d.day}"
+        return JOURS[d.weekday()]
     return f"{JOURS[d.weekday()]} {d.day} {MOIS[d.month - 1]}"
 
 def fresh_slots(ctx, ref):

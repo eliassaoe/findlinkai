@@ -9,7 +9,7 @@ sur un dépôt public), en clair sinon.
 
     {"v":1, "actions":[
         {"type":"reply", "key":"187263:p2", "text":"Bonjour Xavier…", "step":"email1", "expect_after":1,
-         "slots":["demain mardi à 10h", "mercredi 8 à 17h"]},
+         "slots":["demain mardi à 10h", "mercredi à 17h"]},
         {"type":"note",  "key":"187262:p3", "line":"[06/10 20:12] Relance · Appel : message laissé"}
     ]}
 
