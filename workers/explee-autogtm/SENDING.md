@@ -1,5 +1,12 @@
 # Sending: closed for now, and what that leaves
 
+> **Update 3 Dec 2026.** Email is now **$0.04 per email** (Channels page; was $0.03). "Own domains & mailboxes" is live
+> but is NOT bring-your-own: Explee registers new .com domains for you at **$29/month per domain + 5 mailboxes**, on top
+> of the same $0.04; mailboxes send 10/day after a 7-day warmup, 25/day 14 days later, the network sends the rest; "Can I
+> use a domain I already own? Not yet". Support bot, asked 3 Dec 20:49: connecting existing mailboxes (Google / Microsoft /
+> IMAP-SMTP) **is not possible**, and "the per-email price is the same whichever way the email goes out", so no lower BYO
+> rate. Asked for a human on volume pricing (~$1,500/month sending); answer pending.
+
 **Neither alternative to the shared pool is live.** The app shows three modes
 under *Choose how you send*, and only the first one works today:
 
