@@ -1,0 +1,29 @@
+# A/B test ISB, step 2: fresh leads for arm B (same ICP as the Explee PME campaign) -> Instantly lead list.
+# Nothing is emailed. Spends Explee credits (basic email 1.5 credits each, 1 credit = $0.01), capped by max_credits.
+# Only counters are logged; leads go straight from Explee to Instantly.
+name: A/B ISB extract leads
+on:
+  workflow_dispatch:
+    inputs:
+      campaign_prefix: {description: "Campaign name prefix", default: "PME industrielles"}
+      target: {description: "Number of new leads", default: "2500"}
+      max_credits: {description: "Credit cap (1 credit = $0.01)", default: "5000"}
+      dry_run: {description: "1 = stop before any paid call", default: "1"}
+permissions:
+  contents: read
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      EXPLEE_API_KEY: ${{ secrets.EXPLEE_API_KEY }}
+      INSTANTLY_API_KEY: ${{ secrets.INSTANTLY_API_KEY }}
+      CAMPAIGN_PREFIX: ${{ inputs.campaign_prefix }}
+      TARGET: ${{ inputs.target }}
+      MAX_CREDITS: ${{ inputs.max_credits }}
+      DRY_RUN: ${{ inputs.dry_run }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: python workers/ab-isb/extract.py
