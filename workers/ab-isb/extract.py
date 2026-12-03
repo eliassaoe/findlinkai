@@ -78,6 +78,7 @@ def main():
         "; ".join(d.get("positive_criteria") or []), "; ".join(d.get("negative_criteria") or [])))[:3500]
     f = api.nl_to_filters(query)
     pf, cf = f.get("people_filters") or {}, f.get("companies_filters") or {}
+    pf.pop("criteria", None)   # AI criteria cost +0.1 credit per person each; the role list is enough
     if not cf.get("definition"):
         cf["definition"] = d.get("keywords") or d.get("offer")
     summary("- filters: people %s; companies %s" % (sorted(k for k, v in pf.items() if v), sorted(k for k, v in cf.items() if v)))

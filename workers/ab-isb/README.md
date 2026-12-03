@@ -62,3 +62,10 @@ so **≈ 2x cheaper at full scale, not 3x**, at equal reply rates. The lead pric
 Test sizing at Santé's hot rate (0.25%): 10 mailboxes × ~25/day × 4 weeks ≈ 7,000 emails ≈ 4,000 prospects ≈ 10 hot
 leads; reply rate (≈ 60 replies expected) is the earlier, steadier signal for inbox placement.
 The run also uploads an encrypted export (7-day artifact); it is not downloadable from the agent sandbox.
+
+## Step 2 (3 Dec 22:55): extraction workflow ready, blocked on the Instantly key
+`ab-isb-extract.yml` (inputs: target, max_credits, dry_run). Dry run OK: 17,463 already-emailed PME leads put in an
+Explee dedup list (17,460 kept), filters built from the campaign targeting. Paid run stops before spending because the
+`INSTANTLY_API_KEY` GitHub secret is rejected (HTTP 401 "Invalid authorization header"): it is not an API v2 key.
+Owner: Instantly → Settings → Integrations → API keys → create a v2 key (all scopes), paste it into the GitHub secret
+`INSTANTLY_API_KEY`. People-search AI criteria are dropped (they cost +0.1 credit per person each).
