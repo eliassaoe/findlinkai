@@ -768,3 +768,11 @@ leptitlogiciel (39965): not sent — bookings go to rdv.leptitlogiciel.fr, which
 - Marino (Clinique de la Borde): back from Germany, asked for 15 min this week + a number (3rd reply in thread = Explee cap reached; next contact by phone).
 - Jérôme (Génération Piscine, asked to be called on 23 Nov; our first answer wrongly said "Michel"): offered Thu 3 10:00 / Fri 4 14:00.
 - New hot leads waiting in the inbox: Hervé Deboisanger (Brut de Bois, wants a site visit) and Maxime Leclercq (Cousin Group, wants a meeting).
+
+## Slot wording without day numbers (3 Dec 2026, owner)
+
+The Explee AI wrote wrong day numbers ("mardi 20" on the wrong date). Rule now: weekday only, never the day number or
+month. Applied in: ISB Ecologis 56317 reply instructions (format line now « mardi à 10h ou mercredi à 15h »), stratenergies
+55295 (CRÉNEAUX line added), and `relance.py` (`fr_day`/`en_day`: within 7 days the weekday alone; a date further out keeps
+the full date with the month). Creha 61157 and Le P'tit Logiciel 39965 never propose slots (site / Calendly link); 30475 is
+at the 3,000-char limit and has no slot format.
