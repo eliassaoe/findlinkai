@@ -120,3 +120,9 @@ A rough 1 paying customer per ~20k views → a fixed fee is worth ~$10 per 1,000
   - Tin (Fuel Your Digital): paid-only, closed the door politely. Fahim: not interested. Both can be archived.
   - 2 Dec 21:00, TalenTube answered (owner's line): we want to start with them, but $400 is far off; first video at
     **$100 max fixed + 25% recurring commission**, 4-video package with a real budget if it brings paying customers.
+- 3 Dec replies:
+  - YTRanker Agency (Review Insider, 17.1k subs, ~9.7k avg views): flat fee only, $370 incl. a 30-day ranking campaign,
+    no commission. Answered (owner's line, 3 Dec ~09:00): **$50 flat for a first video** with our link in the description
+    and pinned comment; more videos and a bigger budget per video if the first one brings sign-ups.
+  - TalenTube: refuses commission too; lowest pilot $250 on AI Daily. Not answered yet (waiting for the owner).
+  - Nathan Hodgson (assistant): needs to be closer to his minimum rates; door open if budget grows. Closed for now.
