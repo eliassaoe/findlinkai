@@ -308,3 +308,26 @@ right, and it costs $3 in total.
 
 Sources: [Cold email infrastructure pricing 2026](https://maildeck.co/blog/cold-email-infrastructure-cost-2026/) ·
 [Provider comparison](https://www.icemail.ai/blog/best-cold-email-infrastructure-tools-2026-full-comparison-with-pricing/)
+
+## Own sending, recomputed with the cheapest stack (3 Dec 2026, evening)
+
+Owner: inboxes cheaper than Zapmail exist, and AppSumo lifetime senders replace Instantly. Inputs checked:
+- Explee public API (api.explee.com/public/api/docs): 1 credit = $0.01. `find-and-enrich`: search free, email
+  **1.5 credits basic / 5 premium, charged only when found**; `search/people`: 1 credit/person + 0.1 per criterion;
+  `nl-to-filters` free. Free search results are capped per day by plan (Starter 200/day, Enterprise 3,000/day).
+- Inboxes (Puzzle Inbox list price): Outlook 365 $0.35 ($0.50 warmed), 3 sends/day, 100 per domain; Google Workspace
+  $3 ($4.50 warmed), 12/day. ≈ $0.005/email on Outlook, ≈ $0.011 on Google.
+- AppSumo lifetime senders (Warmy Sender $59–999, ReachInbox, SalesBlink $79/code): all **sold out** on 3 Dec.
+
+37,500 emails/month, AppSumo tool ~$400 one-time over 12 months, LLM copy $0.003/lead, 15% inbox burn:
+
+| Lead path | 3-email sequence | 4-email sequence |
+|---|---|---|
+| find-and-enrich basic email (+ verification) | 3.5x cheaper | 3.8x |
+| search/people + basic email | 2.75x | 3.1x |
+| premium email | 1.9x | 2.2x |
+
+If AutoGTM's $0.04 already includes the lead (no separate lead charge), every ratio drops ~15%. The 3x bar is only cleared
+with basic emails, Outlook inboxes at ~$0.005/email and a live lifetime sender. Risks: basic emails bounce more than what
+AutoGTM uses; Outlook inboxes land worse at Gmail recipients; AutoGTM's per-lead copy, autopilot and reply handling must
+be rebuilt. Next step if pursued: one-client pilot.
