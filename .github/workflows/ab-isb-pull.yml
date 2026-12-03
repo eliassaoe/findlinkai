@@ -1,0 +1,39 @@
+# A/B test ISB, step 1: pull the Explee Santé campaign's leads to study them (read-only, nothing is sent).
+# The repo is public: leads.json is encrypted with workers/ab-isb/export_pubkey.pem (RSA + AES) before upload,
+# so the artifact is unreadable without the private key, which is not in this repo. Only counters are logged.
+name: A/B ISB pull leads
+on:
+  workflow_dispatch:
+    inputs:
+      campaign_prefix:
+        description: Campaign name prefix in the ISB project
+        default: "Santé"
+permissions:
+  contents: read
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    env:
+      EXPLEE_API_KEY: ${{ secrets.EXPLEE_API_KEY }}
+      CAMPAIGN_PREFIX: ${{ inputs.campaign_prefix }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Pull
+        run: python workers/ab-isb/pull.py
+      - name: Encrypt
+        run: |
+          openssl rand -out k.bin 32
+          openssl enc -aes-256-cbc -pbkdf2 -salt -in leads.json -out leads.json.enc -pass file:k.bin
+          openssl pkeyutl -encrypt -pubin -inkey workers/ab-isb/export_pubkey.pem \
+            -pkeyopt rsa_padding_mode:oaep -in k.bin -out k.bin.enc
+          rm -f leads.json k.bin
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ab-isb-leads
+          path: |
+            leads.json.enc
+            k.bin.enc
+          retention-days: 7
