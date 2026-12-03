@@ -29,6 +29,57 @@ def summary(line):
             f.write(line + "\n")
 
 
+def study(rows):
+    """Aggregates only (counts and rates), never a name, an email or a company."""
+    from collections import Counter
+    n = len(rows)
+    st = Counter(str(r.get("status")) for r in rows)
+    summary("\n## Study of %d emailed leads (aggregates only)" % n)
+    summary("- status: " + ", ".join("%s %d" % kv for kv in st.most_common()))
+    rep = [r for r in rows if r.get("replied")]
+    summary("- replied: %d (%.1f%%), bounced: %d (%.1f%%), unsubscribed: %d" % (
+        len(rep), 100.0 * len(rep) / n, sum(1 for r in rows if r.get("bounced")),
+        100.0 * sum(1 for r in rows if r.get("bounced")) / n, sum(1 for r in rows if r.get("unsubscribed"))))
+    sent = Counter(int(r.get("emails_sent") or 0) for r in rows)
+    summary("- emails sent per lead: " + ", ".join("%d→%d" % kv for kv in sorted(sent.items())))
+    summary("- total emails to these leads: %d (≈ $%.0f at $0.04)" % (
+        sum(int(r.get("emails_sent") or 0) for r in rows), 0.04 * sum(int(r.get("emails_sent") or 0) for r in rows)))
+    hot = [r for r in rows if "hot" in str(r.get("status")).lower()]
+    for label, grp in (("replied", rep), ("hot", hot)):
+        at = Counter(int(r.get("emails_sent") or 0) for r in grp)
+        summary("- %s, by emails sent when counted: %s" % (label, ", ".join("%d→%d" % kv for kv in sorted(at.items()))))
+    li = sum(1 for r in rows if r.get("linkedin_url"))
+    li_rep = sum(1 for r in rep if r.get("linkedin_url"))
+    summary("- LinkedIn URL: %d/%d leads (%.0f%%), %d/%d repliers" % (li, n, 100.0 * li / n, li_rep, len(rep)))
+
+    def band(s):
+        try:
+            s = float(s)
+        except (TypeError, ValueError):
+            return "?"
+        return "<20" if s < 20 else "20-49" if s < 50 else "50-199" if s < 200 else "200+"
+    def role(t):
+        t = str(t or "").lower()
+        for k, v in (("techn", "technique/maintenance"), ("mainten", "technique/maintenance"),
+                     ("patrimo", "technique/maintenance"), ("travaux", "technique/maintenance"),
+                     ("financ", "DAF"), ("daf", "DAF"), ("adjoint", "adjoint"), ("deputy", "adjoint"),
+                     ("assistant", "adjoint"), ("président", "président/DG"), ("president", "président/DG"),
+                     ("chief executive", "président/DG"), ("général", "président/DG"), ("general", "président/DG"),
+                     ("direct", "directeur établissement"), ("manager", "manager")):
+            if k in t:
+                return v
+        return "autre"
+    for name, fn in (("company size", lambda r: band(r.get("company_size"))), ("role", lambda r: role(r.get("job_title")))):
+        tot, rp, ht = Counter(), Counter(), Counter()
+        for r in rows:
+            k = fn(r)
+            tot[k] += 1
+            rp[k] += bool(r.get("replied"))
+            ht[k] += "hot" in str(r.get("status")).lower()
+        summary("- by %s: " % name + "; ".join("%s %d leads, %.1f%% replied, %d hot" % (k, tot[k], 100.0 * rp[k] / tot[k], ht[k])
+                                               for k, _ in tot.most_common()))
+
+
 def main():
     api = Explee()
     camps = api.campaigns(PROJECT)
@@ -72,6 +123,7 @@ def main():
             return sum(1 for r in rows if any(r.get(n) for n in names))
         summary("- with LinkedIn URL: %d / %d" % (has("linkedin_url", "lead_profile_url", "profile_url"), len(rows)))
         summary("- with email: %d / %d" % (has("email", "lead_email"), len(rows)))
+        study(rows)
     with open("leads.json", "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False)
     return 0
