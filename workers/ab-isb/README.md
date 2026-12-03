@@ -23,6 +23,13 @@ measured, not estimated. Validated by the owner 3 Dec 21:20.
 - Arm B budget ≈ $320-350 (leads ~$75, tool ~$95/month, ~30 pre-warmed mailboxes + domains ~$150-180).
   Arm A for the same 2,500 prospects ≈ $760.
 
+## Scaled down (owner, 3 Dec 22:36): a test, no commitments
+- 10 pre-warmed Google mailboxes on 2 domains, 1 month, cancelled after. Exact quote shown before any order.
+- Sending tool for 1 month only; Instantly can be downgraded to Growth ($47: 5,000 emails, 1,000 contacts/month).
+- ~1,000 prospects in arm B over 4-6 weeks (~250 emails/day, ~7.5 per prospect) → ~8-12 hot leads expected per arm:
+  enough to see the order of magnitude and inbox placement, not a precise figure. If ambiguous, extend one month with
+  the same 10 mailboxes. Total ≈ $130-150.
+
 ## Blocked on the owner (3 Dec)
 1. Instantly: add a payment method (the $107 Hyper Growth renewal failed; retry 7 Dec). Needed to quote and order
    pre-warmed mailboxes (`dfy_orders_create` returns 402 without a card).
