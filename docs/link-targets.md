@@ -408,5 +408,5 @@ replacement link request; the Elastic Email link for us moves to the next exchan
 - Their side: our entry in "21 Best SaaS Marketing Tools", with ONE link only ("Clearbit alternative" →
   `/clearbit-alternative`) inside the description. Our side: ZeroAdo at #5 on `/best-b2b-lead-generation-agencies`,
   table + section, both links to zeroado.com (same URL, so one backlink). One link each way = even.
-- Reply drafted in MentionAgent asking for the 4th-5th position they offered + dofollow, then the live URL. Not sent yet
-  (sending needs the owner's click).
+- Reply drafted in MentionAgent asking for the 4th-5th position they offered + dofollow, then the live URL. Sent 4 Dec ~18:38
+  (owner's go). Next: check their article for the link, position and dofollow.
