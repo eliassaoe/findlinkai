@@ -403,3 +403,10 @@ replacement link request; the Elastic Email link for us moves to the next exchan
 - **automationflow.at** (DR 10): confirmed our newsletter mention is planned the week of 7 Dec, screenshot to follow.
   **Still owed: put AutomationFlow (his UTM link, in the thread) in the next user email.**
 - **moneywisehub.org** (DR 0): sent website, `/affiliate` link, 500 test credits after signup (reply with email).
+
+### zeroado.com (DR 39, ~3.3k visits/month), 4 Dec 2026
+- Their side: our entry in "21 Best SaaS Marketing Tools", with ONE link only ("Clearbit alternative" →
+  `/clearbit-alternative`) inside the description. Our side: ZeroAdo at #5 on `/best-b2b-lead-generation-agencies`,
+  table + section, both links to zeroado.com (same URL, so one backlink). One link each way = even.
+- Reply drafted in MentionAgent asking for the 4th-5th position they offered + dofollow, then the live URL. Not sent yet
+  (sending needs the owner's click).
