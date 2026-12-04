@@ -174,5 +174,9 @@ from the code. Adding any new Apps Script service (`DriveApp`, `GmailApp`,
 `ScriptApp`…) widens them and pulls the add-on from the store until Google
 re-verifies it. A test enforces this.
 
+**Never pay twice for the same lead** (owner, 4 Dec 2026). Any paid lead extraction (Explee API, Apify, LinkFinder
+bulk…) must exclude everyone already bought or already contacted before the call, also after changing filters or
+restarting a search. See `workers/ab-isb/README.md` for the $3 lesson.
+
 **Never recommend PAYG to a CRM user.** CRM users go to subscriptions; they are
 stickier and the HubSpot connection costs money every month.

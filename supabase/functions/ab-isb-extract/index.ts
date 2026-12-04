@@ -7,6 +7,7 @@
 // an armed budget gets "not armed". Responses carry counters only, never a name or an email.
 //
 // POST {"action":"prepare"}  -> dedup list of everyone Explee already emailed, filters, Instantly list
+// Never pays twice for a person: each batch's people go into a dedup list excluded from every later search.
 // POST {"action":"batch"}    -> starts or finishes one find-and-enrich run (<= 250 contacts), pushes to Instantly
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 
@@ -98,12 +99,29 @@ async function pushToInstantly(listId: string, contacts: any[]) {
   return added;
 }
 
+// One-off: put everyone already in the Instantly list into an Explee dedup list (leads extracted before the rule).
+async function seedOwnDedup(run: any) {
+  const s = run.state ?? {};
+  const people: any[] = [];
+  let after: string | undefined;
+  for (let i = 0; i < 50; i++) {
+    const page = await ins("POST", "/api/v2/leads/list", { list_id: s.list_id, limit: 100, ...(after ? { starting_after: after } : {}) });
+    for (const l of page.items ?? []) people.push({ first_name: l.first_name, last_name: l.last_name, company_domain: l.website, email: l.email, linkedin_url: l.payload?.linkedin ?? l.custom_variables?.linkedin });
+    after = page.next_starting_after;
+    if (!after || !(page.items ?? []).length) break;
+  }
+  if (!people.length) return { seeded: 0 };
+  const dl = await ex("POST", "/public/api/v1/dedup/people", { name: `ab-isb-own-seed-${Date.now()}`, people });
+  await saveRun({ state: { ...s, own_dedup_ids: [...(s.own_dedup_ids ?? []), dl.id] } });
+  return { seeded: people.length, dedup_kept: dl.total };
+}
+
 async function batch(run: any) {
   const s = run.state ?? {};
   if (!s.list_id) return { error: "run prepare first" };
   if (!s.task_id) {
     if (Number(run.budget_credits) <= 0) return { done: true, reason: "budget used", found: s.found, added: s.added, credits: s.credits };
-    const body: any = { people_filters: s.people_filters, company_filters: s.company_filters, max_contacts: 250, preset: "basic", exclude_lists: [s.dedup_id] };
+    const body: any = { people_filters: s.people_filters, company_filters: s.company_filters, max_contacts: 250, preset: "basic", exclude_lists: [s.dedup_id, ...(s.own_dedup_ids ?? [])] };
     if (s.cursor) body.cursor = s.cursor;
     const t = await ex("POST", "/public/api/v1/find-and-enrich", body);
     await saveRun({ state: { ...s, task_id: t.task_id } });
@@ -121,7 +139,17 @@ async function batch(run: any) {
   const statuses = { ...(s.statuses ?? {}) };
   for (const c of contacts) statuses[String(c.email_status)] = (statuses[String(c.email_status)] ?? 0) + 1;
   const added = meta.status === "completed" ? await pushToInstantly(s.list_id, contacts) : 0;
-  const ns = { ...s, task_id: null, cursor: meta.has_more ? meta.next_cursor : null, found: s.found + contacts.length, added: s.added + added, credits: s.credits + credits, statuses, exhausted: !meta.has_more };
+  // RULE (owner, 4 Dec 2026): never pay twice for the same person. Everyone already extracted goes into a dedup list
+  // that every later search excludes, including after filters change or the cursor is reset.
+  const ownIds = [...(s.own_dedup_ids ?? [])];
+  if (contacts.length) {
+    const dl = await ex("POST", "/public/api/v1/dedup/people", {
+      name: `ab-isb-own-${Date.now()}`,
+      people: contacts.map((c: any) => ({ first_name: c.first_name, last_name: c.last_name, company_domain: c.company_domain, email: c.email, linkedin_url: c.linkedin_url })),
+    });
+    ownIds.push(dl.id);
+  }
+  const ns = { ...s, own_dedup_ids: ownIds, task_id: null, cursor: meta.has_more ? meta.next_cursor : null, found: s.found + contacts.length, added: s.added + added, credits: s.credits + credits, statuses, exhausted: !meta.has_more };
   await saveRun({ state: ns, budget_credits: Number(run.budget_credits) - credits - (meta.has_more ? 0 : Number(run.budget_credits)) });
   return { batch: meta.status, contacts: contacts.length, with_linkedin: contacts.filter((c: any) => c.linkedin_url).length, added, credits_batch: credits, totals: { found: ns.found, added: ns.added, credits: ns.credits, statuses } };
 }
@@ -133,6 +161,7 @@ Deno.serve(async (req) => {
     if (!run || !run.armed) return json({ error: "not armed" }, 403);
     if (action === "prepare") return json(await prepare(run));
     if (action === "batch") return json(await batch(run));
+    if (action === "seed_own_dedup") return json(await seedOwnDedup(run));
     return json({ error: "unknown action" }, 400);
   } catch (e) {
     return json({ error: String((e as Error).message).slice(0, 300) }, 500);

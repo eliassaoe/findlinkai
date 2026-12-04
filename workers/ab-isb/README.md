@@ -94,3 +94,11 @@ Owner: Instantly → Settings → Integrations → API keys → create a v2 key 
   disarmed (`armed = false`, 523.5 credits left). To go on without paying duplicates, the next run must add the leads
   already in the Instantly list to the dedup list first.
 - One orphan task from the negative-balance period may still bill ≈ 375 credits without results.
+
+## RULE (owner, 4 Dec 2026): never pay twice for the same lead
+Every extraction excludes (Explee `exclude_lists`) both the people the client's Explee campaign already emailed AND
+everyone we already extracted ourselves, including after a filter change or a cursor reset. Excluded people are not
+charged. The 4 Dec run broke this: after widening the job titles the search restarted without excluding the first 315,
+and Explee billed **215 duplicates (≈ 322 credits ≈ $3.20)**. Fixed in `ab-isb-extract`: each batch's people go into a
+new Explee dedup list added to every later search, and `{"action":"seed_own_dedup"}` puts the leads already in the
+Instantly list into one before any new run.
