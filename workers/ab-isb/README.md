@@ -79,3 +79,18 @@ Owner: Instantly → Settings → Integrations → API keys → create a v2 key 
 - Run: `{"action":"prepare"}` once, then `{"action":"batch"}` repeatedly (starts, then finishes a ≤250-contact
   find-and-enrich run and pushes it to the Instantly list "AB ISB - PME industrielles - arm B").
 - Plan: arm with 1,800 credits (~1,000 basic emails ≈ $18) for the Instantly Growth test (1,000 contacts).
+
+## Step 2 result (4 Dec 12:25): extraction stopped at 447 unique leads
+| Batch | Contacts | New in Instantly | Credits |
+|---|---|---|---|
+| 1 (original filters) | 250 | 250 | 375 |
+| 2 (original filters, ran dry) | 65 | 61 | 97.5 |
+| 3 (20 separate job titles) | 154 | 68 | 231 |
+| 4 | 197 | 68 | 295.5 |
+| **Total** | **666** | **447** | **999 ($9.99)** |
+- Email status of the 666: 586 valid, 76 catch_all_valid, 4 catch_all. ~80% with a LinkedIn URL.
+- **≈ $0.022 per unique lead** (vs Explee AutoGTM ≈ $0.07 per prospect emailed, sending included).
+- Stopped by rule: batches 3-4 returned 56% and 65% people already found (Explee charges them again). The function is
+  disarmed (`armed = false`, 523.5 credits left). To go on without paying duplicates, the next run must add the leads
+  already in the Instantly list to the dedup list first.
+- One orphan task from the negative-balance period may still bill ≈ 375 credits without results.
