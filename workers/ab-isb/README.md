@@ -102,3 +102,15 @@ charged. The 4 Dec run broke this: after widening the job titles the search rest
 and Explee billed **215 duplicates (≈ 322 credits ≈ $3.20)**. Fixed in `ab-isb-extract`: each batch's people go into a
 new Explee dedup list added to every later search, and `{"action":"seed_own_dedup"}` puts the leads already in the
 Instantly list into one before any new run.
+
+## Arm B launched (4 Dec 2026, ~13:41 Paris)
+- Instantly workspace "My Organization" (Growth). 5 pre-warmed Google mailboxes on knitemboldennook.com ($50/month +
+  $15/year domain, ordered 4 Dec, Mastercard …4350), domain redirects to isbecologis.fr. Display names set to French
+  first names (addresses keep Instantly's persona prefixes, which can't be changed); 20 sends/day each.
+- Campaign "AB ISB - PME industrielles - arm B" (id 0185c689-4183-4d42-a542-f5e61662a021), created and launched by the
+  edge function `ab-isb-campaign` (source `supabase/functions/ab-isb-campaign/`): 447 leads, Mon-Fri 09:00-17:30 CET,
+  100/day, plain text, no open/link tracking, stop on reply.
+- Copy = the Explee PME campaign's own instructions (P2-P4 word for word; P1 = the instructions' fallback "J'ai vu que
+  vous avez un site de production chauffé." since the AI line is not wired yet); subject "aides travaux {{companyName}}".
+  Explee sends 1 follow-up (max_touches 2, +3 days); arm B sends 4 (+3, +4, +5, +7 days), owner's call.
+- Explee arm for comparison: same campaign 322338 (cost/hot ≈ $49 all time).
