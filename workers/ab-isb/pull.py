@@ -94,6 +94,10 @@ def main():
         if k in detail:
             summary("- **%s**: %s" % (k, json.dumps(detail[k], ensure_ascii=False)))
 
+    if os.environ.get("DUMP_CAMPAIGN") == "1":   # campaign settings only (copy instructions, offer), no lead data
+        for k, v in detail.items():
+            if isinstance(v, (str, list, dict)) and k not in TARGET_KEYS:
+                summary("- **%s**: %s" % (k, json.dumps(v, ensure_ascii=False)[:3000]))
     out = {"campaign_id": cid, "targeting": {k: detail.get(k) for k in TARGET_KEYS}, "emailed": [], "collected": []}
     try:
         offset = 0

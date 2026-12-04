@@ -8,6 +8,9 @@ on:
       campaign_prefix:
         description: Campaign name prefix in the ISB project
         default: "Santé"
+      dump_campaign:
+        description: "1 = print the campaign's settings (copy instructions)"
+        default: "0"
 permissions:
   contents: read
 jobs:
@@ -16,6 +19,7 @@ jobs:
     env:
       EXPLEE_API_KEY: ${{ secrets.EXPLEE_API_KEY }}
       CAMPAIGN_PREFIX: ${{ inputs.campaign_prefix }}
+      DUMP_CAMPAIGN: ${{ inputs.dump_campaign }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
