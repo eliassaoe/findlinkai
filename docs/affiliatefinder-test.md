@@ -146,3 +146,7 @@ A rough 1 paying customer per ~20k views → a fixed fee is worth ~$10 per 1,000
     email"… each < 750 searches/month on YouTube but competition 5-23: one video can rank first on all of them.
   → Proposed keyword: **"find LinkedIn profile by email"**, demo = a list of emails → LinkedIn profiles in bulk (CSV),
   the way paying users use it. To send to YTRanker when they reply.
+- 4 Dec 09:35 — Owner checked YouTube: "find LinkedIn profile by email" has one video under 100 views, so there is no
+  YouTube demand there (the demand is on Google). Decision: wait for YTRanker's answer. **Go only if they accept the
+  second $160 at 10,000 views**; then a broad video covering the LinkedIn email family ("find email from LinkedIn",
+  "find LinkedIn profile from email", "find LinkedIn profile"…) and watch the result. If they refuse, decline politely.
