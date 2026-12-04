@@ -388,3 +388,18 @@ replacement link request; the Elastic Email link for us moves to the next exchan
   Professional plan** (~$713 list) for an inclusion in https://saasylinks.com/blog/backlink-monitoring-tools/. Semrush US:
   AS 32, ~395 organic/month site-wide; that article ~6 visits/month; topic (backlink monitoring) is off our niche.
   Owner's condition (real traffic, authority, relevant page) not met → not answered, waiting for the owner.
+
+## 4 Dec 2026 (MentionAgent, owner: "answer everyone, pick the page with the most SEO power")
+- **stape.io** (MentionAgent DR 78, ~15k/mo; Semrush US AS 43, 17.8K organic, stable): asked for the guide link. Sent:
+  their guide is stape.io/blog/martech-tools; proposed LinkFinder AI in its data/enrichment part, anchor
+  "Clearbit alternative" → `/clearbit-alternative` (stacks with pulseofstrategy); ours: dofollow to Stape in a CRM data
+  quality guide once theirs is live. Best of the batch.
+- **blog.zumvu.com** (DR 72, ~68k/mo per MentionAgent, but Semrush US: AS 33, 773 organic, **−89%**: looks hit by an
+  update): asked what we had in mind. Sent: mention in a relevant LinkedIn / lead-gen post, "Kaspr alternative" →
+  `/kaspr-alternative`; ours: Zumvu on `/how-to-generate-leads-on-linkedin` after theirs is live. Low priority given the drop.
+- **schedpilot.com** (DR 53, ~1.1k/mo) offered a link from **sitemile.com** instead (Semrush: AS 21 "light signs of spam",
+  542 US organic, 27.8K referring domains / 313K backlinks = link-farm profile). Declined politely, door left open for
+  a mention on schedpilot.com itself.
+- **automationflow.at** (DR 10): confirmed our newsletter mention is planned the week of 7 Dec, screenshot to follow.
+  **Still owed: put AutomationFlow (his UTM link, in the thread) in the next user email.**
+- **moneywisehub.org** (DR 0): sent website, `/affiliate` link, 500 test credits after signup (reply with email).
