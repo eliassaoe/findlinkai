@@ -111,7 +111,11 @@ async function batch(run: any) {
   }
   const res = await ex("GET", `/public/api/v1/find-and-enrich/${s.task_id}`);
   const meta = res.meta ?? {};
-  if (!["completed", "failed"].includes(meta.status)) return { waiting: meta.status };
+  if (!["completed", "failed"].includes(meta.status)) {
+    const m: Record<string, unknown> = {};
+    for (const [k, v] of Object.entries(meta)) if (typeof v !== "object") m[k] = v;
+    return { waiting: meta.status, meta: m, contacts_so_far: (res.contacts ?? []).length };
+  }
   const contacts = res.contacts ?? [];
   const credits = Number(meta.credits_charged ?? 0);
   const statuses = { ...(s.statuses ?? {}) };
