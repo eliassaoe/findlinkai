@@ -135,3 +135,14 @@ A rough 1 paying customer per ~20k views → a fixed fee is worth ~$10 per 1,000
   pinned comment; ranking keyword agreed together ("find email from LinkedIn" / "LinkedIn email finder"); views/clicks
   update at 30 and 90 days; first $160 at talking points, **second $160 asked at 10,000 views** (open to their counter).
   Break-even at our usual numbers ≈ 34k views (~$190 net per customer, ~1 customer per 20k views).
+- 4 Dec 09:40 — **Keyword for the Review Insider video, from our own conversion data** (owner: base it on what converts,
+  not on "apollo alternative", which is not what we are):
+  - PostHog, first landing page of every paying customer (all time): `/` 9, `/sign-up` 7, **`/linkedin-search-by-email`
+    4** (the top tool page), `/linkedin-url-finder` 2, then 1 each (company-details-finder, company-url-finder,
+    enrichlayer-alternative, linkedin-profile-scraper, best-social-media-finder). Clearbit alternative: no payer.
+  - Supabase `enrichment_history`, last 180 days: `email_to_linkedin_url` 300 users / 8,555 lookups (≈28 per user, bulk
+    lists); `linkedin_profile_to_email` 14,245 users / 73,828 (≈5 per user, mostly one-off tries).
+  - vidIQ: "find linkedin profile by email", "email to linkedin", "search linkedin by email", "find linkedin account by
+    email"… each < 750 searches/month on YouTube but competition 5-23: one video can rank first on all of them.
+  → Proposed keyword: **"find LinkedIn profile by email"**, demo = a list of emails → LinkedIn profiles in bulk (CSV),
+  the way paying users use it. To send to YTRanker when they reply.
