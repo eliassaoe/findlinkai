@@ -129,3 +129,9 @@ A rough 1 paying customer per ~20k views → a fixed fee is worth ~$10 per 1,000
 - 3 Dec 19:40 — YTRanker (Review Insider) refused $50 and restated $370 (link in a Linktree). Owner: final offer, 100 € max.
   Sent: **$100 final**, tracking link directly in description + pinned comment, more videos at a higher budget if it
   brings sign-ups, no hard feelings if not.
+- 4 Dec 09:25 — YTRanker (Review Insider) came down to **$320** (from $370), paid 50/50 (half at talking-points
+  approval, half at draft approval), 30-day ranking campaign, link in a Linktree. Owner: worth trying to settle whether
+  YouTube works; push the conditions without losing them. Sent: accept $320; tracking link directly in description +
+  pinned comment; ranking keyword agreed together ("find email from LinkedIn" / "LinkedIn email finder"); views/clicks
+  update at 30 and 90 days; first $160 at talking points, **second $160 asked at 10,000 views** (open to their counter).
+  Break-even at our usual numbers ≈ 34k views (~$190 net per customer, ~1 customer per 20k views).
