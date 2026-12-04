@@ -69,6 +69,26 @@ async function probeReply() {
   return { reply_status: r.status, reply_body: (await r.text()).slice(0, 300), unibox_list_status: inbox.status, received_emails: items.length };
 }
 
+function ih() {
+  const key = (Deno.env.get("INSTANTLY_API_KEY") ?? "").trim().replace(/^bearer\s+/i, "");
+  return { Authorization: "Bearer " + key, "Content-Type": "application/json" };
+}
+// Received emails (owner's own inbox, returned to the caller only, never logged or committed).
+async function inbox() {
+  const r = await fetch("https://api.instantly.ai/api/v2/emails?limit=20&email_type=received", { headers: ih() });
+  const items = (await r.json()).items ?? [];
+  return items.map((e: any) => ({ id: e.id, eaccount: e.eaccount, from: e.from_address_email, subject: e.subject,
+    campaign_id: e.campaign_id, at: e.timestamp_email, auto: e.is_auto_reply ?? null, interest: e.ai_interest_value ?? null,
+    text: String(e.body?.text ?? e.content_preview ?? "").slice(0, 800) }));
+}
+// Sends one reply in an existing thread. Only called by hand, with a text the owner approved.
+async function send(b: any) {
+  const r = await fetch("https://api.instantly.ai/api/v2/emails/reply", { method: "POST", headers: ih(), body: JSON.stringify({
+    reply_to_uuid: b.reply_to_uuid, eaccount: b.eaccount, subject: b.subject,
+    body: { text: b.text, html: String(b.text).split("\n").map((l: string) => `<div>${l || "<br>"}</div>`).join("") } }) });
+  return { status: r.status, body: (await r.text()).slice(0, 400) };
+}
+
 Deno.serve(async (req) => {
   try {
     const b = await req.json().catch(() => ({}));
@@ -76,6 +96,8 @@ Deno.serve(async (req) => {
     if (!run || !run.armed) return json({ error: "not armed" }, 403);
     if (b.action === "instructions") return json(await campaign());
     if (b.action === "preview") return json(await draft(await campaign(), String(b.reply ?? ""), String(b.first_name ?? "Paul"), String(b.company ?? "Atelier Exemple"), String(b.sender ?? "Adam")));
+    if (b.action === "inbox") return json(await inbox());
+    if (b.action === "send") return json(await send(b));
     if (b.action === "probe_reply") return json(await probeReply());
     return json({ error: "unknown action" }, 400);
   } catch (e) {
