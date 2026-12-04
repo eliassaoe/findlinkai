@@ -69,3 +69,13 @@ Explee dedup list (17,460 kept), filters built from the campaign targeting. Paid
 `INSTANTLY_API_KEY` GitHub secret is rejected (HTTP 401 "Invalid authorization header"): it is not an API v2 key.
 Owner: Instantly → Settings → Integrations → API keys → create a v2 key (all scopes), paste it into the GitHub secret
 `INSTANTLY_API_KEY`. People-search AI criteria are dropped (they cost +0.1 credit per person each).
+
+## Step 2 moved to Supabase (4 Dec 10:10): GitHub login blocked by 2FA
+- Edge function `ab-isb-extract` (source `supabase/functions/ab-isb-extract/index.ts`, JWT required: called with the
+  public anon key through `net.http_post` from SQL). Keys from Supabase → Edge Functions → Secrets:
+  `EXPLEE_API_KEY`, `INSTANTLY_API_KEY` (owner adds them).
+- Gate: table `public.ab_isb_runs` (RLS on, no policy, counters only). The function spends nothing unless the row
+  `pme-industrielles` has `armed = true` and `budget_credits > 0`; tested 4 Dec: returns 403 "not armed".
+- Run: `{"action":"prepare"}` once, then `{"action":"batch"}` repeatedly (starts, then finishes a ≤250-contact
+  find-and-enrich run and pushes it to the Instantly list "AB ISB - PME industrielles - arm B").
+- Plan: arm with 1,800 credits (~1,000 basic emails ≈ $18) for the Instantly Growth test (1,000 contacts).
