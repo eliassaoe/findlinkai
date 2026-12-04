@@ -410,3 +410,10 @@ replacement link request; the Elastic Email link for us moves to the next exchan
   table + section, both links to zeroado.com (same URL, so one backlink). One link each way = even.
 - Reply drafted in MentionAgent asking for the 4th-5th position they offered + dofollow, then the live URL. Sent 4 Dec ~18:38
   (owner's go). Next: check their article for the link, position and dofollow.
+
+### opentools.ai (DR 68, ~59k visits/month per MentionAgent), 4 Dec 2026
+- Offered their "founding" pack at $199 (list price $399): directory listing, 4 days on the homepage, newsletter feature
+  (50k subscribers claimed), blog review with a link, plus extras. Estimated value for us ≈ $50-150 (AI-tools browsers,
+  not B2B sales). Fails the 80% rule (docs/paid-visibility-rule.md).
+- Owner: "on n'a rien à perdre", lowest offer. Sent: $49 for blog review (dofollow) + newsletter feature, or $29 for the
+  review alone. Pay only if accepted at that level, and check the link is dofollow before paying.
