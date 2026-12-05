@@ -57,3 +57,5 @@ groupes et moins de 20 salariés". TISAX and HDS lists re-requested without larg
 OPmobility, Motherson; Cegedim, AGFA, Philips, Siemens Healthineers, Doctolib), HDS without hospitals/clinics/labs.
 New lists need approval (auto-manage off). ISO 27001 SaaS and Finance had restarted by themselves after chat
 messages: stopped again.
+- 5 Dec ~19:00: HDS list approved (2,638 leads, health-software SMEs: SOPHiA GENETICS, Orisha, Gleamer, Intrasense,
+  Volta Medical…). TISAX, eIDAS, HDS active; nothing sent yet (weekend).

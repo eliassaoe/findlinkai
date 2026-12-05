@@ -32,3 +32,9 @@ videos on YouTube (incl. a MonAlbumPhoto testimonial), PPT on SharePoint.
   - 565801 "Industrie lourde - chimie, métallurgie, cimenteries, papeteries, extraction"
   - 565802 "Agroalimentaire, pharma et plasturgie"
   Both: 50+ employees AND revenue > 10 M€, France, HSE/QHSE/sécurité → maintenance/travaux neufs → directeur d'usine.
+
+## Lists approved (5 Dec 2026 ~19:35)
+- 565801 Industrie lourde: 3,149 leads, 674 companies, France; mostly maintenance managers, site/factory directors,
+  HSE/QSE managers.
+- 565802 Agro/pharma/plasturgie: 3,364 leads, 760 production sites (Danone, Lactalis, LDC, Sodiaal, Savencia, Bel,
+  Pierre Fabre, Delpharm…); maintenance, factory directors, HSE/QHSE. Pool nearly exhausted per Explee.
