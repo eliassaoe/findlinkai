@@ -59,3 +59,11 @@ New lists need approval (auto-manage off). ISO 27001 SaaS and Finance had restar
 messages: stopped again.
 - 5 Dec ~19:00: HDS list approved (2,638 leads, health-software SMEs: SOPHiA GENETICS, Orisha, Gleamer, Intrasense,
   Volta Medical…). TISAX, eIDAS, HDS active; nothing sent yet (weekend).
+
+## 5 Dec ~20:45: client material (NIS2 sector annexes + omlod's article "NIS2 et la résilience cybernétique")
+- Added to Explee reply facts: Belgium's NIS2 transposition formally recognises ISO 27001 certification as proof of
+  NIS2 compliance; omlod's Luxembourg cases (hospitals, security-guard companies, industrial firms): ISO 27001 covered
+  80-90% of NIS2 requirements at the start; 24h incident reporting; management liability; combined 27001+22301;
+  first step = gap analysis NIS2 / 27001 / 22301.
+- Proposed (not done): when eIDAS (194 leads) runs out, replace it with "NIS2 → ISO 27001, Belgique" (Annex I/II
+  medium companies in Belgium), the angle being the Belgian recognition of ISO 27001.
