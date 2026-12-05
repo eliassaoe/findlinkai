@@ -50,3 +50,10 @@ the first emails of each campaign before volume.
   instructions modelled on ISB (two weekday slots, ask the phone number, never a link), replies **instantly**.
   Explee refuses auto-replies without a booking link and refuses a homepage: https://omlod.com/contact/ is set, the
   instructions forbid sending it. A real calendar link from Patrick would be better.
+
+## 5 Dec ~13:20: SMEs only (owner)
+Project default size: "PME de 20 à 500 salariés uniquement ; exclure plus de 500 salariés, les filiales de grands
+groupes et moins de 20 salariés". TISAX and HDS lists re-requested without large groups (Forvia/Faurecia, ZF, JTEKT,
+OPmobility, Motherson; Cegedim, AGFA, Philips, Siemens Healthineers, Doctolib), HDS without hospitals/clinics/labs.
+New lists need approval (auto-manage off). ISO 27001 SaaS and Finance had restarted by themselves after chat
+messages: stopped again.
