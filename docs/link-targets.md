@@ -417,3 +417,10 @@ replacement link request; the Elastic Email link for us moves to the next exchan
   not B2B sales). Fails the 80% rule (docs/paid-visibility-rule.md).
 - Owner: "on n'a rien à perdre", lowest offer. Sent: $49 for blog review (dofollow) + newsletter feature, or $29 for the
   review alone. Pay only if accepted at that level, and check the link is dofollow before paying.
+
+### goodday.work (DR 51, ~28k visits/month), 5 Dec 2026: swap completed
+- Their side live: "CRM migration data checklist" → `/resources/crm-migration-data-checklist` on
+  goodday.work/blog/best-zoho-crm-alternatives/.
+- Our side (agreed 27 Nov): standalone #2 entry "GoodDay" with a dofollow link to https://www.goodday.work/ on
+  `/best-software-for-crm` (table + section + ItemList schema; list renumbered to 11, H1 "11 Best"; the "we tested
+  over 90 days" claim reworded to "we compared"). Facts from goodday.work/pricing and G2 (4.2/5, 62 reviews).
