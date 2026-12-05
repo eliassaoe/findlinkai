@@ -38,3 +38,15 @@ meetings possible. One campaign per industry, each naming its certification. FR 
 
 Open: client's own sector list, pricing for auto-replies, the consultant's full name for the signature, review of
 the first emails of each campaign before volume.
+
+## Owner's correction, 5 Dec 2026 ~12:52
+- No "premier rapport": the CTA is « Est-ce un sujet pour vous en ce moment ? ».
+- 2-3 campaigns max, niche certifications only (fewer competitors, the firm probably doesn't have it yet).
+  Kept: TISAX (565705, approved and sending), HDS (565702), eIDAS (565728). Stopped/paused: NIS2 industriels,
+  NIS2 hôpitaux, NIS2 énergie, ISO 27001 SaaS, Finance. Owner also mentioned "Eurodata" as a good niche: to clarify.
+- Budget $25/day. Auto-manage OFF (lead lists need approval before sending).
+- Sender name "Patrick Bosch" (patrickbosch@omlod.com), signature "Patrick".
+- Copy written ISB-style at project level (Email sequence → first email + 1 follow-up after 3 days); auto-replies
+  instructions modelled on ISB (two weekday slots, ask the phone number, never a link), replies **instantly**.
+  Explee refuses auto-replies without a booking link and refuses a homepage: https://omlod.com/contact/ is set, the
+  instructions forbid sending it. A real calendar link from Patrick would be better.
