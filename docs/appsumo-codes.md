@@ -41,3 +41,10 @@ Codes are **never** committed — this repo is public.
     select code, status, redeemed_email, redeemed_at from appsumo_codes where status <> 'available';
 
 Batch `appsumo-2026-11`: 1,000 codes generated 5 Nov 2026.
+
+## History page for lifetime-deal holders (6 Dec 2026)
+History is gated by n8n's `issub`, which is true as soon as `plan_type` is not null. One-time buyers had no plan_type,
+so they were locked out. Trigger `ltd_history_access` (migration `20261206100000_ltd_history_access.sql`) sets
+`plan_type = 0` on any LTD grant (Dodo LTD, InfoStack `LFIS-`, AppSumo `LFAS-`) when the user has no plan of their own,
+and puts it back to null when every LTD is removed and there is no subscription. 0 maps to no plan in the app (no plan
+card, no annual banner). Backfilled 6 Dec: all 10 holders (4 AppSumo, 4 InfoStack, 2 Dodo/manual) → issub true.

@@ -78,3 +78,10 @@ and remove the test account's lifetime allowance if needed.
 - Tested 25 Nov in rolled-back transactions: both test codes and a real $199 code redeem (12,000 / 25,000 credits,
   monthly allowance set), a used code is refused (`already_redeemed`), a month later the topup gives 199 → +12,000
   and 399 → back to 25,000. `/redeem-code?code=` prefills LFIS codes. Nothing kept: all codes still `available`.
+
+## History page for lifetime-deal holders (6 Dec 2026)
+History is gated by n8n's `issub`, which is true as soon as `plan_type` is not null. One-time buyers had no plan_type,
+so they were locked out. Trigger `ltd_history_access` (migration `20261206100000_ltd_history_access.sql`) sets
+`plan_type = 0` on any LTD grant (Dodo LTD, InfoStack `LFIS-`, AppSumo `LFAS-`) when the user has no plan of their own,
+and puts it back to null when every LTD is removed and there is no subscription. 0 maps to no plan in the app (no plan
+card, no annual banner). Backfilled 6 Dec: all 10 holders (4 AppSumo, 4 InfoStack, 2 Dodo/manual) → issub true.
