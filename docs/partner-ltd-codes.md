@@ -85,3 +85,8 @@ so they were locked out. Trigger `ltd_history_access` (migration `20261206100000
 `plan_type = 0` on any LTD grant (Dodo LTD, InfoStack `LFIS-`, AppSumo `LFAS-`) when the user has no plan of their own,
 and puts it back to null when every LTD is removed and there is no subscription. 0 maps to no plan in the app (no plan
 card, no annual banner). Backfilled 6 Dec: all 10 holders (4 AppSumo, 4 InfoStack, 2 Dodo/manual) → issub true.
+
+## Wrap-up sent (6 Dec 2026, 10:17 Paris)
+Reply to cary@infostack.io in "LinkFinder LTD: Codes, Guarantee and Dates": sale closed, 4 codes redeemed on our side
+(3 × $99, 1 × $199 = $496 gross, ~$248 our 50%), asked for the sales report (codes sold per tier, refunds + codes,
+net revenue and our share), payment due ~31 Dec (30 days after close), payment method to agree. Waiting on Cary.
