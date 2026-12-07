@@ -138,7 +138,8 @@ async function batch(run: any, max = 250) {
   if (!s.task_id) {
     if (Number(run.budget_credits) <= 0) return { done: true, reason: "budget used", found: s.found, added: s.added, credits: s.credits };
     const body: any = { people_filters: s.people_filters, company_filters: s.company_filters, max_contacts: Math.max(1, Math.min(250, Number(max) || 250)), preset: "basic", exclude_lists: [s.dedup_id, ...(s.own_dedup_ids ?? [])] };
-    if (s.cursor) body.cursor = s.cursor;
+    // No cursor: Explee ties it to the exclude lists, which grow after every batch. Excluded people are skipped and
+    // not charged, so each run starts from page 1 and only new people come back.
     const t = await ex("POST", "/public/api/v1/find-and-enrich", body);
     await saveRun({ state: { ...s, task_id: t.task_id } });
     return { started: true };
