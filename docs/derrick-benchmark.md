@@ -60,4 +60,4 @@ confirmed users in paying countries · push to Instantly/HeyReach after an enric
 - Homepage hero, like Derrick's: "or use it in Google Sheets / API / CRM" + a "Use LinkFinder AI in Google Sheets" block
   linking the Marketplace listing (`sheets_addon_clicked` source `home_hero` / `home_sheets_block`).
 - PostHog broadcast 26 (draft, `01a252a9-e03a-0000-5935-673eb2812b23`): idle subscribers (no lookup in 30 days,
-  32 addresses, 30 known to PostHog) told their credits work inside Google Sheets. Launched by the owner in PostHog.
+  32 addresses, 30 known to PostHog) told their credits work inside Google Sheets. Sent 8 Dec 00:03 Paris: 26 sent, 26 delivered, 2 opted out, 2 suppressed. Replies go to support@linkfinderai.com.
