@@ -453,3 +453,15 @@ replacement link request; the Elastic Email link for us moves to the next exchan
   The categories shown are AI tools, accounting, chatbots, social media; no sales or lead-gen category seen. Not an 80%-off
   deal. Sent questions (traffic to sales pages, newsletter size and open rate, category, dofollow, social followers) +
   counter-offer $49.
+
+## 7 Dec 2026, ~22:30 (MentionAgent, owner: "go")
+- **siteefy.com** (DR 76, ~93k): asked two links from us for one. Accepted: theirs = LinkFinder AI listed in
+  siteefy.com/tasks/lead-enrichment; ours = two dofollow links to that page from `/best-data-enrichment-api` and
+  `/best-b2b-data-enrichment-tools`, added within 48 h of theirs going live. Note: they write from a Gmail address
+  (stfcommunicationhub@…), not siteefy.com: check the listing is really on siteefy.com before doing our side.
+- **textify.ai** (DR 39, ~3.1k): open to a swap or $35 paid. Proposed swap: theirs = "LinkedIn email finder" →
+  `/linkedin-email-finder` in their PhantomBuster guide (textify.ai/phantombuster-linkedin-automation-2026/); ours =
+  "PhantomBuster LinkedIn automation guide" → that guide from `/phantombuster-alternative`. Ours after theirs.
+- **uprawmedia.com** (DR 27, ~64/mo): proposed theirs = an "enrich your lead lists" idea in their 29 SaaS lead gen
+  ideas post → `/linkedin-email-finder`; ours = Upraw Media as a B2B SaaS paid media specialist on
+  `/best-b2b-lead-generation-agencies`. Ours after theirs.
