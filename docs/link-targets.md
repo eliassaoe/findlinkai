@@ -424,3 +424,12 @@ replacement link request; the Elastic Email link for us moves to the next exchan
 - Our side (agreed 27 Nov): standalone #2 entry "GoodDay" with a dofollow link to https://www.goodday.work/ on
   `/best-software-for-crm` (table + section + ItemList schema; list renumbered to 11, H1 "11 Best"; the "we tested
   over 90 days" claim reworded to "we compared"). Facts from goodday.work/pricing and G2 (4.2/5, 62 reviews).
+
+## 7 Dec 2026, ~11:45 (MentionAgent, owner: answer them)
+- **marketingupgrade.pro** (DR 24, ~1.5k; Joris asked for a concrete pair, no paid placements): proposed theirs on
+  ours = their n8n duplicate-cleanup agent article (/blog/crm-hygiene-ai-agent) in the "Merge duplicates" step of
+  `/resources/clean-stale-crm-contact-records`; ours on theirs = that same checklist in their "What to settle first"
+  section. Both dofollow. Waiting.
+- Archived (paid only, fail docs/paid-visibility-rule.md): outrank.so (sells articles on other blogs; note: their
+  outrank.so/sell lets us list our site and get paid per published article), designsvalley.com (link-seller portfolio,
+  £40 per post incl. techbullion), guestpost.uk (£150–250).
