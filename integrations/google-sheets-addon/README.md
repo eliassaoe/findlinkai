@@ -93,10 +93,19 @@ A code-only update needs **no OAuth re-verification and no reinstall** — users
 it automatically once the draft is published. That is worth stating plainly,
 because the fear of a review queue is what makes people put off shipping a fix.
 
-Whether publishing a version-only change also passes through a *listing* review is
-not settled here — Google's docs say listing **field** changes require one, and a
-version bump changes no field. **Record what actually happens the next time you
-publish**, and replace this paragraph with the answer.
+**What happened on 7 Dec 2026 (version 7):** the store had been serving version 6
+(27 Aug 2026), not the version 3 the active deployment showed before the edit.
+Version 7 (19 lookups, 2 credits per employee, company email 5 credits) was cut on
+the existing deployment and set in App Configuration; the listing was renamed
+*LinkedIn Email, Phone & URL Finder - LinkFinder AI* with a new short and long
+description (`listing/new-listing.txt`; the old one is in `listing/` too). After
+that, **Publish** turned into **Envoyer pour examen**: changing the name or the
+language fields sends the whole draft to Google review, and **nothing in the app
+can be edited until the review ends** (or is cancelled with *Annuler l'examen*).
+Version 6 keeps serving users meanwhile. Not tested in a spreadsheet before
+submitting: the test needs an API key typed into the panel, which an agent may not do.
+Next time a version-only change is published with no listing edit, record whether it
+skips review.
 
 Either way the add-on stays up while it happens: publishing does not withdraw the
 version already serving users.
