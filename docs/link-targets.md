@@ -433,3 +433,11 @@ replacement link request; the Elastic Email link for us moves to the next exchan
 - Archived (paid only, fail docs/paid-visibility-rule.md): outrank.so (sells articles on other blogs; note: their
   outrank.so/sell lets us list our site and get paid per published article), designsvalley.com (link-seller portfolio,
   £40 per post incl. techbullion), guestpost.uk (£150–250).
+- **siteefy.com** (DR 76, ~93k; AI tools directory) asked for the exact page: proposed ours = Siteefy mention (dofollow)
+  on `/best-data-enrichment-api` pointing to their Lead Enrichment page; theirs = LinkFinder AI listed as a tool on
+  siteefy.com/tasks/lead-enrichment (preferred), or a line in "How to choose" → `/clearbit-alternative` ("Clearbit
+  alternatives"). Waiting. Do our side only once theirs is live.
+- **warmdogo.ai / Supergrow** (Ranking Bell agency, Mehdi + Rushali; warmdogo DR 5, ~0 traffic, so the value is
+  Supergrow): proposed theirs = LinkFinder AI entry in warmdogo.ai/alternatives/linkedin-sales-navigator; ours =
+  dofollow to Supergrow in "Step 3: warm them up on LinkedIn" of `/how-to-generate-leads-on-linkedin`. Asked for their
+  anchor/URL. Waiting.
