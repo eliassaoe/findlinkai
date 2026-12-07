@@ -114,3 +114,22 @@ Instantly list into one before any new run.
   vous avez un site de production chauffé." since the AI line is not wired yet); subject "aides travaux {{companyName}}".
   Explee sends 1 follow-up (max_touches 2, +3 days); arm B sends 4 (+3, +4, +5, +7 days), owner's call.
 - Explee arm for comparison: same campaign 322338 (cost/hot ≈ $49 all time).
+
+## 7 Dec 2026: arm B aligned on what Explee actually sends (owner: compare sending only)
+- Bug: Instantly's `delay` on a step is the wait AFTER it. The first version put 0 on step 1, so step 2 left ~10 min
+  after step 1 (72 sent), and step 3 shortly after (47 sent). Campaign paused 7 Dec ~13:45.
+- Read on Explee (project 56317, campaign 322338, 7 Dec): two AI variants 50/50, ONE follow-up after 3 days in the
+  same thread, schedule Mon-Fri 08:00-17:00 CET.
+  - Variant 1: subject "aides travaux …", P1 personalised, "La loi pousse à arrêter de chauffer au gaz et au fioul." /
+    "Des aides officielles paient une grosse partie des travaux, et on s'occupe de tout." / "Voulez-vous savoir si
+    votre site y a droit ?" / "Bien à vous, [prénom]".
+  - Variant 2: subject "chauffage de vos ateliers", P1, "Vos ateliers sont grands…", "On travaille avec des
+    installateurs…", "Avez-vous déjà profité des primes CEE pour vos locaux ?", "Si non, un de nos techniciens peut-il
+    passer faire un audit offert de votre site ?", [prénom].
+  - Follow-up (+3 days): "Je reviens sur mon message." + the visit line + "La visite ne vous engage à rien." +
+    "Ça vous intéresse ?".
+- Instantly now has exactly that (`ab-isb-campaign` v2, action `update_sequence`, works disarmed, spends nothing):
+  2 variants, wait 3 days, 1 follow-up, 08:00-17:00 Mon-Fri. Old steps 3-5 removed.
+- Only remaining difference: Explee's P1 is written per lead from their website ("J'ai vu que vous fabriquez X à
+  Ville"); arm B uses the instructions' fallback "J'ai vu que vous avez un atelier chauffé." until a per-lead line is
+  generated into a lead variable.
