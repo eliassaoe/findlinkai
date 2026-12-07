@@ -9,7 +9,7 @@ test('no Outreach or Affiliates tab in the app menu', () => {
   const nav = app.slice(app.indexOf('<nav class="nav-menu">'), app.indexOf('</nav>', app.indexOf('<nav class="nav-menu">')));
   assert.doesNotMatch(nav, /data-page="outreach"/);
   assert.doesNotMatch(nav, /data-page="affiliates"/);
-  assert.match(nav, /nav-tab nav-tab-next" data-page="api"/);
+  assert.match(nav, /class="nav-tab" data-page="api"/);
 });
 test('the finished-list panel no longer offers outreach', () => {
   assert.doesNotMatch(app, /openOutreach\(\\'bulk_panel\\'\)/);
