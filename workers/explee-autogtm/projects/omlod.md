@@ -67,3 +67,14 @@ messages: stopped again.
   first step = gap analysis NIS2 / 27001 / 22301.
 - Proposed (not done): when eIDAS (194 leads) runs out, replace it with "NIS2 → ISO 27001, Belgique" (Annex I/II
   medium companies in Belgium), the angle being the Belgian recognition of ISO 27001.
+
+## Check 7 Dec 2026 ~13:00 (owner: $50 spent, few replies)
+- 1,256 first emails, 0 follow-ups yet, 99.2% delivered, $50.24. Reply rate: TISAX 0.4% (453 sent), HDS 1% (399),
+  eIDAS 0.5% (404). 0 hot. Replies: "no new need" (Avisdoc, HDS), "not a customer request for us" (Monnet
+  Décolletage, TISAX), "already certified" (Pulse Santé, HDS), a paid-15-min joker (Authdog, eIDAS), 1 auto-reply.
+- Done: suppress list (all projects; Explee greys out per-project scope) += `omlod-hds-certifies-ANS.csv`, 340 domains
+  of HDS-certified hosts from the ANS public list (esante.gouv.fr, 413 entries, hospitals/CHU removed so ISB's health
+  campaigns are not affected; outlook.com removed).
+- TISAX label holders are not public (ENX portal is members-only), so no equivalent list.
+- Proposed: judge after the follow-ups (hot replies at Explee come mostly at touch 2+); pause eIDAS (tiny pool,
+  worst fit); keep TISAX on suppliers of German OEMs (the "not a customer request" objection).
