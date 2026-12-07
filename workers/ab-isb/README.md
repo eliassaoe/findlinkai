@@ -142,3 +142,6 @@ Instantly list into one before any new run.
 - Armed with 900 credits (~$9, ~550 leads at 1.5). pg_cron job `ab-isb-fill` (every 2 min, `public.ab_isb_fill_tick`)
   polls/starts batches until the list holds 1,000, then disarms and unschedules itself. Then `ab-isb-campaign`
   `add_leads` copies the new leads into the campaign (needs the row armed again for that one call).
+- Result 7 Dec 17:30: pool dry with the current filters (5 regions: IDF, HDF, NOR, CVL, GES). Batches gave 33, 53, …,
+  2, 3 new people. Today +198 leads for 297 credits (~$2.97), none paid twice. List 645, campaign ~639. Cron removed,
+  row disarmed. Reaching 1,000 needs a wider geography (all of France): owner's call (changes the ICP vs arm A).
