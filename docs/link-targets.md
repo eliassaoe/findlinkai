@@ -23,6 +23,24 @@ bot noise (`docs/gsc-seo-2026-10.md`); the position is what matters here.
   public price lists). Worst realistic case = manual action on outbound links, fixed by switching them to rel="sponsored".
 - Log every paid placement here (date, buyer, page, target domain, price) so the monthly count is checkable.
 
+## Priority 0 (owner, 7 Dec 2026): the pages that SELL, before anything else
+
+PostHog, landing page of people who paid (240 days): `/` 10, **`/linkedin-search-by-email` 5**, `/app` 4,
+`/linkedin-url-finder` 2, `/enrichlayer-alternative` 1, `/linkedin-phone-number-finder` 1, `/linkedin-profile-scraper` 1.
+Search Console, paying countries (US, GB, CA, AU, DE, FR, AE), 5 Nov – 4 Dec 2026:
+
+| Page | Impressions | Position | Anchors to ask for |
+| --- | --- | --- | --- |
+| **`/linkedin-search-by-email`** (best converter) | 1,706 | **24** | find LinkedIn profile by email · reverse email lookup LinkedIn · email to LinkedIn |
+| `/linkedin-url-finder` | 984 | 9.4 | LinkedIn URL finder · find LinkedIn profile URL |
+| `/enrichlayer-alternative` (sold) | 52 | 6.3 | EnrichLayer alternative |
+| `/clearbit-alternative` | 888 | 56 | Clearbit alternative |
+| `/phantombuster-alternative` | 135 | 53 | PhantomBuster alternative |
+| `/linkedin-email-finder`, best email finder / best LinkedIn pages | | 13–40 | the page's keyword |
+
+Every swap asks first for `/linkedin-search-by-email` until it reaches the top 5, then `/linkedin-url-finder`, then
+the three alternatives above. Never the homepage (a directory listing is the only exception). Stack links on one page.
+
 ## Priority 1 — page 2-3, mid-size competitor: links move these most
 
 | Page | Impressions | Avg. position | Anchor to ask for |
