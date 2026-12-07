@@ -8224,8 +8224,9 @@ function renderNextStepPanel(context, opts) {
             + '<div class="next-step-head"><div class="next-step-title">' + rows.toLocaleString() + ' of ' + total.toLocaleString() + ' rows enriched. Next time, skip the upload.</div>'
             + '<div class="next-step-sub">Export is above. These run the same lookup without the CSV round-trip.</div></div>'
             + '<div class="next-step-routes">'
+            // 7 Dec 2026 (owner, docs/derrick-benchmark.md): the next list should run where it lives. Sheets leads.
+            + '<a href="' + SHEETS_ADDON_URL + '" target="_blank" rel="noopener" class="ns-route ns-sheets" onclick="nextStepClicked(\'sheets\',\'bulk\')"><b><i class="fas fa-table"></i> Your next list: do it in Google Sheets</b><span>Emails, phones and LinkedIn URLs fill the column in your sheet. Same credits, no export, no re-import.</span></a>'
             + '<button type="button" class="ns-route ns-outreach" onclick="openOutreach(\'bulk_panel\')"><b><i class="fas fa-paper-plane"></i> Reach them on LinkedIn</b><span>Automated LinkedIn outreach with HeyReach, our partner.</span></button>'
-            + '<a href="' + SHEETS_ADDON_URL + '" target="_blank" rel="noopener" class="ns-route ns-sheets" onclick="nextStepClicked(\'sheets\',\'bulk\')"><b><i class="fas fa-table"></i> Enrich inside Google Sheets</b><span>No export, no re-import: the column fills itself.</span></a>'
             + '<button type="button" class="ns-route ns-api" onclick="nextStepClicked(\'api\',\'bulk\')"><b>&lt;/&gt; Automate this run</b><span>The API call that does exactly this, nightly if you like.</span></button>'
             + (hubspotConnected === true
                 ? (crmApplicable ? '<button type="button" class="ns-route ns-crm" onclick="nextStepClicked(\'crm_send\',\'bulk\'); sendBulkToHubspot()"><b><i class="fab fa-hubspot"></i> Send all to HubSpot</b><span>' + rows.toLocaleString() + ' contacts, one click.</span></button>' : '')

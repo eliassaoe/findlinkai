@@ -200,3 +200,16 @@ month_key, account_url, history_url}; `value_receipt_link_opened` (account page
 arrived at with `#what-you-found`); `onboarding_task_completed` gains
 `auto: true` and `source` for the two self-paying tasks; `sheets_addon_clicked`
 gains source `tasks`.
+
+## 7 Dec 2026 — Sheets leads after a list (owner: Derrick-style positioning)
+
+Read before: in 90 days 91 people uploaded a CSV and 58 finished a batch, but the bulk panel was shown to
+16 people only (runs that hit the credit wall skip it by design; runs finished in the background or downloaded
+from History never saw it) and its Sheets route got 0 clicks.
+
+- Bulk panel: **"Your next list: do it in Google Sheets"** is now the first route, above HeyReach outreach,
+  with the new add-on wording (emails, phones, LinkedIn URLs in the column). Same `next_step_clicked` route=sheets.
+- History: after a finished list is downloaded, one line under the button offers the add-on
+  (`sheets_next_list_shown` / `sheets_addon_clicked` source=`history_download`). Inline, never a popup.
+- Re-check ~7 Jan 2027: `sheets_addon_clicked` by source; anything under 5% of `sheets_next_list_shown` means
+  the line is ignored and the answer is not another surface.

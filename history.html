@@ -934,9 +934,26 @@ async function downloadCsvBatch(id, btn) {
         URL.revokeObjectURL(a.href);
         if (btn) { btn.disabled = false; btn.innerHTML = '<i class="fas fa-check"></i> Downloaded'; setTimeout(() => { btn.innerHTML = original; }, 2000); }
         try { posthog.capture('csv_batch_downloaded', { rows: batch ? batch.found_rows : null, type: batch ? batch.type : null }); } catch (e) {}
+        showSheetsNextList(btn);
     } catch (e) {
         if (btn) { btn.disabled = false; btn.innerHTML = '<i class="fas fa-exclamation-circle"></i> Could not download'; setTimeout(() => { btn.innerHTML = original; }, 2500); }
     }
+}
+
+// 7 Dec 2026 (owner, docs/derrick-benchmark.md): a finished list is when people leave ("I finished my list" is the
+// first cancel reason). One line under the button they just used, inside the page, never a popup
+// (docs/next-step-routing.md): the next list can run in Google Sheets, where it already is.
+const SHEETS_ADDON_URL = 'https://workspace.google.com/marketplace/app/linkfinder_ai/1096371450007';
+function showSheetsNextList(btn) {
+    if (!btn || !btn.parentNode || document.getElementById('sheetsNextList')) return;
+    const p = document.createElement('div');
+    p.id = 'sheetsNextList';
+    p.style.cssText = 'margin-top:8px;font-size:13px;color:#374151;line-height:1.5';
+    p.innerHTML = 'Your next list can stay in Google Sheets: emails, phones and LinkedIn URLs fill the column where it is. '
+        + '<a href="' + SHEETS_ADDON_URL + '" target="_blank" rel="noopener" style="color:#2563eb;font-weight:600">Get the free add-on &rarr;</a>';
+    p.querySelector('a').addEventListener('click', () => { try { posthog.capture('sheets_addon_clicked', { source: 'history_download' }); } catch (e) {} });
+    btn.parentNode.appendChild(p);
+    try { posthog.capture('sheets_next_list_shown', { source: 'history_download' }); } catch (e) {}
 }
 
 // Hands a stopped batch to the background runner. Unlike resuming, this needs
