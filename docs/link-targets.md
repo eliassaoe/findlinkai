@@ -483,3 +483,7 @@ replacement link request; the Elastic Email link for us moves to the next exchan
 - **uprawmedia.com** (DR 27, ~64/mo): proposed theirs = an "enrich your lead lists" idea in their 29 SaaS lead gen
   ideas post → `/linkedin-email-finder`; ours = Upraw Media as a B2B SaaS paid media specialist on
   `/best-b2b-lead-generation-agencies`. Ours after theirs.
+- Internal links, 7 Dec 2026: `seo_2026_12/boost_email_to_linkedin.py` added a short paragraph with a keyword
+  anchor ("find a LinkedIn profile by email", "reverse email lookup for LinkedIn", "email to LinkedIn lookup",
+  "LinkedIn search by email") to `/linkedin-search-by-email` on 57 related pages (list in `seo_2026_12/e2l_pages.txt`).
+  Re-check its position in Search Console around 15 Jan 2027 (was 24 in paying countries, 5 Nov – 4 Dec).
