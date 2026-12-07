@@ -442,3 +442,14 @@ replacement link request; the Elastic Email link for us moves to the next exchan
   dofollow to Supergrow in "Step 3: warm them up on LinkedIn" of `/how-to-generate-leads-on-linkedin`. Asked for their
   anchor/URL. Waiting.
 - Archived 7 Dec ~12:35: projectmanagement.saastrac.com (Globussoft network: guest post $150–250, insertion $50–70; paid only, fails the 80% rule).
+
+## 7 Dec 2026 (owner's Gmail)
+- **Graphed (Cody Schneider, paid YouTube collab):** asked for a 3-video price over 6-8 weeks + 20% commission. Quoted
+  $450 total ($150/video), 50% upfront, 50% after video 1. Sender domain topgraphed.com (Graphed's site is graphed.com):
+  take the upfront payment before recording.
+- **GeniusFirms (reply to our AffiliateFinder outreach):** offered a "Featured Listing" $199 ("regularly $599"):
+  listing, badge, homepage 6 months, category sponsorship 12 months, sponsored article, comparison pages,
+  newsletter, 5 social channels. Similarweb (May 2026): ~39.5k visits/month, 11 s average visit, 1.6 pages per visit.
+  The categories shown are AI tools, accounting, chatbots, social media; no sales or lead-gen category seen. Not an 80%-off
+  deal. Sent questions (traffic to sales pages, newsletter size and open rate, category, dofollow, social followers) +
+  counter-offer $49.
