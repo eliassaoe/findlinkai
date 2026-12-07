@@ -76,6 +76,14 @@ window.__lfSanitize=function(p){['$current_url','$referrer','$initial_current_ur
       .hero h1 span { color: var(--primary); }
       .hero p { font-size: 1.2rem; color: var(--gray-500); margin: 0 auto 2.5rem; max-width: 580px; line-height: 1.7; }
       .hero-ctas { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-bottom: 1.25rem; }
+      .hero-surfaces { font-size: 0.875rem; color: var(--gray-500); display: flex; gap: 0.6rem; justify-content: center; align-items: center; flex-wrap: wrap; margin: -0.25rem 0 1rem; }
+      .hero-surfaces a { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.3rem 0.75rem; border: 1px solid #e5e7eb; border-radius: 100px; color: var(--gray-900); text-decoration: none; font-weight: 600; background: #fff; }
+      .hero-surfaces a:hover { border-color: var(--primary); }
+      .hero-sheets { max-width: 580px; margin: 0 auto 1.25rem; display: flex; gap: 1rem; align-items: center; justify-content: space-between; text-align: left; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 12px; padding: 0.875rem 1.125rem; }
+      .hero-sheets b { display: block; color: var(--gray-900); font-size: 0.95rem; }
+      .hero-sheets span { display: block; color: var(--gray-500); font-size: 0.85rem; line-height: 1.5; }
+      .hero-sheets a { white-space: nowrap; font-weight: 600; color: #15803d; text-decoration: none; font-size: 0.9rem; }
+      @media (max-width: 640px) { .hero-sheets { flex-direction: column; align-items: flex-start; } }
       .hero-social-proof { font-size: 0.825rem; color: var(--gray-400); display: flex; align-items: center; justify-content: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.5rem; }
       .hero-social-proof-item { display: flex; align-items: center; gap: 0.35rem; }
       .hero-social-proof-item i { color: var(--success); font-size: 0.75rem; }
@@ -364,6 +372,16 @@ window.__lfSanitize=function(p){['$current_url','$referrer','$initial_current_ur
           <a href="https://linkfinderai.com/sign-up" class="btn btn-large" onclick="posthog.capture('hero_cta_clicked')">
             <i class="fas fa-rocket"></i> Start Free Trial
           </a>
+        </div>
+        <!-- 7 Dec 2026 (owner, docs/derrick-benchmark.md): like Derrick, the hero names where it runs. Sheets first. -->
+        <div class="hero-surfaces">or use it in
+          <a href="https://workspace.google.com/marketplace/app/linkfinder_ai/1096371450007" target="_blank" rel="noopener" onclick="try{posthog.capture('sheets_addon_clicked',{source:'home_hero'})}catch(e){}"><i class="fas fa-table" style="color:#0f9d58"></i> Google Sheets</a>
+          <a href="/api-documentation" onclick="try{posthog.capture('home_surface_clicked',{surface:'api'})}catch(e){}"><i class="fas fa-code"></i> API</a>
+          <a href="/crm-sync" onclick="try{posthog.capture('home_surface_clicked',{surface:'crm'})}catch(e){}"><i class="fab fa-hubspot" style="color:#ff7a59"></i> CRM</a>
+        </div>
+        <div class="hero-sheets">
+          <div><b>Use LinkFinder AI in Google Sheets</b><span>Emails, phones and LinkedIn URLs fill the column in your sheet. No export, no re-import.</span></div>
+          <a href="https://workspace.google.com/marketplace/app/linkfinder_ai/1096371450007" target="_blank" rel="noopener" onclick="try{posthog.capture('sheets_addon_clicked',{source:'home_sheets_block'})}catch(e){}">Install in Google Sheets &rarr;</a>
         </div>
         <div class="hero-social-proof">
           <div class="hero-social-proof-item"><i class="fas fa-check-circle"></i><span>No credit card required</span></div>

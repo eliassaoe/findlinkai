@@ -53,3 +53,11 @@ Plan doc: Claude Doc "LinkFinder AI — plan de croissance 2027", sections "Divi
 Copy for LinkFinder (owner, 7 Dec: "fais comme eux"): monthly-renewing free credits (owner sets the amount) · earn-credits
 rail rewards turned into "+X / month" · a biweekly founder newsletter "one enrichment workflow in Sheets/CRM/API" to
 confirmed users in paying countries · push to Instantly/HeyReach after an enrichment · the add-on upgrade above.
+
+## Done 7 Dec 2026 (late)
+- Sheets add-on v7 + listing "LinkedIn Email, Phone & URL Finder - LinkFinder AI" sent to Google review (add-on README).
+- After a list: Sheets first in the bulk panel, one line after a History download (docs/next-step-routing.md).
+- Homepage hero, like Derrick's: "or use it in Google Sheets / API / CRM" + a "Use LinkFinder AI in Google Sheets" block
+  linking the Marketplace listing (`sheets_addon_clicked` source `home_hero` / `home_sheets_block`).
+- PostHog broadcast 26 (draft, `01a252a9-e03a-0000-5935-673eb2812b23`): idle subscribers (no lookup in 30 days,
+  32 addresses, 30 known to PostHog) told their credits work inside Google Sheets. Launched by the owner in PostHog.
