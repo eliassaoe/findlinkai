@@ -21,3 +21,18 @@ measure retention per channel · after each CSV, offer the Sheets add-on inside 
 Sheets tutorials first in the YouTube refill · decide a small monthly free quota and credit rollover (owner).
 Plan doc: Claude Doc "LinkFinder AI — plan de croissance 2027", sections "Diviser le désabonnement par 2" and
 "Ce qu'on copie de Derrick App".
+
+## Acquisition and retention, read 7 Dec 2026
+- Similarweb (Oct 2026): ~44.4k visits/month; US 20%, India 13%, France 9%, UK 6%, Canada 5%. **Organic search 67%**,
+  then direct, then organic social (LinkedIn). No paid keywords; only ~4 referring sites (GitHub first).
+- Google Sheets Marketplace itself is a channel: 34K+ installs, keyword-first listing title, 2 demo videos.
+- **Partner program** (derrick-app.com/fr/partenaires): for LinkedIn creators, agencies, consultants, freelancers;
+  20% of the first €500/month a partner brings, 25% from €500 to €2,000, 30% above, **for life**; paid by transfer from
+  €50, 60 days after the client pays; no ads on the brand, no coupon sites, no self-referral.
+- **Benchmark studies** as content: email finder benchmark (23 tools, 979 contacts, Nov 2026), phone (13 tools, 250
+  contacts), 51 sales tools compared — linkable data pages.
+- No sponsored YouTubers or newsletters found in a search. Their onboarding / retention emails can only be seen by
+  signing up (needs the owner's go to create an account).
+- **Do not copy "credits for a review":** the Google Workspace Marketplace program policies forbid "fraudulent or
+  incentivized downloads, reviews and ratings" (risk: listing removed). Ask for a review after a successful run, with no
+  reward; credits can reward a feedback form, not a rating.
