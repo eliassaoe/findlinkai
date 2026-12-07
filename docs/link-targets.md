@@ -441,3 +441,4 @@ replacement link request; the Elastic Email link for us moves to the next exchan
   Supergrow): proposed theirs = LinkFinder AI entry in warmdogo.ai/alternatives/linkedin-sales-navigator; ours =
   dofollow to Supergrow in "Step 3: warm them up on LinkedIn" of `/how-to-generate-leads-on-linkedin`. Asked for their
   anchor/URL. Waiting.
+- Archived 7 Dec ~12:35: projectmanagement.saastrac.com (Globussoft network: guest post $150–250, insertion $50–70; paid only, fails the 80% rule).
