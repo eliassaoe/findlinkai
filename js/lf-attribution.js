@@ -371,6 +371,11 @@
     function addLinks() {
         try {
             if (document.querySelector('[data-lf-affiliate-link]')) return;
+            // 8 Dec 2026 (owner): never inside the logged-in app (its pages share the tab menu,
+            // .nav-tabs .nav-tab: app, API & MCP, CRM Sync, Integrations, History, Account). There the program is offered once,
+            // as a card on /app after real use (lfAffiliateCard in app.html). Here it was landing as bare
+            // "Affiliates" text in the top-left of the menu.
+            if (document.querySelector('.nav-tabs .nav-tab')) return;
             var href = 'https://linkfinderai.com/affiliate';
             var nav = document.querySelector('nav.nav-menu, .nav-menu');
             if (nav && !nav.querySelector('a[href*="/affiliate"]')) {
@@ -400,7 +405,7 @@
         } catch (e) {}
     }
     try {
-        if (/^\/(app|sign-up|log-in|confirmation-signup|affiliate)(\.html)?\/?$/.test(location.pathname)) return;
+        if (/^\/(app|app-integrations|api-access|crm-sync|history|account|sign-up|log-in|confirmation-signup|affiliate)(\.html)?\/?$/.test(location.pathname)) return;
         if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addLinks); else addLinks();
     } catch (e) {}
 })();
