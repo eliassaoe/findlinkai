@@ -36,3 +36,20 @@ Plan doc: Claude Doc "LinkFinder AI — plan de croissance 2027", sections "Divi
 - **Do not copy "credits for a review":** the Google Workspace Marketplace program policies forbid "fraudulent or
   incentivized downloads, reviews and ratings" (risk: listing removed). Ask for a review after a successful run, with no
   reward; credits can reward a feedback form, not a rating.
+
+## Inside Derrick (owner's free account, read 7 Dec 2026) — retention mechanics to copy
+- **Free plan: 100 credits that renew every month** ("Renews 5 Jan"). Habit, not a one-shot trial.
+- **Earn free credits, monthly and recurring** ("One-time actions, credits every month", "+200 / mo available"):
+  install the Chrome extension +25/mo, run a first enrichment +25/mo, give 5 stars +50/mo, share on LinkedIn +50/mo,
+  review Derrick +50/mo. (Ours: one-time rewards. The "5 stars for credits" part breaks Google Marketplace policy: we
+  copy the monthly-recurring idea, not the rating incentive.)
+- Home: credits left · lists · LinkedIn connected; three starts: describe with AI, upload a CSV, pick an import.
+- **Founder newsletter "Fill Down" by Jonathan Maurin, every two weeks**: "One list-building idea every two weeks".
+  Each issue = one concrete workflow in numbered steps tagged with the plan it needs ("4 STEPS · PAID PLANS"), plus a
+  new feature ("Push to HeyReach / Instantly, 0 credits per push") and a market note. Promos in the founder's voice
+  ("Our CFO is going to kill me": Black Friday, 50% more credits on any paid plan, until Monday).
+- Integrations as retention: push lists to HeyReach, Instantly, La Growth Machine, lemlist with no CSV.
+
+Copy for LinkFinder (owner, 7 Dec: "fais comme eux"): monthly-renewing free credits (owner sets the amount) · earn-credits
+rail rewards turned into "+X / month" · a biweekly founder newsletter "one enrichment workflow in Sheets/CRM/API" to
+confirmed users in paying countries · push to Instantly/HeyReach after an enrichment · the add-on upgrade above.
