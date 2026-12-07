@@ -8,7 +8,8 @@
 //
 // POST {"action":"prepare"}  -> dedup list of everyone Explee already emailed, filters, Instantly list
 // Never pays twice for a person: each batch's people go into a dedup list excluded from every later search.
-// POST {"action":"batch"}    -> starts or finishes one find-and-enrich run (<= 250 contacts), pushes to Instantly
+// POST {"action":"batch","max":N} -> starts or finishes one find-and-enrich run (<= N, max 250 contacts), pushes to Instantly
+// POST {"action":"refresh_explee_dedup"} -> excludes everyone in Explee's campaign today (run before new batches)
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 
 const RUN_ID = "pme-industrielles";
@@ -116,12 +117,27 @@ async function seedOwnDedup(run: any) {
   return { seeded: people.length, dedup_kept: dl.total };
 }
 
-async function batch(run: any) {
+// Before any new extraction: everyone Explee's campaign has in it TODAY (it keeps emailing new people after
+// `prepare`) goes into a fresh dedup list excluded from every later search, so nobody already bought is paid again.
+async function refreshExpleeDedup(run: any) {
+  const s = run.state ?? {};
+  const people: any[] = [];
+  for (let off = 0; ; off += 1000) {
+    const rows = items(await ex("GET", `/public/api/v1/autogtm/campaigns/${CAMPAIGN}/leads?limit=1000&offset=${off}`));
+    for (const r of rows) people.push({ first_name: r.first_name, last_name: r.last_name, company_domain: r.company_domain, email: r.email, linkedin_url: r.linkedin_url });
+    if (rows.length < 1000) break;
+  }
+  const dl = await ex("POST", "/public/api/v1/dedup/people", { name: `ab-isb-explee-refresh-${Date.now()}`, people });
+  await saveRun({ state: { ...s, own_dedup_ids: [...(s.own_dedup_ids ?? []), dl.id] } });
+  return { explee_people: people.length, dedup_kept: dl.total };
+}
+
+async function batch(run: any, max = 250) {
   const s = run.state ?? {};
   if (!s.list_id) return { error: "run prepare first" };
   if (!s.task_id) {
     if (Number(run.budget_credits) <= 0) return { done: true, reason: "budget used", found: s.found, added: s.added, credits: s.credits };
-    const body: any = { people_filters: s.people_filters, company_filters: s.company_filters, max_contacts: 250, preset: "basic", exclude_lists: [s.dedup_id, ...(s.own_dedup_ids ?? [])] };
+    const body: any = { people_filters: s.people_filters, company_filters: s.company_filters, max_contacts: Math.max(1, Math.min(250, Number(max) || 250)), preset: "basic", exclude_lists: [s.dedup_id, ...(s.own_dedup_ids ?? [])] };
     if (s.cursor) body.cursor = s.cursor;
     const t = await ex("POST", "/public/api/v1/find-and-enrich", body);
     await saveRun({ state: { ...s, task_id: t.task_id } });
@@ -156,12 +172,13 @@ async function batch(run: any) {
 
 Deno.serve(async (req) => {
   try {
-    const { action } = await req.json().catch(() => ({}));
+    const { action, max } = await req.json().catch(() => ({}));
     const run = await getRun();
     if (!run || !run.armed) return json({ error: "not armed" }, 403);
     if (action === "prepare") return json(await prepare(run));
-    if (action === "batch") return json(await batch(run));
+    if (action === "batch") return json(await batch(run, max));
     if (action === "seed_own_dedup") return json(await seedOwnDedup(run));
+    if (action === "refresh_explee_dedup") return json(await refreshExpleeDedup(run));
     return json({ error: "unknown action" }, 400);
   } catch (e) {
     return json({ error: String((e as Error).message).slice(0, 300) }, 500);

@@ -133,3 +133,12 @@ Instantly list into one before any new run.
 - Only remaining difference: Explee's P1 is written per lead from their website ("J'ai vu que vous fabriquez X à
   Ville"); arm B uses the instructions' fallback "J'ai vu que vous avez un atelier chauffé." until a per-lead line is
   generated into a lead variable.
+
+## 7 Dec 2026 ~14:00: filling arm B to 1,000 leads (owner)
+- `ab-isb-extract` v6: `refresh_explee_dedup` (everyone in Explee campaign 322338 today → new dedup list, run first:
+  17,463 people), and `batch` takes `max` so the last run stops at 1,000 in the list.
+- Cursor reset (Explee refuses an old cursor once the exclude lists change). Excluded people are not charged, so a
+  restart from page 1 does not pay anyone twice: exclusions = Explee's campaign + every person we already extracted.
+- Armed with 900 credits (~$9, ~550 leads at 1.5). pg_cron job `ab-isb-fill` (every 2 min, `public.ab_isb_fill_tick`)
+  polls/starts batches until the list holds 1,000, then disarms and unschedules itself. Then `ab-isb-campaign`
+  `add_leads` copies the new leads into the campaign (needs the row armed again for that one call).
