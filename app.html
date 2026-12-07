@@ -112,6 +112,15 @@ window.__lfSanitize=function(p){['$current_url','$referrer','$initial_current_ur
     .nav-tab:hover{background:var(--gray-50);border-color:var(--primary);color:var(--gray-800);}
     .nav-tab.active{background:var(--primary);border-color:var(--primary);color:white;}
     .nav-tab i{font-size:0.875rem;}
+    .nav-next-label{font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:var(--primary);align-self:center;margin-left:0.25rem;white-space:nowrap;}
+    .nav-tab.nav-tab-next{background:#eff6ff;border-color:#93c5fd;color:#1d4ed8;font-weight:600;}
+    .nav-tab.nav-tab-next:hover{background:#dbeafe;border-color:var(--primary);color:#1e40af;}
+    .nav-tab.nav-tab-next.active{background:var(--primary);color:white;}
+    .nav-sep{width:1px;align-self:stretch;background:var(--gray-200);margin:0 0.15rem;}
+    .lf-aff-card{position:fixed;bottom:90px;right:20px;width:320px;max-width:calc(100vw - 2rem);background:white;border:1px solid #a7f3d0;border-radius:12px;padding:1rem 1.1rem;box-shadow:0 10px 25px -5px rgba(0,0,0,0.15);z-index:99997;font-size:0.875rem;line-height:1.5;color:var(--gray-700);}
+    .lf-aff-card b{display:block;color:var(--gray-900);font-size:0.95rem;margin-bottom:0.25rem;}
+    .lf-aff-card .lf-aff-go{display:inline-block;margin-top:0.6rem;background:#059669;color:white;padding:0.45rem 0.9rem;border-radius:8px;font-weight:600;text-decoration:none;}
+    .lf-aff-card .lf-aff-x{position:absolute;top:6px;right:8px;background:none;border:none;font-size:1.1rem;color:var(--gray-400);cursor:pointer;}
     .main{padding:2rem 0;}
     .config-form{background:white;border:1px solid var(--gray-200);border-radius:12px;padding:2rem;margin-bottom:2rem;box-shadow:0 1px 3px 0 rgba(0,0,0,0.1);}
     .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-items:end;}
@@ -778,7 +787,7 @@ window.__lfSanitize=function(p){['$current_url','$referrer','$initial_current_ur
    like a sidebar. Only where there is room for it: below 1200px it would
    cover the form, so narrow screens keep the "Get Free Credits" button. */
 @media (min-width:1200px){
-  body.lf-rail-on .tasks-rail{display:block;position:fixed;top:150px;left:calc(50% - 340px - 272px);width:248px;max-height:calc(100vh - 170px);overflow-y:auto;background:white;border:1px solid var(--gray-200);border-radius:12px;padding:1rem;box-shadow:0 1px 3px 0 rgba(0,0,0,0.08);z-index:5;}
+  body.lf-rail-on .tasks-rail{display:block;position:fixed;top:var(--lf-rail-top,220px);left:calc(50% - 340px - 272px);width:248px;max-height:calc(100vh - var(--lf-rail-top,220px) - 20px);overflow-y:auto;background:white;border:1px solid var(--gray-200);border-radius:12px;padding:1rem;box-shadow:0 1px 3px 0 rgba(0,0,0,0.08);z-index:5;}
   body.lf-rail-on #reopenTasksBtn{display:none !important;}
 }
 .tasks-rail-title{font-size:0.9375rem;font-weight:700;color:var(--gray-900);display:flex;align-items:center;gap:0.4rem;}
@@ -1136,11 +1145,13 @@ body.sp-has-pick #creditCost{display:none !important;}
     <div class="container">
         <div class="nav-tabs">
             <a href="#" class="nav-tab active" data-page="enrichment"><i class="fas fa-search"></i> Data Enrichment</a>
-            <a href="#" class="nav-tab" data-page="api"><i class="fas fa-code"></i> API & MCP</a>
-            <a href="#" class="nav-tab" data-page="crmSync"><i class="fab fa-hubspot"></i> CRM Sync</a>
-            <a href="#" class="nav-tab" data-page="integrations"><i class="fas fa-puzzle-piece"></i> Integrations</a>
-            <a href="#" class="nav-tab" data-page="outreach"><i class="fas fa-paper-plane"></i> Outreach</a>
-            <a href="#" class="nav-tab" data-page="affiliates"><i class="fas fa-hand-holding-usd"></i> Affiliates <span style="font-size:0.7em;font-weight:700;color:#059669;background:#ecfdf5;border-radius:999px;padding:1px 6px;margin-left:2px">25%</span></a>
+            <!-- 8 Dec 2026 (owner): the routes after a lookup are the next step, so they stand out. Outreach
+                 (HeyReach test) and Affiliates left the menu; the affiliate offer is a one-time card (lfAffiliateCard). -->
+            <span class="nav-next-label">Next step</span>
+            <a href="#" class="nav-tab nav-tab-next" data-page="api"><i class="fas fa-code"></i> API & MCP</a>
+            <a href="#" class="nav-tab nav-tab-next" data-page="crmSync"><i class="fab fa-hubspot"></i> CRM Sync</a>
+            <a href="#" class="nav-tab nav-tab-next" data-page="integrations"><i class="fas fa-puzzle-piece"></i> Integrations</a>
+            <span class="nav-sep"></span>
             <a href="#" class="nav-tab" data-page="history"><i class="fas fa-history"></i> History</a>
             <a href="#" class="nav-tab" data-page="account"><i class="fas fa-user"></i> Account</a>
         </div>
@@ -6066,7 +6077,6 @@ function navigateToPage(page){
         // landing page. A logged-in user should see what THEY have connected.
         case 'integrations': window.location.href=addGclid(`https://linkfinderai.com/app-integrations?token=${userToken}`); break;
         case 'affiliates': try { posthog.capture('affiliate_nav_clicked', { source: 'app_nav' }); } catch(e) {} window.location.href = 'https://linkfinderai.com/affiliate' + (userToken ? '?token=' + encodeURIComponent(userToken) : ''); break;
-        case 'outreach': openOutreach('nav'); document.querySelector('[data-page="outreach"]').classList.remove('active'); document.querySelector('[data-page="enrichment"]').classList.add('active'); break;
     }
 }
 
@@ -8226,7 +8236,6 @@ function renderNextStepPanel(context, opts) {
             + '<div class="next-step-routes">'
             // 7 Dec 2026 (owner, docs/derrick-benchmark.md): the next list should run where it lives. Sheets leads.
             + '<a href="' + SHEETS_ADDON_URL + '" target="_blank" rel="noopener" class="ns-route ns-sheets" onclick="nextStepClicked(\'sheets\',\'bulk\')"><b><i class="fas fa-table"></i> Your next list: do it in Google Sheets</b><span>Emails, phones and LinkedIn URLs fill the column in your sheet. Same credits, no export, no re-import.</span></a>'
-            + '<button type="button" class="ns-route ns-outreach" onclick="openOutreach(\'bulk_panel\')"><b><i class="fas fa-paper-plane"></i> Reach them on LinkedIn</b><span>Automated LinkedIn outreach with HeyReach, our partner.</span></button>'
             + '<button type="button" class="ns-route ns-api" onclick="nextStepClicked(\'api\',\'bulk\')"><b>&lt;/&gt; Automate this run</b><span>The API call that does exactly this, nightly if you like.</span></button>'
             + (hubspotConnected === true
                 ? (crmApplicable ? '<button type="button" class="ns-route ns-crm" onclick="nextStepClicked(\'crm_send\',\'bulk\'); sendBulkToHubspot()"><b><i class="fab fa-hubspot"></i> Send all to HubSpot</b><span>' + rows.toLocaleString() + ' contacts, one click.</span></button>' : '')
@@ -8447,11 +8456,44 @@ async function maybeTriggerFirstSuccessPrompts() {
 // The same message now sits inside every result as the CSV route of the
 // next-step panel, where a person is already looking.
 
+// 8 Dec 2026 (owner): the tasks rail must not sit over the menu. It starts below the nav and rises with the page
+// as the user scrolls (never above 16px from the top).
+function lfPlaceRail() {
+    const nav = document.querySelector('.nav-menu');
+    const hdr = document.querySelector('header');
+    const floor = hdr ? Math.max(16, Math.round(hdr.getBoundingClientRect().bottom + 12)) : 16; // the sticky header stays on top
+    const top = Math.max(floor, Math.round((nav ? nav.getBoundingClientRect().bottom : 150) + 16));
+    document.documentElement.style.setProperty('--lf-rail-top', top + 'px');
+}
+window.addEventListener('scroll', function () { if (document.body.classList.contains('lf-rail-on')) lfPlaceRail(); }, { passive: true });
+window.addEventListener('resize', function () { if (document.body.classList.contains('lf-rail-on')) lfPlaceRail(); });
+
+// 8 Dec 2026 (owner): the affiliate program left the menu. It is offered once, in a corner card, after the 5th
+// successful lookup (they have seen it work, so they can recommend it). Never over another corner card.
+function lfAffiliateCard() {
+    try { if (localStorage.getItem('lf_aff_card_shown')) return; } catch (e) { return; }
+    if (typeof AFFILIATE_LIVE !== 'undefined' && !AFFILIATE_LIVE) return;
+    const rn = document.getElementById('reviewNotification');
+    if (rn && rn.classList.contains('show')) return;
+    try { localStorage.setItem('lf_aff_card_shown', String(Date.now())); } catch (e) {}
+    const href = 'https://linkfinderai.com/affiliate' + (userToken ? '?token=' + encodeURIComponent(userToken) : '');
+    const c = document.createElement('div');
+    c.className = 'lf-aff-card'; c.setAttribute('role', 'dialog'); c.setAttribute('aria-label', 'Affiliate program');
+    c.innerHTML = '<button type="button" class="lf-aff-x" aria-label="Close">&times;</button>'
+        + '<b>Know someone who needs this?</b>'
+        + 'Share your link: you get <strong>25% of what they pay us</strong>, up to $500 per person.'
+        + '<br><a class="lf-aff-go" href="' + href + '">Get my link &rarr;</a>';
+    c.querySelector('.lf-aff-x').onclick = function () { c.remove(); try { posthog.capture('affiliate_card_dismissed'); } catch (e) {} };
+    c.querySelector('.lf-aff-go').onclick = function () { try { posthog.capture('affiliate_nav_clicked', { source: 'affiliate_card' }); } catch (e) {} };
+    setTimeout(function () { document.body.appendChild(c); try { posthog.capture('affiliate_card_shown'); } catch (e) {} }, 2500);
+}
+
 function checkEnrichmentMilestone() {
     const key = 'lf_enrich_count'; const firedKey = 'lf_ten_enrich_fired';
     const n = parseInt(localStorage.getItem(key) || '0') + 1;
     localStorage.setItem(key, n);
     hideRouteChooser(); // they have found their own way in
+    if (n >= 5) { try { lfAffiliateCard(); } catch (e) {} }
     try { starterOnSuccess(); } catch (e) {}
     // Low-conversion geo: wait until the 2nd enrichment before auto-showing
     // the task popup, so people experience real value first. Before that,
@@ -9370,6 +9412,7 @@ function renderTasksRail() {
             return `<button type="button" class="tasks-rail-row${done ? ' done' : ''}" ${done ? 'disabled' : `onclick="openTaskFromRail('${t.name}')"`}>${inner}</button>`;
         }).join('')}`;
     document.body.classList.add('lf-rail-on');
+    lfPlaceRail();
     if (!tasksRailShown && window.matchMedia && window.matchMedia('(min-width:1200px)').matches) {
         tasksRailShown = true;
         try { posthog.capture('tasks_rail_shown', { credits_available: available, open_tasks: open.length }); } catch (e) {}

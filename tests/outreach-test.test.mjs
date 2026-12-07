@@ -1,18 +1,20 @@
-// Outreach demand test (21 Nov 2026): nav tab + route after a finished list,
-// both counted (outreach_clicked) and both open the partner link. docs/outreach-test.md
+// Outreach demand test (21 Nov 2026) ended 8 Dec 2026 by owner decision: the Outreach tab and the
+// "Reach them on LinkedIn" route after a list are gone. Affiliates left the menu the same day and is
+// offered once in a corner card (lfAffiliateCard). docs/outreach-test.md
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 const app = readFileSync(new URL('../app.html', import.meta.url), 'utf8');
-test('Outreach tab exists and routes through openOutreach', () => {
-  assert.match(app, /data-page="outreach"/);
-  assert.match(app, /case 'outreach': openOutreach\('nav'\)/);
+test('no Outreach or Affiliates tab in the app menu', () => {
+  const nav = app.slice(app.indexOf('<nav class="nav-menu">'), app.indexOf('</nav>', app.indexOf('<nav class="nav-menu">')));
+  assert.doesNotMatch(nav, /data-page="outreach"/);
+  assert.doesNotMatch(nav, /data-page="affiliates"/);
+  assert.match(nav, /nav-tab nav-tab-next" data-page="api"/);
 });
-test('the finished-list panel offers outreach, labelled as a partner', () => {
-  assert.match(app, /openOutreach\(\\'bulk_panel\\'\)/);
-  assert.match(app, /HeyReach, our partner/);
+test('the finished-list panel no longer offers outreach', () => {
+  assert.doesNotMatch(app, /openOutreach\(\\'bulk_panel\\'\)/);
 });
-test('every click is counted before the partner opens', () => {
-  const fn = app.slice(app.indexOf('function openOutreach'), app.indexOf('function openOutreach') + 400);
-  assert.ok(fn.indexOf("posthog.capture('outreach_clicked'") < fn.indexOf('window.open(OUTREACH_URL'));
+test('affiliate card is shown once, after real use', () => {
+  assert.match(app, /if \(n >= 5\) \{ try \{ lfAffiliateCard\(\); \}/);
+  assert.match(app, /localStorage\.getItem\('lf_aff_card_shown'\)/);
 });

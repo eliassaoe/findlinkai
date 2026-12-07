@@ -48,3 +48,8 @@ from events where event = 'outreach_clicked' and timestamp > '2026-11-21' group 
   answers replies.
 - **Less**: remove the tab and the route; keep the affiliate link only where it
   costs nothing.
+
+## Ended 8 Dec 2026 (owner)
+Outreach tab and the "Reach them on LinkedIn" route after a list are removed from the app. `openOutreach` and
+the `/outreach` content are left in place but nothing in the app links to them. tests/outreach-test.test.mjs now
+pins the removal.

@@ -57,3 +57,10 @@ rise with no lift in activation or payment, trim the list rather than add to it.
 
 No browser extension exists, so there is no "install the extension" task.
 The Google Sheets add-on is the closest thing and is already a task (100 credits).
+
+## 8 Dec 2026 — below the menu (owner)
+The rail used a fixed `top:150px` and covered the menu. `lfPlaceRail()` now sets `--lf-rail-top` to the nav's
+bottom + 16px, and never above the sticky header, recomputed on scroll and resize.
+Same day: the app menu lost Outreach and Affiliates; API & MCP, CRM Sync and Integrations sit under a
+"Next step" label with a blue tint. Affiliates is a one-time corner card after the 5th successful lookup
+(`lfAffiliateCard`, `affiliate_card_shown` / `_dismissed`, click = `affiliate_nav_clicked` source `affiliate_card`).

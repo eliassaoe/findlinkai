@@ -28,9 +28,9 @@ test('the app falls back to the lf_ref cookie and attributes once', () => {
   assert.match(a, /referral\.hamoureliasse\.workers\.dev\/attribute/);
 });
 
-test('the affiliate program is visible: app tab, public page, site-wide link, click logging', () => {
+test('the affiliate program is visible: app card (no menu tab since 8 Dec 2026), public page, site-wide link, click logging', () => {
   const a = read('app.html'), aff = read('affiliate.html'), js = read('js/lf-attribution.js'), home = read('index.html');
-  assert.match(a, /data-page="affiliates"/);
+  assert.match(a, /function lfAffiliateCard\(/);
   assert.match(a, /case 'affiliates':/);
   assert.match(a, /lf_after_auth/);
   assert.match(aff, /id="public"/);
