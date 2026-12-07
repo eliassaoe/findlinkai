@@ -487,3 +487,11 @@ replacement link request; the Elastic Email link for us moves to the next exchan
   anchor ("find a LinkedIn profile by email", "reverse email lookup for LinkedIn", "email to LinkedIn lookup",
   "LinkedIn search by email") to `/linkedin-search-by-email` on 57 related pages (list in `seo_2026_12/e2l_pages.txt`).
   Re-check its position in Search Console around 15 Jan 2027 (was 24 in paying countries, 5 Nov – 4 Dec).
+- 7 Dec 22:46: Emma Green Watson (gmail, "sponsored content?") quoted from support@: guest post $150, insertion $100,
+  B2B topics only, refused niches, PayPal upfront, live within 48 h. Not yet answered: Ivy Brown (linkbooster.pro,
+  a link builder for clients, same question, 7 Dec 22:03).
+- MentionAgent campaign settings, 7 Dec 22:45: backlink target `linkedin-search-by-email`, phrases "email to linkedin,
+  linkedin email lookup, reverse email lookup" (3 words max each, longer phrases are silently not saved); more pages
+  linkedin-url-finder, enrichlayer-alternative, clearbit-alternative, phantombuster-alternative; wording rule "always ask
+  for the link to linkedin-search-by-email first, never the homepage". A roundup/table entry still links the homepage
+  (MentionAgent's own rule for product listings).
