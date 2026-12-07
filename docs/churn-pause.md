@@ -81,3 +81,14 @@ and the one-time pack are the other two buttons. `docs/paste-a-list.md` §3 had
 chosen monthly on 8 Nov because the few past payers were monthly; the owner
 prefers annual to cut churn. Re-check `bulk_gate_direct_checkout` by `choice`
 on 21 Dec: if annual clicks fall far below the old monthly clicks, revisit.
+
+## 8 Dec 2026 — churn ÷2, Sheets/API/CRM positioning (owner)
+
+- PostHog workflow 21 (quiet 14 days) now leads with the Google Sheets add-on, then the API; the CSV upload is a
+  line at the bottom. Subject "your next list, inside Google Sheets". Published as version 2.
+- Broadcast 26 sent to idle subscribers (see docs/derrick-benchmark.md).
+- `enrichment_history.source` is always 'app' (column default; no writer sets it), so retention per channel
+  (app / sheets / api / crm) cannot be measured yet. Needs the n8n write node or the API entry point to pass a source
+  (Apps Script requests carry the `Google-Apps-Script` user agent; the app sends the session token, the API a key).
+- Blind spot still open: failed-card churn (Dodo webhook secrets, owner).
+- PostHog billing: 2 unpaid invoices, subscription cancelled (seen 8 Dec). The churn emails run on it.
