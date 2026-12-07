@@ -78,3 +78,15 @@ messages: stopped again.
 - TISAX label holders are not public (ENX portal is members-only), so no equivalent list.
 - Proposed: judge after the follow-ups (hot replies at Explee come mostly at touch 2+); pause eIDAS (tiny pool,
   worst fit); keep TISAX on suppliers of German OEMs (the "not a customer request" objection).
+
+## 7 Dec 2026 ~13:40: two campaigns created, NOT started (owner: "crée les campagnes, on lancera au bon moment")
+| Segment id | Campaign | Geo |
+|---|---|---|
+| 576250 | NIS2 → ISO 27001 - PME des secteurs NIS2 en Belgique | BE (angle: Belgian NIS2 law accepts ISO 27001 as proof) |
+| 576232 | NIS2 → ISO 27001 - PME des secteurs NIS2 au Luxembourg | LU (omlod's home market; 24h reporting, management liability) |
+- Both "Not started": no search, no leads, no spend until someone clicks Start campaign, then the lead list still
+  needs Approve (auto-manage off). Size = project default (SMEs 20-500). Roles: general management, compliance /
+  quality / QHSE, CFO; IT, CISO and security roles excluded. Explee's invented example companies removed.
+- Booking link shown "from project" is a calendar.proton.me link (changed since 5 Dec, not by us): check it is
+  Patrick's before starting.
+- Neither has a public list of certified holders to suppress (ISO 27001 only partially on IAF CertSearch).
