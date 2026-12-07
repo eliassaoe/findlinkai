@@ -495,3 +495,5 @@ replacement link request; the Elastic Email link for us moves to the next exchan
   linkedin-url-finder, enrichlayer-alternative, clearbit-alternative, phantombuster-alternative; wording rule "always ask
   for the link to linkedin-search-by-email first, never the homepage". A roundup/table entry still links the homepage
   (MentionAgent's own rule for product listings).
+- 7 Dec 22:50: Ivy Brown (linkbooster.pro, reseller) quoted the same $150 / $100; accepted her conditions (indexable,
+  permanent, dofollow without sponsored/nofollow, refund if not met). Count her orders in the 3-4 a month cap.
