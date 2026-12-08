@@ -519,3 +519,7 @@ replacement link request; the Elastic Email link for us moves to the next exchan
 - **saasylinks.com: owner said yes to 12 months of Professional** (20,000 credits/month). Asked in return: the
   permanent dofollow listing in their roundup **plus** a newsletter mention with their own affiliate link (25%
   recurring, 500 bonus credits for their readers). Waiting for the email of their account; grant the plan by hand then.
+- **zeroado.com, second swap proposed** (owner: 2 links from one domain is worth it when the page is on-topic). Theirs:
+  dofollow "find a LinkedIn profile by email" → /linkedin-search-by-email (priority 0 page) in the "Personalized
+  outreach" section of zeroado.com/blog/saas-marketing-and-sales-funnel (already mentions Hunter.io). Ours, after
+  theirs is live: dofollow to that funnel guide in the intro of /top-best-marketing-automation-platforms.
