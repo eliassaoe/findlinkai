@@ -776,3 +776,19 @@ month. Applied in: ISB Ecologis 56317 reply instructions (format line now « mar
 55295 (CRÉNEAUX line added), and `relance.py` (`fr_day`/`en_day`: within 7 days the weekday alone; a date further out keeps
 the full date with the month). Creha 61157 and Le P'tit Logiciel 39965 never propose slots (site / Calendly link); 30475 is
 at the 3,000-char limit and has no slot format.
+
+## 8 Dec 2026 — retarget each campaign at the people who reply (owner: lower the cost per lead)
+Tools: edge functions `explee-read` (GET-only proxy, emails masked) and `explee-campaign-patch` (PATCH targeting fields:
+positive/negative criteria, target_role, size, geography, example_clients; `keywords` is refused by the API with 422,
+and every criterion must be ≤ 200 characters). Both are gated by `ab_isb_runs` rows `explee-read` / `explee-patch`
+(the anon key is public): arm, run, disarm. Scratch tables `explee_probe` (request ids) and view `explee_contacts`.
+
+**DigitHelp / prescient.studio, campaign 187263 "DTC nutrition & beauté"** (30 days: 2,598 emails, 20 replies, 5 hot,
+$103.92, $20.78 per hot lead; all time 5,491 contacted, 163 replied, 21 hot, 35 not interested):
+- Hot leads per 1,000 sent, by product (from the subject line): compléments & nutrition **10.4**, alimentation &
+  boissons **8.6**, cosmétique & soin **1.9** (2,108 sent, 1 qualified), capillaire / animaux / sport 0.
+- Job titles of the 21 hot leads: all founders, CEOs, owners, presidents, managing directors. No marketing role.
+- 6 of 21 hot leads are Swiss (.ch).
+- Patched 8 Dec 13:35: target_role = founders/CEO/owner only; positive = supplements, nutrition, superfoods, natural
+  health, CBD first, then healthy food and specialty drinks, Suisse romande as a bonus; negative = cosmetics, skincare,
+  make-up, perfume, hair; example_clients = six hot-lead brands. Re-read cost per hot lead around 22 Dec.
