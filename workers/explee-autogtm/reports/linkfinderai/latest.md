@@ -1,4 +1,4 @@
-# Explee follow-ups — linkfinderai — 2026-12-07 23:01 UTC
+# Explee follow-ups — linkfinderai — 2026-12-08 00:35 UTC
 
 **SENT 0 emails**
 
@@ -13,7 +13,7 @@ To take someone out of the loop: open the lead in the [inbox](https://explee.com
 | skip: can_reply is false | 153 |
 | skip: question | 84 |
 | skip: stop | 28 |
-| skip: nudge 2 due in 0.8d | 20 |
+| skip: nudge 2 due in 0.7d | 20 |
 | skip: no reply from this lead | 17 |
 | skip: booked | 14 |
 | skip: nudge 2 due in 0.9d | 14 |

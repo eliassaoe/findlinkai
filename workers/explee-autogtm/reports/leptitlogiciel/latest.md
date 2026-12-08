@@ -1,6 +1,6 @@
-# Explee follow-ups — leptitlogiciel — 2026-12-07 23:01 UTC
+# Explee follow-ups — leptitlogiciel — 2026-12-08 00:35 UTC
 
-**SENT 10 emails**
+**SENT 0 emails**
 
 To take someone out of the loop: open the lead in the [inbox](https://explee.com/app-auto-gtm/p/39965/inbox), write `booked` or `stop` in the note. Next run it stops.
 
@@ -10,33 +10,17 @@ To take someone out of the loop: open the lead in the [inbox](https://explee.com
 | skip: unknown | 326 |
 | skip: negative | 128 |
 | skip: can_reply is false | 90 |
-| skip: reply cap (3) reached on this message | 29 |
-| nudge_last | 7 |
+| skip: reply cap (3) reached on this message | 36 |
 | skip: call_me | 6 |
 | skip: question | 5 |
 | skip: nudge 2 due in 0.9d | 5 |
 | skip: fresh reply | 3 |
 | skip: no reply from this lead | 3 |
 | skip: already handled (note marker) | 3 |
-| nudge | 3 |
+| skip: nudge 2 due in 1.0d | 3 |
 | skip: stop | 2 |
 | skip: booked | 1 |
 | skip: queued until 2027-01-18 | 1 |
-
-## This run
-
-| who | campaign | they said | what happened |
-|---|---|---|---|
-| Christophe (Fetra) | Fabricants France 20-250 av… | Suite au départ à la retraite de Monsieur Schott, merci de ne plus utiliser cette adresse… | sent nudge_last |
-| Jean (Ascent Integration Euro…) | Responsables chiffrage, dev… | Bonjour,  Merci, mais nous ne faisons pas de devis, nous répondons aux AO.  Bonne journée… | sent nudge |
-| Ludovic (GIFETAL ALUMINIUM) | Responsables chiffrage, dev… | Bonjour, Merci de me donner votre numéro de telephone. Je vous contacterai. Bien cordiale… | sent nudge_last |
-| Marie-Pierre (SINEX Industrie) | Responsables chiffrage, dev… | Bonjour,  Voyez directement Russ, mon collègue lui a répondu.  Bien cordialement.  Marie-… | sent nudge |
-| Julien (SINEX Industrie) | Responsables chiffrage, dev… | Bonjour,  merci de votre sollicitation mais nous possédons notre propre modèle de générat… | sent nudge |
-| Amélie (ENTREPRISE BREHERET) | Responsables chiffrage, dev… | ﻿﻿ Bonjour, Bertrand ne fait plus parti de la société.  Pour toutes demandes de devis / c… | sent nudge_last |
-| Romain (Maison Dufoux) | Responsables production, pl… | Bonjour, Je vous remercie pour votre sollicitation. Auriez-vous des disponibilités au cou… | sent nudge_last |
-| Valentin (EUROSTEAM) | Responsables production, pl… | Bonjour, Oui, cela m’intéresse. Valentin  De : Garry Alverson <garry@orbitvox.site> Envoy… | sent nudge_last |
-| Christophe (SOMAB) | Responsables production, pl… | Bonjour. Oui je suis intéressé  Envoyé à partir de Outlook pour Android<https://aka.ms/AA… | sent nudge_last |
-| Amandine (SOPAC MEDICAL) | Responsables production, pl… | Bonjour Diane,     En effet, ça m’intéresse ! Peut-on planifier une démo ?     Pouvez-vou… | sent nudge_last |
 
 ## Everyone else who replied
 
@@ -773,6 +757,7 @@ To take someone out of the loop: open the lead in the [inbox](https://explee.com
 | Arnaud (Spelsberg France) | Fabricants France 20-250 av… | Bonjour, J'ai quitté l'entreprise ce vendredi 7 février, je ne peux pas répondre à vos ma… | none - unknown |
 | LUTBERT (CHALON MEGARD) | Fabricants France 20-250 av… | Bonjour, Mr LUTBERT ne fait plus partie de la société. Pour tout renseignement, merci de … | none - Explee will not accept a reply |
 | Gilles (Zealux Europe) | Fabricants France 20-250 av… | Bonjour,     Je vous remercie mais notre usine est en Chine et nous avons une équipe en i… | none - unknown |
+| Christophe (Fetra) | Fabricants France 20-250 av… | Suite au départ à la retraite de Monsieur Schott, merci de ne plus utiliser cette adresse… | none - 3 follow-ups sent, that is the limit |
 | Guillaume (Lambert) | Fabricants France 20-250 av… | Bonjour,  Cette adresse mail n'est plus consultée. Pour toute demande merci de nous appel… | none - unknown |
 | Gilles (Découpage Industriel) | Fabricants France 20-250 av… | Bonjour,  Merci pour votre mail L'adresse p.rouliot@siteal-di.fr devient p.rouliot@allian… | none - unknown |
 | Regis (SKY Agriculture) | Fabricants France 20-250 av… | Bonjour,  Je suis actuellement en congés et et serai de retour le lundi 9 novembre. Je pr… | none - auto_reply |
@@ -799,6 +784,7 @@ To take someone out of the loop: open the lead in the [inbox](https://explee.com
 | Fabrice (Portalis) | Fabricants France 20-250 av… | Bonjour,  Je vogue vers de nouveaux horizons. Je ne prendrai donc pas connaissance de vot… | none - unknown |
 | Robin (La Rochette Cartonboard…) | Fabricants France 20-250 av… | ﻿﻿Bonjour, Je vous remercie pour votre message. Je suis en déplacement et je prendrai con… | none - unknown |
 | Nicolas (Ideaform) | Fabricants sur mesure à dev… | Bonjour, Après une carrière bien remplie dans l'agencement de magasins, le temps est venu… | CALL THEM - the number is in the reply |
+| Jean (Ascent Integration Euro…) | Responsables chiffrage, dev… | Bonjour,  Merci, mais nous ne faisons pas de devis, nous répondons aux AO.  Bonne journée… | 2026-12-08 |
 | benjamin.brizard (Arc en Ciel Sérigraphie) | Responsables chiffrage, dev… | Bonjour,  Je suis absent du bureau ce jour.  Je prendrai connaissance de votre email lund… | none - auto_reply |
 | Kevin (SOMOCAP) | Responsables chiffrage, dev… | ﻿ Bonjour,  Je suis absent jusqu'au 21 novembre 2026. Je vous répondrai à mon retour.  Hi… | none - auto_reply |
 | Aurore (SODIFALUX) | Responsables chiffrage, dev… | Bonjour, Merci pour votre mail. Je suis absente du 16/11/26 au 20/11/26 inclus. Je prendr… | none - auto_reply |
@@ -821,9 +807,13 @@ To take someone out of the loop: open the lead in the [inbox](https://explee.com
 | Pierre (IN-CORE Systèmes) | Responsables chiffrage, dev… | J'ai définitivement quitté l'entreprise / I definitely left the company.  En cas d'urgenc… | none - unknown |
 | JEAN (Saint-Louis) | Responsables chiffrage, dev… | Dear Sender,  I am out of the office this week with sporadic access to my emails.  The Cu… | none - auto_reply |
 | Vesselin (Promat) | Responsables chiffrage, dev… | Cher expéditeur, Nous sommes désolés mais cette adresse n'est plus en service. Veuillez r… | none - Explee will not accept a reply |
+| Ludovic (GIFETAL ALUMINIUM) | Responsables chiffrage, dev… | Bonjour, Merci de me donner votre numéro de telephone. Je vous contacterai. Bien cordiale… | none - 3 follow-ups sent, that is the limit |
 | Sandrine (ORSOL) | Responsables chiffrage, dev… | Bonjour  Pas de besoin, merci  Sandrine Kerber  [signatureImage] [signatureImage] _______… | none - negative |
 | Jérôme (ALSACE TOLERIE) | Responsables chiffrage, dev… | Bonjour non   Cordialement, Best regards, Mit freundlichen Grüssen,  Horaires de réceptio… | none - unknown |
+| Marie-Pierre (SINEX Industrie) | Responsables chiffrage, dev… | Bonjour,  Voyez directement Russ, mon collègue lui a répondu.  Bien cordialement.  Marie-… | 2026-12-08 |
+| Julien (SINEX Industrie) | Responsables chiffrage, dev… | Bonjour,  merci de votre sollicitation mais nous possédons notre propre modèle de générat… | 2026-12-08 |
 | Simon-Pierre (FLIGITTER) | Responsables chiffrage, dev… | Merci d’avoir contacté ‎FLIGITTER‎. Nous sommes désolés de vous informer que ‎Matthieu RO… | none - unknown |
+| Amélie (ENTREPRISE BREHERET) | Responsables chiffrage, dev… | ﻿﻿ Bonjour, Bertrand ne fait plus parti de la société.  Pour toutes demandes de devis / c… | none - 3 follow-ups sent, that is the limit |
 | DECOMATIC (DECOMATIC) | Responsables chiffrage, dev… | De retour mardi 15/07, nous vous répondrons dans les meilleurs délais. DECOMATIC will be … | none - unknown |
 | Christophe (Dani Alu) | Responsables chiffrage, dev… | bonjour cher client  je suis  actuellement absent, mes mails ne sont pas transférer, mais… | none - auto_reply |
 | Simon (TELLIER MENUISERIES) | Responsables chiffrage, dev… | Bonjour,  Merci pour votre message. Nous vous informons que Simon Herault ne fait plus pa… | none - unknown |
@@ -876,7 +866,9 @@ To take someone out of the loop: open the lead in the [inbox](https://explee.com
 | Carole (MECANUMERIC Industries) | Responsables chiffrage, dev… | Bonjour, Merci pour votre mail, j'ai quitté mes fonctions au sein de Mecanumeric.  Merci … | none - Explee will not accept a reply |
 | Juliette (CNR Eclairage) | Responsables chiffrage, dev… | Bonjour,  Merci pour votre message.  La société CNR est fermée pendant tout le mois d’aoû… | none - auto_reply |
 | Elisa (COPAC) | Responsables chiffrage, dev… | ﻿﻿ ﻿ Bonjour,  Actuellement absente. Vous pouvez contacter directement notre site par tél… | none - auto_reply |
+| Romain (Maison Dufoux) | Responsables production, pl… | Bonjour, Je vous remercie pour votre sollicitation. Auriez-vous des disponibilités au cou… | none - 3 follow-ups sent, that is the limit |
 | Jean-Baptiste (Esprit Gourmand) | Responsables production, pl… | Bonjour Dave,  Voici : 0698385916   Cordialement,  [ESPRIT GOURMAND]  Jean-Baptiste ANTON… | none - unknown |
+| Valentin (EUROSTEAM) | Responsables production, pl… | Bonjour, Oui, cela m’intéresse. Valentin  De : Garry Alverson <garry@orbitvox.site> Envoy… | none - 3 follow-ups sent, that is the limit |
 | Edith (Vitabri) | Responsables production, pl… | Non merci ! [image: VITABRI] <https://www.vitabri.com/>  *Edith GUSATTO* // *CHEF D'ÉQUIP… | none - negative |
 | Claudia (TIBA) | Responsables production, pl… | Bonjour Markus,  Merci pour votre prise de contact  Nous disposons déjà d’un ERP développ… | none - negative |
 | Cyril (Dipsamatic) | Responsables production, pl… | Bonjour,   Je suis absent pour maladie longue durée. Pour toute demande, veuillez s'il vo… | none - auto_reply |
@@ -929,6 +921,7 @@ To take someone out of the loop: open the lead in the [inbox](https://explee.com
 | Stefano ([BEUCHAT Industries] Fo…) | Responsables production, pl… | Thank you for your email, I'm currently offline until 07/17/23. I'll reply to your messag… | none - unknown |
 | ZZ_ARCHIVE_Catherine (KALISTHERA) | Responsables production, pl… | Madame Catherine Tournesac a quitté la société depuis 2025. Ses mails ne sont pas lus ni … | none - Explee will not accept a reply |
 | Benedicte (Carvolix) | Responsables production, pl… | Hello,  Thank you for your message. I'm currently out of the office.  For any other reque… | none - auto_reply |
+| Christophe (SOMAB) | Responsables production, pl… | Bonjour. Oui je suis intéressé  Envoyé à partir de Outlook pour Android<https://aka.ms/AA… | none - 3 follow-ups sent, that is the limit |
 | Lustrage (FULL PACK EPERNAY) | Responsables production, pl… | Bonjour   Sébastien ne fait plus partie de l’entreprise      Bien cordialement           … | none - Explee will not accept a reply |
 | David (UND - Usine Nouvelle Dé…) | Responsables production, pl… | Bonjour  Nous sommes en intégration ERP Nous ne sommes pas intéressé pour le moment Merci… | none - negative |
 | Antony (The Keepers) | Responsables production, pl… | Bonjour,  Merci pour votre proposition. Toutefois, nous ne sommes pas intéressés par ce g… | none - negative |
@@ -984,6 +977,7 @@ To take someone out of the loop: open the lead in the [inbox](https://explee.com
 | Sarah (CERSA MCI) | Responsables production, pl… | ************** We thank you for your email Gilles Kopp is no longer with our team Your me… | none - auto_reply |
 | Raul (ALVENE) | Responsables production, pl… | Bonjour,  Cette adresse e-mail n’est plus consultée.  Pour toute demande, merci de bien v… | none - unknown |
 | Bertrand (Pomdial) | Responsables production, pl… | Non   Bertrand Deltour Président  [Logo-Pomdial-email.jpg] Leader mondial du Cidre de Gla… | none - unknown |
+| Amandine (SOPAC MEDICAL) | Responsables production, pl… | Bonjour Diane,     En effet, ça m’intéresse ! Peut-on planifier une démo ?     Pouvez-vou… | none - 3 follow-ups sent, that is the limit |
 | Francis (Pronomic) | Responsables production, pl… | Bonjour, Nos bureaux sur Millery sont fermés jusque lundi 23 novembre pour cause de démén… | none - unknown |
 | Adrien (MSE Centrifuges) | Responsables production, pl… | Bonjour,  J’ai quitté MSE le 1er novembre 2026.  Je vous remercie pour votre message et p… | none - Explee will not accept a reply |
 | pascal (ETSA Electronics & Syst…) | Responsables production, pl… | désolé d'être absent définitivement de mon poste chez ETSA. Ce fut un plaisir durant ces … | none - 3 follow-ups sent, that is the limit |
