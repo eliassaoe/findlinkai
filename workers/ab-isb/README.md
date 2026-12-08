@@ -159,3 +159,13 @@ Instantly list into one before any new run.
   nothing spent, disarmed, cron `ab-isb-fill` removed. To resume after a top-up (~$6 for ~355 leads): re-arm with
   `budget_credits = 600`, `cron.schedule('ab-isb-fill','*/2 * * * *','select public.ab_isb_fill_tick()')`; the tick
   starts batches sized to stop at 1,000, then `ab-isb-campaign` `add_leads`, then `ab-isb-personalize` on the new leads.
+
+### 8 Dec 2026, 10:25 Paris — per-lead P1 is live on arm B
+- `ab-isb-personalize` status: 645 leads in the campaign, 513 with a written p1, 0 left to do among the not-contacted.
+- `cron.unschedule('ab-isb-p1')`; `fill_fallback` put the fallback line on the 132 leads without p1 (all already
+  contacted, so they only get the follow-up, which has no P1).
+- `ab-isb-campaign` deployed (v3) with `P1 = "{{p1}}"`; `update_sequence` returned 2 steps (2 variants + 1 follow-up,
+  delays 3/0 days, 08:00-17:00). The Instantly MCP connectors point at another workspace (404 on this campaign), so the
+  body was checked from the deployed code, not read back from Instantly.
+- Gate `personalize` disarmed. The fill (`ab-isb-fill`) is still running: 852 of 1,000 leads in the list.
+- New leads from the fill need p1 before they are added to the campaign: re-arm `personalize`, run it, then `add_leads`.
