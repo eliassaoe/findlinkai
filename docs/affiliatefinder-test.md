@@ -184,3 +184,9 @@ Not re-sent: Jake Dawson, Tin (Fuel Your Digital), Fahim (closed).
 - **Follow-ups:** PostHog workflow 31 (`01a254ff-c43d-0000-da81-9b54aed53a2e`), J+2 and J+7 after
   `affiliate_partner_joined`, captured by the Supabase trigger in `workers/referral/partner-joined-event.sql`. **Live 8 Dec 12:43**; the 9 existing real partners were backfilled (9 runs started, first emails 10 Dec, second 15 Dec). PostHog test-run returned 503 that day, so it went live untested; check `workflows-list-invocations` on 10 Dec.
 - Note: `referral_partners.user_id` is the 16-char `linkfinderai_users.token`, not an auth id.
+- 8 Dec 12:55 — YTRanker refused $100 ("below what we can produce it for"), $320 pilot left open. Owner's last offer,
+  sent: **$320 for two videos** on Review Insider (their 50/50 split and 30-day ranking on each), two angles (LinkedIn
+  profile → email; enrich a list in CSV/Sheets), 25% recurring affiliate link, 500 bonus credits for their audience,
+  a bigger budget for a series if it brings customers. Numbers given to them: ~1 paying customer per 20k views, ~9.7k
+  per video, so ~20k views over two videos. (Our own break-even at $320 is ~34k views; the commission-free reading is
+  that 2 videos get about 60% of the way, plus whatever the audience bonus and the ranking add.)
