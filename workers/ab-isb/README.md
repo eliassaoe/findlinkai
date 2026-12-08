@@ -176,3 +176,12 @@ Instantly list into one before any new run.
 - Gate `personalize` re-armed; cron `ab-isb-p1-list` (every 2 min, 25 leads). When `list_status` shows
   with_p1 = new_in_list and the fill is done: unschedule it, disarm, arm `pme-industrielles` for one `add_leads`,
   disarm, then `fill_fallback` for any lead still without p1.
+
+### 8 Dec 2026, 11:40 Paris — arm B complete: 963 leads, all with p1
+- Fill stopped at **963** (found 1,182, extraction credits 1,773; statuses 1,033 valid / 139 catch-all-valid / 10
+  catch-all). From 10:06 the fill tick kept polling a completed task that returned 0 contacts, so it was stuck short of
+  1,000; `ab-isb-fill` unscheduled rather than debugged for the last 37.
+- 318 new leads got p1 in the list (`run_list`, ~$0.016 per 25), then one `add_leads`: 318 added. Campaign: 963 leads,
+  963 with p1, 181 already contacted. `fill_fallback` not needed.
+- LLM cost for all P1 lines (831 written): about **$0.55**.
+- Gates `personalize` and `pme-industrielles` disarmed; crons `ab-isb-p1`, `ab-isb-p1-list`, `ab-isb-fill` removed.
