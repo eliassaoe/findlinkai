@@ -497,3 +497,9 @@ replacement link request; the Elastic Email link for us moves to the next exchan
   (MentionAgent's own rule for product listings).
 - 7 Dec 22:50: Ivy Brown (linkbooster.pro, reseller) quoted the same $150 / $100; accepted her conditions (indexable,
   permanent, dofollow without sponsored/nofollow, refund if not met). Count her orders in the 3-4 a month cap.
+- 8 Dec 2026: **upraw swap done.** Theirs live (checked): uprawmedia.com/blog/saas-lead-generation-ideas, idea 9, dofollow
+  "LinkedIn email finder" → /linkedin-email-finder. Ours: Upraw Media as an "Also worth a look" entry (dofollow) on
+  /best-b2b-lead-generation-agencies (unnumbered, so the "11 Best" title stays).
+- 8 Dec 2026: Viktor / Scrape Atlas (social data API) asked for sponsored placement on /best-data-enrichment-api. Quoted:
+  top-5 entry on /best-social-media-finder (our most-clicked list, ~88 clicks / 2.2k impressions in 28 days) $300,
+  /best-data-enrichment-api $200, both $400; dofollow, permanent, PayPal upfront, live 48h after payment.
