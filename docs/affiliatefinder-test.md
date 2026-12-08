@@ -163,3 +163,13 @@ Rule used: ~$10 per 1,000 average views per video (≈ $190 net per customer, ~1
 | Zara (TikTok) | ~300 avg views | refuses commission-only | $25 + 25% recurring |
 | Spotsaas (directory, 137k visits/mo) | one contextual mention | $550 per URL | $100 final, on an Apollo/ZoomInfo/Lusha alternatives listicle |
 Not re-sent: Jake Dawson, Tin (Fuel Your Digital), Fahim (closed).
+
+## 8 Dec 2026 — is it paying for itself? (owner: renew only to make it profitable)
+- AF so far: Test 1 (16 leads, done) + Wave 2 (227 leads, 50%, 264 sent, 16 replies = 13.7%). Pro monthly $99, renews 23 Dec.
+- Supabase, referral program since 23 Nov: 9 new partners, 18 link clicks, 1 referred signup, **0 commissions**
+  (all-time: 1 commission, $89 gross, from a partner of Sep 2026). The AF creator who said yes on 23 Nov (TikTok,
+  5.3k followers, ~445 avg views) logged in but used **none** of his 500 credits and never opened his affiliate link.
+  The two others who asked for details never signed up.
+- Diagnosis: people say yes, then nothing happens. Recruiting is not the bottleneck; activation is.
+- 8 Dec: check-in sent to that creator from AF's Inbox (offered a ready-to-film script, example profiles, more credits).
+- Break-even: one referred paying customer (~$190 net) every 2 months covers the plan.
