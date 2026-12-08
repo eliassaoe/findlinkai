@@ -503,3 +503,11 @@ replacement link request; the Elastic Email link for us moves to the next exchan
 - 8 Dec 2026: Viktor / Scrape Atlas (social data API) asked for sponsored placement on /best-data-enrichment-api. Quoted:
   top-5 entry on /best-social-media-finder (our most-clicked list, ~88 clicks / 2.2k impressions in 28 days) $300,
   /best-data-enrichment-api $200, both $400; dofollow, permanent, PayPal upfront, live 48h after payment.
+
+## 8 Dec 2026, ~12:50 — siteefy.com swap done (our side)
+- Theirs live: siteefy.com/tools/linkfinderai (links to linkfinderai.com, task "Lead Enrichment") and listed on
+  siteefy.com/tasks/lead-enrichment (19 tools, we are past the first 10 shown).
+- Ours, final terms from the thread (changed from the 7 Dec note): dofollow "lead enrichment tools" →
+  siteefy.com/tasks/lead-enrichment in "How to choose" on `/best-data-enrichment-api`, and dofollow "AI visibility
+  checker" → siteefy.com/ai-visibility-checker in the intro sentence about ChatGPT/Gemini on
+  `/top-best-marketing-automation-platforms`.
