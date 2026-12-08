@@ -145,3 +145,17 @@ Instantly list into one before any new run.
 - Result 7 Dec 17:30: pool dry with the current filters (5 regions: IDF, HDF, NOR, CVL, GES). Batches gave 33, 53, …,
   2, 3 new people. Today +198 leads for 297 credits (~$2.97), none paid twice. List 645, campaign ~639. Cron removed,
   row disarmed. Reaching 1,000 needs a wider geography (all of France): owner's call (changes the ICP vs arm A).
+
+## 8 Dec 2026: per-lead P1 like Explee, and the fill to 1,000 (owner)
+- New edge function `ab-isb-personalize` (gate row `ab_isb_runs('personalize')`): reads each not-yet-emailed lead's
+  website (home + "about" page), asks OpenRouter `openai/gpt-4.1-mini` for Explee's P1 under the campaign's own
+  instructions ("J'ai vu que vous fabriquez X à Ville", the trade alone when in doubt), writes it into the lead
+  variable `p1`. Preview of 10 on 8 Dec: 10/10 usable lines, ~$0.0006 per lead (≈ $0.30 for the 518 not yet emailed).
+  The 127 leads already emailed keep the fallback line; their follow-up has no P1.
+- pg_cron `ab-isb-p1` calls `run` (25 leads) every 2 minutes; unschedule it when `status` shows `to_do_not_contacted` 0.
+  Then `fill_fallback` (any lead left without p1), then `ab-isb-campaign` `update_sequence` with P1 = `{{p1}}`.
+- Fill to 1,000 (all of France, owner): state widened (geo_subdivision null), Explee campaign dedup refreshed
+  (18,502 people excluded), armed with 600 credits, but **Explee returned 402 "Insufficient balance"** on every batch:
+  nothing spent, disarmed, cron `ab-isb-fill` removed. To resume after a top-up (~$6 for ~355 leads): re-arm with
+  `budget_credits = 600`, `cron.schedule('ab-isb-fill','*/2 * * * *','select public.ab_isb_fill_tick()')`; the tick
+  starts batches sized to stop at 1,000, then `ab-isb-campaign` `add_leads`, then `ab-isb-personalize` on the new leads.

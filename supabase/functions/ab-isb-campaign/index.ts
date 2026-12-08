@@ -60,7 +60,10 @@ const BAV = ["Bien à vous,", SIG];
 // so step 2 went out ~10 minutes after step 1.
 // P1 is the only per-lead line at Explee ("J'ai vu que vous fabriquez X à Ville", read on their site); arm B uses
 // the instructions' fallback ("dans le doute, le métier seul") until a per-lead line is generated.
-const P1 = "J'ai vu que vous avez un atelier chauffé.";
+// 8 Dec 2026 (owner): P1 is now written per lead from its website by ab-isb-personalize into the lead variable p1
+// (fallback "J'ai vu que vous avez un atelier chauffé." when the site says nothing). Every lead has p1 before this
+// sequence is pushed, so the variable is never empty.
+const P1 = "{{p1}}";
 const STEPS = [
   { delay: 3, variants: [
     { subject: "aides travaux {{companyName}}", body: P([
