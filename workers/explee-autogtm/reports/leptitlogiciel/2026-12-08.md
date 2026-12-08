@@ -1,4 +1,4 @@
-# Explee follow-ups — leptitlogiciel — 2026-12-08 00:35 UTC
+# Explee follow-ups — leptitlogiciel — 2026-12-08 22:27 UTC
 
 **SENT 0 emails**
 
@@ -6,19 +6,18 @@ To take someone out of the loop: open the lead in the [inbox](https://explee.com
 
 | outcome | leads |
 |---|---|
-| skip: auto_reply | 352 |
-| skip: unknown | 326 |
-| skip: negative | 128 |
-| skip: can_reply is false | 90 |
+| skip: auto_reply | 326 |
+| skip: unknown | 309 |
+| skip: can_reply is false | 153 |
+| skip: negative | 120 |
 | skip: reply cap (3) reached on this message | 36 |
 | skip: call_me | 6 |
 | skip: question | 5 |
-| skip: nudge 2 due in 0.9d | 5 |
-| skip: fresh reply | 3 |
+| skip: already handled (note marker) | 4 |
 | skip: no reply from this lead | 3 |
-| skip: already handled (note marker) | 3 |
-| skip: nudge 2 due in 1.0d | 3 |
+| skip: fresh reply | 2 |
 | skip: stop | 2 |
+| skip: nudge 2 due in 0.0d | 2 |
 | skip: booked | 1 |
 | skip: queued until 2027-01-18 | 1 |
 
@@ -35,11 +34,11 @@ To take someone out of the loop: open the lead in the [inbox](https://explee.com
 | Martin (MANGEARD) | Fabrication à la commande —… | Bonjour Madame, Monsieur,  Je suis en congés à partir du lundi 09/11  jusqu'au vendredi 1… | none - auto_reply |
 | Sylvie (PERFORM SPIRIT INDUSTRY…) | Fabrication à la commande —… | Absente les lundis et vendredis | none - auto_reply |
 | Rodolphe (Jurassienne de Céramiqu…) | Fabrication à la commande —… | ﻿Absent du bureau. Accès restreint à ma messagerie. Appeler le 03 84 81 55 95 ou contacte… | none - auto_reply |
-| BODINIER (RD Productions / DIRICK…) | Fabrication à la commande —… | ﻿ I am not in the office I Will be back on Monday  the 16th of November mails will not be… | none - auto_reply |
+| BODINIER (RD Productions / DIRICK…) | Fabrication à la commande —… | ﻿ I am not in the office I Will be back on Monday  the 16th of November mails will not be… | none - Explee will not accept a reply |
 | Gilles (SOTREM SEO) | Fabrication à la commande —… | Bonjour, Je suis actuellement absent sans accès à mes emails. Pour toute demande merci de… | none - auto_reply |
 | Quentin (PLIALU) | Fabrication à la commande —… | ﻿Bonjour,  Actuellement absent, je serai de retour le Jeudi 12 Novembre 2026. En attendan… | none - auto_reply |
 | Laurent (Solutex.fr) | Fabrication à la commande —… | Non merci  bonne continuation | none - negative |
-| BARTHELET (SILAC - Peinture indust…) | Fabrication à la commande —… | ﻿  Bonjour,  Je serai absent du 9 au 10/11 et pourrai prendre connaissance de vos mails l… | none - auto_reply |
+| BARTHELET (SILAC - Peinture indust…) | Fabrication à la commande —… | ﻿  Bonjour,  Je serai absent du 9 au 10/11 et pourrai prendre connaissance de vos mails l… | none - Explee will not accept a reply |
 | Jean-Michel (PIGNAT) | Fabrication à la commande —… | Bonjour,  Je suis absent jusqu'au 11/11  Pour toutes urgences concernant des commandes d'… | none - auto_reply |
 | Thierry (CALIP GROUP) | Fabrication à la commande —… | En mon absence merci de contacter CALIP GROUP au 02 61 79 03 40 / commercial@calip.fr | none - unknown |
 | Franck (SOROMAP) | Fabrication à la commande —… | Bonjour Daniel, Je suis responsable de laboratoire peintures et non tissus. Bonne journée… | none - unknown |
@@ -47,15 +46,15 @@ To take someone out of the loop: open the lead in the [inbox](https://explee.com
 | Laurent (Roth France) | Fabrication à la commande —… | ﻿﻿Bonjour, Merci pour votre message. Je serai de retour le 16 novembre prochain En cas d'… | none - auto_reply |
 | SOSSONG (SKY Agriculture) | Fabrication à la commande —… | Bonjour,  Nous vous informons que M. DE LA BOUERE a quitté ses fonctions au sein du group… | none - auto_reply |
 | JOLET, (ECUS) | Fabrication à la commande —… | Bonjour,  Je suis actuellement indisponible. Mes mails seront ni lus ni traité.  Merci de… | none - auto_reply |
-| Sébastien (THOMAS TONTEC) | Fabrication à la commande —… | Dear colleague, partner,  Please be informed that I am on a business trip, abroad, and I … | none - auto_reply |
+| Sébastien (THOMAS TONTEC) | Fabrication à la commande —… | Dear colleague, partner,  Please be informed that I am on a business trip, abroad, and I … | none - Explee will not accept a reply |
 | Tisseaux, (Competek) | Fabrication à la commande —… | ﻿ ﻿I am OOO with no access to emails  For immediate assistance, please call Competek +33 … | none - unknown |
 | Valérie (USAGUNIC) | Fabrication à la commande —… | non     De : Kolton Whittier <kolton@joinsimpleember.com>  Envoyé : lundi 9 novembre 2026… | none - unknown |
-| Christelle (ATLANTIQUE OUVERTURES) | Fabrication à la commande —… | Bonjour Madame, Bonjour Monsieur,  J’ai quitté la société Atlantique Ouvertures et ma boi… | none - unknown |
+| Christelle (ATLANTIQUE OUVERTURES) | Fabrication à la commande —… | Bonjour Madame, Bonjour Monsieur,  J’ai quitté la société Atlantique Ouvertures et ma boi… | none - Explee will not accept a reply |
 | Faivre (STI FRANCE 🇫🇷 - SURTIP …) | Fabrication à la commande —… | Merci d’avoir contacté ‎STI FRANCE‎. Nous vous informons que ‎Steven FAIVRE‎ n’est plus e… | none - unknown |
 | Franck (BALTIC GENESIS) | Fabrication à la commande —… | ﻿﻿Je suis absent jusqu'au 12 novembre Vos messages seront traités à mon retour. Franck DE… | none - auto_reply |
 | Michel (AD majoris) | Fabrication à la commande —… | Je ne serais pas présent  du lundi 9 novembre 2026 au mardi 10 novemre 2026, N'oubliez pa… | none - unknown |
 | Guillaume (BTB) | Fabrication à la commande —… | Bonjour,  Je vous remercie pour votre message. Je tiens à vous informer que je suis absen… | none - auto_reply |
-| Marion (Technoplus Industries S…) | Fabrication à la commande —… | Bonjour, Je suis en congés jusqu'au 12/10. Si urgence, merci de contacter Julien SOUYRI e… | none - auto_reply |
+| Marion (Technoplus Industries S…) | Fabrication à la commande —… | Bonjour, Je suis en congés jusqu'au 12/10. Si urgence, merci de contacter Julien SOUYRI e… | none - Explee will not accept a reply |
 | Thierry (Credence Inox) | Fabrication à la commande —… | Bonjour  Merci, nous n’avons pas de besoin actuellement  Cordialement Thierry Barbare Pla… | none - negative |
 | Xavier (ALC Services) | Fabrication à la commande —… | Bonjour,  Nous vous informons que la société Hainaut Services, anciennement ALC Services,… | none - Explee will not accept a reply |
 | Cédric (SAMP INDUSTRIE SAS) | Fabrication à la commande —… | Objet : Message d'absence automatique – SAMP Industrie  Bonjour, Merci pour votre message… | none - auto_reply |
@@ -72,11 +71,11 @@ To take someone out of the loop: open the lead in the [inbox](https://explee.com
 | Jean (IMPRIMERIE MONSOISE) | Fabrication à la commande —… | Bonjour,  Je suis absent ce vendredi 6 novembre. Afin de répondre à vos besoins, vos mess… | none - auto_reply |
 | Virginie (QFORT - Fenêtres Portes…) | Fabrication à la commande —… | Bonjour,  Merci d'avoir contacté QFORT FRANCE.  Je vous informe que Madame Virginie VIEUX… | none - unknown |
 | Olivier (Société MEDER) | Fabrication à la commande —… | Bonjour, Nous ne fabriquons qu’en acier et des ouvrages qui sont rarement standard. L’alu… | none - 3 follow-ups sent, that is the limit |
-| Guido (Sudlac) | Fabrication à la commande —… | ﻿  ﻿  Goodday,  and thanks for your e-mail !    Currently am not in the office.    If it'… | 2026-12-08 |
+| Guido (Sudlac) | Fabrication à la commande —… | ﻿  ﻿  Goodday,  and thanks for your e-mail !    Currently am not in the office.    If it'… | none - 3 follow-ups sent, that is the limit |
 | SAIL (Sail Shade) | Fabrication à la commande —… | No thanks.  I think you did not dig deep enough into our processes before mailing  us. | none - negative |
 | Sandie (Structa) | Fabrication à la commande —… | Pas de besoin désolée Je ne travaille pas Sandie  De : Diane Holt <d@ignitewavebuzz.com> … | none - negative |
 | Benjamin (Tallineau) | Fabrication à la commande —… | Bonjour,  Je suis en déplacement jusqu'au vendredi 6 novembre inclus.  Durant cette pério… | none - unknown |
-| Gwenaël (Calomatech) | Fabrication à la commande —… | Bonjour, Cette adresse n'est plus opérationnelle depuis 2024, vous pouvez me contacter pa… | none - unknown |
+| Gwenaël (Calomatech) | Fabrication à la commande —… | Bonjour, Cette adresse n'est plus opérationnelle depuis 2024, vous pouvez me contacter pa… | none - Explee will not accept a reply |
 | Magali (GREMTEK) | Fabrication à la commande —… | Dear Sender Thank you for your email. I am on leave and will be back on NOV 12. Please co… | none - auto_reply |
 | Julien (MA Industrie) | Fabrication à la commande —… | Bonjour,  Oui, je voudrais un process d'automatisation de suppression de mail automatique… | none - negative |
 | Guillaume (Herment) | Fabrication à la commande —… | Bonjour Madame, Nous avons créé notre propre logiciel Je vous remercie mais nous n en avo… | none - unknown |
@@ -125,7 +124,7 @@ To take someone out of the loop: open the lead in the [inbox](https://explee.com
 | Gaëlle (EURARMA) | Fabrication à la commande —… | Cédric SERGENT ayant quitté le groupe, merci de bien vouloir contacter :       *   Gaëlle… | none - unknown |
 | BARBARIN (FACLIM) | Fabrication à la commande —… | Je pense que je peux vous donnez des cours et des formations sur la  façon d'intégrer la … | none - Explee will not accept a reply |
 | Laurent (SCHWEYER SAS) | Fabrication à la commande —… | Bonjour,  Cette boîte de messagerie n'est plus consultée et sera supprimée le 31/08/2023.… | none - Explee will not accept a reply |
-| François (Dubus Industrie) | Fabrication à la commande —… | Bonjour,  Je suis actuellement absent. Vos messages seront traités à mon retour.  Pour to… | none - auto_reply |
+| François (Dubus Industrie) | Fabrication à la commande —… | Bonjour,  Je suis actuellement absent. Vos messages seront traités à mon retour.  Pour to… | none - Explee will not accept a reply |
 | Nicolas (APRO Industrie) | Fabrication à la commande —… | ﻿  Bonjour,    Je ne fais plus partie de l'entreprise depuis le 04/03.  Merci de contacte… | none - Explee will not accept a reply |
 | Sylvain (WEISS FRANCE ENERGIE) | Fabrication à la commande —… | ﻿ Bonjour,  Je suis en congés et serai de retour au bureau le 09/11  Vos messages ne sero… | none - auto_reply |
 | lucas.planchenault@meca… (MECATLAS) | Fabrication à la commande —… | onjour, Je suis absent du 14/10/2026 au 05/11/2026 inclus.  Merci de prendre contact avec… | none - auto_reply |
@@ -140,7 +139,7 @@ To take someone out of the loop: open the lead in the [inbox](https://explee.com
 | Thierry (Thermor France) | Fabrication à la commande —… | I'm in business trip with limited access to my mailbox, back 6th november | none - unknown |
 | LEMOINE (SOTECH TECHNOLOGIES SER…) | Fabrication à la commande —… | Bonjour  je vous informe que je ne fais plus partie de l'effectif de  l'entreprise à comp… | none - Explee will not accept a reply |
 | Carles (Reynaud Cauvin Yvose) | Fabrication à la commande —… | Bonjour, Je vous informe que je ne fais plus partie des effectifs de BHD Environnement . … | none - Explee will not accept a reply |
-| Michael (Scierie du Rupt-de-Mad) | Fabrication à la commande —… | Merci d’avoir contacté ‎RUPT DE MAD‎. Nous sommes désolés de vous informer que ‎Bertrand … | none - unknown |
+| Michael (Scierie du Rupt-de-Mad) | Fabrication à la commande —… | Merci d’avoir contacté ‎RUPT DE MAD‎. Nous sommes désolés de vous informer que ‎Bertrand … | none - Explee will not accept a reply |
 | Estelle (HGP) | Fabrication à la commande —… | ﻿ Bonjour,  Je serai en absence longue durée à partir du 31/07/2026, jusqu'à janvier 2027… | none - unknown |
 | Stéphane (Cosywee) | Fabrication à la commande —… | Bonjour Luciana,  Nous avons déjà notre ERP propre à notre groupe. Nous ne pourrons donc … | none - negative |
 | ANDQO (AQMO-ISSA) | Fabrication à la commande —… | Bonjour  Je suis en déplacement avec du décalage horaire jusqu'au 8 novembre . Je prendra… | none - unknown |
@@ -162,19 +161,19 @@ To take someone out of the loop: open the lead in the [inbox](https://explee.com
 | Benoit (Mecapole Occitanie) | Fabrication à la commande —… | ﻿ Bonjour  Ne faisant plus partie de la société Mecapole Occitanie depuis le 10/04/2024, … | none - Explee will not accept a reply |
 | Julien (DELCORTE) | Fabrication à la commande —… | Bonjour,  Merci pour votre email, je suis en déplacement actuellement... En cas de besoin… | none - unknown |
 | Laurent (Usi-Site) | Fabrication à la commande —… | Bonjour à tous,   Comme vous le savez, USI SITE fait partie du groupe Welding Alloys Fran… | ANSWER THIS ONE YOURSELF in the inbox |
-| Jérémy (OUTINORD) | Fabrication à la commande —… | Bonjour,  Je vous informe que cette adresse e-mail n’est plus suivie, le collaborateur ay… | none - unknown |
+| Jérémy (OUTINORD) | Fabrication à la commande —… | Bonjour,  Je vous informe que cette adresse e-mail n’est plus suivie, le collaborateur ay… | none - Explee will not accept a reply |
 | Davide (KALISTENE) | Fabrication à la commande —… | Bonjour, Je serai absent  du 02 au 06/11 et mes messages ne seront pas redirigés.  Bonne … | none - auto_reply |
 | Philippe (Novi) | Fabrication à la commande —… | Bonjour,  Non nous ne sommes pas concernés,  Cordialement,  [image: Novi] Philippe GEORGE… | none - unknown |
 | Vincent (CLÔTURES ET PORTAILS DE…) | Fabrication à la commande —… | Bonjour, Absent pour une durée indéterminée, merci de bien vouloir adresser vos mails à S… | none - auto_reply |
 | Anthony (New'R - Air Humidity Co…) | Fabrication à la commande —… | ﻿  Bonjour,  je suis absent jusqu'au jeudi 12 novembre.  Durant cette période, Vous pouve… | none - auto_reply |
 | Denis (Thurconnect Systems) | Fabrication à la commande —… | Bonsoir Non du tout | none - negative |
-| Christophe (VERRE INDUSTRIE - Techn…) | Fabrication à la commande —… | Bonjour Lianne,  Merci pour votre proposition. Notre devisage et la planif sont déjà effe… | none - negative |
+| Christophe (VERRE INDUSTRIE - Techn…) | Fabrication à la commande —… | Bonjour Lianne,  Merci pour votre proposition. Notre devisage et la planif sont déjà effe… | none - Explee will not accept a reply |
 | cyril@airmeca77.fr (Airméca) | Fabrication à la commande —… |  |  |
 | Sébastien (RODAPRINT) | Fabrication à la commande —… | Bonjour Libby,  Je ne suis pas intéressé par votre proposition, car notre ERP actuel couv… | none - negative |
 | Julien (DAMSO SAS) | Fabrication à la commande —… | Bonjour,  Merci pour votre contact mais nous n’avons aucun besoin. Bonne continuation.  C… | none - unknown |
 | Emilien (GROUPE COUTURE créateur…) | Fabrication à la commande —… | Bonjour,  Je serai absent du 02/11 au 11/11 et je n’aurai pas accès à mes e-mails pendant… | none - auto_reply |
 | Régis (Hemery-Hervieux) | Fabrication à la commande —… | Bonjour,  Je suis absent pour une durée indéterminée.  Pour les livraisons ou commandes e… | none - auto_reply |
-| Manuel (Bambou Diffusion - Fran…) | Fabrication à la commande —… | ﻿ ﻿ Bonjour  Je suis absent jusqu'au31/07/2026 inclus. Pour toute demande, veuillez vous … | none - auto_reply |
+| Manuel (Bambou Diffusion - Fran…) | Fabrication à la commande —… | ﻿ ﻿ Bonjour  Je suis absent jusqu'au31/07/2026 inclus. Pour toute demande, veuillez vous … | none - Explee will not accept a reply |
 | Christophe (JEFMAG) | Fabrication à la commande —… | ﻿ Bonjour, Je ne fais plus partie de JEFMAG. Christophe NEILZ me remplace à la Direction … | none - unknown |
 | Jean-Luc (CRENO Advanced Machinin…) | Fabrication à la commande —… | Jean-Luc PARVILLE has left our company. Please contat Julien BONNARD (j.bonnard@creneau.f… | none - auto_reply |
 | Isabelle (SODALEC) | Fabrication à la commande —… | Suite au départ à la retraite de Roselyne SEIGNOUX, merci de bien vouloir adresser désorm… | none - unknown |
@@ -188,8 +187,8 @@ To take someone out of the loop: open the lead in the [inbox](https://explee.com
 | manon (LORGE - Barcodis) | Fabrication à la commande —… | Bonjour,  Ce compte de messagerie n'est plus actif car Manon a quitté l'entreprise. Votre… | none - Explee will not accept a reply |
 | CARLIMPEX (Carlimpex) | Fabrication à la commande —… | Bonjour,  Je suis absent jusqu'au 06/11/2026 et de retour le 09/11/2026.  Pour toutes dem… | none - auto_reply |
 | Serge (SAMARCH') | Fabrication à la commande —… | Bonjour,  Cette boite n'est plus utilisée, merci de renvoyer votre mail à l'adresse suiva… | none - unknown |
-| Gael (Richardson Matières Pla…) | Fabrication à la commande —… | ﻿ ﻿ ﻿ Bonjour, Je serai en congé du 2 au 6 novembre 2026.  Bonne journée | none - auto_reply |
-| Thomas (Sofielca) | Fabrication à la commande —… | Bonjour, Je vous informe que je ne fais plus partie de l’entreprise. Je n’ai donc plus ac… | none - unknown |
+| Gael (Richardson Matières Pla…) | Fabrication à la commande —… | ﻿ ﻿ ﻿ Bonjour, Je serai en congé du 2 au 6 novembre 2026.  Bonne journée | none - Explee will not accept a reply |
+| Thomas (Sofielca) | Fabrication à la commande —… | Bonjour, Je vous informe que je ne fais plus partie de l’entreprise. Je n’ai donc plus ac… | none - Explee will not accept a reply |
 | CTE-CONTROL (CTE Control) | Fabrication à la commande —… | Bonjour, Non merci   Cordialement.  [cid:image001.png@01DD6AAF.7D9C28B0]   De : Jen Park … | none - negative |
 | Vincent (AFF - Les Ateliers de F…) | Fabrication à la commande —… | Bonjour, Monsieur Jérôme ARCIUOLO ne fait plus partie de notre entreprise. En cas d’urgen… | none - unknown |
 | Ludovic (Groupe CHAUMEIL) | Fabrication à la commande —… | Bonjour, Je serai de retour le 3 novembre 2026. Merci de retransmettre votre mail à  emma… | none - auto_reply |
@@ -202,13 +201,13 @@ To take someone out of the loop: open the lead in the [inbox](https://explee.com
 | Anne (Groupe Cheminal) | Fabrication à la commande —… | ﻿Bonjour,  Je ne fais plus partie de la société. Mes mails ne sont pas rerootés. Pour un … | none - unknown |
 | MAZENOD (CA’Store) | Fabrication à la commande —… | Bonjour Britta,  Je ne suis plus dans l’association malheureusement mais je pense que vou… | none - Explee will not accept a reply |
 | Sébastien (ROTOTEC) | Fabrication à la commande —… | ﻿ Bonjour,  Absent du 26/02 au 05/03 2021 inclus je ne prendrai connaissance de votre mes… | none - auto_reply |
-| David (ACO France) | Fabrication à la commande —… | Bonjour,  Merci pour votre message.  Je ne suis plus en mesure de traiter les demandes ad… | none - unknown |
+| David (ACO France) | Fabrication à la commande —… | Bonjour,  Merci pour votre message.  Je ne suis plus en mesure de traiter les demandes ad… | none - Explee will not accept a reply |
 | Emilie (Rebirth) | Fabrication à la commande —… | Bonjour,  Je suis absente actuellement jusqu’au 30 novembre.  Merci d'envoyer vos demande… | none - auto_reply |
 | Mikel (LAUAK) | Fabrication à la commande —… | Bonjour, Nous vous informons que notre domaine de messagerie évolue. A compter du 02/11/2… | none - unknown |
 | X (TECHNIREL) | Fabrication à la commande —… | Bonjour,  je suis actuellement absent . Pour toute demande urgente, je vous invite à cont… | none - auto_reply |
 | Juri (Fritsch France - Broyag…) | Fabrication à la commande —… | Vielen Dank für Ihre E-Mail. Ich bin am 04.11.2026  wieder im Büro. Ihre E-Mail wird nich… | none - unknown |
 | Sabrina (LOIRE PLASTIC INDUSTRIE) | Fabrication à la commande —… | Bonjour,  Cette boîte mail n’est plus consultée. Les messages reçus à cette adresse ne so… | none - unknown |
-| Guillaume (PYROMERAL Systems) | Fabrication à la commande —… | I'm currently out of the office with limited access to my messages, I will return on Mond… | none - auto_reply |
+| Guillaume (PYROMERAL Systems) | Fabrication à la commande —… | I'm currently out of the office with limited access to my messages, I will return on Mond… | none - Explee will not accept a reply |
 | François-Xavier (Sabatier SAS) | Fabrication à la commande —… | Nous vous informons que M. Cioffi ne fait plus partie de notre société.  Pour toute deman… | none - auto_reply |
 | Luc-Olivier (Vitrinemedia) | Fabrication à la commande —… | Bonjour,  Madame Mélanie D'Isanto ayant quitté Vitrinemedia, veuillez trouver ci-dessous … | none - 3 follow-ups sent, that is the limit |
 | Saïd (INTERFAS) | Fabrication à la commande —… | Je suis actuellement absent et sans accès à ma boîte mail, jusqu'à mardi 02 novembre. Vou… | none - auto_reply |
@@ -220,7 +219,7 @@ To take someone out of the loop: open the lead in the [inbox](https://explee.com
 | Js (RHEAVENDORS France) | Fabrication à la commande —… | Bonjour,  Actuellement absent jusqu'au mardi 17 novembre inclus,  vous pouvez contacter l… | none - auto_reply |
 | Bertrand (AD majoris) | Fabrication à la commande —… | Veuillez noter que je suis absent jusqu'au mardi 03/11/26 matin.  Dès mon retour, je pren… | none - auto_reply |
 | Marc (Maison Francis Kurkdjian) | Fabrication à la commande —… | Bonjour,  Je suis actuellement absent du bureau et ne pourrai pas répondre à votre messag… | none - auto_reply |
-| Vincent (ASTC) | Fabrication à la commande —… | Bonjour, Je suis actuellement absent et serai de retour le Lundi 02 Novembre 2026. Je pre… | none - auto_reply |
+| Vincent (ASTC) | Fabrication à la commande —… | Bonjour, Je suis actuellement absent et serai de retour le Lundi 02 Novembre 2026. Je pre… | none - Explee will not accept a reply |
 | Jean-Yves (Groupe Sorelec) | Fabrication à la commande —… | Bonjour monsieur   Merci pour votre intérêt en notre groupe Cependant je ne suis pas inté… | none - negative |
 | MULLER (Léo de Roanne) | Fabrication à la commande —… | Bonjour,  Merci mais nous n’avons pas de besoin.  Cordialement,  [cid:image001.png@01DD68… | none - negative |
 | Nicolas (GP Portail) | Fabrication à la commande —… | Bonjour Je ne comprends pas de quoi vous voulez parler. Montrez tout de même Bien à vous,… | none - unknown |
@@ -242,11 +241,11 @@ To take someone out of the loop: open the lead in the [inbox](https://explee.com
 | Ludivine (Nouvelle Miroiterie GBM) | Fabrication à la commande —… | Bonjour,  Je suis actuellement en congés jusqu'au mardi 3 novembre inclu. Je reviendrais … | none - auto_reply |
 | Noth, (Arconic Architectural P…) | Fabrication à la commande —… | Hello,  I am currently on holiday, and I will read your email when I return on 02/11/26. … | none - auto_reply |
 | Benoit (Codimag by SMAG-X) | Fabrication à la commande —… | Bonjour, A compter du 01/04/2026, l'activité de Codimag a été reprise par la société SMAG… | none - Explee will not accept a reply |
-| Philippe (ERI Machine & Automation) | Fabrication à la commande —… | je suis absent jusqu'au lundi 2 novembre. Vous pourrez de nouveau me joindre à cette date… | none - auto_reply |
+| Philippe (ERI Machine & Automation) | Fabrication à la commande —… | je suis absent jusqu'au lundi 2 novembre. Vous pourrez de nouveau me joindre à cette date… | none - Explee will not accept a reply |
 | Benjamin (TDA Lefébure) | Fabrication à la commande —… | Hello,  I will be out of the office until the 02nd of November 2026 with limited access e… | none - auto_reply |
 | Alice (OTEGO) | Fabrication à la commande —… | Bonjour,  A compter du 30 Octobre 2026, j'aurais quitté l'entreprise OTEGO. Je vous invit… | none - unknown |
 | Nina (MEUNIDEC) | Fabrication à la commande —… | Bonjour,  Je suis en congés. De retour le 02/11.. Mes mails ne seront pas lus en mon abse… | none - auto_reply |
-| Philippe (S.24) | Fabrication à la commande —… | ﻿ Bonjour, Je suis absent jusqu'au mercredi 04 novembre sans avoir acces à ma messagerie.… | none - auto_reply |
+| Philippe (S.24) | Fabrication à la commande —… | ﻿ Bonjour, Je suis absent jusqu'au mercredi 04 novembre sans avoir acces à ma messagerie.… | none - Explee will not accept a reply |
 | Jean-Yves (PULSONIC) | Fabrication à la commande —… | Bonjour,  Je vous remercie pour votre message. Je suis actuellement absent du bureau et s… | none - auto_reply |
 | Franck (Atelier Électrique Norm…) | Fabrication à la commande —… | Bonjour,  Actuellement en congés, je serai de retour 17/01/2022 au matin.  Pour toutes de… | none - auto_reply |
 | LEDERMANN (Alsaflooring) | Fabrication à la commande —… | Bonjour, Merci pour votre e-mail Absent du 30/10/26 au 06/11/26 compris, je prendrai conn… | none - auto_reply |
@@ -254,7 +253,7 @@ To take someone out of the loop: open the lead in the [inbox](https://explee.com
 | Gilles (SharePrint, Imprimeur) | Fabrication à la commande —… | Bonjour Nous sommes largement pourvus, merci.   [cid:image001.png@01DD6869.A5BC51A0]     … | none - unknown |
 | Océane (TIAG INDUSTRIES) | Fabrication à la commande —… | Bonjour Madame, Monsieur,  Je vous remercie pour votre e-mail.  Je suis absente des burea… | none - auto_reply |
 | Isabelle (BRIAND Industries SN) | Fabrication à la commande —… | ﻿ Bonjour   Absente du 26 au 31 octobre 2026, je prendrai connaissance de mes mails à mon… | none - auto_reply |
-| Nicholas (TOPTICA Photonics SAS) | Fabrication à la commande —… | I will be out of the office until the 2nd of November 2026. For urgent matters please con… | none - auto_reply |
+| Nicholas (TOPTICA Photonics SAS) | Fabrication à la commande —… | I will be out of the office until the 2nd of November 2026. For urgent matters please con… | none - Explee will not accept a reply |
 | REYNALD (Trafic Technologie Syst…) | Fabrication à la commande —… | Madame, Monsieur,   A compter du 06/11/23, je ne ferai plus partie de la société Trafic T… | none - Explee will not accept a reply |
 | Frédérique (USEO) | Fabrication à la commande —… | Bonjour, je ne suis pas disponible jusqu'au 21 août 2026, sans accès à ma messagerie. Pou… | none - unknown |
 | Isabelle (BISCABOIS) | Fabrication à la commande —… | Bonjour,  Nous vous informons que l'adresse e-mail de votre interlocuteur a changé.  Afin… | none - unknown |
@@ -268,7 +267,7 @@ To take someone out of the loop: open the lead in the [inbox](https://explee.com
 | FREDERIC (ESTAMPE) | Fabrication à la commande —… | Bonjour, Je suis en repos toute la semaine du 26/10 au 30/10. Seulement en cas d'urgence,… | none - unknown |
 | Emmanuel (COPALIS INDUSTRIE) | Fabrication à la commande —… | Thank you for your email  I am currently out of the office from october 26 to november 01… | none - auto_reply |
 | Walter (CAP GROUPE) | Fabrication à la commande —… | BONJOUR  JE SUIS ACTUELLEMENT ABSENT CORDIALEMENT WALTER MONTANA | none - auto_reply |
-| Vincent (OXYSIGN) | Fabrication à la commande —… | Actuellement indisponible je prendrai connaissance de votre mail à mon retour le 02/11/20… | none - unknown |
+| Vincent (OXYSIGN) | Fabrication à la commande —… | Actuellement indisponible je prendrai connaissance de votre mail à mon retour le 02/11/20… | none - Explee will not accept a reply |
 | Laurent (ICI - Imaginer, Conseil…) | Fabrication à la commande —… | Bonjour,  Je suis absent jusqu’au jeudi 5 novembre.   Vous pouvez contacter :  - pour les… | none - auto_reply |
 | Sandrine (Everad Adhesives SAS) | Fabrication à la commande —… | ﻿Bonjour, Guten Tag, Hello, Je vous remercie de votre message qui ne sera pas transféré. … | none - auto_reply |
 | Guillaume (NaturePlast) | Fabrication à la commande —… | Hello, After 19 years at NaturePlast, I am leaving the company today to embark on new adv… | none - unknown |
@@ -283,23 +282,23 @@ To take someone out of the loop: open the lead in the [inbox](https://explee.com
 | Rachel (Laboratoire Modilac – G…) | Fabrication à la commande —… | ﻿ Bonjour,  Je suis en déplacement. En cas d'urgence, vous pouvez me joindre sur mon port… | none - unknown |
 | Sandrine (MASSON MARINE) | Fabrication à la commande —… | Bonjour, je vous remercie pour votre message. Je suis absente du bureau ,  je n'aurai pas… | none - auto_reply |
 | Ghislaine (COMESSA) | Fabrication à la commande —… | Dear Sender,  I am out of the office with limited access to my mailbox. Back to the offic… | none - auto_reply |
-| David (DynamicBox) | Fabrication à la commande —… | Bonjour, je vous remercie, mais j'ai déjà créé mon appli pour générer des devis.  Cordial… | 2026-12-08 |
+| David (DynamicBox) | Fabrication à la commande —… | Bonjour, je vous remercie, mais j'ai déjà créé mon appli pour générer des devis.  Cordial… | none - 3 follow-ups sent, that is the limit |
 | Steve (HD METAL - groupe jms) | Fabrication à la commande —… | Bonjour,  Les chiffrages sont créés automatiquement par IA tout comme le planning.  Cordi… | none - unknown |
 | Denis (Caspar) | Fabrication à la commande —… | Merci Samuel pour votre proposition. Mais nous travaillons sur prodevis qui nous permet t… | none - unknown |
 | Pierre (LEBHAR) | Fabrication à la commande —… | Bonjour Monsieur Pomin,  C'était un sujet chez nous jusqu'à aujourd'hui.  Nous sommes en … | none - unknown |
 | ichem (MPSA) | Fabrication à la commande —… | appeler moi sur téléphone +213 540 468 023  ou sur whasapps sur le meme numéro | none - unknown |
 | Catherine (Pierre Frey) | Fabrication à la commande —… | non merci de votre proposition. Mais pas d'actualité   [cid:logocarrepf_93970b54-a1b4-4d4… | none - negative |
-| Patrice (ATLANTIQUE OUVERTURES) | Fabrication à la commande —… | Bonjour  Pouvez vous me donner des exemples de projet déjà réalisés chez des confrères ? … | none - 3 follow-ups sent, that is the limit |
+| Patrice (ATLANTIQUE OUVERTURES) | Fabrication à la commande —… | Bonjour  Pouvez vous me donner des exemples de projet déjà réalisés chez des confrères ? … | none - Explee will not accept a reply |
 | Jean-François (PARMENTIER IMPRIMEURS) | Fabrication à la commande —… | Une journée pour mieux répondre à vos projets demain !  Le vendredi 23 octobre, notre imp… | none - booked |
 | Yanick (CRYO DIFFUSION - QTC gr…) | Fabrication à la commande —… | Bonjour Merci pour votre message Nous ne serons pas intéressés pour cela Merci beaucoup C… | none - negative |
-| DESCAILLOTS (JACQUET Lyon) | Fabrication à la commande —… | Bonjour,  Je suis absent vendredi 23/10/26 Je traiterai votre message lundi 26  Cdlt  Xav… | none - auto_reply |
+| DESCAILLOTS (JACQUET Lyon) | Fabrication à la commande —… | Bonjour,  Je suis absent vendredi 23/10/26 Je traiterai votre message lundi 26  Cdlt  Xav… | none - Explee will not accept a reply |
 | Jamard, (Fischer Instrumentation…) | Fabrication à la commande —… | Bonjour,  Actuellement en congés, je prendrai connaissance de votre e-mail le lundi 26/10… | none - auto_reply |
 | Alexandre (Michael Paetzold Sarl /…) | Fabrication à la commande —… | Bonjour,  Absent jusqu'au 27 octobre.  Pour toute urgence, vous pouvez contacter Mme DARD… | none - auto_reply |
 | Joel (VILLETTES PLASTIQUES) | Fabrication à la commande —… | Non merci  Envoyé à partir de Outlook pour iOS<https://aka.ms/o0ukef> ___________________… | none - negative |
 | CHALENCON (FOREZ-BENNES) | Fabrication à la commande —… | Bonjour, Je suis absent jusqu’au 26/10, merci de prendre contact avec Esteban Blanc si vo… | none - auto_reply |
 | Lilian (ASV Packaging -Groupe H…) | Fabrication à la commande —… | Bonjour,  Actuellement en congés. Je serai de retour le lundi 26/10/2026.  En cas d'urgen… | none - auto_reply |
 | Pierre (Steritech SAS) | Fabrication à la commande —… | Non nous avons en configurateur en cours de développement Merci et bonne journée P GAVIGN… | none - unknown |
-| Jean-Michel (Buronomic) | Fabrication à la commande —… | NON cdt  Envoyé à partir de Outlook pour Android<https://aka.ms/AAb9ysg> ________________… | 2026-12-08 |
+| Jean-Michel (Buronomic) | Fabrication à la commande —… | NON cdt  Envoyé à partir de Outlook pour Android<https://aka.ms/AAb9ysg> ________________… | none - Explee will not accept a reply |
 | Stephanie (Verreries Et Cristaller…) | Fabrication à la commande —… | Bonjour  je suis actuellement en congés et de retour le  26 octobre  avec un accès limité… | none - auto_reply |
 | awillefert@baches-boon.… (Baches Boon) | Fabrication à la commande —… | Bonjour, Pas de besoins  Sincères salutations,  Antoine WILLEFERT BÂCHES BOON S.A.S.U Rue… | none - negative |
 | Guillaume (MAF ATLANTIQUE Menuiser…) | Fabrication à la commande —… | Bonjour,  En congés actuellement, je serai de retour mercredi 28 octobre.  Cordialement  … | none - auto_reply |
@@ -314,7 +313,7 @@ To take someone out of the loop: open the lead in the [inbox](https://explee.com
 | Sophie (DAL'ALU) | Fabrication à la commande —… | ﻿  ﻿  Bonjour,    En congés, je prendrai connaissance de votre message à mon retour, le 3… | none - auto_reply |
 | Idetec (IDETEC Medical Imaging) | Fabrication à la commande —… | bonjour  non Desolé  philippe   --    *Sincères salutations / best regards*  * *  *ROCHE … | none - unknown |
 | REINBOLD (Fillon Technologies) | Fabrication à la commande —… | Bonjour,  Je suis actuellement indisponible avec un accès limité à mes emails. Je reste j… | none - auto_reply |
-| Mickaël (CKsquare) | Fabrication à la commande —… | Bonjour,  Merci pour votre message.  Je suis actuellement en déplacement professionnel à … | none - auto_reply |
+| Mickaël (CKsquare) | Fabrication à la commande —… | Bonjour,  Merci pour votre message.  Je suis actuellement en déplacement professionnel à … | none - Explee will not accept a reply |
 | Luc (PLASSYS BESTEK) | Fabrication à la commande —… | Bonjour Mr Pomin,  Je ne suis pas intéressé car nous avons déjà un collaborateur en inter… | none - negative |
 | Emmanuelle (Vegetal i.D.) | Fabrication à la commande —… | ﻿Emmanuelle GAUVRIT a quitté la société, veuillez adresser vos mails à paul.mellon@leprie… | none - auto_reply |
 | Frédéric (AlpSemi) | Fabrication à la commande —… | Currently OOO, will get back to you when I am back on Nov 2nd. In case of urgent matter p… | none - auto_reply |
@@ -346,7 +345,7 @@ To take someone out of the loop: open the lead in the [inbox](https://explee.com
 | Alexandre (GLOBAL CONCEPT) | Fabrication à la commande —… | ﻿Bonjour,  Je suis actuellement absent avec un accès limité à ma messagerie. De retour le… | none - auto_reply |
 | xlowenbach (SOPAC) | Fabrication à la commande —… | Bonjour,  Je suis en congés jusqu'au 24 octobre 2026 avec un accès limité à mes emails.  … | none - auto_reply |
 | Jerome (NJ Création) | Fabrication à la commande —… | Bonjour merci mais nous utilisons claude pour gérer nos planning et ca nous suffit   Salu… | none - unknown |
-| Matthias (Groupe SIPD - IVRY INTE…) | Fabrication à la commande —… | Bonjour Monsieur Pomin  Merci pour la consultation. Je suis sous ERP  Ma planification es… | none - unknown |
+| Matthias (Groupe SIPD - IVRY INTE…) | Fabrication à la commande —… | Bonjour Monsieur Pomin  Merci pour la consultation. Je suis sous ERP  Ma planification es… | none - Explee will not accept a reply |
 | Antoine (Omoda / Jaecoo France) | Fabrication à la commande —… | Hi, I am off until the 25th of October with no access to my email.I will be back from Mon… | none - unknown |
 | Knappe (KNAPPE COMPOSITES SAS) | Fabrication à la commande —… | Dear Madam, Dear Sir,  We are currently closed for holidays and will be back on October 2… | none - auto_reply |
 | GADLER (Secal) | Fabrication à la commande —… | Bonjour,  Je suis en congés et serai de retour le 20 Octobre 2025. Je prendrais connaissa… | none - auto_reply |
@@ -366,14 +365,14 @@ To take someone out of the loop: open the lead in the [inbox](https://explee.com
 | Michel (Axilum Robotics) | Fabrication à la commande —… | Non merci  Michel Berg | none - negative |
 | Luc (ARD Industries) | Fabrication à la commande —… | Oui  Cordialement / Best Regards Mit freundlichen Grüßen  Luc Baijot  Par respect pour vo… | none - unknown |
 | John (BKtech France) | Fabrication à la commande —… | En déplacement professionel. De retour le 26 octobre.  En cas d'urgence, contactez-moi au… | none - auto_reply |
-| Nicolas (HLC Industries) | Fabrication à la commande —… | Bonjour,  Actuellement en déplacement à l’étranger, je dispose d’un accès limité à ma mes… | none - auto_reply |
+| Nicolas (HLC Industries) | Fabrication à la commande —… | Bonjour,  Actuellement en déplacement à l’étranger, je dispose d’un accès limité à ma mes… | none - Explee will not accept a reply |
 | Greta (CRIBALLET) | Fabrication à la commande —… | Bonjour,  Actuellement en congés maternité, pour toute demande merci de contacter le serv… | none - auto_reply |
 | Fabien (CINIC CHEMICALS EUROPE) | Fabrication à la commande —… | Many thanks for your e mail.  I will be leaving CINIC on 31st December 2026.   In prepara… | none - unknown |
 | Olivier (PLMS) | Fabrication à la commande —… | Bonjour, Cher client, cher partenaire,   Par décision du TAE de Lyon, la société Inno.Cle… | none - Explee will not accept a reply |
 | Pierre-Laurent (AgriCarb - CERATIZIT Gr…) | Fabrication à la commande —… | Dear Madam/Sir,  I am currently out of the office with limited access to my email. I will… | none - auto_reply |
 | Carole (LABXL) | Fabrication à la commande —… | Bonjour, Nous sommes déjà équipés de logiciel performant.  Merci  Cordialement,  Carole D… | none - unknown |
 | Olivier (ASP Technologies) | Fabrication à la commande —… | Bonjour,  Je suis en congés jusqu'au 29/10/26 matin. | none - auto_reply |
-| Ned (NSTEEL) | Fabrication à la commande —… | Bonjour Mme M. Je suis actuellement absent avec un accès limité à mes courriels. En cas d… | none - auto_reply |
+| Ned (NSTEEL) | Fabrication à la commande —… | Bonjour Mme M. Je suis actuellement absent avec un accès limité à mes courriels. En cas d… | none - Explee will not accept a reply |
 | Audrey (AS INDUSTRIES) | Fabrication à la commande —… | Bonjour,  Je serai en déplacement du 21.10 au 23.10 sans accès à mes mails. Merci de fair… | none - unknown |
 | Bruno (ECOFIT) | Fabrication à la commande —… | ﻿ Out of the company, I will be back on October 29th Bruno +33 6 07 48 55 79 | none - auto_reply |
 | Greta (CRIBALLET) | Fabrication à la commande —… | Bonjour,  Actuellement en congés maternité, pour toute demande merci de contacter le serv… | none - auto_reply |
@@ -417,13 +416,13 @@ To take someone out of the loop: open the lead in the [inbox](https://explee.com
 | Tristan (SAMPEC) | Fabrication à la commande —… | Bonjour, Le chiffrage est effectivement un sujet important. Des logiciels intégrant de l’… | none - 3 follow-ups sent, that is the limit |
 | Frédéric (Equip Event) | Fabrication à la commande —… | Je suis parti pour prendre la solution Odoo  Merci pour votre mail  [Fred.png] LES SOLUTI… | none - unknown |
 | Thomas (KB TECH) | Fabrication à la commande —… | Bonjour, Actuellement absent, je serai de retour au bureau le 22/10. Je prendrai connaiss… | none - Explee will not accept a reply |
-| Paraschopoulou, (Reynolds Cuivre) | Fabrication à la commande —… | Absente du bureau en déplacement professionnel jusqu’au 22 octobre inclus. Pour toute urg… | none - auto_reply |
+| Paraschopoulou, (Reynolds Cuivre) | Fabrication à la commande —… | Absente du bureau en déplacement professionnel jusqu’au 22 octobre inclus. Pour toute urg… | none - Explee will not accept a reply |
 | Cécile (PDG PLASTIQUES) | Fabrication à la commande —… | Bonjour ,  Je serais absente jusqu'au lundi  26/10/2026. .Je prendrais connaissance de vo… | none - auto_reply |
 | Vincent (PRINTTEAM 📚 imprimerie …) | Fabrication à la commande —… | Bonjour  Merci pour votre message.  Je suis indisponible jusqu’au mercredi 21 octobre 202… | none - auto_reply |
 | Jade (VDS Groupe) | Fabrication à la commande —… | Bonjour, Merci pour votre message. Je vous informe que j'ai quitté la société VDS FIPP. J… | none - unknown |
 | Bertrand (SERMOI) | Fabrication à la commande —… | Bonjour,  Suite à une modification technique, ce courriel n'est plus fonctionnel.  Merci … | none - unknown |
 | Geraldine (AFIMES) | Fabrication à la commande —… | Bonjour  Je suis en congés cette semaine. Je ne lirai mes mails que très occasionnellemen… | none - auto_reply |
-| Vincent (Ateliers Dabin) | Fabrication à la commande —… | Bonjour Je ne fais aucun chiffrage sur xls Pas de besoin en ce moment Cdlt     [DABIN fév… | none - negative |
+| Vincent (Ateliers Dabin) | Fabrication à la commande —… | Bonjour Je ne fais aucun chiffrage sur xls Pas de besoin en ce moment Cdlt     [DABIN fév… | none - Explee will not accept a reply |
 | Laura (AS INDUSTRIES) | Fabrication à la commande —… | ﻿Dear All,    I am out of the office until Oct. 31st and will be back on Nov. 2nd.  My em… | none - auto_reply |
 | Murielle (ABLE SAS) | Fabrication à la commande —… | Bonjour,  Je suis en déplacement jusqu'au mercredi 21 octobre inclus , Je dispose d'un ac… | none - unknown |
 | Charlotte (CVP, creative vision of…) | Fabrication à la commande —… | ﻿  Bonjour,  Votre interlocuteur a changé, vous pouvez désormais contacter Mme Charlotte … | CALL THEM - the number is in the reply |
@@ -439,11 +438,11 @@ To take someone out of the loop: open the lead in the [inbox](https://explee.com
 | Julien (GLOBAL PROCESS CONCEPT) | Fabrication à la commande —… | Bonjour,  Je vous informe que je quitterai mes fonctions au sein de l'entreprise Global P… | none - unknown |
 | Christophe (EURORESERVOIR) | Fabrication à la commande —… | Cette adresse mail ne sera plus opérationnelle à compter de Janvier 2025. Veuillez contac… | none - unknown |
 | Hervé (GROUPEMENT DE TRAVAUX I…) | Fabrication à la commande —… | Bonjour,  Mr CARRUBBA Salvatore a quitté la société GTIA et n’est plus en mesure de répon… | none - auto_reply |
-| Marjolaine (ROLAND BAILLY SAS) | Fabrication à la commande —… | Bonjour,  Ce n’est pas à l’ordre du jour !  Je transmets à qui de droit.  Merci.  Bien co… | 2026-12-08 |
+| Marjolaine (ROLAND BAILLY SAS) | Fabrication à la commande —… | Bonjour,  Ce n’est pas à l’ordre du jour !  Je transmets à qui de droit.  Merci.  Bien co… | none - 3 follow-ups sent, that is the limit |
 | Audrey (Viwamétal) | Fabrication à la commande —… | Bonjour, Merci pour votre message ! 😊 Une petite parenthèse s’ouvre pour moi : je suis en… | none - auto_reply |
 | Aurélie (GRAPHI CONCEPTS) | Fabrication à la commande —… | Bonjour,  Pour toutes vos demandes urgentes, vous pouvez contacter Aurélie LEBLANC : Tél:… | none - unknown |
 | Julien (DSI LASER CHATELLERAULT) | Fabrication à la commande —… | Bonjour,  Je suis indisponible jusqu'au 21 Octobre inclus.  En cas de besoin urgent, vous… | none - auto_reply |
-| Olivier (Pousseur) | Fabrication à la commande —… | Dear Sender,  I am currently on business trip with a limited connection. I'll reply your … | none - auto_reply |
+| Olivier (Pousseur) | Fabrication à la commande —… | Dear Sender,  I am currently on business trip with a limited connection. I'll reply your … | none - Explee will not accept a reply |
 | GOUTTE (TPI) | Fabrication à la commande —… | ﻿ Merci pour votre message. Je suis absent, de retour le 3 novembre. En cas d'urgence mer… | none - auto_reply |
 | Delphine (HGP) | Fabrication à la commande —… | ﻿ Bonjour,  Je vous remercie pour votre message. Actuellement absente, je ne suis pas dis… | none - auto_reply |
 | David (ATELIERS REUNIS) | Fabrication à la commande —… | Bonjour   De retour le 26/10.   En mon absence merci d’adresser vos mails à <mailto:Chris… | none - auto_reply |
@@ -480,14 +479,14 @@ To take someone out of the loop: open the lead in the [inbox](https://explee.com
 | Christelle (ACM) | Fabrication à la commande —… | Hello, I am traveling abroad with very limited access to my emails until the 26th of Octo… | none - unknown |
 | Hugo (Devatec) | Fabrication à la commande —… | I left my position at Devatec on July 1st to retire. Please contact Hugo Sabin at hsabin@… | none - unknown |
 | Christophe (Imprimerie Leonce Deprez) | Fabrication à la commande —… | Bonjour Monsieur, Je vous remercie pour votre proposition, mais nous avons tous les outil… | none - unknown |
-| David (MEGA-P) | Fabrication à la commande —… | Merci d’avoir contacté ‎MEGA P‎. Nous sommes désolés de vous informer que ‎Anthony BIA‎ n… | none - unknown |
+| David (MEGA-P) | Fabrication à la commande —… | Merci d’avoir contacté ‎MEGA P‎. Nous sommes désolés de vous informer que ‎Anthony BIA‎ n… | none - Explee will not accept a reply |
 | Jeremy (PI System Automation) | Fabrication à la commande —… | Merci d’avoir contacté ‎PI SYSTEM AUTOMATION‎. Nous sommes désolés de vous informer que ‎… | none - unknown |
 | Axel (BMA Conception Fabricat…) | Fabrication à la commande —… | Bonjour Samuel,  Nous venons juste de changer d'ERP.  Bonne recherche !  [cid:0c1d40b2-15… | none - unknown |
 | EM2 (EM2 TUPACK) | Fabrication à la commande —… | Bonjour,  Merci mais nous avons déjà un système ERP depuis l'an passé, ainsi qu'un espace… | none - negative |
 | Pascal (Chevalier) | Fabrication à la commande —… | ﻿ ﻿Bonjour,  Je suis actuellement en congés sans accès à mes mails ; je serai de retour l… | none - auto_reply |
-| Krämer, (Hermetic) | Fabrication à la commande —… | ﻿ ﻿﻿Sehr geehrte Damen und Herren,  vielen Dank für Ihre Nachricht. Ich bin ab dem 29.10.… | none - unknown |
+| Krämer, (Hermetic) | Fabrication à la commande —… | ﻿ ﻿﻿Sehr geehrte Damen und Herren,  vielen Dank für Ihre Nachricht. Ich bin ab dem 29.10.… | none - Explee will not accept a reply |
 | Daniel (Hallucine) | Fabrication à la commande —… | j utilise claude code  Merci qd meme | none - unknown |
-| Devis (PRANA ENVIRONNEMENT) | Fabrication à la commande —… | Pas intéresser   [Benjamin Lequertier Resp. Marketing de Facebook - L'ADN]<https://www.fa… | none - negative |
+| Devis (PRANA ENVIRONNEMENT) | Fabrication à la commande —… | Pas intéresser   [Benjamin Lequertier Resp. Marketing de Facebook - L'ADN]<https://www.fa… | none - Explee will not accept a reply |
 | Houssein (I-SEE) | Fabrication à la commande —… | Bonjour Samuel,  Nous vous remercions pour l’intérêt que vous portez à notre entreprise a… | none - negative |
 | Flora (Aptissen France) | Fabrication à la commande —… | Bonjour,  Je suis absente et serai de retour Lundi 26 Octobre. Merci de contacter l'équip… | none - auto_reply |
 | Meggane (WENES STAND) | Fabrication à la commande —… | Bonjour,  Merci pour votre mail !  Actuellement absente jusqu'au 2 novembre, je prendrai … | none - auto_reply |
@@ -506,7 +505,7 @@ To take someone out of the loop: open the lead in the [inbox](https://explee.com
 | Jean-Pierre (DOREGRILL) | Fabrication à la commande —… | Chers clients, Chers partenaires.  Actuellement en déplacement à l'étranger du 16/10/2026… | none - auto_reply |
 | Clara (L'Atelier Luxe) | Fabrication à la commande —… | ﻿ Bonjour, Je serai absente jusqu’au 1er décembre inclus. Merci, pour tout suivi de proje… | none - auto_reply |
 | Emeline (Servi Doryl) | Fabrication à la commande —… | ﻿  Hello,  I am currently out of the office with no access to my emails until the 23/10/2… | none - auto_reply |
-| Christophe (CEGEPLAST) | Fabrication à la commande —… | Bonjour,  Je vous informe que Jérôme Laivier ne fait plus partie des effectifs de notre s… | none - auto_reply |
+| Christophe (CEGEPLAST) | Fabrication à la commande —… | Bonjour,  Je vous informe que Jérôme Laivier ne fait plus partie des effectifs de notre s… | none - Explee will not accept a reply |
 | Gilles (MANUFACTURE DE STORES D…) | Fabrication à la commande —… | non merci  Cordialement, [cid:lsi-attach-effects_eb0f0785c2ac56292b10869582f3a42c39a34c05… | none - negative |
 | Cédric (BECHEM France) | Fabrication à la commande —… | Bonjour,  Je serais en déplacement à l'étranger jusqu'au mercredi 28 octobre inclus.  Je … | none - 3 follow-ups sent, that is the limit |
 | [ARCHIVE] (Pompes Grosclaude) | Fabrication à la commande —… | Bonjour, Cette personne ne fait désormais plus partie de notre société. Pour toute demand… | none - Explee will not accept a reply |
@@ -517,8 +516,8 @@ To take someone out of the loop: open the lead in the [inbox](https://explee.com
 | Lorie (SYLVEA METAL - Construc…) | Fabrication à la commande —… | Bonjour,  Je vous remercie pour votre intérêt, en revanche nous sommes en pleine étude d’… | none - unknown |
 | Thomas (Bioret) | Fabrication à la commande —… | Bonjour, je suis absent du 07 au 22 octobre  pour toutes demandes veuillez contacter le  … | none - auto_reply |
 | Tony (SBC PREFA) | Fabrication à la commande —… | Bonjour , Merci de votre intérêt mais ce n’est pas un sujet nous nous.  respectueusement … | none - Explee will not accept a reply |
-| Alain (FFMI) | Fabrication à la commande —… | Bonjour,  Je suis absent du 19/10 au 23/10 inclus la société CIRA reste ouverte sur la pé… | none - auto_reply |
-| Damien (Ozembal) | Fabrication à la commande —… | Bonjour Samuel,  Désolé, en toute transparence vous arriver trop tard, nous sommes déjà e… | none - unknown |
+| Alain (FFMI) | Fabrication à la commande —… | Bonjour,  Je suis absent du 19/10 au 23/10 inclus la société CIRA reste ouverte sur la pé… | none - Explee will not accept a reply |
+| Damien (Ozembal) | Fabrication à la commande —… | Bonjour Samuel,  Désolé, en toute transparence vous arriver trop tard, nous sommes déjà e… | none - Explee will not accept a reply |
 | Philippe (Ellenkos) | Fabrication à la commande —… | Bonjour Aujourd’hui nous avons une personne qui développe notre propre ERP en liaison ave… | none - unknown |
 | Laurent (MD Logistic) | Fabrication à la commande —… | Bonjour,  Actuellement en congés, je prendrai connaissance de votre mail à mon retour le … | none - auto_reply |
 | Production (DAP - bespoke High-Pres…) | Fabrication à la commande —… | Non merci  Envoyé à partir de Outlook pour Android<https://aka.ms/AAb9ysg> ______________… | none - negative |
@@ -528,10 +527,10 @@ To take someone out of the loop: open the lead in the [inbox](https://explee.com
 | Fabrice (Plastiques Renforcés de…) | Fabrication à la commande —… | Non merci.  Bien cordialement,   Fabrice DOOSTERLINCK Président +33 (0)2 54 96 48 47 +33 … | none - negative |
 | Julien (Créadent) | Fabrication à la commande —… | Bonjour  Désolé mais cela ne m’intéresse pas.  Bonne continuation  Julien | none - negative |
 | Maxime (PAAGE PACKAGING) | Fabrication à la commande —… | Bonjour  Non pas de besoin sur ce sujet. Merci.  Cordialement  Maxime Ollive / M 06 49 10… | none - negative |
-| Yannick (FRANCELOG) | Fabrication à la commande —… | Nous avons déjà tout avec l’ERP groupe qui s’appelle PROCONCEPT  De : Samuel Pomin <s@bol… | none - negative |
+| Yannick (FRANCELOG) | Fabrication à la commande —… | Nous avons déjà tout avec l’ERP groupe qui s’appelle PROCONCEPT  De : Samuel Pomin <s@bol… | none - Explee will not accept a reply |
 | Patricia (Laboratoire Cosbionat) | Fabrication à la commande —… | Bonjour Samuel  Je vous remercie pour votre mail. Non ce n’est pas un sujet d’actualité. … | none - negative |
 | SYNERGICA (Synergica) | Fabrication à la commande —… | ﻿ Bonjour,  Je suis en congé jusqu'au 25 octobre inclus.  Hello,  I'm on vacation until O… | none - auto_reply |
-| Agnes (SAONOISE DE MOBILIERS) | Fabrication à la commande —… | Bonjour,   M LOUME Emmanuel a quitte ses fonctions au sein de la SAONOISE DE MOBILIERS et… | none - auto_reply |
+| Agnes (SAONOISE DE MOBILIERS) | Fabrication à la commande —… | Bonjour,   M LOUME Emmanuel a quitte ses fonctions au sein de la SAONOISE DE MOBILIERS et… | none - Explee will not accept a reply |
 | g.laudren@adf-service.c… (ANTIDEFLAGRANT SERVICE) | Fabrication à la commande —… | Bonjour, Merci pour votre message. Je suis actuellement en congés avec une connexion rest… | none - auto_reply |
 | Elodie (JOGAM Composants) | Fabrication à la commande —… | Bonjour,  Je suis absente ce jour.  Je prendrai connaissance de votre message à mon retou… | none - auto_reply |
 | Steven (UAC CEFIVAL) | Fabrication à la commande —… | Dear Sender, I am no longer working with Asco Industries as of October 12, 2026. Please d… | none - 3 follow-ups sent, that is the limit |
@@ -569,7 +568,7 @@ To take someone out of the loop: open the lead in the [inbox](https://explee.com
 | Florent (PRO TECH SYSTEM) | Fabrication à la commande —… | ﻿ Bonjour,  Actuellement en congé, je serais de retour le lundi 26 octobre prochain, je p… | none - auto_reply |
 | Boris (Eurobrillance) | Fabrication à la commande —… | ﻿ ﻿ Bonjour, je ne suis pas disponible jeudi 15 et vendredi 16 Du 19 au 21 octobre sur le… | none - unknown |
 | Pierre (CHROMALPES) | Fabrication à la commande —… | ﻿ ﻿ ﻿ Bonjour, Je suis indisponible actuellement, je serai de retour le 13/10/2026 Je n'a… | none - auto_reply |
-| Nun, (Elaflex) | Fabrication à la commande —… | Bonjour,  Non, nous ne sommes pas intéressés.   Cordialement,  Philippe NUN Directeur Com… | none - negative |
+| Nun, (Elaflex) | Fabrication à la commande —… | Bonjour,  Non, nous ne sommes pas intéressés.   Cordialement,  Philippe NUN Directeur Com… | none - Explee will not accept a reply |
 | MEGROIAN (Mecanhor animalerie) | Fabrication à la commande —… | Bonjour,  Je vous remercie pour proposition mais ce sujet n’est pas d’actualité.   cordia… | none - negative |
 | Pierre (COCENTAL) | Fabrication à la commande —… | Bonjour, Mr Thomas REIN a quittÃÂ© ses fonctions de la sociÃÂ©tÃÂ© COCENTAL ÃÂ  compt… | none - unknown |
 | Eric (ERIES) | Fabrication à la commande —… | Ne plus utiliser cette adresse eric.lechat@....  Il faut maintenant utiliser eric@.....  … | none - unknown |
@@ -584,13 +583,13 @@ To take someone out of the loop: open the lead in the [inbox](https://explee.com
 | Myron (Orpheo) | Fabrication à la commande —… | No, merci  Myron Baer / Business Development  Acoustiguide Orpheo Group Satellite Office … | none - unknown |
 | Hervé (IDEA Industries) | Fabrication à la commande —… | Bonjour,  Merci pour votre message.  Je ne suis plus joignable à cette adresse, car j’ai … | none - unknown |
 | COTHENET (DESCASYSTEM JANSEN) | Fabrication à la commande —… | Non classifié  nous ne fabriquons pas de portes coupe feu  Vous souhaitant une bonne jour… | none - unknown |
-| Nicolas (DAMSO SAS) | Fabrication à la commande —… | Non, nous avons ce qu’il faut… Merci  Envoyé de mon iPhone | none - unknown |
+| Nicolas (DAMSO SAS) | Fabrication à la commande —… | Non, nous avons ce qu’il faut… Merci  Envoyé de mon iPhone | none - Explee will not accept a reply |
 | Dominique (Marcegaglia Fos-sur-Mer) | Fabrication à la commande —… | Je suis absent jusqu'au 02/11/26 Je prendrai connaissance de vos messages à mon retour. C… | none - auto_reply |
 | Henri (Mecalac) | Fabrication à la commande —… | Bonjour,  Le Groupe Mecalac est dirigée par le Groupe Fayat depuis le mois de Juin 2025. … | none - unknown |
 | Marcel (Le Verre Fluoré) | Fabrication à la commande —… | Bonjour !  Merci de votre proposition et de votre intérêt pour notre activité. Malheureus… | none - unknown |
 | Maurice (SCAM) | Fabrication à la commande —… | Bonjour,  Je suis mainteant en retraite, merci d'adresser vos mails à :  fmahe@scamsas.fr… | none - unknown |
 | Jean (Martineau) | Fabrication à la commande —… | Bonjour Je ne suis plus opérationnel chez Martineau. Je transmets ce mail à mon fils Pier… | none - Explee will not accept a reply |
-| HOUSSEAU (RAPIDHOME) | Fabrication à la commande —… | Bonjour,    Merci mais nous n'avons pas de besoin sur ce sujet à ce jour          Cordial… | none - negative |
+| HOUSSEAU (RAPIDHOME) | Fabrication à la commande —… | Bonjour,    Merci mais nous n'avons pas de besoin sur ce sujet à ce jour          Cordial… | none - Explee will not accept a reply |
 | Stéphane (Flex Connect) | Fabrication à la commande —… | Merci d’avoir contacté ‎Flex Connect‎. Nous sommes désolés de vous informer que ‎FLEX CON… | none - unknown |
 | Manuel (ROUX) | Fabrication à la commande —… | Bonjour,  Non pas de besoin. Merci.  Cordialement [cid:image001.png@01DD5BC1.76A232E0]  D… | none - negative |
 | Jean-Pascal (Mediavantage) | Fabrication à la commande —… | Bonjour Samuel  Ce n’est pas un sujet chez nous pour l’instant.  Bien cordialement   Jean… | none - negative |
@@ -609,8 +608,8 @@ To take someone out of the loop: open the lead in the [inbox](https://explee.com
 | Bernard (Baumert) | Fabrication à la commande —… | Rémy SCHMIDT ayant quitté l'entreprise merci d'adresser vos emails à Bernard DE CHAMPS : … | none - unknown |
 | Georges (Hyline) | Fabrication à la commande —… | Merci Samuel. Nous sommes équipés. Bien cordialement  Envoyé à partir de Outlook pour And… | none - 3 follow-ups sent, that is the limit |
 | James (Forster France Solution…) | Fabrication à la commande —… | I am currently away from the business with no access to emails. Your email will not be fo… | none - auto_reply |
-| Juluan (PELLET ASC) | Fabrication à la commande —… | Bonjour,  Actuellement en arrêt maladie, je dispose d'un accès restreint à mes mails. Je … | none - auto_reply |
-| Eric (SASIC France) | Fabrication à la commande —… | Bonjour,   Ceci est un message automatique, cette adresse mail n'est plus utilisee, nous … | none - 3 follow-ups sent, that is the limit |
+| Juluan (PELLET ASC) | Fabrication à la commande —… | Bonjour,  Actuellement en arrêt maladie, je dispose d'un accès restreint à mes mails. Je … | none - Explee will not accept a reply |
+| Eric (SASIC France) | Fabrication à la commande —… | Bonjour,   Ceci est un message automatique, cette adresse mail n'est plus utilisee, nous … | none - Explee will not accept a reply |
 | David (Lombardot) | Fabrication à la commande —… | Bonjour Samuel,    Désolé. Je ne prendrai pas le risque de faire un projet avec une entre… | none - unknown |
 | Guillaume (LELOUTRE INDUSTRIE - Tô…) | Fabrication à la commande —… | Bonjour, Je vous remercie mais nous utilisons notre ERP pour tout le cycle de vie d’une f… | none - 3 follow-ups sent, that is the limit |
 | Gonzague (MPAP Molding Injection) | Fabrication à la commande —… | Bonjour,  Je ne suis pas disponible  Vos e-mails ne seront pas traités  Pour toute questi… | none - auto_reply |
@@ -620,7 +619,7 @@ To take someone out of the loop: open the lead in the [inbox](https://explee.com
 | Morgane (E LOMAG) | Fabrication à la commande —… | Bonjour,  Je suis actuellement absente.  Vous pouvez adresser vos demandes à frfab@f-r.fr… | none - auto_reply |
 | Philippe (Sofame) | Fabrication à la commande —… | Bonjour,  Je ne suis plus le dirigeant de SOFAME. Votre message ne sera pas pris en compt… | none - Explee will not accept a reply |
 | Bruno (SNGI) | Fabrication à la commande —… | Bruno Faure ayant quitté la société, merci d'adresse vos mails a l'adresse contact@sngisa… | none - Explee will not accept a reply |
-| EMMANUEL (FEUGIER Environnement) | Fabrication à la commande —… | Bonjour Nous ne sommes pas intéressés pour l'instant Nous travaillons sur un logiciel de … | none - negative |
+| EMMANUEL (FEUGIER Environnement) | Fabrication à la commande —… | Bonjour Nous ne sommes pas intéressés pour l'instant Nous travaillons sur un logiciel de … | none - Explee will not accept a reply |
 | Compta (DEPEYTE CONSTRUCTIONS) | Fabrication à la commande —… | Bonjour,   Non, nous travaillons déjà sur MS PROJECT.  Merci  Cordialement.  [cid:image00… | none - unknown |
 | erwan.tous (BETA VETEMENTS) | Fabrication à la commande —… | Nous avons terminé notre erp avec Claude depuis quelques mois, bonne continuation, merci. | none - unknown |
 | PLVPLUS (PLVplus) | Fabrication à la commande —… | Sehr geehrer Hr Pomin, das ist bei uns tatsächlich ein Thema. Bitte senden Sie mir Unterl… | none - 3 follow-ups sent, that is the limit |
@@ -663,9 +662,9 @@ To take someone out of the loop: open the lead in the [inbox](https://explee.com
 | PHD (PHD Déco) | Fabrication à la commande —… | Merci pour votre message. Je reviendrai vers vous en cas de besoin. Bien à vous  Je vous … | none - Explee will not accept a reply |
 | Pascal (BR PRECISION - Ressorts…) | Fabrication à la commande —… | Bonjour,  Pas intéressé, merci Cordialement, P.BERNARD  De : Samuel Pomin <s@goclearbase.… | none - negative |
 | Gilles (Darco) | Fabrication à la commande —… | Good Morning,  I'm retiring at the end of this year. Please contact Gilles PUYOULET g.puy… | none - unknown |
-| Eric (Mecanumeric) | Fabrication à la commande —… | Madame, Monsieur,  Nous vous informons que Eric Poirier ne fait désormais plus partie des… | none - unknown |
+| Eric (Mecanumeric) | Fabrication à la commande —… | Madame, Monsieur,  Nous vous informons que Eric Poirier ne fait désormais plus partie des… | none - Explee will not accept a reply |
 | pascal (FAUST SAS) | Fabrication à la commande —… | Bonjour,  Mr HUSSER ne faisant plus partie de la société FAUST cette boite mail n'est plu… | none - unknown |
-| Béatrice (Menuiserie DENIOT) | Fabrication à la commande —… | Bonjour , Merci pour votre message. De notre côté, ce n’est pas un sujet d’actualité. Nou… | none - negative |
+| Béatrice (Menuiserie DENIOT) | Fabrication à la commande —… | Bonjour , Merci pour votre message. De notre côté, ce n’est pas un sujet d’actualité. Nou… | none - Explee will not accept a reply |
 | Benoit (CARTONNAGES BES) | Fabrication à la commande —… | Absent du bureau avec accés limité à mes mails  Pour toute demande, vous pouvez contacter… | none - auto_reply |
 | Sébastien (LA MAISON DU PLACARD) | Fabrication à la commande —… | Bonjour,  Nous n'avons pas de besoin en ce sens, merci.  Bien à vous.  Sébastien CAPEL Di… | none - negative |
 | ZZ (Martinenq) | Fabrication à la commande —… | Bonjour,  Merci pour votre message. Monsieur Julian Martinenq a quitté ses fonctions au s… | none - Explee will not accept a reply |
@@ -677,7 +676,7 @@ To take someone out of the loop: open the lead in the [inbox](https://explee.com
 | Philippe (Serodem) | Fabrication à la commande —… | Bonjour,  Je quitte la société à compter de ce soir.  Pour toute nouvelle demande ou doss… | none - unknown |
 | mikael.guenoum@excelpac… (EXCELPACK) | Fabrication à la commande —… | Bonjour,   Je suis actuellement en déplacement, présent sur notre stand au salon LuxePack… | none - auto_reply |
 | Odile (ACI) | Fabrication à la commande —… | Bonjour,  Pas de besoin… Merci Bonne semaine  [ACI] [linkedin]<https://app.signitic.com/l… | none - negative |
-| Eric (ETABLISSEMENTS G. HUGOT…) | Fabrication à la commande —… | Bonjour,  On exploite un ERP (Missler) depuis… 1997 ! Tout est intégré et fonctionne parf… | none - negative |
+| Eric (ETABLISSEMENTS G. HUGOT…) | Fabrication à la commande —… | Bonjour,  On exploite un ERP (Missler) depuis… 1997 ! Tout est intégré et fonctionne parf… | none - Explee will not accept a reply |
 | David (DIXI microtechniques) | Fabrication à la commande —… | Et pouvez-vous par courriel, vous présenter de façon plus détaillée svp : votre entrepris… | none - unknown |
 | Freddy (PROJECT USINAGE ET INTE…) | Fabrication à la commande —… | ﻿ Bonjour, Je suis absent, je serai de retour le 29 septembre. Cordialement, Freddy Schae… | none - auto_reply |
 | franck (OUEST SIGNALETIQUE SERV…) | Fabrication à la commande —… | Bonjour,  Je suis absent du 25/09/2026 au 01/10/2026, je prendrai connaissance de votre m… | none - auto_reply |
@@ -686,7 +685,7 @@ To take someone out of the loop: open the lead in the [inbox](https://explee.com
 | CIEVET (BERTHILLOT) | Fabrication à la commande —… | Non merci  De : Samuel Pomin <s@trypivotpeak.com> Envoyé : vendredi 25 septembre 2026 11:… | none - negative |
 | Gering (GRILLET) | Fabrication à la commande —… | Bonjour,   non, pas du tout.   Cordialement,  GERING Alain  Tel: 03 84 42 68 61        De… | none - negative |
 | Eddy (Mille) | Fabrication à la commande —… | Ne faisant plus partie de Fregate Equipement, merci d’adresser vos demandes à sales@rabou… | none - Explee will not accept a reply |
-| Jérémy (Ergodeveloppement) | Fabrication à la commande —… | Bonjour,  je suis absent jusqu'au 28/09/26. En cas d’urgence, vous pouvez joindre :  Dire… | none - auto_reply |
+| Jérémy (Ergodeveloppement) | Fabrication à la commande —… | Bonjour,  je suis absent jusqu'au 28/09/26. En cas d’urgence, vous pouvez joindre :  Dire… | none - Explee will not accept a reply |
 | Amédée (LPB) | Fabrication à la commande —… | Bonjour,  Merci pour votre email, je ne fais plus partie de la société LPB.  Pourriez-vou… | none - Explee will not accept a reply |
 | Marc (FILMETAL SA) | Fabrication à la commande —… | L’adresse e-mail mvivian@filmetal.com<mailto:mvivian@filmetal.com> n'est plus valide et v… | none - Explee will not accept a reply |
 | Nicolas (Anthalys) | Fabrication à la commande —… | ﻿  Bonjour, Je vous remercie pour votre message. Je suis actuellement absent et serai de … | none - auto_reply |
@@ -701,13 +700,19 @@ To take someone out of the loop: open the lead in the [inbox](https://explee.com
 | Sébastien (FER MET ALU) | Fabrication à la commande —… | M SICOT a quitté l’entreprise,  Sa messagerie n’est plus lue,  Aussi, nous vous remercie … | none - Explee will not accept a reply |
 | Jordane (FOR ME LAB) | Fabrication à la commande —… | Bonjour,   Merci pour votre message mais nous ne sommes pas intéressés. Bonne journée. Jo… | none - negative |
 | Fabian (MS Vibration) | Fabrication à la commande —… | Bonjour  Nous avons un Erp qui gère tout  Cordialement  Envoyé de mon iPhone | none - unknown |
-| David (ACTIF SIGNAL) | Fabrication à la commande —… | Bonjour,  Nous avons bien reçu votre mail et vous en remercions. Nous vous informons que … | none - auto_reply |
+| David (ACTIF SIGNAL) | Fabrication à la commande —… | Bonjour,  Nous avons bien reçu votre mail et vous en remercions. Nous vous informons que … | none - Explee will not accept a reply |
 | Alexandra (FAUST SAS) | Fabrication à la commande —… | Bonjour,  Merci pour votre message. Je ne fais plus partie de la société FAUST et je cons… | none - Explee will not accept a reply |
 | Yann (NAUDIN SAS) | Fabrication à la commande —… | Bonjour,  Je suis absent du lundi 21 septembre au vendredi 2 octobre inclu.  Pour toute q… | none - auto_reply |
 | Régis (CHARVIN INDUSTRIES) | Fabrication à la commande —… | Bonjour, merci de ne plus utiliser cette adresse de messagerie ou uniquement si vous souh… | none - unknown |
 | Joffrey (VEGATEC SAS) | Fabrication à la commande s… | Bonjour Valentin, Soft spécialisés dans notre domaine ?  Bonne journée, Joffrey  Joffrey … | ANSWER THIS ONE YOURSELF in the inbox |
+| Vincent (SSA ascenseurs) | Fabrication à la commande s… |  |  |
+| vincent@smartpack.me (Smartpack Emballage et …) | Fabrication à la commande s… | Bonjour,  Vous venez de contacter Kristen Grall qui a quitté Smartpack pour de nouvelles … | none - Explee will not accept a reply |
+| Samuel (CTIS) | Fabrication à la commande s… | Merci de bien vouloir adresser vos mails a eric.kernin@ctis.bzh | none - unknown |
+| Sylvain (ROBAUT Conception - Sil…) | Fabrication à la commande s… | Bonjour  Je ne suis pas intéressé merci     Sylvain BONI Directeur Director  sylvain.boni… | none - negative |
+| Tom (BERGOZ INSTRUMENTATION) | Fabrication à la commande s… | Thank you for your email.  I am currently on business trip. I will be back on the 14th of… | none - auto_reply |
+| Alexandre (ENJOY) | Fabrication à la commande s… | Bonjour Jenni Samuel,   Non merci nous sommes autonome.  Bien cordialement  Alexandre Bun… | none - negative |
+| Scott (The Acoustics Company) | Fabrication à la commande s… | No thank you | none - negative |
 | Maylis (Planète Mascottes offic…) | Fabrication à la commande s… | Bonjour, Merci pour votre message. Je ne fais plus partie de l'entreprise Planète Mascott… | none - auto_reply |
-| Vincent (SSA ascenseurs) | Fabrication à la commande s… | Bonjour, En cas d'urgence, envoyez-moi un sms au 06 07 30 85 99. A très bientôt, Vincent … | waiting for Explee's auto-reply |
 | Vincent (Etablissement Malterre) | Fabrication à la commande s… | Bonjour,  Non merci, nous sommes déjà bien équipés à ce niveau.  Bien cordialement, Vince… | none - negative |
 | Nicolas (MCPI) | Fabrication à la commande s… | Bonjour,  Ne faisant plus partie de l'entreprise, je vous prie de contacter mon collègue … | none - unknown |
 | nathaly (Smartpack Emballage et …) | Fabrication à la commande s… | Bonjour Valentin,     Prenez le temps d'aller voir notre site et les configurateurs de pr… | none - unknown |
@@ -717,7 +722,7 @@ To take someone out of the loop: open the lead in the [inbox](https://explee.com
 | Florian (MAVIPAL) | Fabrication à la commande s… | M. Jérémy PREVEYRAUD a quitté la société MAVIPAL.   Merci de contacter M. Florian MALDONA… | none - auto_reply |
 | Charlotte (ALUPIC) | Fabrication à la commande s… | Bonjour,  Merci pour votre mail.  Nous vous informons que Charlotte Salmon, Chargée d’Aff… | CALL THEM - the number is in the reply |
 | Thibaut (Dupré) | Fabrication à la commande s… | Bonjour,  Je vous informe que je ne fais plus partie de l’entreprise DUPRE depuis le 30/0… | none - unknown |
-| Steeve (Prod'Embout Technologie) | Fabrication à la commande s… | Bonjour Aria, nous possédons déjà un logiciel de devis…  Merci pour votre mail et bonne c… | 2026-12-08 |
+| Steeve (Prod'Embout Technologie) | Fabrication à la commande s… | Bonjour Aria, nous possédons déjà un logiciel de devis…  Merci pour votre mail et bonne c… | none - 3 follow-ups sent, that is the limit |
 | Beauchamp, (JACOB Dosatec) | Fabrication à la commande s… | Bonjour,  Je suis actuellement absent et serai de retour le 07/12/2026 Votre email n’est … | none - auto_reply |
 | Charles-Henri. (TOLARTOIS) | Fabrication à la commande s… | Bonjour, la boîte mail chhaxo@tolartois.com sera prochainement fermée, veuillez me contac… | none - unknown |
 | Marc (Worlds Manufacturer) | Fabrication à la commande s… | Bonjour ce n'est pas un sujet nos outils sont avec les modifs intégrés et génèrent déjà l… | none - negative |
@@ -728,7 +733,7 @@ To take someone out of the loop: open the lead in the [inbox](https://explee.com
 | Eric (USISUD) | Fabrication à la commande s… | Bonjour Vous êtes ? Cdt, | none - 3 follow-ups sent, that is the limit |
 | Christophe (ALSYMEX) | Fabrication à la commande s… | Je suis absent jusqu’au 23 novembre 2026 avec un accès très limité à mes e-mails. Votre m… | none - auto_reply |
 | Erwan (DI SANTE) | Fabrication à la commande s… | Bonjour  Vous développez des logiciels de chiffrage de plan automatique ?   Erwan JONCOUR… | none - 3 follow-ups sent, that is the limit |
-| Nicolas (AS INDUSTRIES) | Fabrication à la commande s… | Bonjour,  Je serai en déplacement du lundi 16 novembre au jeudi 19 novembre inclus et dis… | none - unknown |
+| Nicolas (AS INDUSTRIES) | Fabrication à la commande s… | Bonjour,  Je serai en déplacement du lundi 16 novembre au jeudi 19 novembre inclus et dis… | none - Explee will not accept a reply |
 | André (SMP BAUDRY) | Fabrication à la commande s… | Bonjour, Cette adresse n'est plus utilisée. Si votre demande concerne une commande, veuil… | none - unknown |
 | Emilie (Dubois Metal) | Fabrication à la commande s… | Bonjour,  Ronan Puren a quitté la société Dubois Metal. Pour toute urgence, merci de cont… | none - Explee will not accept a reply |
 | Maxime (Groupe Pfister) | Fabrication à la commande s… | Bonjour,  Je suis absent du bureau. Vos mails seront traités par mes collègues. | none - auto_reply |
@@ -752,12 +757,12 @@ To take someone out of the loop: open the lead in the [inbox](https://explee.com
 | Valentin (CBA Meubles) | Fabricants France 20-250 av… | Bonjour,  Pour toutes les demandes ou requêtes opérationnelles adressées à la Direction O… | none - Explee will not accept a reply |
 | Michael (EOL Group) | Fabricants France 20-250 av… | Bonjour,    Je suis actuellement absent du bureau et serai de retour le jeudi 12 Novembre… | none - auto_reply |
 | Corinne (CALIFIL) | Fabricants France 20-250 av… | Chers contacts,  Veuillez noter que les e-mails à destination de c.jeannette@califil.com … | none - unknown |
-| Damien (AFS Sedan SAS) | Fabricants France 20-250 av… | ﻿  Bonjour,    Je vous informe que j’ai quitté la société AFS Sedan SAS et que cette adre… | none - unknown |
+| Damien (AFS Sedan SAS) | Fabricants France 20-250 av… | ﻿  Bonjour,    Je vous informe que j’ai quitté la société AFS Sedan SAS et que cette adre… | none - Explee will not accept a reply |
 | JOANNES (L'HEXAGONE) | Fabricants France 20-250 av… | Bonjour, Je suis absent les lundi 09 et mardi 10 novembre.  Pour les sujets urgents conce… | none - auto_reply |
 | Arnaud (Spelsberg France) | Fabricants France 20-250 av… | Bonjour, J'ai quitté l'entreprise ce vendredi 7 février, je ne peux pas répondre à vos ma… | none - unknown |
 | LUTBERT (CHALON MEGARD) | Fabricants France 20-250 av… | Bonjour, Mr LUTBERT ne fait plus partie de la société. Pour tout renseignement, merci de … | none - Explee will not accept a reply |
 | Gilles (Zealux Europe) | Fabricants France 20-250 av… | Bonjour,     Je vous remercie mais notre usine est en Chine et nous avons une équipe en i… | none - unknown |
-| Christophe (Fetra) | Fabricants France 20-250 av… | Suite au départ à la retraite de Monsieur Schott, merci de ne plus utiliser cette adresse… | none - 3 follow-ups sent, that is the limit |
+| Christophe (Fetra) | Fabricants France 20-250 av… | Suite au départ à la retraite de Monsieur Schott, merci de ne plus utiliser cette adresse… | none - Explee will not accept a reply |
 | Guillaume (Lambert) | Fabricants France 20-250 av… | Bonjour,  Cette adresse mail n'est plus consultée. Pour toute demande merci de nous appel… | none - unknown |
 | Gilles (Découpage Industriel) | Fabricants France 20-250 av… | Bonjour,  Merci pour votre mail L'adresse p.rouliot@siteal-di.fr devient p.rouliot@allian… | none - unknown |
 | Regis (SKY Agriculture) | Fabricants France 20-250 av… | Bonjour,  Je suis actuellement en congés et et serai de retour le lundi 9 novembre. Je pr… | none - auto_reply |
@@ -767,7 +772,7 @@ To take someone out of the loop: open the lead in the [inbox](https://explee.com
 | Jean-François (BROSSIER SADERNE) | Fabricants France 20-250 av… | Bonjour,  Je vous remercie pour votre message. Je quitte mes fonctions au sein de la soci… | none - unknown |
 | michel (EDARD) | Fabricants France 20-250 av… | Bonjour,﻿  ﻿ Chers partenaires, Nous tenons à vous informer que M. Michel Späth ne fait p… | none - auto_reply |
 | David (Enky 3dp) | Fabricants France 20-250 av… | Bonjour Non nous avons déjà    Cordialement,   [Logo Enky RVB jpg.jpg] David FAYOLLE DPD… | none - negative |
-| Gilles (Sepalumic) | Fabricants France 20-250 av… | Bonjour, Ayant quitté la société, je vous laisse le soin d’adresser directement ce mail à… | none - unknown |
+| Gilles (Sepalumic) | Fabricants France 20-250 av… | Bonjour, Ayant quitté la société, je vous laisse le soin d’adresser directement ce mail à… | none - Explee will not accept a reply |
 | Frédéric (ICM Industrie) | Fabricants France 20-250 av… | Cette adresse mail n'est plus active. | none - Explee will not accept a reply |
 | Serge (Profil Industrie SAS) | Fabricants France 20-250 av… | Suite à la reprise de PROFIL INDUSTRIE et de son changement de direction , cette adresse … | none - unknown |
 | Elie (Nation Literie) | Fabricants France 20-250 av… | Cette adresse n'est plus utilisÃ©e.   L'adresse email d'Elie Gamblin est eg[@]nationliter… | none - negative |
@@ -777,7 +782,7 @@ To take someone out of the loop: open the lead in the [inbox](https://explee.com
 | Ludivine (Camarol) | Fabricants France 20-250 av… | Bonjour,  Actuellement absente, veuillez contacter Julien Leomant julien.leomant@camarol.… | none - auto_reply |
 | Patrick (VERRISSIMA) | Fabricants France 20-250 av… | bonjour Madame, Monsieur,  Je suis ce jour en déplacement professionnel.  Ma disponibilit… | none - unknown |
 | Christophe (Extratex -- Supercritic…) | Fabricants France 20-250 av… | Bonjour, Je suis absent du bureau et je n'ai qu'un acces limité à mes emails. Je répondra… | none - auto_reply |
-| Vincent (Turbine Casting) | Fabricants France 20-250 av… | Good morning,  I am out of office until Monday 9th November 2026   Thank you  Best regard… | none - auto_reply |
+| Vincent (Turbine Casting) | Fabricants France 20-250 av… | Good morning,  I am out of office until Monday 9th November 2026   Thank you  Best regard… | none - Explee will not accept a reply |
 | FREDERIC (PONCIN METAL) | Fabricants France 20-250 av… | ﻿Bonjour,  Cette adresse n'est plus utilisée. Veuillez rediriger votre mail à Romain MILL… | none - Explee will not accept a reply |
 | Jérémie (CONCEPT & FABRICATION) | Fabricants France 20-250 av… | Bonjour,  Je vous remercie pour votre message. Je vous informe avoir cédé l'entreprise. J… | none - unknown |
 | Grégory (ETNA Industrie) | Fabricants France 20-250 av… | Bonjour, Merci pour votre message. Clément Chauvin ne fait plus partie de la société, vou… | none - unknown |
@@ -797,7 +802,7 @@ To take someone out of the loop: open the lead in the [inbox](https://explee.com
 | Sonia (BFP Cindar) | Responsables chiffrage, dev… | Bonjour, 	Merci pour votre message. 	J'ai le plaisir de vous informer qu'après de belles … | none - unknown |
 | Jérôme (FMV Defrance) | Responsables chiffrage, dev… | Bonjour  Je ne m'occupe pas de cette partie de nos prestations.  Bien à vous  Envoyé à pa… | none - unknown |
 | Sylvain (Sudco) | Responsables chiffrage, dev… | Bonjour, Je ne suis pas concerné, éventuellement contacter d.bethys@sudco.fr Merci,   Cor… | none - unknown |
-| Arnaud (Mission Retail Design) | Responsables chiffrage, dev… | Bonjour,  Merci, pas de besoin à ce sujet.  Cordialement,  ______________________________… | none - negative |
+| Arnaud (Mission Retail Design) | Responsables chiffrage, dev… | Bonjour,  Merci, pas de besoin à ce sujet.  Cordialement,  ______________________________… | none - Explee will not accept a reply |
 | Ludovic (Sources) | Responsables chiffrage, dev… | LUDOVIC ROQUES  INGÉNIEUR RESPONSABLE D'AFFAIRES  +33 6 11 11 22 64  24 rue du Moulin  69… | none - unknown |
 | Florian (ROTAX MARINE) | Responsables chiffrage, dev… | Bonjour,  Arnaud DIBON ne fait plus partie de la société Rotax.  Vous pouvez contacter no… | none - unknown |
 | Dominique (SYVRAC) | Responsables chiffrage, dev… | Non merci !     *Dominique MINGAM*  *ingénieur Commercial *  📞  06 40 53 53 79  dmingam@s… | none - negative |
@@ -807,11 +812,11 @@ To take someone out of the loop: open the lead in the [inbox](https://explee.com
 | Pierre (IN-CORE Systèmes) | Responsables chiffrage, dev… | J'ai définitivement quitté l'entreprise / I definitely left the company.  En cas d'urgenc… | none - unknown |
 | JEAN (Saint-Louis) | Responsables chiffrage, dev… | Dear Sender,  I am out of the office this week with sporadic access to my emails.  The Cu… | none - auto_reply |
 | Vesselin (Promat) | Responsables chiffrage, dev… | Cher expéditeur, Nous sommes désolés mais cette adresse n'est plus en service. Veuillez r… | none - Explee will not accept a reply |
-| Ludovic (GIFETAL ALUMINIUM) | Responsables chiffrage, dev… | Bonjour, Merci de me donner votre numéro de telephone. Je vous contacterai. Bien cordiale… | none - 3 follow-ups sent, that is the limit |
+| Ludovic (GIFETAL ALUMINIUM) | Responsables chiffrage, dev… | Bonjour, Merci de me donner votre numéro de telephone. Je vous contacterai. Bien cordiale… | none - Explee will not accept a reply |
 | Sandrine (ORSOL) | Responsables chiffrage, dev… | Bonjour  Pas de besoin, merci  Sandrine Kerber  [signatureImage] [signatureImage] _______… | none - negative |
 | Jérôme (ALSACE TOLERIE) | Responsables chiffrage, dev… | Bonjour non   Cordialement, Best regards, Mit freundlichen Grüssen,  Horaires de réceptio… | none - unknown |
 | Marie-Pierre (SINEX Industrie) | Responsables chiffrage, dev… | Bonjour,  Voyez directement Russ, mon collègue lui a répondu.  Bien cordialement.  Marie-… | 2026-12-08 |
-| Julien (SINEX Industrie) | Responsables chiffrage, dev… | Bonjour,  merci de votre sollicitation mais nous possédons notre propre modèle de générat… | 2026-12-08 |
+| Julien (SINEX Industrie) | Responsables chiffrage, dev… | Bonjour,  merci de votre sollicitation mais nous possédons notre propre modèle de générat… | none - Explee will not accept a reply |
 | Simon-Pierre (FLIGITTER) | Responsables chiffrage, dev… | Merci d’avoir contacté ‎FLIGITTER‎. Nous sommes désolés de vous informer que ‎Matthieu RO… | none - unknown |
 | Amélie (ENTREPRISE BREHERET) | Responsables chiffrage, dev… | ﻿﻿ Bonjour, Bertrand ne fait plus parti de la société.  Pour toutes demandes de devis / c… | none - 3 follow-ups sent, that is the limit |
 | DECOMATIC (DECOMATIC) | Responsables chiffrage, dev… | De retour mardi 15/07, nous vous répondrons dans les meilleurs délais. DECOMATIC will be … | none - unknown |
@@ -830,7 +835,7 @@ To take someone out of the loop: open the lead in the [inbox](https://explee.com
 | Julien (Brevet Carrosserie) | Responsables chiffrage, dev… | Bonjour,  DURAND Céline ne fait plus partie de la société. Désormais, nous vous remercion… | none - unknown |
 | Xavier (FACNOR, INNOVATIVE FURL…) | Responsables chiffrage, dev… | Je suis absent pendant 2 mois minimum à compter du 05/12/2025. Merci d'envoyer vos demand… | none - auto_reply |
 | Mathieu (Résistub Productions) | Responsables chiffrage, dev… | Bonjour,  Oui donnez-moi vos possibilités de rendez-vous  Mathieu REILLON 0642880723 // e… | none - unknown |
-| BE (Prefatec France) | Responsables chiffrage, dev… | Bonjour, Je suis absente du 05/02 au 12/02 inclus. Mes mails ne seront pas consultés donc… | none - auto_reply |
+| BE (Prefatec France) | Responsables chiffrage, dev… | Bonjour, Je suis absente du 05/02 au 12/02 inclus. Mes mails ne seront pas consultés donc… | none - Explee will not accept a reply |
 | Camille (Sammel - SARL) | Responsables chiffrage, dev… | Bonjour,  Camille ISSALY est absente jusqu'au 20 novembre inclus. Dans cet intervalle vos… | none - auto_reply |
 | Julien (ERTP) | Responsables chiffrage, dev… | Bonjour  Cette boite mail n'est plus utilisée. Votre message a été redirigé vers adv@ertp… | none - Explee will not accept a reply |
 | Olivier (Cap2i) | Responsables chiffrage, dev… | Bonjour,  En déplacement professionel du lundi 16/11/2026 au mercredi 18/11/2026, je pren… | none - unknown |
@@ -864,7 +869,7 @@ To take someone out of the loop: open the lead in the [inbox](https://explee.com
 | Valérie (SIMETO) | Responsables chiffrage, dev… | Merci d’avoir contacté ‎SIMETO‎. Nous sommes désolés de vous informer que ‎Jérôme BREGET‎… | none - unknown |
 | Jerome (Adventys) | Responsables chiffrage, dev… | Madame, Monsieur,  Je tiens à vous informer que je ne travaille plus chez Adventys.  Pour… | none - auto_reply |
 | Carole (MECANUMERIC Industries) | Responsables chiffrage, dev… | Bonjour, Merci pour votre mail, j'ai quitté mes fonctions au sein de Mecanumeric.  Merci … | none - Explee will not accept a reply |
-| Juliette (CNR Eclairage) | Responsables chiffrage, dev… | Bonjour,  Merci pour votre message.  La société CNR est fermée pendant tout le mois d’aoû… | none - auto_reply |
+| Juliette (CNR Eclairage) | Responsables chiffrage, dev… | Bonjour,  Merci pour votre message.  La société CNR est fermée pendant tout le mois d’aoû… | none - Explee will not accept a reply |
 | Elisa (COPAC) | Responsables chiffrage, dev… | ﻿﻿ ﻿ Bonjour,  Actuellement absente. Vous pouvez contacter directement notre site par tél… | none - auto_reply |
 | Romain (Maison Dufoux) | Responsables production, pl… | Bonjour, Je vous remercie pour votre sollicitation. Auriez-vous des disponibilités au cou… | none - 3 follow-ups sent, that is the limit |
 | Jean-Baptiste (Esprit Gourmand) | Responsables production, pl… | Bonjour Dave,  Voici : 0698385916   Cordialement,  [ESPRIT GOURMAND]  Jean-Baptiste ANTON… | none - unknown |
@@ -897,7 +902,7 @@ To take someone out of the loop: open the lead in the [inbox](https://explee.com
 | Jérome (CHROMagar Microbiology) | Responsables production, pl… | Bonjour, Non merci nous ne sommes pas intéressés. Cordialement Jerome Galvier *Directeur … | none - negative |
 | RICHARD (FRIGA-BOHN) | Responsables production, pl… | Absent jeudi 26 + vendredi 27 + lundi 30/11. | none - auto_reply |
 | Geneviève (RTM) | Responsables production, pl… | Dear sender,  I’m no longer with RTM. For supply issues please contact: Geneviève Debrois… | none - auto_reply |
-| Nathan (Aligneurs Français) | Responsables production, pl… | Bonjour,  Nous disposons déjà d'un ERP maison.  En vous souhaitant une bonne journée | none - unknown |
+| Nathan (Aligneurs Français) | Responsables production, pl… | Bonjour,  Nous disposons déjà d'un ERP maison.  En vous souhaitant une bonne journée | none - Explee will not accept a reply |
 | Martin (auum) | Responsables production, pl… | Bonjour,  J'ai quitté la société Auum et cette adresse email n'est plus active.  Je remer… | none - Explee will not accept a reply |
 | Morgan (CELTECH) | Responsables production, pl… | Bonjour, Tout est sur ERP chez Celtech. Merci  Envoyé à partir de Outlook pour Android<ht… | none - unknown |
 | Virginie (L'ATELIER MAISON) | Responsables production, pl… | Bonjour,  Je suis absente jusqu'au 27 novembre inclus. Je prendrai connaissance de votre … | none - auto_reply |
@@ -962,7 +967,7 @@ To take someone out of the loop: open the lead in the [inbox](https://explee.com
 | Axeline (WINDELO - Catamaran) | Responsables production, pl… | Bonjour ,  Je suis actuellement en déplacement , de retour le 20/11/2026 Je prendrai conn… | none - auto_reply |
 | Rémy (CLIPSO Productions) | Responsables production, pl… | Mon ancienne adresse électronique remy@clipso.com ne sera plus valable à partir du 5 févr… | none - unknown |
 | Nicolas (MAXUS Motors France) | Responsables production, pl… | ﻿﻿﻿Bonjour,  Je suis absent et serai de retour le lundi 23/11/2026.  En cas d'urgence, je… | none - auto_reply |
-| Tangi (Tediber) | Responsables production, pl… | Bonjour,  Mon incroyable aventure chez Tediber vient de prendre fin.  Merci à tous et à t… | none - negative |
+| Tangi (Tediber) | Responsables production, pl… | Bonjour,  Mon incroyable aventure chez Tediber vient de prendre fin.  Merci à tous et à t… | none - Explee will not accept a reply |
 | Anaëlle (Avel robotics) | Responsables production, pl… | Bonjour,  Je suis en congés sabbatique du 01/04/2026 au 31/12/2026. Veuillez contacter Th… | none - auto_reply |
 | Laurent (CTDI HYDRAULIQUE) | Responsables production, pl… | Bonjour,  Monsieur Barthet est absent pour une durée indéterminée. Ses mails ne sont ni l… | none - auto_reply |
 | Vincent (MOUSLINE) | Responsables production, pl… | Bonjour Tom, Non on est en 2026 😊 on travaille sur un ERP.   Cordialement,  [cid:image001… | none - unknown |
@@ -976,7 +981,7 @@ To take someone out of the loop: open the lead in the [inbox](https://explee.com
 | Jordan (COP Chimie) | Responsables production, pl… | Bonjour, Je vous remercie pour votre message. J'ai quitté l'entreprise le 13 novembre 202… | none - unknown |
 | Sarah (CERSA MCI) | Responsables production, pl… | ************** We thank you for your email Gilles Kopp is no longer with our team Your me… | none - auto_reply |
 | Raul (ALVENE) | Responsables production, pl… | Bonjour,  Cette adresse e-mail n’est plus consultée.  Pour toute demande, merci de bien v… | none - unknown |
-| Bertrand (Pomdial) | Responsables production, pl… | Non   Bertrand Deltour Président  [Logo-Pomdial-email.jpg] Leader mondial du Cidre de Gla… | none - unknown |
+| Bertrand (Pomdial) | Responsables production, pl… | Non   Bertrand Deltour Président  [Logo-Pomdial-email.jpg] Leader mondial du Cidre de Gla… | none - Explee will not accept a reply |
 | Amandine (SOPAC MEDICAL) | Responsables production, pl… | Bonjour Diane,     En effet, ça m’intéresse ! Peut-on planifier une démo ?     Pouvez-vou… | none - 3 follow-ups sent, that is the limit |
 | Francis (Pronomic) | Responsables production, pl… | Bonjour, Nos bureaux sur Millery sont fermés jusque lundi 23 novembre pour cause de démén… | none - unknown |
 | Adrien (MSE Centrifuges) | Responsables production, pl… | Bonjour,  J’ai quitté MSE le 1er novembre 2026.  Je vous remercie pour votre message et p… | none - Explee will not accept a reply |

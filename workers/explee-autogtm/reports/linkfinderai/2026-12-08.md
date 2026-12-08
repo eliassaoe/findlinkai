@@ -1,43 +1,24 @@
-# Explee follow-ups — linkfinderai — 2026-12-08 21:27 UTC
+# Explee follow-ups — linkfinderai — 2026-12-08 22:27 UTC
 
-**SENT 13 emails**
+**SENT 0 emails**
 
 To take someone out of the loop: open the lead in the [inbox](https://explee.com/app-auto-gtm/p/30475/inbox), write `booked` or `stop` in the note. Next run it stops.
 
 | outcome | leads |
 |---|---|
-| skip: unknown | 503 |
+| skip: unknown | 504 |
 | skip: auto_reply | 379 |
 | skip: can_reply is false | 288 |
 | skip: negative | 245 |
-| skip: reply cap (3) reached on this message | 166 |
+| skip: reply cap (3) reached on this message | 178 |
 | skip: question | 77 |
 | skip: stop | 28 |
 | skip: no reply from this lead | 17 |
 | skip: booked | 14 |
-| nudge_last | 13 |
 | skip: call_me | 6 |
 | skip: already handled (note marker) | 4 |
 | skip: queued until 2027-03-04 | 2 |
 | skip: queued until 2027-01-05 | 1 |
-
-## This run
-
-| who | campaign | they said | what happened |
-|---|---|---|---|
-| Britney (League of Innovators Ac…) | Distribution partners — dea… | Hey Eliasse!  I was just waiting on the meeting link but wasn't too sure if you would be … | sent nudge_last |
-| Anya (NEXT AI) | Distribution partners — dea… | Hi Eliasse Thanks for reaching out.  Feel free to book an office hour with one of our ven… | sent nudge_last |
-| Chet (PayAPI Market) | Distribution partners — dea… | Hi Eliasse,  Thanks for the note. You wrote that LinkFinder AI also runs as an MCP server… | sent nudge_last |
-| Katherine (Edge City) | Distribution partners — dea… | Happy to look at more info if you can send through, not sure how we would use this. | sent nudge_last |
-| Palánová (BIC Plzeň > Business In…) | Distribution partners — dea… | Good afternoon, I’m afraid this automated AI response isn’t sufficient for me to arrange … | sent nudge_last |
-| Danielle (Accelerator Centre) | Distribution partners — dea… | Hello Eliasse,  Thank you for reaching out and for your interest in AC programming for yo… | sent nudge_last |
-| Bibhu (Arintoo) | Distribution partners — dea… | Hi Eliasse,  Thanks for sharing the link. LinkFinder AI looks like a great fit for Arinto… | sent nudge_last |
-| Niko (Verdict Capital) | Distribution partners — dea… | Eliasse- thank you for your note! Please send me your exec summary or pitch deck. What is… | sent nudge_last |
-| Larry (Amino Capital) | Distribution partners — dea… | Hi,  Thank you for reaching out. Please submit your deck and other details about the comp… | sent nudge_last |
-| David (Techstars Belfast) | Distribution partners — dea… | Hey Eliasse,  I appreciate you taking the time to reach out. Please note , Techstars ( ht… | sent nudge_last |
-| Jessica (CodeBase) | Distribution partners — dea… | Hello!  Many thanks for your email. I am currently in San Francisco (8 hours behind the U… | sent nudge_last |
-| Nolan (Wellput.io) | Deal-blast partners: market… | Hi Eliasse,  Thank you for confirming.  LinkFinder sounds like a promising fit for a test… | sent nudge_last |
-| Dan (JoinBrands) | Deal-blast partners: market… | Hi Eliasse,  Thanks for reaching out and yes I'd be happy to connect to talk about this. … | sent nudge_last |
 
 ## Everyone else who replied
 
@@ -46,6 +27,7 @@ To take someone out of the loop: open the lead in the [inbox](https://explee.com
 | Marko (Optivion Engineering) | Niches B2B ultra-spécifique… | Hello Eliasse,     I was on the meeting, did I pick the wrong slot?     From: Eliasse Ham… | none - booked in the note |
 | Philibert (Etude Marquis) | Niches B2B ultra-spécifique… | J’ai choisi 9h00 sur votre site   *Philibert Marquis* Architecte, président ÉTUDE MARQUIS… | none - unknown |
 | Bruno (Aureon Core) | Niches B2B ultra-spécifique… | Bonjour Eliasse, Merci pour votre message. Le sujet peut m'intéresser, à condition que ce… | none - 3 follow-ups sent, that is the limit |
+| antoine.pietri (PREVACTIO) | Niches B2B ultra-spécifique… | NonEnvoyé depuis mon appareil Galaxy -------- Message d'origine --------De : Eliasse Hamo… | none - unknown |
 | Melissa (Atelier Kweza) | Niches B2B ultra-spécifique… |  |  |
 | Thomas (Sorva) | Niches B2B ultra-spécifique… | Bonjour, Pour l'instant, on a assez de personnels mais je reviendrai vers vous si jamais.… | none - unknown |
 | Patrick (TAI Web & Medias) | Niches B2B ultra-spécifique… | Bonjour Eliasse,  Merci de votre message mais je ne suis pas intéressé.  Cordialement, Pa… | none - negative |
@@ -530,7 +512,6 @@ To take someone out of the loop: open the lead in the [inbox](https://explee.com
 | Romain (Efficien-SSE) | Niches B2B ultra-spécifique… | Chers clients, Nous souhaitions vous informer d’une évolution importante dans l’organisat… | none - Explee will not accept a reply |
 | Markus (ACOSOFT SA) | Niches B2B ultra-spécifique… | Bonjour, Je vous remercie pour votre message. Je suis actuellement en déplacement et ne s… | none - auto_reply |
 | marion.burtin@hsa-conse… (H.S.A. conseil et forma…) | Niches B2B ultra-spécifique… | Je serai en congé du 26 au 30 octobre, et je prendrai connaissance de votre mail à mon re… | none - auto_reply |
-| antoine.pietri@prevacti… (PREVACTIO) | Niches B2B ultra-spécifique… | Bonjour,     Je vous remercie pour votre message.    PREVACTIO s’accorde actuellement une… | none - 3 follow-ups sent, that is the limit |
 | Caroline (SubstanCiel Aides & Sub…) | Niches B2B ultra-spécifique… | ﻿Bonjour,  Je vous informe que je quitte définitivement mes fonctions au sein du cabinet … | none - Explee will not accept a reply |
 | Cristina (Del Corno & Associati S…) | Niches B2B ultra-spécifique… | ﻿ ﻿ ﻿ I will be out of office with limited access to email until wed28th Oct | none - auto_reply |
 | Support (Pilier2XML) | Niches B2B ultra-spécifique… | Bonjour Madame, Non merci Bonne journée  De : Eliasse Hamour <e@calmvox.org> Envoyé : lun… | none - negative |
@@ -1544,9 +1525,11 @@ To take someone out of the loop: open the lead in the [inbox](https://explee.com
 | Vignesh (aitechbyte) | Distribution partners — dea… | Not intersted  --  Sent via Hostinger Email  Sent with Hostinger Mail | none - unknown |
 | Kerry (Synapses Ventures) | Distribution partners — dea… | Hi Eliasse,  Thank you for your info. We've reviewed it and it doesn't fit our portolio..… | none - unknown |
 | Lakshay (Anantya.ai) | Distribution partners — dea… | Hi Lakshay,  To make the 15 minutes worth it, I'll prepare from what Anantya.ai does, so … | none - Explee will not accept a reply |
+| Britney (League of Innovators Ac…) | Distribution partners — dea… | Hey Eliasse!  I was just waiting on the meeting link but wasn't too sure if you would be … | none - 3 follow-ups sent, that is the limit |
 | Martin (Lion Century) | Distribution partners — dea… | Thank you for all your emails. I would prefer to get some sort of the simple business-inv… | none - unknown |
 | Alexia (Dream Machine) | Distribution partners — dea… | Thank you. I will have to pass on this opportunity for now.  Alexia  *You can also find m… | none - unknown |
 | Antoine (ADN Booster) | Distribution partners — dea… | Hello Eliasse,  J'espère que tu te portes bien ? Désolé du temps de réponse.  Je reviens … | ANSWER THIS ONE YOURSELF in the inbox |
+| Anya (NEXT AI) | Distribution partners — dea… | Hi Eliasse Thanks for reaching out.  Feel free to book an office hour with one of our ven… | none - 3 follow-ups sent, that is the limit |
 | Frank (Glama AI) | Distribution partners — dea… | Hey Eliasse,  Sorry for the slow reply, and thanks for reaching out. If LinkFinder AI has… | none - unknown |
 | Laurent (Réseau des Femmes d'aff…) | Distribution partners — dea… | Juste avant de prendre rendez-vous, êtes-vous une entreprise à propriété féminine ? | ANSWER THIS ONE YOURSELF in the inbox |
 | Benjamin (Logiciel France) | Distribution partners — dea… | Bonjour Eliasse,  Tu as quoi en tête ? | ANSWER THIS ONE YOURSELF in the inbox |
@@ -1559,6 +1542,7 @@ To take someone out of the loop: open the lead in the [inbox](https://explee.com
 | Beatrice (Linköping Science Park) | Distribution partners — dea… | Hej Eliasse, Tack för att du hörde av dig och för informationen om LinkFinder AI! Jag har… | none - unknown |
 | Jane (AI Tools Explorer) | Distribution partners — dea… | Hi Eliasse,  As long as it is a standalone app, we will have no problem including it.  It… | none - unknown |
 | Jeanette (Roskilde Handel & Erhve…) | Distribution partners — dea… | Hej Eliasse  Tak for din henvendelse og interesse.  Det er desværre ikke noget, vi har mu… | ANSWER THIS ONE YOURSELF in the inbox |
+| Chet (PayAPI Market) | Distribution partners — dea… | Hi Eliasse,  Thanks for the note. You wrote that LinkFinder AI also runs as an MCP server… | none - 3 follow-ups sent, that is the limit |
 | Anees (Mercsons Technology LLP) | Distribution partners — dea… | Hi Eliasse,  Apologies for the delay. I'm still going through the deck and demo, and I'll… | none - unknown |
 | Tim (Wake Forest Founders) | Distribution partners — dea… | Hey Eliasse!  Thanks for reaching out.  I'd love to talk with you more, and I'd welcome y… | ANSWER THIS ONE YOURSELF in the inbox |
 | Becky (The Manufacturers'​ Ass…) | Distribution partners — dea… | Not interested. Thanks.  Get Outlook for Android<https://aka.ms/AAb9ysg> ________________… | none - negative |
@@ -1593,12 +1577,14 @@ To take someone out of the loop: open the lead in the [inbox](https://explee.com
 | Info (Percival) | Distribution partners — dea… | Geachte heer Hamour,  Hartelijk dank voor uw bericht en interesse in Percival Participati… | none - Explee will not accept a reply |
 | Aayush (Review.Ai) | Distribution partners — dea… | Hi Eliasse,  Sorry for the slow reply. Yes, let's talk.  You read it right: we use every … | none - 3 follow-ups sent, that is the limit |
 | Krystian (K2M Invest) | Distribution partners — dea… | Cześć,  Jakiej pomocy potrzebujesz z mojej strony by to weszło w życie i  zarabiało?  W d… | none - 3 follow-ups sent, that is the limit |
+| Katherine (Edge City) | Distribution partners — dea… | Happy to look at more info if you can send through, not sure how we would use this. | none - 3 follow-ups sent, that is the limit |
 | Carlene (Corridor 9/495 Regional…) | Distribution partners — dea… | Not interested. Thanks.  Carlene Covino Director of Programs and Events Corridor 9/495 Re… | none - negative |
 | Lauren (YBI Engine Tech Incubat…) | Distribution partners — dea… | Hi Eliasse,  Thanks for reaching out! We ask all prospective portfolio companies to fill … | none - unknown |
 | Mary (Conway Area Chamber of …) | Distribution partners — dea… | Hey there! I have accepted a new position at the University of Central Arkansas as the Di… | none - unknown |
 | Tammy (The Fort McMurray Chamb…) | Distribution partners — dea… | Hello Eliasse,   That sounds wonderful, I am away all next week on a course, but I could … | none - 3 follow-ups sent, that is the limit |
 | Kevin (Resource Development Gr…) | Distribution partners — dea… | Hi Eliasse, I will share your info with our IT people, and if they see an opportunity to … | none - unknown |
 | Kristin (The Verge OKC) | Distribution partners — dea… | Hi Eliasse, What phase of your business are you on?  Kristin  Join The Verge OKC Newslett… | ANSWER THIS ONE YOURSELF in the inbox |
+| Palánová (BIC Plzeň > Business In…) | Distribution partners — dea… | Good afternoon, I’m afraid this automated AI response isn’t sufficient for me to arrange … | none - 3 follow-ups sent, that is the limit |
 | Ben (Action Lab) | Distribution partners — dea… | Hi everyone!  After almost 23 years of service, I'm on a year long research sabbatical to… | none - unknown |
 | Bruna (Startup Braga) | Distribution partners — dea… | Boa tarde, Eliasse Hamour,  Antes de mais, espero que esteja bem.  Não agendamos reuniões… | none - unknown |
 | Tarantini, (nohfc) | Distribution partners — dea… | Scott.Thornton@ontario.ca  From: Tarantini, Robert (MNEDG) Sent: October 23, 2026 9:00 AM… | none - unknown |
@@ -1645,6 +1631,7 @@ To take someone out of the loop: open the lead in the [inbox](https://explee.com
 | Crock, (Made in Alabama - Alaba…) | Distribution partners — dea… | I am traveling on business Sunday, October 11, through Sunday, October 25, and my respons… | none - unknown |
 | Emily (Madison County Economic…) | Distribution partners — dea… | Thank you for your message. I am currently out of the office and will have delayed respon… | none - auto_reply |
 | Janet (Community Futures Oxford) | Distribution partners — dea… | Eliasse To help me understand, are you looking for a business loan?   Janet Wakutz CED Pr… | none - Explee will not accept a reply |
+| Danielle (Accelerator Centre) | Distribution partners — dea… | Hello Eliasse,  Thank you for reaching out and for your interest in AC programming for yo… | none - 3 follow-ups sent, that is the limit |
 | Grace (Lakes Region Chamber) | Distribution partners — dea… | Thank you for your email, and for your interest in the Lakes Region Chamber. Today is Thu… | none - auto_reply |
 | Nikki (Superior California Eco…) | Distribution partners — dea… | Hello,  Thank you for your email. I am out of the office and will be returning on Monday,… | none - auto_reply |
 | Madeline (Alberta Catalyzer) | Distribution partners — dea… | I've temporarily stepped away from my role to celebrate the arrival of my baby!  I am cur… | none - auto_reply |
@@ -1661,12 +1648,16 @@ To take someone out of the loop: open the lead in the [inbox](https://explee.com
 | Jasnam (Anticus Partners) | Distribution partners — dea… | ﻿ ﻿Thanks for your E-mail.  I’m currently out of the office and will be returning on mond… | none - auto_reply |
 | justus (Palatine) | Distribution partners — dea… | its in french 🤣🤣🤣 | none - unknown |
 | Shawn (Orange Wings Investments) | Distribution partners — dea… | Hello Eliasse,  Thanks for reaching out. These kind of mails do not trigger me to invest.… | ANSWER THIS ONE YOURSELF in the inbox |
+| Bibhu (Arintoo) | Distribution partners — dea… | Hi Eliasse,  Thanks for sharing the link. LinkFinder AI looks like a great fit for Arinto… | none - 3 follow-ups sent, that is the limit |
 | Brad (SociaLab.net) | Distribution partners — dea… | Not interested  *Brad Michaels, MBA MPH* Founder & Director  tel. 415.412.7393 • brad.mic… | none - negative |
 | Jon (HyperMindZ.ai) | Distribution partners — dea… | nope, tks | none - unknown |
+| Niko (Verdict Capital) | Distribution partners — dea… | Eliasse- thank you for your note! Please send me your exec summary or pitch deck. What is… | none - 3 follow-ups sent, that is the limit |
+| Larry (Amino Capital) | Distribution partners — dea… | Hi,  Thank you for reaching out. Please submit your deck and other details about the comp… | none - 3 follow-ups sent, that is the limit |
 | Cyrus (CLLEVARautomotive) | Distribution partners — dea… | Thank you for your message.  I am onsite at a launch today. I will respond to all message… | none - unknown |
 | York (YE Ventures) | Distribution partners — dea… | Help it grow how?  Where did you get my name/info from? ________________________________ … | ANSWER THIS ONE YOURSELF in the inbox |
 | Antonio (Digital-Hub) | Distribution partners — dea… | Ciao Eliasse  Non facciamo più programma di accelerazione mi spiace  In bocca alla lupo p… | none - unknown |
 | Ray (Additive Demand) | Distribution partners — dea… | 40% success rate is hard to justify. see attached export.  ray | none - unknown |
+| David (Techstars Belfast) | Distribution partners — dea… | Hey Eliasse,  I appreciate you taking the time to reach out. Please note , Techstars ( ht… | none - 3 follow-ups sent, that is the limit |
 | Kumar (Maxovate Technologies) | Distribution partners — dea… | Hi Eliasse,  Lets discuss.  Regards, Kumar  From: Eliasse Hamour <e@waveember.co>  Date: … | none - 3 follow-ups sent, that is the limit |
 | yaqoob@onuxis.com (Onuxis) | Distribution partners — dea… | error i can't able to singup and login!! | none - unknown |
 | Chris (Salesfire) | Distribution partners — dea… | Thanks Eliasse, but this isn't for me. You could try enquiries@salesfire.com .  Regards, … | none - unknown |
@@ -1692,6 +1683,7 @@ To take someone out of the loop: open the lead in the [inbox](https://explee.com
 | Abhishek (Middha Ventures) | Distribution partners — dea… | Hi Eliasse,  Thanks for getting in touch. Kindly share any pitch deck if you have so that… | none - 3 follow-ups sent, that is the limit |
 | Tobias (Innovation Industries) | Distribution partners — dea… | Please note that I no longer work for Innovation Industries.  For urgent matters please r… | none - Explee will not accept a reply |
 | Ricardo (Orient Growth Ventures) | Distribution partners — dea… | Dear sender,  Thank you for your message. I’m currently on a due diligence trip in Southe… | none - auto_reply |
+| Jessica (CodeBase) | Distribution partners — dea… | Hello!  Many thanks for your email. I am currently in San Francisco (8 hours behind the U… | none - 3 follow-ups sent, that is the limit |
 | Pauline (Daniel Uusitalo) | Distribution partners — dea… | Hello. I'm currently out of office and back on Monday 26 October. If something is urgent,… | none - Explee will not accept a reply |
 | Aksel (Northern Workflow) | Distribution partners — dea… | Hi,  This sounds potentially interesting, can you please send me more information?   Than… | none - 3 follow-ups sent, that is the limit |
 | Sylvia (Platform Calgary) | Distribution partners — dea… |  |  |
@@ -1731,6 +1723,7 @@ To take someone out of the loop: open the lead in the [inbox](https://explee.com
 | Antoine (GPToast) | Deal-blast partners: market… | Bonjour Eliasse,   Merci pour votre proposition ! Malheureusement, nous ne fonctionnons p… | none - unknown |
 | Adam (CreatorToolsList) | Deal-blast partners: market… | Listing it is free feel free to list it with that affiliate link you can sign up top righ… | none - unknown |
 | Abi (forgoodcode) | Deal-blast partners: market… | Hi Eliasse,  Since we last spoke, our newest lesson for FullEnrich, which showed people h… | none - booked |
+| Nolan (Wellput.io) | Deal-blast partners: market… | Hi Eliasse,  Thank you for confirming.  LinkFinder sounds like a promising fit for a test… | none - 3 follow-ups sent, that is the limit |
 | Nathan (Founders Daily Brief) | Deal-blast partners: market… | About launching with ads on FDB? contact nadine@1956us.com! | ANSWER THIS ONE YOURSELF in the inbox |
 | Andre (InterCreArt) | Deal-blast partners: market… | NO  Best regards  A.M.  -  InterCreArt Studio - André Mordant  Mob: +33 620 408 375 | none - unknown |
 | Mina (SenderCircle) | Deal-blast partners: market… | Hi Eliasse,  Thanks for reaching out. LinkFinder AI sounds like a great fit for SenderCir… | none - Explee will not accept a reply |
@@ -1739,6 +1732,7 @@ To take someone out of the loop: open the lead in the [inbox](https://explee.com
 | Sofia (Boden Game Camp) | Deal-blast partners: market… | Tack för att du kontaktar ‎Boden Utveckling‎. Tyvärr måste vi meddela att ‎Mattias Bergqv… | none - unknown |
 | Nicola (The CMO Circle) | Deal-blast partners: market… | Hi Eric,  Can you tell me a little more about how you envisage working with CMO Circle an… | none - 3 follow-ups sent, that is the limit |
 | Obaloluwa (The Breakdown AI) | Deal-blast partners: market… | Hi Eliasse,  Thanks for reaching out.   And yes, you're in the right place.  LinkFinder A… | none - 3 follow-ups sent, that is the limit |
+| Dan (JoinBrands) | Deal-blast partners: market… | Hi Eliasse,  Thanks for reaching out and yes I'd be happy to connect to talk about this. … | none - 3 follow-ups sent, that is the limit |
 | Natasha (The Founding Network) | Deal-blast partners: market… | Thank you for your email.  After an incredible journey with The Founding Network, I have … | none - Explee will not accept a reply |
 | Shubhashree (Secret) | Deal-blast partners: market… | Hi Eliasse, and thanks for your interest in listing Hotforge on Secret.  We're reopening … | ANSWER THIS ONE YOURSELF in the inbox |
 | Cristian (Tekpon) | Deal-blast partners: market… | Please complete this form https://tekpon.com/get-listed/  Best, Cristian Dina CRO @ TNW F… | none - unknown |
