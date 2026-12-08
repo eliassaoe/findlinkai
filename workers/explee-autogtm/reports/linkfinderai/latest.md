@@ -1,6 +1,6 @@
-# Explee follow-ups — linkfinderai — 2026-12-08 19:36 UTC
+# Explee follow-ups — linkfinderai — 2026-12-08 21:27 UTC
 
-**SENT 16 emails**
+**SENT 13 emails**
 
 To take someone out of the loop: open the lead in the [inbox](https://explee.com/app-auto-gtm/p/30475/inbox), write `booked` or `stop` in the note. Next run it stops.
 
@@ -10,13 +10,12 @@ To take someone out of the loop: open the lead in the [inbox](https://explee.com
 | skip: auto_reply | 379 |
 | skip: can_reply is false | 288 |
 | skip: negative | 245 |
-| skip: reply cap (3) reached on this message | 150 |
+| skip: reply cap (3) reached on this message | 166 |
 | skip: question | 77 |
 | skip: stop | 28 |
 | skip: no reply from this lead | 17 |
-| nudge_last | 16 |
 | skip: booked | 14 |
-| skip: nudge 2 due in 0.1d | 13 |
+| nudge_last | 13 |
 | skip: call_me | 6 |
 | skip: already handled (note marker) | 4 |
 | skip: queued until 2027-03-04 | 2 |
@@ -26,22 +25,19 @@ To take someone out of the loop: open the lead in the [inbox](https://explee.com
 
 | who | campaign | they said | what happened |
 |---|---|---|---|
-| Jérôme (Katalyz.ai) | Niches B2B ultra-spécifique… | Bonjour Eliasse Merci pour votre réponse, claire et rapide. Le modèle me convient, le pri… | sent nudge_last |
-| Laurent (KLEVA FACILITIES MANAGE…) | Niches B2B ultra-spécifique… | Bonjour Monsieur, Contrairement à ce que je vous avais écris la dernière fois je ne suis … | sent nudge_last |
-| GMCD (GMCD) | Niches B2B ultra-spécifique… | Bonjour J’ai le profond sentiment que vous n’envoyez que des mails automatiques, car si v… | sent nudge_last |
-| Sebastien (DSG Services) | Niches B2B ultra-spécifique… | Bonjour, Je vous remercie de l’intérêt porté à notre société mais cela nous intéresse pas… | sent nudge_last |
-| Kevin (APK Capital) | Niches B2B ultra-spécifique… | Eliasse,  Merci pour ces réponses.  Je ne vais pas partir sur un paiement au rendez-vous … | sent nudge_last |
-| Pierre (CJE, Avocat et Conseill…) | Niches B2B ultra-spécifique… | Bonjour Eliasse,  Merci de votre envoi.  Pour l'instant, je n'ai pas besoin de vos servic… | sent nudge_last |
-| PITTET (PERCEPTIOM, agence de c…) | Niches B2B ultra-spécifique… | Bonjour,  Merci pour votre mail.  Avant d'engager un rdv, pouvez-vous me partager une pré… | sent nudge_last |
-| Alexandre (Trust AI Agency) | Niches B2B ultra-spécifique… | Salut Eliasse,  Intéressé d'en savoir plus. On peut en discuter de vive voix. Voici mon  … | sent nudge_last |
-| Elios (ELIOS AGENCY) | Niches B2B ultra-spécifique… | Bonjour Elissa,  Merci cela ne m ‘intéresse pas.  Bonne continuation,  DIRX Polina Founde… | sent nudge_last |
-| Stéphan (SAM Plus) | Niches B2B ultra-spécifique… | Je ne clique sur aucun lien.  Stéphan P. Leterrier  Switzerland, UAE & Seychelles  Faites… | sent nudge_last |
-| Laurent (ORIGALY) | Niches B2B ultra-spécifique… | Rien compris  Envoyé de mon mobile Envoyé à partir de Outlook pour Android<https://aka.ms… | sent nudge_last |
-| DayCare-Solutions (DayCare-Solutions) | Niches B2B ultra-spécifique… | Beste,  We hebben geen interesse in deze diensten.  Succes en fijne dag 🙂     Vriendelijk… | sent nudge_last |
-| antoine.pietri@prevacti… (PREVACTIO) | Niches B2B ultra-spécifique… | Bonjour,     Je vous remercie pour votre message.    PREVACTIO s’accorde actuellement une… | sent nudge_last |
-| Afifa (CloudControl) | Niches B2B ultra-spécifique… | Bonjour,  J'apprécie énormément votre initiative.  Toutefois, j'ai le regret de vous info… | sent nudge_last |
-| Céline (OPERA FORMATION) | Niches B2B ultra-spécifique… | Désolée je ne comprends pas la teneur de votre mail  Envoyé à partir de Outlook pour Andr… | sent nudge_last |
-| Gestio (GestioFacture) | Niches B2B ultra-spécifique… | Bonjour Eliasse,  Merci pour votre message. Petite précision : mon entreprise est Polyval… | sent nudge_last |
+| Britney (League of Innovators Ac…) | Distribution partners — dea… | Hey Eliasse!  I was just waiting on the meeting link but wasn't too sure if you would be … | sent nudge_last |
+| Anya (NEXT AI) | Distribution partners — dea… | Hi Eliasse Thanks for reaching out.  Feel free to book an office hour with one of our ven… | sent nudge_last |
+| Chet (PayAPI Market) | Distribution partners — dea… | Hi Eliasse,  Thanks for the note. You wrote that LinkFinder AI also runs as an MCP server… | sent nudge_last |
+| Katherine (Edge City) | Distribution partners — dea… | Happy to look at more info if you can send through, not sure how we would use this. | sent nudge_last |
+| Palánová (BIC Plzeň > Business In…) | Distribution partners — dea… | Good afternoon, I’m afraid this automated AI response isn’t sufficient for me to arrange … | sent nudge_last |
+| Danielle (Accelerator Centre) | Distribution partners — dea… | Hello Eliasse,  Thank you for reaching out and for your interest in AC programming for yo… | sent nudge_last |
+| Bibhu (Arintoo) | Distribution partners — dea… | Hi Eliasse,  Thanks for sharing the link. LinkFinder AI looks like a great fit for Arinto… | sent nudge_last |
+| Niko (Verdict Capital) | Distribution partners — dea… | Eliasse- thank you for your note! Please send me your exec summary or pitch deck. What is… | sent nudge_last |
+| Larry (Amino Capital) | Distribution partners — dea… | Hi,  Thank you for reaching out. Please submit your deck and other details about the comp… | sent nudge_last |
+| David (Techstars Belfast) | Distribution partners — dea… | Hey Eliasse,  I appreciate you taking the time to reach out. Please note , Techstars ( ht… | sent nudge_last |
+| Jessica (CodeBase) | Distribution partners — dea… | Hello!  Many thanks for your email. I am currently in San Francisco (8 hours behind the U… | sent nudge_last |
+| Nolan (Wellput.io) | Deal-blast partners: market… | Hi Eliasse,  Thank you for confirming.  LinkFinder sounds like a promising fit for a test… | sent nudge_last |
+| Dan (JoinBrands) | Deal-blast partners: market… | Hi Eliasse,  Thanks for reaching out and yes I'd be happy to connect to talk about this. … | sent nudge_last |
 
 ## Everyone else who replied
 
@@ -60,7 +56,9 @@ To take someone out of the loop: open the lead in the [inbox](https://explee.com
 | David (Mt2 Consulting) | Niches B2B ultra-spécifique… | Bonjour,  Je ne suis pas disponible et sans accès à ma boite mail pendant une durée indét… | none - unknown |
 | Sebastien (Optiflax Africa) | Niches B2B ultra-spécifique… | Bonjour Eliasse ,  Dsl pr ce message tardif, peut on decaler notre call a demain matin ? … | none - booked |
 | Noemi (VitaWork) | Niches B2B ultra-spécifique… | Bonjour Eliasse,  Merci pour votre retour et pour les précisions concernant vos services.… | none - negative |
+| Jérôme (Katalyz.ai) | Niches B2B ultra-spécifique… | Bonjour Eliasse Merci pour votre réponse, claire et rapide. Le modèle me convient, le pri… | none - 3 follow-ups sent, that is the limit |
 | Camila (Kizeo) | Niches B2B ultra-spécifique… | Bonjour Eliasse,  Quelle est votre société et sur quelle zone géographique êtes vous ?  C… | none - 3 follow-ups sent, that is the limit |
+| Laurent (KLEVA FACILITIES MANAGE…) | Niches B2B ultra-spécifique… | Bonjour Monsieur, Contrairement à ce que je vous avais écris la dernière fois je ne suis … | none - 3 follow-ups sent, that is the limit |
 | Alexandre (ACTEMISS) | Niches B2B ultra-spécifique… | Bonjour,  Est-ce vous même ou est-ce une agence ? Cela peut m'interresser et il  faudrait… | re-engage on 2027-03-04 |
 | Adrien (Strataure - Recherche d…) | Niches B2B ultra-spécifique… | Bonjour Eliasse,  Votre e-mail ne m'a pas convaincu sur la qualité de la prospection : un… | none - unknown |
 | Christine (Geda's Clean) | Niches B2B ultra-spécifique… | Bonjour,  OUI  Bien cordialement | none - unknown |
@@ -84,6 +82,7 @@ To take someone out of the loop: open the lead in the [inbox](https://explee.com
 | Marc (Happi Recrutement) | Niches B2B ultra-spécifique… | Bonjour Eliasse,  Navré, mais je ne suis pas intéressé...  Bien à vous,  Marc ANGIER DE L… | none - Explee will not accept a reply |
 | Nick (GT-Foam) | Niches B2B ultra-spécifique… | ﻿﻿Beste klant,  Momenteel geniet in van vakantie. Vanaf maandag 6/1 staan ik weer voor u … | none - unknown |
 | Karim (FULL CONNECTION) | Niches B2B ultra-spécifique… | Bonjour Eliasse,   Le sujet peut nous intéresser, à condition que le modèle soit bien cel… | none - 3 follow-ups sent, that is the limit |
+| GMCD (GMCD) | Niches B2B ultra-spécifique… | Bonjour J’ai le profond sentiment que vous n’envoyez que des mails automatiques, car si v… | none - 3 follow-ups sent, that is the limit |
 | Jacky (EST INCENDIE) | Niches B2B ultra-spécifique… | Bonjour,  Je suis actuellement en congés jusqu’au 16 novembre inclus. Je consulterai ponc… | none - Explee will not accept a reply |
 | Julie (Opt’In Recrutement) | Niches B2B ultra-spécifique… | Bonjour,  Merci pour votre message. Julie Ducasse ne travaille plus pour OPT'IN Recruteme… | none - auto_reply |
 | Frédéric (Age Strategic) | Niches B2B ultra-spécifique… | Bonjour,  Je n’ai pas compris le sujet  Cordialement  Frédéric Serriere | none - unknown |
@@ -115,6 +114,7 @@ To take someone out of the loop: open the lead in the [inbox](https://explee.com
 | Peter (Asbest Consulting) | Niches B2B ultra-spécifique… | Beste,  De heer Peter Meysseman is niet langer actief voor de BV Asbest Consulting.  Indi… | none - unknown |
 | Stéphane (JeuxBoss) | Niches B2B ultra-spécifique… | Bonjour Eliasse, Merci de la proposition... comme je viens de passer récemment au statut … | none - Explee will not accept a reply |
 | Welling (Welling Services) | Niches B2B ultra-spécifique… | Bonjour, Nous prenons connaissance de votre courriel Désolés, mais nous avons notre perso… | none - unknown |
+| Sebastien (DSG Services) | Niches B2B ultra-spécifique… | Bonjour, Je vous remercie de l’intérêt porté à notre société mais cela nous intéresse pas… | none - 3 follow-ups sent, that is the limit |
 | kellian.attoun@camepro.… (Camepro) | Niches B2B ultra-spécifique… | Bonjour Eliasse, Merci pour votre message, le sujet m'intéresse. Je me permets toutefois … | none - 3 follow-ups sent, that is the limit |
 | MCA (MCA Salvage) | Niches B2B ultra-spécifique… | Bonjour  On peux en parler  Patrick | none - 3 follow-ups sent, that is the limit |
 | Antoine (Pharma Hiring) | Niches B2B ultra-spécifique… | Bonjour Eliasse,  merci mais je m'occupe de toute cette partie moi-même.  Bonne prospecti… | none - unknown |
@@ -205,6 +205,7 @@ To take someone out of the loop: open the lead in the [inbox](https://explee.com
 | Sandra (BUROCLIC) | Niches B2B ultra-spécifique… | Bonjour, Absente, merci de contacter durant cette période Gilles LOMBARD par email ou tél… | none - auto_reply |
 | Christelle (Exportia France SAS) | Niches B2B ultra-spécifique… | Not interested.   Christelle Damiens President Exportia France SAS / CEO Exportia Austral… | none - negative |
 | Alexandre (Fiduciaire Comptafin) | Niches B2B ultra-spécifique… | Bonjour,  Merci pour votre message et votre proposition.  Nous avons tout ce qu’il nous f… | none - unknown |
+| Kevin (APK Capital) | Niches B2B ultra-spécifique… | Eliasse,  Merci pour ces réponses.  Je ne vais pas partir sur un paiement au rendez-vous … | none - 3 follow-ups sent, that is the limit |
 | José (ORSIVA) | Niches B2B ultra-spécifique… | Bonjour je ne suis pas intéressé. Meilleures salutations        De : Eliasse Hamour <e@he… | none - negative |
 | Michel (Innolifters) | Niches B2B ultra-spécifique… | Bonsoir Eliasse,  Je veux bien choisir, mais il n’y a pas créneaux proposes sur la semain… | none - stop in the note |
 | Antoine (AB Energy-Innovation) | Niches B2B ultra-spécifique… | Bonjour Eliasse, Merci mais je suis occupé jusqu’à jeudi matin  Donc libre partir de l’ap… | none - stop in the note |
@@ -214,6 +215,7 @@ To take someone out of the loop: open the lead in the [inbox](https://explee.com
 | DÉSIRÉE (DEOYA CAPITAL) | Niches B2B ultra-spécifique… | Bonjour ,  Merci de nous avoir contacté .  Pouvez-Vous nous en dire plus sur votre entrep… | none - 3 follow-ups sent, that is the limit |
 | sophie@realisermaviepro… (Réaliser Ma Vie Pro) | Niches B2B ultra-spécifique… | Bonjour,  Je vous remercie pour votre intérêt. Je ne suis pas intéressée.  Cordialement  … | none - negative |
 | Patrick (ARFOR - Association Rom…) | Niches B2B ultra-spécifique… | Renseignez vous avant de proposer des services ! L’Arfor est une association qui ne recru… | none - unknown |
+| Pierre (CJE, Avocat et Conseill…) | Niches B2B ultra-spécifique… | Bonjour Eliasse,  Merci de votre envoi.  Pour l'instant, je n'ai pas besoin de vos servic… | none - 3 follow-ups sent, that is the limit |
 | Matthieu (SCIC Coop'eau) | Niches B2B ultra-spécifique… | Non merci ! | none - negative |
 | Laurent (CIBNET) | Niches B2B ultra-spécifique… | Bonjour,  Pas du tout car je ne suis pas un Freelance , nous avons des commerciaux.  Cord… | none - Explee will not accept a reply |
 | Axesolu-tech (AxeSolu Tech) | Niches B2B ultra-spécifique… | Bonjour Eliasse,  Je ne suis pas disponible cette semaine mais possible mardi prochain à … | none - unknown |
@@ -259,6 +261,7 @@ To take someone out of the loop: open the lead in the [inbox](https://explee.com
 | Leo (IALab) | Niches B2B ultra-spécifique… | Non  Léo Bourrel Fondateur Experts en IA et solutions ML sur-mesure / IALab 0769890467 le… | none - unknown |
 | Sophie (SR2C Consulting & Manag…) | Niches B2B ultra-spécifique… | Bonjour ，  Je suis absente du bureau entre 1 et 24 novembre 2026 et ai l’accès limité à c… | none - auto_reply |
 | Natale (Chiche Communication) | Niches B2B ultra-spécifique… | ⤵️⤵️⤵️  ARRÊTEZ DE SALIR NOTRE MÉTIER !  Franchement, j’en ai marre.  Tous les jours, je … | none - unknown |
+| PITTET (PERCEPTIOM, agence de c…) | Niches B2B ultra-spécifique… | Bonjour,  Merci pour votre mail.  Avant d'engager un rdv, pouvez-vous me partager une pré… | none - 3 follow-ups sent, that is the limit |
 | Jules (Klakss) | Niches B2B ultra-spécifique… | non | none - unknown |
 | Léonard (INOPTIM) | Niches B2B ultra-spécifique… | Pas intéressé merci   INOPTIM Léonard PESSIN – Gérant Téléphone : 07 44 71 63 22 Email : … | none - negative |
 | Sylvère (Olo Hub) | Niches B2B ultra-spécifique… | Hello Eliasse,  Je suis tout ouïe.  Bien à vous,  Téléchargez Outlook pour iOS De : Elias… | none - unknown |
@@ -305,6 +308,7 @@ To take someone out of the loop: open the lead in the [inbox](https://explee.com
 | Clea (Synease by Syncompta Sà…) | Niches B2B ultra-spécifique… | Bonjour,  Oui, ça pourrait m’intéresser.  Avez-vous un numéro pour qu’on puisse discuter … | none - 3 follow-ups sent, that is the limit |
 | Charles (Inexis Sàrl) | Niches B2B ultra-spécifique… | Bonjour  Merci mais je ne suis pas intéressé  Cordiales salutations  Charles Delahaye Gér… | none - negative |
 | jmoragues (JémoPlastic) | Niches B2B ultra-spécifique… | Bonjour ,  Pourquoi vous n'avez pas de téléphone ?  JM  Jean Moragues Juan Moragues      … | none - Explee will not accept a reply |
+| Alexandre (Trust AI Agency) | Niches B2B ultra-spécifique… | Salut Eliasse,  Intéressé d'en savoir plus. On peut en discuter de vive voix. Voici mon  … | none - 3 follow-ups sent, that is the limit |
 | Patrick (PSSOFT) | Niches B2B ultra-spécifique… | Bonjour, Nous n'avons aucun besoin. Bonne continuation et meilleures salutations.  Obtene… | ANSWER THIS ONE YOURSELF in the inbox |
 | Patrice (Sofakom) | Niches B2B ultra-spécifique… | Bonjour,  Je vous laisse caler le RDV: https://calendly.com/p_aybar/les-rendez-vous-du-ma… | none - unknown |
 | Mateusz (Krajowy Instytut Doradz…) | Niches B2B ultra-spécifique… | Nie     Od: Eliasse Hamour <cf@igniterisecore.com> Data: czwartek, 5 listopada 2026 o 08:… | ANSWER THIS ONE YOURSELF in the inbox |
@@ -320,6 +324,7 @@ To take someone out of the loop: open the lead in the [inbox](https://explee.com
 | Alain (Alpavest) | Niches B2B ultra-spécifique… | Non merci pas d’intérêt     Alain Guttmann     Alpavest  Chemin de la Bassire 41  1267 Vi… | none - negative |
 | Contact– (Stéléa Services) | Niches B2B ultra-spécifique… | Julie,  Merci pour ces précisions concernant votre fonctionnement et votre tarification. … | none - 3 follow-ups sent, that is the limit |
 | Wim (WEMA Projectmanagement) | Niches B2B ultra-spécifique… | Beste,  Ik ben even met vakantie en terug bereikbaar vanaf maandag 09/11/2026.  Met vrien… | none - unknown |
+| Elios (ELIOS AGENCY) | Niches B2B ultra-spécifique… | Bonjour Elissa,  Merci cela ne m ‘intéresse pas.  Bonne continuation,  DIRX Polina Founde… | none - 3 follow-ups sent, that is the limit |
 | miguel.monterroso@arist… (Arista Design Concept) | Niches B2B ultra-spécifique… | Bonjour Eliasse, Merci pour votre message. Nous sommes ouverts à une collaboration permet… | ANSWER THIS ONE YOURSELF in the inbox |
 | thibault.lengyel@nockee… (nockee) | Niches B2B ultra-spécifique… | Bonjour,   Merci pour votre message. Je suis au Salon RENT mercredi 4 et jeudi 5 novembre… | none - unknown |
 | Dominique (Smart World Partners) | Niches B2B ultra-spécifique… | Bonjour,  Pierre-Michel Attali n'exerce plus aucune fonction au sein de Smart World Partn… | none - unknown |
@@ -351,6 +356,7 @@ To take someone out of the loop: open the lead in the [inbox](https://explee.com
 | Jakob (huBERATUNG gmbh) | Niches B2B ultra-spécifique… | Bonjour Eliasse     Je ne parle français pas du tout. Honnêtement, je ne vois pas de poss… | none - Explee will not accept a reply |
 | Valentin (Kernel) | Niches B2B ultra-spécifique… | Bonjour Eliasse,  Merci pour votre message et pour la présentation de votre solution.  No… | none - unknown |
 | antoine.thomas@seisneti… (Eppok) | Niches B2B ultra-spécifique… | Bonjour Eliasse,  Je préfère gérer cela tout seul car c'est un métier très technique qui … | none - unknown |
+| Stéphan (SAM Plus) | Niches B2B ultra-spécifique… | Je ne clique sur aucun lien.  Stéphan P. Leterrier  Switzerland, UAE & Seychelles  Faites… | none - 3 follow-ups sent, that is the limit |
 | Aurélie (creHA) | Niches B2B ultra-spécifique… | En complément de mon mail concernant Cedric Cavaillé de la société Clikit, M. Cavaillé av… | none - 3 follow-ups sent, that is the limit |
 | Julien (aiden.) | Niches B2B ultra-spécifique… | Non merci ! Aucun intérêt. | none - negative |
 | Océane (KLS Group) | Niches B2B ultra-spécifique… | Bonjour,  Alyssia FROMONT a quitté KLS Group. Merci de ne plus utiliser cette adresse et … | none - auto_reply |
@@ -378,11 +384,13 @@ To take someone out of the loop: open the lead in the [inbox](https://explee.com
 | Youcef (Qiimcy) | Niches B2B ultra-spécifique… | Bonjour,   Ne faisant plus partie de l'entreprise à compter du 11/12/2025, pour toutes de… | none - unknown |
 | Antoine (Relu) | Niches B2B ultra-spécifique… | Dear,  I am out of office at the moment until Monday, November 16.  In case of any urgent… | none - auto_reply |
 | David (LorNDT Sàrl) | Niches B2B ultra-spécifique… | Non pas interressé     Meilleures salutations / Best Regards     David Figliuzzi  Directe… | none - Explee will not accept a reply |
+| Laurent (ORIGALY) | Niches B2B ultra-spécifique… | Rien compris  Envoyé de mon mobile Envoyé à partir de Outlook pour Android<https://aka.ms… | none - 3 follow-ups sent, that is the limit |
 | Laurent (Master VDL) | Niches B2B ultra-spécifique… | Bonjour  Merci de prendre contact avec moi au 06 68 73 59 84  Merci Laurent        De : E… | none - Explee will not accept a reply |
 | olivier@comptaone.fr (ComptaOne) | Niches B2B ultra-spécifique… | Bonjour,  Je vous remercie pour votre offre mais je ne compte plus développer comptaone c… | none - unknown |
 | erika (REEL Gestion) | Niches B2B ultra-spécifique… | Bonjour Eliasse,   Vous êtes donc un apporteur d’affaire ? | none - 3 follow-ups sent, that is the limit |
 | Pierre (TyCopro) | Niches B2B ultra-spécifique… | Bonjour,  Quelle est votre entreprise ?  Comment vos prospects sont qualifiés ?   Bien co… | none - stop in the note |
 | Joris (Heat-Box) | Niches B2B ultra-spécifique… | Hello,  From 02/11 to 09/11, I have limited availability. For urgent questions, please co… | none - unknown |
+| DayCare-Solutions (DayCare-Solutions) | Niches B2B ultra-spécifique… | Beste,  We hebben geen interesse in deze diensten.  Succes en fijne dag 🙂     Vriendelijk… | none - 3 follow-ups sent, that is the limit |
 | Marco (dgtis) | Niches B2B ultra-spécifique… | Bonjour,  Nous vous remercions pour votre message.  Lionel Guéniat ne travaille plus pour… | none - auto_reply |
 | Bubble (Monavoc) | Niches B2B ultra-spécifique… | Thank you for contacting Bubble Accounts Payables.   *NEW VENDORS* To help ensure timely … | none - unknown |
 | Francoise (Actinco) | Niches B2B ultra-spécifique… | I'm currently ooo For urgent matters, sms +33 6 27 79 71 66 For ACTINCO ADMINISTRATION  c… | none - unknown |
@@ -520,8 +528,9 @@ To take someone out of the loop: open the lead in the [inbox](https://explee.com
 | Sascha (Cadec AG) | Niches B2B ultra-spécifique… | Guten Tag  Im Moment nicht, falls wir hilfe brauchen werden wir uns bei Ihnen melden.    … | ANSWER THIS ONE YOURSELF in the inbox |
 | Sergio (ProcOut) | Niches B2B ultra-spécifique… | Thanks for your Emails  But Not Interested.     Kind regards     Sergio    CEO via Angelo… | none - negative |
 | Romain (Efficien-SSE) | Niches B2B ultra-spécifique… | Chers clients, Nous souhaitions vous informer d’une évolution importante dans l’organisat… | none - Explee will not accept a reply |
-| Grégory (ACOSOFT SA) | Niches B2B ultra-spécifique… | Bonjour, Je vous remercie pour votre message. Je suis actuellement en déplacement et ne s… | none - auto_reply |
+| Markus (ACOSOFT SA) | Niches B2B ultra-spécifique… | Bonjour, Je vous remercie pour votre message. Je suis actuellement en déplacement et ne s… | none - auto_reply |
 | marion.burtin@hsa-conse… (H.S.A. conseil et forma…) | Niches B2B ultra-spécifique… | Je serai en congé du 26 au 30 octobre, et je prendrai connaissance de votre mail à mon re… | none - auto_reply |
+| antoine.pietri@prevacti… (PREVACTIO) | Niches B2B ultra-spécifique… | Bonjour,     Je vous remercie pour votre message.    PREVACTIO s’accorde actuellement une… | none - 3 follow-ups sent, that is the limit |
 | Caroline (SubstanCiel Aides & Sub…) | Niches B2B ultra-spécifique… | ﻿Bonjour,  Je vous informe que je quitte définitivement mes fonctions au sein du cabinet … | none - Explee will not accept a reply |
 | Cristina (Del Corno & Associati S…) | Niches B2B ultra-spécifique… | ﻿ ﻿ ﻿ I will be out of office with limited access to email until wed28th Oct | none - auto_reply |
 | Support (Pilier2XML) | Niches B2B ultra-spécifique… | Bonjour Madame, Non merci Bonne journée  De : Eliasse Hamour <e@calmvox.org> Envoyé : lun… | none - negative |
@@ -551,6 +560,7 @@ To take someone out of the loop: open the lead in the [inbox](https://explee.com
 | Yann (Francélec Energy) | Niches B2B ultra-spécifique… | Bonjour, ça ne m'intérese pas merci.  Cordialement,  [cid:2bfb403e-66a7-46ea-ac33-67e630b… | none - unknown |
 | Knovex (KnoveX Partners) | Niches B2B ultra-spécifique… | Bonjour,  merci pour vos propositions de services, toutefois je n'ai besoin de ce  type d… | none - unknown |
 | nelson.dan@indoor-infor… (Indoor Informatique) | Niches B2B ultra-spécifique… | Bonjour,  Merci pour votre message. Je suis absent jusqu'au 26 octobre et vous répondrai … | none - auto_reply |
+| Afifa (CloudControl) | Niches B2B ultra-spécifique… | Bonjour,  J'apprécie énormément votre initiative.  Toutefois, j'ai le regret de vous info… | none - 3 follow-ups sent, that is the limit |
 | Geoffroy-Vincent (Dumoulin Aero) | Niches B2B ultra-spécifique… | Bonjour Monsieur Hamour,  Je vous informe que Monsieur Cammermans m'a cédé sa société.  P… | none - unknown |
 | Andras (Smart Energy) | Niches B2B ultra-spécifique… | Bonjour,  Merci pour votre e-mail, mais nous travaillons uniquement en Hongrie.   Cordial… | ANSWER THIS ONE YOURSELF in the inbox |
 | Brenton (Per Angusta, a SpendHQ …) | Niches B2B ultra-spécifique… | Thank you for your message. I am currently OOO returning on Tuesday, and I will be slow t… | none - unknown |
@@ -694,6 +704,7 @@ To take someone out of the loop: open the lead in the [inbox](https://explee.com
 | Alban (Lugoria) | Niches B2B ultra-spécifique… | Bonjour Eliasse,  Je peux être ouvert pour échanger, vous pouvez m'appeler dans la semain… | none - unknown |
 | Pascal (UNISSIA) | Niches B2B ultra-spécifique… | Bonjour  Je ne comprends pas votre demande Pascal Le Duot   <https://www.uniporc.com/> 	 … | none - unknown |
 | Patrick (omlod) | Niches B2B ultra-spécifique… | Bonjour Eliasse,  Merci pour votre message. Pouvez vous svp me donner plus d'informations… | none - stop in the note |
+| Céline (OPERA FORMATION) | Niches B2B ultra-spécifique… | Désolée je ne comprends pas la teneur de votre mail  Envoyé à partir de Outlook pour Andr… | none - 3 follow-ups sent, that is the limit |
 | Fabrice (RSW.net) | Niches B2B ultra-spécifique… | Bonjour  Je n’ai pas la nécessité de faire appel à vos services. Merci pour votre courrie… | none - Explee will not accept a reply |
 | rene.cazetien (SANTE DEVELOPPEMENT INT…) | Niches B2B ultra-spécifique… | Bonjour  Non cela ne m’intéresse pas   Cordialement   Rene Cazetien  Envoyé de mon iPhone | none - negative |
 | Jérôme (AZ-IT) | Niches B2B ultra-spécifique… | Bonjour j’ai transféré à la direction     cordialement     Jérôme Bonnet     De : Eliasse… | none - unknown |
@@ -711,6 +722,7 @@ To take someone out of the loop: open the lead in the [inbox](https://explee.com
 | Bertrand (Secoya Technologies) | Niches B2B ultra-spécifique… | Dear,  Thank your for your mail. I'm out of office and will not be able to reply before m… | none - auto_reply |
 | Thomas (CARTA SAS) | Niches B2B ultra-spécifique… | Je suis absent du bureau vos mails sont transférés à mes collègues STEPHANIE ALLAIRE 06.9… | none - auto_reply |
 | William (NOVAMAP) | Niches B2B ultra-spécifique… | Bonjour,  Je ne suis pas joignable jusqu'au 26 octobre 2026.  Bien cordialement, | none - unknown |
+| Gestio (GestioFacture) | Niches B2B ultra-spécifique… | Bonjour Eliasse,  Merci pour votre message. Petite précision : mon entreprise est Polyval… | none - 3 follow-ups sent, that is the limit |
 | Sylvain (Aplanos) | Niches B2B ultra-spécifique… | Bonjour, je suis absent jusqu'au 21 octobre inclus, avec un accès limité à mes messages. … | none - auto_reply |
 | sophie@simpplier.com (SIMPPLIER : Easy and Co…) | Niches B2B ultra-spécifique… | Bonjour,  Je ne suis pas intéressée par le principe. Merci.  Sophie  Envoyé de mon iPhone | none - negative |
 | Touati (RSW.net) | Niches B2B ultra-spécifique… | Bonjour,   Merci pour votre email.  Touati KHETTAB a quitté ses fonctions au sein de RSW.… | none - Explee will not accept a reply |
@@ -1532,11 +1544,9 @@ To take someone out of the loop: open the lead in the [inbox](https://explee.com
 | Vignesh (aitechbyte) | Distribution partners — dea… | Not intersted  --  Sent via Hostinger Email  Sent with Hostinger Mail | none - unknown |
 | Kerry (Synapses Ventures) | Distribution partners — dea… | Hi Eliasse,  Thank you for your info. We've reviewed it and it doesn't fit our portolio..… | none - unknown |
 | Lakshay (Anantya.ai) | Distribution partners — dea… | Hi Lakshay,  To make the 15 minutes worth it, I'll prepare from what Anantya.ai does, so … | none - Explee will not accept a reply |
-| Britney (League of Innovators Ac…) | Distribution partners — dea… | Hey Eliasse!  I was just waiting on the meeting link but wasn't too sure if you would be … | 2026-12-08 |
 | Martin (Lion Century) | Distribution partners — dea… | Thank you for all your emails. I would prefer to get some sort of the simple business-inv… | none - unknown |
 | Alexia (Dream Machine) | Distribution partners — dea… | Thank you. I will have to pass on this opportunity for now.  Alexia  *You can also find m… | none - unknown |
 | Antoine (ADN Booster) | Distribution partners — dea… | Hello Eliasse,  J'espère que tu te portes bien ? Désolé du temps de réponse.  Je reviens … | ANSWER THIS ONE YOURSELF in the inbox |
-| Anya (NEXT AI) | Distribution partners — dea… | Hi Eliasse Thanks for reaching out.  Feel free to book an office hour with one of our ven… | 2026-12-08 |
 | Frank (Glama AI) | Distribution partners — dea… | Hey Eliasse,  Sorry for the slow reply, and thanks for reaching out. If LinkFinder AI has… | none - unknown |
 | Laurent (Réseau des Femmes d'aff…) | Distribution partners — dea… | Juste avant de prendre rendez-vous, êtes-vous une entreprise à propriété féminine ? | ANSWER THIS ONE YOURSELF in the inbox |
 | Benjamin (Logiciel France) | Distribution partners — dea… | Bonjour Eliasse,  Tu as quoi en tête ? | ANSWER THIS ONE YOURSELF in the inbox |
@@ -1549,7 +1559,6 @@ To take someone out of the loop: open the lead in the [inbox](https://explee.com
 | Beatrice (Linköping Science Park) | Distribution partners — dea… | Hej Eliasse, Tack för att du hörde av dig och för informationen om LinkFinder AI! Jag har… | none - unknown |
 | Jane (AI Tools Explorer) | Distribution partners — dea… | Hi Eliasse,  As long as it is a standalone app, we will have no problem including it.  It… | none - unknown |
 | Jeanette (Roskilde Handel & Erhve…) | Distribution partners — dea… | Hej Eliasse  Tak for din henvendelse og interesse.  Det er desværre ikke noget, vi har mu… | ANSWER THIS ONE YOURSELF in the inbox |
-| Chet (PayAPI Market) | Distribution partners — dea… | Hi Eliasse,  Thanks for the note. You wrote that LinkFinder AI also runs as an MCP server… | 2026-12-08 |
 | Anees (Mercsons Technology LLP) | Distribution partners — dea… | Hi Eliasse,  Apologies for the delay. I'm still going through the deck and demo, and I'll… | none - unknown |
 | Tim (Wake Forest Founders) | Distribution partners — dea… | Hey Eliasse!  Thanks for reaching out.  I'd love to talk with you more, and I'd welcome y… | ANSWER THIS ONE YOURSELF in the inbox |
 | Becky (The Manufacturers'​ Ass…) | Distribution partners — dea… | Not interested. Thanks.  Get Outlook for Android<https://aka.ms/AAb9ysg> ________________… | none - negative |
@@ -1584,14 +1593,12 @@ To take someone out of the loop: open the lead in the [inbox](https://explee.com
 | Info (Percival) | Distribution partners — dea… | Geachte heer Hamour,  Hartelijk dank voor uw bericht en interesse in Percival Participati… | none - Explee will not accept a reply |
 | Aayush (Review.Ai) | Distribution partners — dea… | Hi Eliasse,  Sorry for the slow reply. Yes, let's talk.  You read it right: we use every … | none - 3 follow-ups sent, that is the limit |
 | Krystian (K2M Invest) | Distribution partners — dea… | Cześć,  Jakiej pomocy potrzebujesz z mojej strony by to weszło w życie i  zarabiało?  W d… | none - 3 follow-ups sent, that is the limit |
-| Katherine (Edge City) | Distribution partners — dea… | Happy to look at more info if you can send through, not sure how we would use this. | 2026-12-08 |
 | Carlene (Corridor 9/495 Regional…) | Distribution partners — dea… | Not interested. Thanks.  Carlene Covino Director of Programs and Events Corridor 9/495 Re… | none - negative |
 | Lauren (YBI Engine Tech Incubat…) | Distribution partners — dea… | Hi Eliasse,  Thanks for reaching out! We ask all prospective portfolio companies to fill … | none - unknown |
 | Mary (Conway Area Chamber of …) | Distribution partners — dea… | Hey there! I have accepted a new position at the University of Central Arkansas as the Di… | none - unknown |
 | Tammy (The Fort McMurray Chamb…) | Distribution partners — dea… | Hello Eliasse,   That sounds wonderful, I am away all next week on a course, but I could … | none - 3 follow-ups sent, that is the limit |
 | Kevin (Resource Development Gr…) | Distribution partners — dea… | Hi Eliasse, I will share your info with our IT people, and if they see an opportunity to … | none - unknown |
 | Kristin (The Verge OKC) | Distribution partners — dea… | Hi Eliasse, What phase of your business are you on?  Kristin  Join The Verge OKC Newslett… | ANSWER THIS ONE YOURSELF in the inbox |
-| Palánová (BIC Plzeň > Business In…) | Distribution partners — dea… | Good afternoon, I’m afraid this automated AI response isn’t sufficient for me to arrange … | 2026-12-08 |
 | Ben (Action Lab) | Distribution partners — dea… | Hi everyone!  After almost 23 years of service, I'm on a year long research sabbatical to… | none - unknown |
 | Bruna (Startup Braga) | Distribution partners — dea… | Boa tarde, Eliasse Hamour,  Antes de mais, espero que esteja bem.  Não agendamos reuniões… | none - unknown |
 | Tarantini, (nohfc) | Distribution partners — dea… | Scott.Thornton@ontario.ca  From: Tarantini, Robert (MNEDG) Sent: October 23, 2026 9:00 AM… | none - unknown |
@@ -1638,7 +1645,6 @@ To take someone out of the loop: open the lead in the [inbox](https://explee.com
 | Crock, (Made in Alabama - Alaba…) | Distribution partners — dea… | I am traveling on business Sunday, October 11, through Sunday, October 25, and my respons… | none - unknown |
 | Emily (Madison County Economic…) | Distribution partners — dea… | Thank you for your message. I am currently out of the office and will have delayed respon… | none - auto_reply |
 | Janet (Community Futures Oxford) | Distribution partners — dea… | Eliasse To help me understand, are you looking for a business loan?   Janet Wakutz CED Pr… | none - Explee will not accept a reply |
-| Danielle (Accelerator Centre) | Distribution partners — dea… | Hello Eliasse,  Thank you for reaching out and for your interest in AC programming for yo… | 2026-12-08 |
 | Grace (Lakes Region Chamber) | Distribution partners — dea… | Thank you for your email, and for your interest in the Lakes Region Chamber. Today is Thu… | none - auto_reply |
 | Nikki (Superior California Eco…) | Distribution partners — dea… | Hello,  Thank you for your email. I am out of the office and will be returning on Monday,… | none - auto_reply |
 | Madeline (Alberta Catalyzer) | Distribution partners — dea… | I've temporarily stepped away from my role to celebrate the arrival of my baby!  I am cur… | none - auto_reply |
@@ -1655,16 +1661,12 @@ To take someone out of the loop: open the lead in the [inbox](https://explee.com
 | Jasnam (Anticus Partners) | Distribution partners — dea… | ﻿ ﻿Thanks for your E-mail.  I’m currently out of the office and will be returning on mond… | none - auto_reply |
 | justus (Palatine) | Distribution partners — dea… | its in french 🤣🤣🤣 | none - unknown |
 | Shawn (Orange Wings Investments) | Distribution partners — dea… | Hello Eliasse,  Thanks for reaching out. These kind of mails do not trigger me to invest.… | ANSWER THIS ONE YOURSELF in the inbox |
-| Bibhu (Arintoo) | Distribution partners — dea… | Hi Eliasse,  Thanks for sharing the link. LinkFinder AI looks like a great fit for Arinto… | 2026-12-08 |
 | Brad (SociaLab.net) | Distribution partners — dea… | Not interested  *Brad Michaels, MBA MPH* Founder & Director  tel. 415.412.7393 • brad.mic… | none - negative |
 | Jon (HyperMindZ.ai) | Distribution partners — dea… | nope, tks | none - unknown |
-| Niko (Verdict Capital) | Distribution partners — dea… | Eliasse- thank you for your note! Please send me your exec summary or pitch deck. What is… | 2026-12-08 |
-| Larry (Amino Capital) | Distribution partners — dea… | Hi,  Thank you for reaching out. Please submit your deck and other details about the comp… | 2026-12-08 |
 | Cyrus (CLLEVARautomotive) | Distribution partners — dea… | Thank you for your message.  I am onsite at a launch today. I will respond to all message… | none - unknown |
 | York (YE Ventures) | Distribution partners — dea… | Help it grow how?  Where did you get my name/info from? ________________________________ … | ANSWER THIS ONE YOURSELF in the inbox |
 | Antonio (Digital-Hub) | Distribution partners — dea… | Ciao Eliasse  Non facciamo più programma di accelerazione mi spiace  In bocca alla lupo p… | none - unknown |
 | Ray (Additive Demand) | Distribution partners — dea… | 40% success rate is hard to justify. see attached export.  ray | none - unknown |
-| David (Techstars Belfast) | Distribution partners — dea… | Hey Eliasse,  I appreciate you taking the time to reach out. Please note , Techstars ( ht… | 2026-12-08 |
 | Kumar (Maxovate Technologies) | Distribution partners — dea… | Hi Eliasse,  Lets discuss.  Regards, Kumar  From: Eliasse Hamour <e@waveember.co>  Date: … | none - 3 follow-ups sent, that is the limit |
 | yaqoob@onuxis.com (Onuxis) | Distribution partners — dea… | error i can't able to singup and login!! | none - unknown |
 | Chris (Salesfire) | Distribution partners — dea… | Thanks Eliasse, but this isn't for me. You could try enquiries@salesfire.com .  Regards, … | none - unknown |
@@ -1690,7 +1692,6 @@ To take someone out of the loop: open the lead in the [inbox](https://explee.com
 | Abhishek (Middha Ventures) | Distribution partners — dea… | Hi Eliasse,  Thanks for getting in touch. Kindly share any pitch deck if you have so that… | none - 3 follow-ups sent, that is the limit |
 | Tobias (Innovation Industries) | Distribution partners — dea… | Please note that I no longer work for Innovation Industries.  For urgent matters please r… | none - Explee will not accept a reply |
 | Ricardo (Orient Growth Ventures) | Distribution partners — dea… | Dear sender,  Thank you for your message. I’m currently on a due diligence trip in Southe… | none - auto_reply |
-| Jessica (CodeBase) | Distribution partners — dea… | Hello!  Many thanks for your email. I am currently in San Francisco (8 hours behind the U… | 2026-12-08 |
 | Pauline (Daniel Uusitalo) | Distribution partners — dea… | Hello. I'm currently out of office and back on Monday 26 October. If something is urgent,… | none - Explee will not accept a reply |
 | Aksel (Northern Workflow) | Distribution partners — dea… | Hi,  This sounds potentially interesting, can you please send me more information?   Than… | none - 3 follow-ups sent, that is the limit |
 | Sylvia (Platform Calgary) | Distribution partners — dea… |  |  |
@@ -1730,7 +1731,6 @@ To take someone out of the loop: open the lead in the [inbox](https://explee.com
 | Antoine (GPToast) | Deal-blast partners: market… | Bonjour Eliasse,   Merci pour votre proposition ! Malheureusement, nous ne fonctionnons p… | none - unknown |
 | Adam (CreatorToolsList) | Deal-blast partners: market… | Listing it is free feel free to list it with that affiliate link you can sign up top righ… | none - unknown |
 | Abi (forgoodcode) | Deal-blast partners: market… | Hi Eliasse,  Since we last spoke, our newest lesson for FullEnrich, which showed people h… | none - booked |
-| Nolan (Wellput.io) | Deal-blast partners: market… | Hi Eliasse,  Thank you for confirming.  LinkFinder sounds like a promising fit for a test… | 2026-12-08 |
 | Nathan (Founders Daily Brief) | Deal-blast partners: market… | About launching with ads on FDB? contact nadine@1956us.com! | ANSWER THIS ONE YOURSELF in the inbox |
 | Andre (InterCreArt) | Deal-blast partners: market… | NO  Best regards  A.M.  -  InterCreArt Studio - André Mordant  Mob: +33 620 408 375 | none - unknown |
 | Mina (SenderCircle) | Deal-blast partners: market… | Hi Eliasse,  Thanks for reaching out. LinkFinder AI sounds like a great fit for SenderCir… | none - Explee will not accept a reply |
@@ -1739,7 +1739,6 @@ To take someone out of the loop: open the lead in the [inbox](https://explee.com
 | Sofia (Boden Game Camp) | Deal-blast partners: market… | Tack för att du kontaktar ‎Boden Utveckling‎. Tyvärr måste vi meddela att ‎Mattias Bergqv… | none - unknown |
 | Nicola (The CMO Circle) | Deal-blast partners: market… | Hi Eric,  Can you tell me a little more about how you envisage working with CMO Circle an… | none - 3 follow-ups sent, that is the limit |
 | Obaloluwa (The Breakdown AI) | Deal-blast partners: market… | Hi Eliasse,  Thanks for reaching out.   And yes, you're in the right place.  LinkFinder A… | none - 3 follow-ups sent, that is the limit |
-| Dan (JoinBrands) | Deal-blast partners: market… | Hi Eliasse,  Thanks for reaching out and yes I'd be happy to connect to talk about this. … | 2026-12-08 |
 | Natasha (The Founding Network) | Deal-blast partners: market… | Thank you for your email.  After an incredible journey with The Founding Network, I have … | none - Explee will not accept a reply |
 | Shubhashree (Secret) | Deal-blast partners: market… | Hi Eliasse, and thanks for your interest in listing Hotforge on Secret.  We're reopening … | ANSWER THIS ONE YOURSELF in the inbox |
 | Cristian (Tekpon) | Deal-blast partners: market… | Please complete this form https://tekpon.com/get-listed/  Best, Cristian Dina CRO @ TNW F… | none - unknown |
