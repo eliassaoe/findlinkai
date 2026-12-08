@@ -511,3 +511,11 @@ replacement link request; the Elastic Email link for us moves to the next exchan
   siteefy.com/tasks/lead-enrichment in "How to choose" on `/best-data-enrichment-api`, and dofollow "AI visibility
   checker" → siteefy.com/ai-visibility-checker in the intro sentence about ChatGPT/Gemini on
   `/top-best-marketing-automation-platforms`.
+
+## 8 Dec 2026, evening
+- **zeroado.com: done.** LinkFinder AI at #5 under "Automation and CRM tools" in zeroado.com/blog/saas-marketing-tools,
+  one dofollow "Clearbit alternative" → /clearbit-alternative (checked in the page). Ours: ZeroAdo at #5 in
+  /best-b2b-lead-generation-agencies, dofollow. Thanked, deal marked closed.
+- **saasylinks.com: owner said yes to 12 months of Professional** (20,000 credits/month). Asked in return: the
+  permanent dofollow listing in their roundup **plus** a newsletter mention with their own affiliate link (25%
+  recurring, 500 bonus credits for their readers). Waiting for the email of their account; grant the plan by hand then.
