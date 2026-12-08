@@ -799,3 +799,14 @@ $103.92, $20.78 per hot lead; all time 5,491 contacted, 163 replied, 21 hot, 35 
 - 9 Dec 00:20 (owner): still not restarting. Size is now **5 employees minimum, no revenue criterion at all**
   (target_company_size and positive criteria). Next lever if the pool stays dry: let cosmetics back in at low priority,
   or soften "pub active et soutenue" from BLOQUANT to a priority.
+- 9 Dec 00:45 (owner): two new e-commerce niches in project 37293, built from what replies on 187263, both started
+  (Explee default cap $10/day each, inside the $25 project budget):
+  - **588466 "Prescient – E-commerce alimentation & boissons (dirigeants)"**: food and drinks sold direct (coffee/tea,
+    fine food, soft drinks, wine/spirits, healthy snacks), subscription/repeat purchase. 8.6 hot per 1,000 on 187263
+    but only 347 sends there. Supplements excluded (187263 covers them).
+  - **588480 "Prescient – E-commerce maison, literie & déco (dirigeants)"**: bedding, home linen, furniture, lighting,
+    decor, high basket. Untested: heavy Meta/Google spenders.
+  - Both: founders/CEO only, 5+ employees, no revenue rule, active ads BLOQUANT, FR/BE/Suisse romande/LU, copy and
+    follow-ups inherited from the project (DigitHelp template). Compare hot leads per 1,000 sent after ~1,500 sends.
+  - Campaigns are created in the UI (explee.com/app-auto-gtm/p/<project>/new, auto-create), then targeting is patched
+    with `explee-campaign-patch`.
