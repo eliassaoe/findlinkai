@@ -169,3 +169,10 @@ Instantly list into one before any new run.
   body was checked from the deployed code, not read back from Instantly.
 - Gate `personalize` disarmed. The fill (`ab-isb-fill`) is still running: 852 of 1,000 leads in the list.
 - New leads from the fill need p1 before they are added to the campaign: re-arm `personalize`, run it, then `add_leads`.
+
+### 8 Dec 2026, 11:05 Paris — fill leads are personalised in the list, before entering the campaign
+- The sequence uses `{{p1}}`, so a lead added without p1 would get an empty line. `ab-isb-personalize` v4 adds
+  `run_list` (p1 on list leads not yet in the campaign) and `list_status`. Fill at 963: 318 new list leads, 0 with p1.
+- Gate `personalize` re-armed; cron `ab-isb-p1-list` (every 2 min, 25 leads). When `list_status` shows
+  with_p1 = new_in_list and the fill is done: unschedule it, disarm, arm `pme-industrielles` for one `add_leads`,
+  disarm, then `fill_fallback` for any lead still without p1.

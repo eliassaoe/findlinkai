@@ -12,6 +12,8 @@
 // POST {"action":"run","limit":40}   -> writes p1 on up to `limit` leads not yet emailed and without p1 (armed)
 // POST {"action":"fill_fallback"}    -> every lead still without p1 gets the instructions' fallback line (no LLM)
 // POST {"action":"status"}           -> how many leads have p1, how many are still to do
+// POST {"action":"run_list","limit":40} -> same as run, on the arm B list (before add_leads)          (armed)
+// POST {"action":"list_status"}      -> leads in the list and how many have p1
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 
 const RUN_ID = "personalize";
@@ -51,11 +53,15 @@ async function instructions() {
   return out;
 }
 
-async function campaignLeads(campaignId: string) {
+async function campaignLeads(campaignId: string) { return pagedLeads({ campaign: campaignId }); }
+// 8 Dec 2026: the sequence uses {{p1}} since 10:25, so leads from the fill are personalised while still in the
+// list (list_id in the pme-industrielles state); add_leads copies their payload, p1 included, into the campaign.
+async function listLeads(listId: string) { return pagedLeads({ list_id: listId }); }
+async function pagedLeads(where: Record<string, string>) {
   const leads: any[] = [];
   let after: string | undefined;
   for (let i = 0; i < 30; i++) {
-    const page = await ins("POST", "/api/v2/leads/list", { campaign: campaignId, limit: 100, ...(after ? { starting_after: after } : {}) });
+    const page = await ins("POST", "/api/v2/leads/list", { ...where, limit: 100, ...(after ? { starting_after: after } : {}) });
     leads.push(...(page.items ?? []));
     after = page.next_starting_after;
     if (!after || !(page.items ?? []).length) break;
@@ -117,12 +123,17 @@ async function writeLine(ins: Record<string, string>, company: string, site: str
 
 const notContacted = (l: any) => !l.timestamp_last_contact && !(l.payload ?? {}).p1;
 
-async function run(limit: number, preview: boolean) {
+async function run(limit: number, preview: boolean, fromList = false) {
   const row = await getRow("pme-industrielles");
   const cid = row?.state?.campaign_id;
   if (!cid) return { error: "no campaign" };
+  if (fromList && !row?.state?.list_id) return { error: "no list" };
   const insr = await instructions();
-  const todo = (await campaignLeads(cid)).filter(notContacted).slice(0, limit);
+  const inCampaign = await campaignLeads(cid);
+  const known = new Set(inCampaign.map((l) => String(l.email).toLowerCase()));
+  // From the list: only leads not yet in the campaign (the 645 already there have p1 on their campaign copy).
+  const pool = fromList ? (await listLeads(row.state.list_id)).filter((l) => !known.has(String(l.email).toLowerCase())) : inCampaign;
+  const todo = pool.filter(notContacted).slice(0, limit);
   let written = 0, fallback = 0, cost = 0;
   const sample: Record<string, unknown>[] = [];
   // 5 at a time: website fetches are the slow part.
@@ -163,6 +174,12 @@ Deno.serve(async (req) => {
     const b = await req.json().catch(() => ({}));
     if (b.action === "instructions") return json(await instructions());
     if (b.action === "status") return json(await status());
+    if (b.action === "list_status") {
+      const run = await getRow("pme-industrielles");
+      const known = new Set((await campaignLeads(run?.state?.campaign_id)).map((x) => String(x.email).toLowerCase()));
+      const l = (await listLeads(run?.state?.list_id)).filter((x) => !known.has(String(x.email).toLowerCase()));
+      return json({ new_in_list: l.length, with_p1: l.filter((x) => (x.payload ?? {}).p1).length });
+    }
     if (b.action === "key_check") {
       const r = await fetch("https://openrouter.ai/api/v1/key", { headers: { Authorization: "Bearer " + (Deno.env.get("OPENROUTER_API_KEY") ?? "") } });
       return json({ set: !!Deno.env.get("OPENROUTER_API_KEY"), accepted: r.ok, http: r.status });
@@ -171,6 +188,7 @@ Deno.serve(async (req) => {
     if (!gate || !gate.armed) return json({ error: "not armed" }, 403);
     if (b.action === "preview") return json(await run(Math.min(10, Number(b.n) || 5), true));
     if (b.action === "run") return json(await run(Math.min(60, Number(b.limit) || 40), false));
+    if (b.action === "run_list") return json(await run(Math.min(60, Number(b.limit) || 40), false, true));
     if (b.action === "fill_fallback") return json(await fillFallback());
     return json({ error: "unknown action" }, 400);
   } catch (e) {
