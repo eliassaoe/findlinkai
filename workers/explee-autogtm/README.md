@@ -792,3 +792,7 @@ $103.92, $20.78 per hot lead; all time 5,491 contacted, 163 replied, 21 hot, 35 
 - Patched 8 Dec 13:35: target_role = founders/CEO/owner only; positive = supplements, nutrition, superfoods, natural
   health, CBD first, then healthy food and specialty drinks, Suisse romande as a bonus; negative = cosmetics, skincare,
   make-up, perfume, hair; example_clients = six hot-lead brands. Re-read cost per hot lead around 22 Dec.
+- 8 Dec 22:20: 187263 stopped on `lead_pool_exhausted` (pool 5,429 used of 5,435; it already said so at 13:20, before
+  the retargeting). Cause: the BLOQUANT "CA publié 1-20 M€ avec source et millésime" — few small DTC brands publish
+  their revenue. Patched: revenue 1-20 M€ "publié ou estimé (équipe, catalogue, volume de pub)", no longer blocking.
+  Kept blocking: active, sustained ads; one verified decision-maker email per company. Revert if lead quality drops.
