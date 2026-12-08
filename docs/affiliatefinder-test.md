@@ -168,8 +168,19 @@ Not re-sent: Jake Dawson, Tin (Fuel Your Digital), Fahim (closed).
 - AF so far: Test 1 (16 leads, done) + Wave 2 (227 leads, 50%, 264 sent, 16 replies = 13.7%). Pro monthly $99, renews 23 Dec.
 - Supabase, referral program since 23 Nov: 9 new partners, 18 link clicks, 1 referred signup, **0 commissions**
   (all-time: 1 commission, $89 gross, from a partner of Sep 2026). The AF creator who said yes on 23 Nov (TikTok,
-  5.3k followers, ~445 avg views) logged in but used **none** of his 500 credits and never opened his affiliate link.
+  5.3k followers, ~445 avg views) logged in and got his affiliate link (joined 23 Nov), but used **none** of his 500 credits and his link has 0 clicks.
   The two others who asked for details never signed up.
 - Diagnosis: people say yes, then nothing happens. Recruiting is not the bottleneck; activation is.
 - 8 Dec: check-in sent to that creator from AF's Inbox (offered a ready-to-film script, example profiles, more credits).
 - Break-even: one referred paying customer (~$190 net) every 2 months covers the plan.
+
+### 8 Dec 2026, owner's go: make partners post (they make the content, never us)
+- **Audience bonus:** a signup through a partner link gets +500 credits, granted by the database when the attribution
+  lands (`workers/referral/audience-bonus.sql`, applied; tested in a rolled-back transaction: new account 100→600,
+  30-day-old account unchanged). New accounts only (7 days), unflagged, accounts that started with credits.
+  Shown on `/sign-up?ref=` (banner), in the app (toast) and on `/affiliate` (badge, card, copyable promo line).
+- **Content help** on `/affiliate`: idea, angle, title, topics people search, our YouTube channel as examples, test
+  credits on request. We never make the video for them (owner).
+- **Follow-ups:** PostHog workflow 31 (`01a254ff-c43d-0000-da81-9b54aed53a2e`), J+2 and J+7 after
+  `affiliate_partner_joined`; draft until the Supabase trigger that captures that event is applied.
+- Note: `referral_partners.user_id` is the 16-char `linkfinderai_users.token`, not an auth id.
