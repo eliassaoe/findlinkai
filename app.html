@@ -6226,6 +6226,15 @@ async function lfAttributeReferral() {
             try { localStorage.removeItem('lf_ref'); localStorage.setItem('lf_ref_done', '1'); } catch(e) {}
             if (data.ok && !data.already) {
                 try { posthog.capture('referral_attributed', { code: ref }); } catch(e) {}
+                // The database adds the 500-credit audience bonus on new accounts (workers/referral/audience-bonus.sql).
+                setTimeout(async function () {
+                    try {
+                        if (currentCredits === null) { await fetchCredits(); return; }
+                        const before = Number(currentCredits);
+                        await fetchCredits();
+                        if (Number(currentCredits || 0) >= before + 500) showSuccessToast('+500 bonus credits from your invite');
+                    } catch(e) {}
+                }, 1500);
             }
         }
     } catch(e) {}

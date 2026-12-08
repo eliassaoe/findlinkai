@@ -96,7 +96,7 @@ h2{font-size:1rem;font-weight:600;}
         <div class="pub-hero">
             <h1>Earn 25% of every payment from every customer you send us</h1>
             <p class="lede">LinkFinder AI finds verified work emails and phone numbers from LinkedIn profiles, names or whole company lists. If your audience does sales, recruiting or lead generation, they already need it. You earn on their first payment and on every renewal after it.</p>
-            <div class="pub-badges"><span>25% recurring</span><span>Up to $500 per customer</span><span>90-day cookie</span><span>Paid monthly by PayPal</span><span>Free to join</span></div>
+            <div class="pub-badges"><span>25% recurring</span><span>Up to $500 per customer</span><span>90-day cookie</span><span>Paid monthly by PayPal</span><span>Your audience gets 500 bonus credits</span><span>Free to join</span></div>
             <div class="pub-cta">
                 <a class="btn" id="pubSignup" href="https://linkfinderai.com/sign-up?utm_source=affiliate_page&utm_medium=cta&utm_campaign=affiliate_program">Get my affiliate link, free</a>
                 <a class="btn btn-secondary" id="pubLogin" href="https://linkfinderai.com/log-in?utm_source=affiliate_page">I already have an account</a>
@@ -112,6 +112,23 @@ h2{font-size:1rem;font-weight:600;}
             </div>
         </div>
 
+
+        <div class="card">
+            <h2>Something to give your audience</h2>
+            <p>Everyone who signs up through your link gets <b>500 bonus credits</b> on top of the free ones, about 50 extra LinkedIn-to-email lookups. Say it in your video or post: "Sign up with my link and you get 500 bonus credits."</p>
+            <p class="muted" style="margin-top:0.4rem">New accounts only, one bonus per person.</p>
+        </div>
+
+        <div class="card">
+            <h2>Help with your video or post</h2>
+            <p class="muted">You make the content, on your channel, in your words. We help you get it right:</p>
+            <ul class="terms">
+                <li><b>Idea, angle and title:</b> tell us who your audience is and we suggest what to show and how to title it.</li>
+                <li><b>Ideas that match what people search:</b> find someone's work email from a LinkedIn profile; turn a list of emails into LinkedIn profiles; fill a Google Sheet of leads with emails and phone numbers.</li>
+                <li><b>Examples:</b> our own tutorials are on <a href="https://www.youtube.com/channel/UCAq5URh_O2gbg4bFFwBWfdg" target="_blank" rel="noopener">our YouTube channel</a>, use them as a starting point.</li>
+                <li><b>Credits to film with:</b> email <a href="mailto:support@linkfinderai.com">support@linkfinderai.com</a> with your channel and we add test credits.</li>
+            </ul>
+        </div>
         <div class="card">
             <h2>What one customer can earn you</h2>
             <table class="earn" style="width:100%;border-collapse:collapse;margin-top:0.6rem">
@@ -165,6 +182,26 @@ h2{font-size:1rem;font-weight:600;}
             <div class="msg" id="copyMsg"></div>
         </div>
 
+        <div class="card">
+            <h2>Tell your audience</h2>
+            <p>Everyone who signs up through your link gets <b>500 bonus credits</b> on top of the free ones. A line you can use:</p>
+            <div class="link-row">
+                <input type="text" id="promoLine" readonly value="Sign up with my link and you get 500 bonus credits on LinkFinder AI.">
+                <button class="btn btn-secondary" id="copyPromoBtn">Copy</button>
+            </div>
+            <p class="muted" style="margin-top:0.4rem">New accounts only, one bonus per person.</p>
+        </div>
+
+        <div class="card">
+            <h2>Help with your video or post</h2>
+            <p class="muted">You make the content, on your channel, in your words. We help you get it right:</p>
+            <ul class="terms">
+                <li><b>Idea, angle and title:</b> tell us who your audience is and we suggest what to show and how to title it.</li>
+                <li><b>Ideas that match what people search:</b> find someone's work email from a LinkedIn profile; turn a list of emails into LinkedIn profiles; fill a Google Sheet of leads with emails and phone numbers.</li>
+                <li><b>Examples:</b> our own tutorials are on <a href="https://www.youtube.com/channel/UCAq5URh_O2gbg4bFFwBWfdg" target="_blank" rel="noopener">our YouTube channel</a>, use them as a starting point.</li>
+                <li><b>Credits to film with:</b> email <a href="mailto:support@linkfinderai.com">support@linkfinderai.com</a> with your channel and we add test credits.</li>
+            </ul>
+        </div>
         <div class="stats">
             <div class="stat"><div class="stat-value" id="sClicks">0</div><div class="stat-label">Clicks</div></div>
             <div class="stat"><div class="stat-value" id="sSignups">0</div><div class="stat-label">Signups</div></div>
@@ -224,6 +261,13 @@ h2{font-size:1rem;font-weight:600;}
 // so from a signed Dodo payment webhook. Everything this page can call is
 // read-only with respect to money - see workers/referral/README.md.
 const REFERRAL_WORKER = 'https://referral.hamoureliasse.workers.dev';
+document.addEventListener('click', function (e) {
+    if (!e.target || e.target.id !== 'copyPromoBtn') return;
+    const v = document.getElementById('promoLine').value;
+    try { navigator.clipboard.writeText(v); } catch (err) {}
+    e.target.textContent = 'Copied';
+    try { posthog.capture('affiliate_promo_line_copied'); } catch (err) {}
+});
 
 const params = new URLSearchParams(location.search);
 let userToken = params.get('token') || localStorage.getItem('linkFinderToken');

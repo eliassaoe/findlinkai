@@ -349,6 +349,17 @@ button#submitButton:disabled{opacity:0.6;cursor:not-allowed;}
       GIFT_BANNERS[GIFT_CODE].toLocaleString('en-US') + ' free credits are waiting for you';
     banner.style.display = 'flex';
     try { posthog.capture('signup_gift_seen', { gift: GIFT_CODE }); } catch (e) {}
+  } else {
+    // Came through a partner's link: the database adds 500 bonus credits when the
+    // attribution lands (workers/referral/audience-bonus.sql). Copy only, the grant is server-side.
+    let viaRef = null;
+    try { viaRef = urlParams.get('ref') || localStorage.getItem('lf_ref'); } catch (e) {}
+    if (viaRef) {
+      const banner = document.getElementById('giftBanner');
+      document.getElementById('giftHeading').textContent = 'Your invite adds 500 bonus credits';
+      banner.style.display = 'flex';
+      try { posthog.capture('signup_referral_bonus_seen', { code: viaRef }); } catch (e) {}
+    }
   }
 
   const supabaseClient = window.supabase.createClient(
