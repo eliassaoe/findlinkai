@@ -182,5 +182,5 @@ Not re-sent: Jake Dawson, Tin (Fuel Your Digital), Fahim (closed).
 - **Content help** on `/affiliate`: idea, angle, title, topics people search, our YouTube channel as examples, test
   credits on request. We never make the video for them (owner).
 - **Follow-ups:** PostHog workflow 31 (`01a254ff-c43d-0000-da81-9b54aed53a2e`), J+2 and J+7 after
-  `affiliate_partner_joined`; draft until the Supabase trigger that captures that event is applied.
+  `affiliate_partner_joined`, captured by the Supabase trigger in `workers/referral/partner-joined-event.sql`. **Live 8 Dec 12:43**; the 9 existing real partners were backfilled (9 runs started, first emails 10 Dec, second 15 Dec). PostHog test-run returned 503 that day, so it went live untested; check `workflows-list-invocations` on 10 Dec.
 - Note: `referral_partners.user_id` is the 16-char `linkfinderai_users.token`, not an auth id.
