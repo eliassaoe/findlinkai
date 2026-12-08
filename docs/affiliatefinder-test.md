@@ -150,3 +150,16 @@ A rough 1 paying customer per ~20k views → a fixed fee is worth ~$10 per 1,000
   YouTube demand there (the demand is on Google). Decision: wait for YTRanker's answer. **Go only if they accept the
   second $160 at 10,000 views**; then a broad video covering the LinkedIn email family ("find email from LinkedIn",
   "find LinkedIn profile from email", "find LinkedIn profile"…) and watch the result. If they refuse, decline politely.
+
+## 8 Dec 2026 — final offers (owner: say plainly that above this we are not confident to earn our cost back)
+Rule used: ~$10 per 1,000 average views per video (≈ $190 net per customer, ~1 customer per 20k views).
+| Who | Audience | Their ask | Final offer sent |
+| --- | --- | --- | --- |
+| TalenTube (AI Daily / Top SaaS & AI Tools) | ~3.9k avg views | $250 pilot (+$90 ranking) | $100 flat, no ranking add-on |
+| YTRanker (Review Insider) | ~9.7k avg views | $320, no view-based payment | $100 final |
+| Nathan Hodgson | ~52k avg views | above his minimum (~$4,000) | $500 + link in bio 30 days + 25% recurring |
+| ToolJunction | ZoomInfo alternatives page, no measurable traffic | $199 listing | $49 + 25% recurring |
+| AIChief | ~270 avg views | $250 / $180 | $50 + 25% + directory listing (already above break-even) |
+| Zara (TikTok) | ~300 avg views | refuses commission-only | $25 + 25% recurring |
+| Spotsaas (directory, 137k visits/mo) | one contextual mention | $550 per URL | $100 final, on an Apollo/ZoomInfo/Lusha alternatives listicle |
+Not re-sent: Jake Dawson, Tin (Fuel Your Digital), Fahim (closed).
