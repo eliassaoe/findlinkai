@@ -796,3 +796,6 @@ $103.92, $20.78 per hot lead; all time 5,491 contacted, 163 replied, 21 hot, 35 
   the retargeting). Cause: the BLOQUANT "CA publié 1-20 M€ avec source et millésime" — few small DTC brands publish
   their revenue. Patched: revenue 1-20 M€ "publié ou estimé (équipe, catalogue, volume de pub)", no longer blocking.
   Kept blocking: active, sustained ads; one verified decision-maker email per company. Revert if lead quality drops.
+- 9 Dec 00:20 (owner): still not restarting. Size is now **5 employees minimum, no revenue criterion at all**
+  (target_company_size and positive criteria). Next lever if the pool stays dry: let cosmetics back in at low priority,
+  or soften "pub active et soutenue" from BLOQUANT to a priority.
