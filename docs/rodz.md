@@ -84,3 +84,16 @@ Route to Explee: no connector. Explee project 39965 → New campaign → "Import
 last name, company domain, job title; max 30,000). So: export the leads from Rodz Prospects → CSV → import as a new
 campaign whose campaign-level instructions say the list is companies recruiting ADV/planning/quoting people who will work in Excel.
 Explee balance was -$18 on 1 Dec (owner tops up).
+
+## 8 Dec 2026 — first Rodz leads sent (owner: same campaign as Le P'tit Logiciel)
+- Signal "Job Offers #1 Le P'tit Logiciel - offres ADV/planif avec Excel (test)": 47 leads so far, 42 with an email
+  (453 credits left of 600).
+- Owner: send from Instantly with the same campaign, or from Explee if the ISB mailboxes are awkward. The only
+  Instantly mailboxes are ISB's (domain redirects to isbecologis.fr), so they went to **Explee**: campaign
+  **583033** "Rodz - recrutements ADV/planif sur Excel (offres d'emploi)" in project 39965, imported through the edge
+  function `lpl-rodz-campaign` (action `explee_import`) with the first-email and follow-up instructions of the active
+  campaign 278496, copied as they were. Import: 42 submitted, 39 imported, 3 already in the project. Imported campaigns
+  start Active.
+- Mixed personas in this batch (HR, talent, e-commerce, logistics; CFL cargo and Lunii are off-ICP): sent as asked.
+  For the next ones, tighten the signal's contact roles to dirigeant / ADV / production.
+- Read the reply rate against 278496 (0.5%) after ~2 weeks.
