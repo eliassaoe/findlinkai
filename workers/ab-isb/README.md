@@ -280,3 +280,27 @@ Order: (1) finish the 5-box deliverability test (bounces < 2%, real replies ≥ 
 (2) LinkFinder find rate + agreement with Explee on 100 test leads (~$1); (3) 30-box pilot at $3; (4) move Explee
 campaigns one by one, Explee kept for lead search only. Blockers today: Apify unpaid invoices (verification); the
 account to bill step 2 to; boxes need 2–3 weeks of warm-up, so buying them before step 1 ends saves ~3 weeks.
+
+## 9 Dec 2026, 13:30 — test plumbing in place (owner: test first, buy nothing until he says go)
+
+**Email finding via LinkFinder's own n8n** — `supabase/functions/ab-isb-findmail` (gate `ab_isb_runs('findmail')`,
+table `ab_isb_findmail`, counts/booleans only). Posts `linkedin_profile_to_email` straight to the n8n webhook (no
+API worker); n8n bills the internal testing account named in `ab_isb_runs('findmail').state.account_email` (token
+read server-side, never printed). Lookups take ~40 s, so it runs in the background and saves each row; pg_cron
+`ab-isb-findmail` (every 4 min, 8 leads, `ab_isb_findmail_tick()`) stops itself at 100 measured and disarms.
+First 16: **12 found (75%), 11 identical to Explee's address, 1 error.**
+
+**Verification** — `supabase/functions/ab-isb-verify` (gate `pme-industrielles`): `check`, `start` (not-contacted
+leads → Apify actors in order `bounceverify`, `pnda`, `blessiticus`, next one on failure), `status` (removes
+bad/unknown/catch-all/missing, refuses to delete if results don't match the leads). **Blocked: the Supabase secret
+`APIFY_TOKEN` exists but Apify answers 401 user-or-token-not-found — it is an old or revoked token.** The owner
+replaces its value in Supabase → Edge Functions → Secrets; then: arm, `start`, `status`, disarm.
+
+**Pass/fail, fixed before the results (owner says go only if it passes):**
+- Readable when ≥ 800 prospects have had the full sequence and 5 working days have passed since their last email.
+  At 100 emails/day (5 boxes × 20) and 2 emails per prospect that is ~12 working days → around 5 Jan 2027.
+- Pass = all of: bounces < 2% on emails sent after verification; no sign of blocking/spam flags on the 5 boxes;
+  real (non-auto) replies ≥ 0.9% of prospects (≥ 7 at 800); ≥ 1 positive/hot reply. Above Explee's 1.1% = the
+  owner's deliverability assumption holds.
+- Fail = bounces ≥ 2% after verification, or replies < 0.6% at 800, or any provider block. Stop and keep Explee.
+- On "go": Premium Inboxes (or Zapmail) real Google Workspace boxes + domains, 3 weeks warm-up, then shift volume.
