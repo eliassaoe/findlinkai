@@ -68,3 +68,18 @@ Not doing during the sprint: new SEO pages, more link buying, paid sponsorships,
 - **Precision audit blocked**: 13 `get_linkedin_profile_info` jobs through our MCP stayed "processing" for 10+ minutes
   and expired, none landed in `enrichment_history`. That is itself a product bug to check (async profile lookups via
   MCP/API never complete). Audit to redo by another route.
+
+## 9 Dec — the API "P0" scoped
+
+Not an outage. The API worker turned every key n8n refuses (wrong key, out of
+credits) into `500 "text is not defined"`, and left refused profile lookups
+"processing" for 10 minutes. Funded keys are not affected; what broke is the
+API customer's out-of-credits moment. Fix + `upgrade_url` on out-of-credits
+refusals written and tested (`workers/api-worker/README.md`), waiting for the
+owner to paste it into Cloudflare. ChatGPT's conditions: production smoke test
+before and after (funded key, one call per type, ~20 credits), status = "fix
+ready, production verification pending" until then.
+
+Precision audit rule (ChatGPT): 100 name→LinkedIn finds, recorded by source
+(original Google step vs Apify rescue). 0–1 wrong = pass, 2 = conditional,
+3–4 = look at the pattern, 5+ = don't push matching harder in marketing.
