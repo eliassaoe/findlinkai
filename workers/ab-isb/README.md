@@ -311,3 +311,10 @@ catch-all rows (the actor returns more rows than addresses sent; matching is by 
 campaign (≈12% of what was about to be sent). pg_cron `ab-isb-verify` polled, applied, unscheduled itself and
 disarmed the run. Campaign now ≈ 804 leads (281 contacted + ≈ 523 verified to go). Bounces measured from here on
 are the ones the pass/fail rule uses.
+
+**9 Dec 14:10 — LinkFinder find-rate test done (104 leads with an Explee email and a LinkedIn URL):**
+71 found (**68%**; 74% of the 96 calls without an error), 61 identical to Explee's address (86% of finds), 4 same
+domain/different address, 6 different domain; 8 n8n errors; ~28 s per lookup. Cron unscheduled itself, run
+disarmed. Below the owner's 80–90% expectation on these French SMEs, still enough: email cost per lead ≈ 0.68 ×
+~$0.009 + 0.32 × Explee ~$0.018 ≈ **$0.012 vs $0.022** (−45%). The 10 differing addresses go through verification
+like the rest; the 8 errors are worth a look in n8n (owner rule: wrong/failed results get fixed there).
