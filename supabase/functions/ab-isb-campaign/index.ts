@@ -209,9 +209,63 @@ async function dropRisky(s: any, dry: boolean) {
   return { removed };
 }
 
+// 9 Dec 2026 (owner): verify the not-yet-contacted addresses before they are sent, to get bounces under 2%.
+// The verifier runs on the owner's Apify account (blessiticus/email-verifier-pro, ~$0.85/1,000) and reads a CSV
+// from a short-lived signed URL in the private bucket ab-isb-private, so no address passes through a chat or a log.
+const BUCKET = "ab-isb-private";
+async function exportCsv(s: any) {
+  const leads = (await campaignLeads(s.campaign_id)).filter((l) => !contacted(l) && l.email);
+  const csv = "email\n" + leads.map((l) => String(l.email).replace(/[\r\n,"]/g, "")).join("\n") + "\n";
+  const path = `verify/${Date.now()}.csv`;
+  const up = await fetch(`${SB}/storage/v1/object/${BUCKET}/${path}`, {
+    method: "POST", headers: { apikey: SR, Authorization: "Bearer " + SR, "Content-Type": "text/csv" }, body: csv,
+  });
+  if (!up.ok) throw new Error(`upload ${up.status}: ${(await up.text()).slice(0, 200)}`);
+  const sg = await fetch(`${SB}/storage/v1/object/sign/${BUCKET}/${path}`, {
+    method: "POST", headers: { apikey: SR, Authorization: "Bearer " + SR, "Content-Type": "application/json" },
+    body: JSON.stringify({ expiresIn: 7200 }),
+  });
+  const sj = await sg.json();
+  return { count: leads.length, url: `${SB}/storage/v1${sj.signedURL}` };
+}
+// Verifier output, read from the run's public dataset link. Field names differ per actor, so the peek returns
+// only key names and value counts of status-like fields, never an address.
+async function verifierRows(datasetUrl: string) {
+  if (!/^https:\/\/api\.apify\.com\/v2\/datasets\/[A-Za-z0-9]+\/items/.test(datasetUrl)) throw new Error("not an Apify dataset items URL");
+  const r = await fetch(datasetUrl.includes("?") ? datasetUrl + "&clean=true&format=json" : datasetUrl + "?clean=true&format=json");
+  if (!r.ok) throw new Error(`dataset ${r.status}`);
+  return await r.json() as any[];
+}
+async function peekVerification(datasetUrl: string) {
+  const rows = await verifierRows(datasetUrl);
+  const keys = Object.keys(rows[0] ?? {});
+  const counts: Record<string, Record<string, number>> = {};
+  for (const row of rows) for (const k of keys) {
+    const v = row[k];
+    if (typeof v === "boolean" || (typeof v === "string" && v.length < 30 && !v.includes("@"))) {
+      (counts[k] ??= {})[String(v)] = (counts[k][String(v)] ?? 0) + 1;
+    }
+  }
+  for (const k of Object.keys(counts)) if (Object.keys(counts[k]).length > 12) delete counts[k];
+  return { rows: rows.length, keys, counts };
+}
+// Removes not-yet-contacted leads whose verdict is in `bad` (values of `field`). Contacted leads are never touched.
+async function applyVerification(s: any, datasetUrl: string, field: string, bad: string[]) {
+  if (!field || !Array.isArray(bad) || !bad.length) throw new Error("field and bad[] required");
+  const rows = await verifierRows(datasetUrl);
+  const badSet = new Set(rows.filter((r) => bad.includes(String(r[field]))).map((r) => String(r.email ?? r.Email ?? "").toLowerCase()).filter(Boolean));
+  const leads = await campaignLeads(s.campaign_id);
+  let removed = 0;
+  for (const l of leads) {
+    if (contacted(l) || !badSet.has(String(l.email).toLowerCase())) continue;
+    await ins("DELETE", `/api/v2/leads/${l.id}`); removed++;
+  }
+  return { verified: rows.length, flagged: badSet.size, removed };
+}
+
 Deno.serve(async (req) => {
   try {
-    const { action } = await req.json().catch(() => ({}));
+    const { action, dataset_url, field, bad } = await req.json().catch(() => ({}));
     const run = await getRun();
     // Read-only or fixing calls that spend nothing are allowed while disarmed.
     if (action === "stats") return json(await stats(run?.state ?? {}));
@@ -225,6 +279,10 @@ Deno.serve(async (req) => {
     if (action === "create") return json(await create(s));
     if (action === "add_leads") return json(await addLeads(s));
     if (action === "drop_risky") return json(await dropRisky(s, false));
+    // Behind the arm: the anon key is public, and export_csv hands out a link to prospect addresses.
+    if (action === "export_csv") return json(await exportCsv(s));
+    if (action === "peek_verification") return json(await peekVerification(dataset_url));
+    if (action === "apply_verification") return json(await applyVerification(s, dataset_url, field, bad));
     if (action === "activate") return json(await ins("POST", `/api/v2/campaigns/${s.campaign_id}/activate`, {}));
     return json({ error: "unknown action" }, 400);
   } catch (e) {

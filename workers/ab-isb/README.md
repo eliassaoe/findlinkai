@@ -252,3 +252,12 @@ Stack to test: real Google Workspace boxes (~$3.5) + Instantly (already paid) + 
 gets bounces < 2%) + 3–4 touches per prospect instead of 2. Cost per email ≈ $0.009 box + $0.001 tool + $0.001
 verify + leads ($0.022/lead ÷ touches) → ≈ $0.024 at 1.75 touches (−40% vs Explee $0.040), ≈ $0.016 at 4 touches
 (−60%). Per prospect: 4 touches for ≈ $0.064 vs Explee's 1.75 touches for $0.070.
+
+**9 Dec 13:00 — email verification before sending (owner: no new money, verification OK, use his Apify account).**
+`ab-isb-campaign` v7 adds (all behind the arm, because the anon key is public): `export_csv` (not-contacted
+addresses → private bucket `ab-isb-private`, 2-hour signed URL, nothing in chat or logs), `peek_verification`
+{dataset_url} (key names + verdict counts only), `apply_verification` {dataset_url, field, bad[]} (removes
+not-contacted leads with a bad verdict). Verifier picked: `blessiticus/email-verifier-pro` (CSV URL input,
+~$0.85/1,000 → ~$0.50 for the 596 left). **Blocked: Apify refused the run — "Too many outstanding invoices" on the
+owner's Apify account.** Once paid: arm, `export_csv`, run the actor with `csvUrl`, `peek_verification`, then
+`apply_verification` with the invalid/unknown verdicts, disarm. One CSV from 9 Dec stays in the private bucket.
