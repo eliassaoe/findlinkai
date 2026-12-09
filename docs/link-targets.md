@@ -523,3 +523,19 @@ replacement link request; the Elastic Email link for us moves to the next exchan
   dofollow "find a LinkedIn profile by email" → /linkedin-search-by-email (priority 0 page) in the "Personalized
   outreach" section of zeroado.com/blog/saas-marketing-and-sales-funnel (already mentions Hunter.io). Ours, after
   theirs is live: dofollow to that funnel guide in the intro of /top-best-marketing-automation-platforms.
+
+## 9 Dec 2026, ~18:30 — MentionAgent inbox (app moved to mentionagent.ai/dashboard)
+- **saasylinks.com**: Vikas declined the newsletter (own channel). Sent: 12 months Professional for a permanent dofollow
+  listing in saasylinks.com/blog/backlink-monitoring-tools/ (9 tools, updated 30 Sep), angle "find an editor's LinkedIn
+  profile from their email before outreach", anchor "find a LinkedIn profile by email" → /linkedin-search-by-email;
+  affiliate link mentioned as optional. Waiting for his account email to grant the plan by hand.
+- **textify.ai**: confirmed placement in the enrichment/emails section of textify.ai/phantombuster-linkedin-automation-2026/
+  ("LinkedIn email finder" → /linkedin-email-finder). Ours after theirs is live: dofollow to that guide on
+  /phantombuster-alternative within 48 h.
+- **feedough.com** (DR 71, no swaps, $250–500 listicle / $265 article): countered at $50 for a #5-10 listicle spot or
+  12 months Starter in kind (80% rule). If yes, the owner's go is needed before paying.
+- **grumspot.com** (DR 54, ~76 visits): passed on $300; proposed a swap — their Shopify CRM integrations guide →
+  /linkedin-search-by-email; ours: Grumspot in /top-best-marketing-automation-platforms after theirs is live.
+- **timtis.com** (no swaps, $500 listicle / $230 article): passed; offered $50 for a standard article if ever possible.
+- **xamsor.com** (verifier test, DR 50): asks for a LinkedIn profile before talking. Not answered: MentionAgent's draft
+  holds a LinkedIn URL I could not verify; waiting for the owner's real profile URL.
