@@ -240,3 +240,9 @@ Explee reply (429 `reply_rate_limited`, or unsubscribed): phone them.
   500 € setup; US pay-per-qualified-held $600–900 (Prospeo, Belkins). `/avant-votre-appel` FAQ text updated; the 200 €
   passages were cut out of the main video and FAQ 2 video (`*-v2.mp4`, self-hosted), so the videos now state no price.
   Correction: Comptoir de Canton has NOT signed — the 3-meeting test was agreed by email, no call or billing yet.
+- 9 Dec 09:24: Sourcing Agent Vietnam / MoveToAsia (CEO) replied to the 30 Nov wave: open to it if meetings are
+  qualified; they work on fixed-fee projects, never commission, prospects must accept that before the call; asked price,
+  method, off-criteria terms. Answered from the owner's Gmail at **200 € HT per held qualified meeting** (owner's price
+  for him, below the 350 € list), no setup, off-criteria / no-show not billed, criteria set together (product, volumes,
+  timing, accompaniment budget separate from manufacturing), written qualification summary per meeting; asked for
+  slots next week for a 15-min call.
