@@ -234,7 +234,17 @@ window.__lfSanitize=function(p){['$current_url','$referrer','$initial_current_ur
         .footer-grid { grid-template-columns: 1fr; }
         .hero-ctas { flex-direction: column; align-items: center; }
       }
-    </style>
+    
+    .hero-demo { max-width: 560px; margin: 1.25rem auto 0.5rem; text-align: left; }
+    .hero-demo table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; overflow: hidden; font-size: 0.9rem; }
+    .hero-demo th, .hero-demo td { padding: 0.5rem 0.75rem; border-bottom: 1px solid #f1f5f9; }
+    .hero-demo th { background: #f8fafc; color: #475569; font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: .03em; }
+    .hero-demo td.ok { color: #047857; font-weight: 600; }
+    .hero-demo td.miss { color: #94a3b8; font-style: italic; }
+    .hero-demo-note { font-size: 0.8rem; color: #64748b; margin-top: 0.4rem; text-align: center; }
+    @media (max-width: 560px) { .hero-demo th, .hero-demo td { padding: 0.4rem 0.5rem; font-size: 0.8rem; } }
+  
+  </style>
     <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");fbq("init","2717863625238535");fbq("track","PageView");</script>
     <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=2717863625238535&ev=PageView&noscript=1"/></noscript>
     <link rel="canonical" href="https://linkfinderai.com/" />
@@ -365,13 +375,26 @@ window.__lfSanitize=function(p){['$current_url','$referrer','$initial_current_ur
 
     <div class="container">
       <div class="hero">
-        <div class="hero-tag"><i class="fas fa-bolt"></i> For recruiting, sales and RevOps teams</div>
-        <h1>Turn LinkedIn profiles into<br><span>verified emails &amp; direct dials.</span></h1>
-        <p>The list already exists — the shortlist, the Sales Navigator export, the CRM segment full of profiles nobody can email or call. Upload it and get contactable people back: up to <strong>25,000 rows a run</strong>, inside Google Sheets, or through the API. Over 95,000 enrichments run so far.</p>
+        <!-- 9 Dec 2026 (owner + growth sprint, docs/growth-sprint-2026-12.md): 21 of 43 payers started by finding
+             LinkedIn URLs, none by finding an email; the hero now sells bulk LinkedIn profile finding. -->
+        <div class="hero-tag"><i class="fas fa-bolt"></i> For recruiting, sales, RevOps and data teams</div>
+        <h1>Find LinkedIn profiles<br><span>in bulk.</span></h1>
+        <p>Turn a list of names and companies, or emails, into matching LinkedIn profile URLs. <strong>Only pay for matches</strong>: name and company rows we can't match are refunded.</p>
         <div class="hero-ctas">
-          <a href="https://linkfinderai.com/sign-up" class="btn btn-large" onclick="posthog.capture('hero_cta_clicked')">
-            <i class="fas fa-rocket"></i> Start Free Trial
+          <a href="https://linkfinderai.com/sign-up?intent=linkedin" class="btn btn-large" onclick="try{posthog.capture('hero_cta_clicked',{cta:'enrich_50_rows'})}catch(e){}">
+            <i class="fas fa-upload"></i> Enrich 50 rows free
           </a>
+        </div>
+        <div class="hero-demo" aria-label="Example of a list before and after enrichment (illustrative data)">
+          <table>
+            <thead><tr><th>Name</th><th>Company</th><th>LinkedIn</th></tr></thead>
+            <tbody>
+              <tr><td>Sarah Miller</td><td>Acme</td><td class="ok"><i class="fas fa-check"></i> linkedin.com/in/…</td></tr>
+              <tr><td>James Wilson</td><td>Atlas</td><td class="ok"><i class="fas fa-check"></i> linkedin.com/in/…</td></tr>
+              <tr><td>Emma Davis</td><td>Nova</td><td class="miss">no match, not charged</td></tr>
+            </tbody>
+          </table>
+          <div class="hero-demo-note">Illustrative example. Up to 5,000 profile matches for $49/month from names and companies. Work emails and phone numbers too.</div>
         </div>
         <!-- 7 Dec 2026 (owner, docs/derrick-benchmark.md): like Derrick, the hero names where it runs. Sheets first. -->
         <div class="hero-surfaces">or use it in

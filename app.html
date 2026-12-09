@@ -6699,6 +6699,13 @@ function maybeShowRouteChooser() {
             localStorage.removeItem('lf_intent');
             // Signed up from /lifetime-deal: send them straight back to buy.
             if (intent === 'ltd') { window.location.href = '/lifetime-deal'; return; }
+            // 9 Dec 2026 (docs/growth-sprint-2026-12.md): the homepage sells bulk LinkedIn profile finding.
+            // ?intent=linkedin opens bulk mode with name + company -> LinkedIn URL already picked.
+            if (intent === 'linkedin') {
+                try { localStorage.setItem(ROUTE_PICKED_KEY, 'csv'); posthog.capture('onboarding_route_picked', { route: 'linkedin', source: 'intent' }); } catch (e) {}
+                setTimeout(() => quickStartBulk('lead_full_name', 'linkedin_url'), 300);
+                return;
+            }
             if (ROUTE_INTENTS.indexOf(intent) !== -1) {
                 setTimeout(() => pickRoute(intent, 'intent'), 300);
                 return;
