@@ -114,3 +114,6 @@ Agreed with ChatGPT, not built:
 users (PostHog batch runs queued; 6 + 10 emails had no PostHog person). Instantly: 86 catch-all leads removed.
 Paid-only worldwide: blocked at the browser step (extension disconnected; the tasks-worker edit was not saved) —
 redo: tasks-worker guardrail first, then the signup worker.
+
+**9 Dec 12:35:** paid-only worldwide LIVE (signup dc9b1501) after the free-task guard (tasks worker 0e1c5a24).
+Details and rollback: `workers/signup/README.md`.

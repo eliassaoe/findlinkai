@@ -136,3 +136,27 @@ The live Worker refuses every country outside `ALLOWED_COUNTRIES`. Lifetime-deal
 
 Outside the allowlist an ltd signup starts at **0 credits**, so `intent=ltd` is worthless
 to a farm; every other rule (disposable, gmail→Google, per-IP, per-domain) still applies.
+
+## 9 Dec 2026: paid-only everywhere outside the allowlist (owner's go, ChatGPT-reviewed)
+
+Evidence: India paid-only since 21 Nov → 174 signups, 4 checkouts, 1 payer, while the allowlist made 0 payers in
+the same 18 days. ~140 Google sign-ins a week were still refused elsewhere. Live since **12:35 Paris, version
+dc9b1501** (dashboard editor, bindings untouched; read back with the Cloudflare connector):
+
+```js
+const PAID_ONLY_EVERYWHERE_ELSE = true;            // after PAID_ONLY_COUNTRIES
+// isBlockedCountry, allowlist branch:
+return !ALLOWED_COUNTRIES.has(country) && !PAID_ONLY_COUNTRIES.has(country) && !PAID_ONLY_EVERYWHERE_ELSE;
+// grant:
+const startingCredits = (PAID_ONLY_COUNTRIES.has(country) || (PAID_ONLY_EVERYWHERE_ELSE && country && !ALLOWED_COUNTRIES.has(country)) || (ltdIntent && isBlockedCountry(country))) ? 0 : ...
+```
+
+Guardrail deployed first (`onboarding-tasks-worker`, version 0e1c5a24): `FREE_TASK_COUNTRIES` (same list as
+`ALLOWED_COUNTRIES` — keep them in step) + `freeTasksBlocked(request)`; `/tasks/complete` answers 403
+`tasks_paid_only` outside it, so the survey (500), LinkedIn share (150) and YouTube (100) no longer pay a 0-credit
+account. Reviews (G2/Trustpilot) still pay, they are verified. Before this, India's "0 credits" could become 750.
+Other free-credit paths checked: referral +500 needs credits > 0 at signup; starter rewards need a paid lookup.
+
+Rollback: `PAID_ONLY_EVERYWHERE_ELSE = false` (signup) — the tasks guard can stay.
+Measure 30 days (to 8 Jan): signups outside the allowlist, checkout starts, first payers, MRR vs packs,
+refunds/chargebacks (Dodo), credits used by 0-grant accounts without a purchase (must be 0).
