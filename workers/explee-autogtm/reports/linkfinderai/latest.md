@@ -1,4 +1,4 @@
-# Explee follow-ups — linkfinderai — 2026-12-08 22:27 UTC
+# Explee follow-ups — linkfinderai — 2026-12-09 19:09 UTC
 
 **SENT 0 emails**
 
@@ -6,10 +6,10 @@ To take someone out of the loop: open the lead in the [inbox](https://explee.com
 
 | outcome | leads |
 |---|---|
-| skip: unknown | 504 |
+| skip: unknown | 505 |
 | skip: auto_reply | 379 |
-| skip: can_reply is false | 288 |
-| skip: negative | 245 |
+| skip: can_reply is false | 289 |
+| skip: negative | 244 |
 | skip: reply cap (3) reached on this message | 178 |
 | skip: question | 77 |
 | skip: stop | 28 |
@@ -27,6 +27,7 @@ To take someone out of the loop: open the lead in the [inbox](https://explee.com
 | Marko (Optivion Engineering) | Niches B2B ultra-spécifique… | Hello Eliasse,     I was on the meeting, did I pick the wrong slot?     From: Eliasse Ham… | none - booked in the note |
 | Philibert (Etude Marquis) | Niches B2B ultra-spécifique… | J’ai choisi 9h00 sur votre site   *Philibert Marquis* Architecte, président ÉTUDE MARQUIS… | none - unknown |
 | Bruno (Aureon Core) | Niches B2B ultra-spécifique… | Bonjour Eliasse, Merci pour votre message. Le sujet peut m'intéresser, à condition que ce… | none - 3 follow-ups sent, that is the limit |
+| Kevin (Blooming) | Niches B2B ultra-spécifique… | Bonjour,  Veuillez prendre connaissance de la proposition soumise par Blooming Strategy, … | none - unknown |
 | antoine.pietri (PREVACTIO) | Niches B2B ultra-spécifique… | NonEnvoyé depuis mon appareil Galaxy -------- Message d'origine --------De : Eliasse Hamo… | none - unknown |
 | Melissa (Atelier Kweza) | Niches B2B ultra-spécifique… |  |  |
 | Thomas (Sorva) | Niches B2B ultra-spécifique… | Bonjour, Pour l'instant, on a assez de personnels mais je reviendrai vers vous si jamais.… | none - unknown |
@@ -202,7 +203,7 @@ To take someone out of the loop: open the lead in the [inbox](https://explee.com
 | Laurent (CIBNET) | Niches B2B ultra-spécifique… | Bonjour,  Pas du tout car je ne suis pas un Freelance , nous avons des commerciaux.  Cord… | none - Explee will not accept a reply |
 | Axesolu-tech (AxeSolu Tech) | Niches B2B ultra-spécifique… | Bonjour Eliasse,  Je ne suis pas disponible cette semaine mais possible mardi prochain à … | none - unknown |
 | Camille (Beau Bon Bien, pratique…) | Niches B2B ultra-spécifique… | Bonjour,   Merci pour vos messages mais je passe mon tour.   Mes salutations les meilleur… | none - negative |
-| helene.bultelle@praxiso… (praxiSocial) | Niches B2B ultra-spécifique… | Non, merci.  Bien cordialement.  [image.png]  De : Eliasse Hamour <e@heycorekit.co> Date … | none - negative |
+| helene.bultelle@praxiso… (praxiSocial) | Niches B2B ultra-spécifique… | Non, merci.  Bien cordialement.  [image.png]  De : Eliasse Hamour <e@heycorekit.co> Date … | none - Explee will not accept a reply |
 | Thierry (Infinite Jet) | Niches B2B ultra-spécifique… | Merci mais cela ne correspond pas à mon activité Bien cordialement Thierry  Thierry de Po… | none - unknown |
 | Romain (Ihmisen) | Niches B2B ultra-spécifique… | ﻿Bonjour, Hello,  [FR] Je suis en congés jusqu'au vendredi 13 novembre 2026 inclus. Votre… | none - auto_reply |
 | Diane (Mahii conception) | Niches B2B ultra-spécifique… | Bonjour,  Non merci   Mahii Conception 	  *Diane GOMEZ *  07 82 46 95 40  Création de sit… | none - negative |
@@ -510,7 +511,7 @@ To take someone out of the loop: open the lead in the [inbox](https://explee.com
 | Sascha (Cadec AG) | Niches B2B ultra-spécifique… | Guten Tag  Im Moment nicht, falls wir hilfe brauchen werden wir uns bei Ihnen melden.    … | ANSWER THIS ONE YOURSELF in the inbox |
 | Sergio (ProcOut) | Niches B2B ultra-spécifique… | Thanks for your Emails  But Not Interested.     Kind regards     Sergio    CEO via Angelo… | none - negative |
 | Romain (Efficien-SSE) | Niches B2B ultra-spécifique… | Chers clients, Nous souhaitions vous informer d’une évolution importante dans l’organisat… | none - Explee will not accept a reply |
-| Markus (ACOSOFT SA) | Niches B2B ultra-spécifique… | Bonjour, Je vous remercie pour votre message. Je suis actuellement en déplacement et ne s… | none - auto_reply |
+| Grégory (ACOSOFT SA) | Niches B2B ultra-spécifique… | Bonjour, Je vous remercie pour votre message. Je suis actuellement en déplacement et ne s… | none - auto_reply |
 | marion.burtin@hsa-conse… (H.S.A. conseil et forma…) | Niches B2B ultra-spécifique… | Je serai en congé du 26 au 30 octobre, et je prendrai connaissance de votre mail à mon re… | none - auto_reply |
 | Caroline (SubstanCiel Aides & Sub…) | Niches B2B ultra-spécifique… | ﻿Bonjour,  Je vous informe que je quitte définitivement mes fonctions au sein du cabinet … | none - Explee will not accept a reply |
 | Cristina (Del Corno & Associati S…) | Niches B2B ultra-spécifique… | ﻿ ﻿ ﻿ I will be out of office with limited access to email until wed28th Oct | none - auto_reply |
