@@ -202,7 +202,9 @@ def main():
     sitemap = "\n".join(lines) + "\n"
 
     # Build robots.txt (allow everything incl. AI crawlers; block auth/app pages)
-    rb = ["User-agent: *", "Allow: /"]
+    # Content-Signal (contentsignals.org, read by Cloudflare's Agent Readiness check): we WANT to be
+    # used by search and AI assistants (AEO plan, docs/aeo-plan-2026-12.md).
+    rb = ["User-agent: *", "Content-Signal: search=yes, ai-input=yes, ai-train=yes", "Allow: /"]
     for e in sorted(EXCLUDE):
         rb.append(f"Disallow: /{e}")
     rb.append("")
