@@ -219,3 +219,9 @@ mailboxes by default**, unless ≥ 3 hot leads per 1,000 prospects (≤ $35 per 
 Explee campaigns that book.
 
 Pending the owner's go: `drop_risky` (87 not-contacted catch-all leads out of the campaign).
+
+**Owner, 9 Dec 11:00: mailboxes will come at ~$3 each instead of $10.** Recomputed (leads $0.0126/email, 20
+sends/box/day, Instantly $47): 5 boxes ≈ $0.042/email (Explee +5%), 12 boxes / 5,000 emails ≈ $0.029 (−27%),
+~100 boxes on a higher plan ≈ $0.022 (−45%). So own sending CAN be cheaper, but only at volume and only if
+$3 boxes deliver as well as the pre-warmed $10 ones (new boxes need 2–3 weeks of warm-up, and today's 4% bounce
+must be fixed first: verify "valid" leads before sending). The decision rule above still applies to the test.
