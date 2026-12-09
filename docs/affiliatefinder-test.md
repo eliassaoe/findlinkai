@@ -196,7 +196,7 @@ Not re-sent: Jake Dawson, Tin (Fuel Your Digital), Fahim (closed).
 - Rule: ~$10 per 1,000 avg views → ~$35–40 fixed is break-even; $150 is ~4×. Audience = "make money online with AI" side-hustlers.
 - ChatGPT challenge: no premium terms before proof (keep 25% and 500 bonus credits, a richer bonus attracts credit seekers);
   keep the fee but make it performance-based.
-- Offer drafted (waiting for the owner's go): decline $150 now; dedicated commission-only video in Jan–Feb 2027; 25% recurring
+- Offer SENT 9 Dec 23:30 from AF Inbox (owner go): decline $150 now; dedicated commission-only video in Jan–Feb 2027; 25% recurring
   + 500 bonus credits for viewers; **$150 bonus once 3 referred customers reach their second paid month** (no refunds/chargebacks);
   angle "build B2B lead lists with AI for agency/freelance clients" (LinkedIn → work email, CSV enrichment), test credits + demo
   flow from us, he films; tracked link in description + pinned comment + affiliate disclosure; no income or verified-email claims.
