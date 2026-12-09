@@ -1,0 +1,57 @@
+name: Publish MCP server to the official MCP Registry
+# Lists the hosted LinkFinder AI MCP server on registry.modelcontextprotocol.io as com.linkfinderai/linkfinder-ai.
+# Domain proof = HTTP auth: a fresh Ed25519 key is generated on every run, its public half is committed to
+# /.well-known/mcp-registry-auth (served by GitHub Pages, see _config.yml), and the private half never leaves the runner.
+# Bump "version" in mcp-server/server.json to publish an update.
+on:
+  push:
+    branches: [main]
+    paths: [mcp-server/server.json, .github/workflows/publish-mcp-registry.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency: { group: mcp-registry, cancel-in-progress: false }
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate a one-run key and the proof file
+        run: |
+          openssl genpkey -algorithm Ed25519 -out "$RUNNER_TEMP/key.pem"
+          PUB="$(openssl pkey -in "$RUNNER_TEMP/key.pem" -pubout -outform DER | tail -c 32 | base64)"
+          mkdir -p .well-known
+          echo "v=MCPv1; k=ed25519; p=${PUB}" > .well-known/mcp-registry-auth
+          cat .well-known/mcp-registry-auth
+      - name: Commit the proof file
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git add .well-known/mcp-registry-auth
+          git commit -m "MCP registry domain proof (auto)" || echo "unchanged"
+          git pull --rebase -q && git push
+      - name: Ask GitHub Pages to rebuild (best effort)
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
+      - name: Wait until linkfinderai.com serves the proof
+        run: |
+          WANT="$(cat .well-known/mcp-registry-auth)"
+          for i in $(seq 1 60); do
+            GOT="$(curl -fsSL "https://linkfinderai.com/.well-known/mcp-registry-auth?nocache=$i" || true)"
+            if [ "$(echo "$GOT" | tr -d '\r\n ')" = "$(echo "$WANT" | tr -d '\r\n ')" ]; then echo "proof live"; exit 0; fi
+            echo "try $i: not live yet"; sleep 20
+          done
+          echo "proof never went live"; exit 1
+      - name: Install mcp-publisher
+        run: |
+          curl -fsSL "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_linux_amd64.tar.gz" | tar xz mcp-publisher
+          ./mcp-publisher --help | head -5
+      - name: Log in (HTTP domain auth) and publish
+        working-directory: mcp-server
+        run: |
+          PRIV="$(openssl pkey -in "$RUNNER_TEMP/key.pem" -noout -text | grep -A3 'priv:' | tail -n +2 | tr -d ' :\n')"
+          ../mcp-publisher login http --domain linkfinderai.com --private-key "$PRIV"
+          ../mcp-publisher publish
+      - name: Show the listing
+        run: curl -fsSL "https://registry.modelcontextprotocol.io/v0/servers?search=com.linkfinderai" | head -c 2000

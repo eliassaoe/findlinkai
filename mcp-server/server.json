@@ -1,0 +1,27 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.linkfinderai/linkfinder-ai",
+  "title": "LinkFinder AI",
+  "description": "Find work emails, phones and LinkedIn profiles; enrich people and companies from Claude or ChatGPT.",
+  "version": "1.0.0",
+  "websiteUrl": "https://linkfinderai.com/integrations",
+  "repository": {
+    "url": "https://github.com/eliassaoe/findlinkai",
+    "source": "github",
+    "subfolder": "mcp-server"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://linkfinderai-mcp-production.up.railway.app/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer <your LinkFinder AI API key> (free key at https://linkfinderai.com/api-access)",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
