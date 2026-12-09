@@ -37,6 +37,26 @@ Fix (in `worker.js`, nothing else changed): `text` is declared before the `try`;
 the async hand-off writes `{status: 'error', http_status, message}` to the job
 record when n8n answers 4xx/5xx. `tests/api-worker.test.mjs` pins both.
 
+Third change, agreed with ChatGPT in the growth sprint: when n8n says the
+account is **out of credits**, the answer keeps n8n's status and fields and adds
+`upgrade_url: https://linkfinderai.com/app?action=upgrade` (the plan picker,
+signed-in, no hard-coded plan). A wrong key gets no link. n8n's real answer to a
+wrong key, checked 9 Dec: `403 {"code":403,"message":"Enter a valid API key"}`.
+Its out-of-credits wording was **not** checked (no empty test account): the
+worker matches "credit" in the message. If the first real out-of-credits answer
+after deploy has no `upgrade_url`, read its message and fix `isOutOfCredits`.
+
 **Status:** fix written and tested here; **not deployed yet** (needs the paste
-above). After deploying, check: a call with a made-up key must return 401/403
-with n8n's message, not 500.
+above).
+
+## Release check (production, after the paste)
+
+| Call | Expected |
+| --- | --- |
+| made-up key, any type | 403 "Enter a valid API key", no `upgrade_url` — not 500 |
+| made-up key, `linkedin_profile_to_linkedin_info` | 202, then `/status` says `error` within seconds — not "processing" |
+| funded key, one call per type (~20 credits) | a result or a legitimate no-match; credits move by the `creditCosts` amount |
+| funded key, async profile lookup | job reaches `done` |
+
+The funded-key rows need a key from an account the owner chooses; never a
+customer's.

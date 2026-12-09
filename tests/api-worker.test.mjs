@@ -6,6 +6,7 @@
  *      with n8n's own status and body — not 500 "text is not defined".
  *   2. The async profile lookup writes that refusal to the job record instead of
  *      leaving the job "processing" until it expires.
+ *   3. An out-of-credits refusal carries `upgrade_url`; a wrong key does not.
  *
  * Run: node --test tests/api-worker.test.mjs
  */
@@ -42,7 +43,16 @@ test('sync: a refused key returns n8n\'s 403 and message', async (t) => {
   t.mock.method(console, 'error', () => {});
   const res = await call('company_name_to_website', env(), ctx());
   assert.strictEqual(res.status, 403);
-  assert.deepStrictEqual(await res.json(), refused);
+  assert.deepStrictEqual(await res.json(), { ...refused, upgrade_url: 'https://linkfinderai.com/app?action=upgrade' });
+});
+
+test('sync: a wrong key gets n8n\'s 403 and no upgrade link', async (t) => {
+  const badKey = { code: 403, message: 'Enter a valid API key' }; // n8n's real answer, checked 9 Dec 2026
+  t.mock.method(globalThis, 'fetch', async () => new Response(JSON.stringify(badKey), { status: 403 }));
+  t.mock.method(console, 'error', () => {});
+  const res = await call('company_name_to_website', env(), ctx());
+  assert.strictEqual(res.status, 403);
+  assert.deepStrictEqual(await res.json(), badKey);
 });
 
 test('sync: a normal answer still passes straight through', async (t) => {
@@ -64,6 +74,7 @@ test('async: a refused hand-off ends the job with the reason', async (t) => {
   assert.strictEqual(rec.status, 'error');
   assert.strictEqual(rec.http_status, 403);
   assert.strictEqual(rec.message, 'Insufficient credits');
+  assert.strictEqual(rec.data.upgrade_url, 'https://linkfinderai.com/app?action=upgrade');
 });
 
 test('async: an accepted hand-off stays "processing" for the callback', async (t) => {

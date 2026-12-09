@@ -9,6 +9,7 @@
 //   2. Async path (linkedin_profile_to_linkedin_info): the hand-off response was
 //      ignored, so a key that n8n refused left the job "processing" until it
 //      expired. A refused hand-off (4xx/5xx) is now written to the job record.
+//   3. An out-of-credits refusal also carries `upgrade_url` (the plan picker).
 
 export default {
   async fetch(request, env, ctx) {
@@ -286,7 +287,7 @@ export default {
         console.error(`Job ${jobId} (${requestData.type}) got ${response.status} from Railway for key ending in ...${apiKey.slice(-4)}. Upstream body:`, text.slice(0, 500));
       }
 
-      return jsonResponse(data, response.status, allowedOrigin);
+      return jsonResponse(withUpgradeHint(data, response.status), response.status, allowedOrigin);
 
     } catch (error) {
       console.error('Unhandled error in API worker:', error);
@@ -311,8 +312,23 @@ async function refusedJobRecord(response) {
     status: 'error',
     http_status: response.status,
     message: (body && (body.message || body.error)) || `Request refused (HTTP ${response.status}).`,
-    data: body
+    data: withUpgradeHint(body, response.status)
   };
+}
+
+// FIX 3 (9 Dec 2026): running out of credits is the API's upgrade moment. When n8n
+// says the account is out of credits, the answer also carries where to buy more.
+// Only for a credits refusal: a wrong key ("Enter a valid API key") is not a sale.
+// Status and n8n's fields are kept as they are, so no client breaks.
+const UPGRADE_URL = 'https://linkfinderai.com/app?action=upgrade';
+function isOutOfCredits(data, status) {
+  if (!data || typeof data !== 'object') return false;
+  if (status !== 402 && status !== 403) return false;
+  return /credit/i.test(String(data.message || data.error || ''));
+}
+function withUpgradeHint(data, status) {
+  if (!isOutOfCredits(data, status)) return data;
+  return { ...data, upgrade_url: UPGRADE_URL };
 }
 
 function jsonResponse(data, status, origin, extraHeaders = {}) {
