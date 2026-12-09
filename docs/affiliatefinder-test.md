@@ -190,3 +190,13 @@ Not re-sent: Jake Dawson, Tin (Fuel Your Digital), Fahim (closed).
   a bigger budget for a series if it brings customers. Numbers given to them: ~1 paying customer per 20k views, ~9.7k
   per video, so ~20k views over two videos. (Our own break-even at $320 is ~34k views; the commission-free reading is
   that 2 videos get about 60% of the way, plus whatever the audience bonus and the ranking add.)
+
+## 9 Dec 2026, late — AI Money Maniac (YouTube, US, 17.9k subs, ~3.5–4k views per long video)
+- Reply: backlogged with paid videos; until 2027 only $150 fixed + commission, or revisit early 2027 (open to commission-only then).
+- Rule: ~$10 per 1,000 avg views → ~$35–40 fixed is break-even; $150 is ~4×. Audience = "make money online with AI" side-hustlers.
+- ChatGPT challenge: no premium terms before proof (keep 25% and 500 bonus credits, a richer bonus attracts credit seekers);
+  keep the fee but make it performance-based.
+- Offer drafted (waiting for the owner's go): decline $150 now; dedicated commission-only video in Jan–Feb 2027; 25% recurring
+  + 500 bonus credits for viewers; **$150 bonus once 3 referred customers reach their second paid month** (no refunds/chargebacks);
+  angle "build B2B lead lists with AI for agency/freelance clients" (LinkedIn → work email, CSV enrichment), test credits + demo
+  flow from us, he films; tracked link in description + pinned comment + affiliate disclosure; no income or verified-email claims.
