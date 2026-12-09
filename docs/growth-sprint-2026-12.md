@@ -40,3 +40,20 @@ CSV"), three rounds. Data from Supabase (`enrichment_history` since 19 May 2026,
    0 with strong sample demand → look at match quality and pricing.
 
 Not doing during the sprint: new SEO pages, more link buying, paid sponsorships, new LTDs, repricing.
+
+## Progress log
+- **9 Dec, Action 1.** name → LinkedIn match rate by month: May 49%, Jun 28%, Jul 68%, Aug 55%, Sep 83%, Oct 35%,
+  Nov 49%, Dec 83% (77 lookups, after the Apify rescue). Misses are refunded. Of 689 URLs found in 60 days, the slug
+  has first and last name in 81%, at least one in 94%, neither in 1.6% (a proxy, not a hand check: ChatGPT holds us to
+  a real 100-row audit before outbound). Cost ≈ $1.5–2.5 per 1,000 lookups (Serper + rescue). Conversion by first
+  lookup, accounts since 19 May: phone first 10,385 users / 0 paid, email first 3,511 / 0, name → email 149 / 0,
+  **name → LinkedIn 60 / 2 (3.3%)**.
+- **9 Dec, Action 2 shipped.** Homepage hero "Find LinkedIn profiles in bulk", CTA "Enrich 50 rows free" →
+  `/sign-up?intent=linkedin` (app opens bulk with name + company → LinkedIn picked; `?intent=email_linkedin` for
+  email → LinkedIn), illustrative before/after table, no accuracy figure. Bulk banners on `/linkedin-url-finder` and
+  `/linkedin-search-by-email`. No new `/bulk-linkedin-profile-finder`: `/bulk-linkedin-url-finder` exists (generated).
+  Homepage `<title>` still about emails and dials, on purpose for now.
+- **9 Dec, Action 3 prepared, not sent.** A = 27 past payers who used name → LinkedIn ("another list of names?",
+  free 50-row sample by reply); B = 97 confirmed free users with 5+ name → LinkedIn lookups, farms and test accounts
+  removed (bulk upload link + help with first 50 rows). ChatGPT's edits applied: no "that's now our main thing", no
+  "send me your list", concierge for the sample only. Blocked: both PostHog connectors return "Invalid access token".
