@@ -305,3 +305,18 @@ Checked 2 Dec 12:20: manager account LinkFinderAI (J1070038Q6, ad account 189363
 (setup never finished, nothing active or paused); the older manager account Linkfinder AI (K145007EUD, 254661010) is
 **blocked by Microsoft** ("activité inhabituelle", access suspended). Nothing can spend. The €600 → €1,200 offer is
 dropped; don't create a campaign unless the owner asks again.
+
+## Video ads (9 Dec 2026, owner's question, thought through with ChatGPT)
+Competitors (Meta Ad Library trackers): Apollo 64 active ads, ~30% video, brand/AI hooks, CTA sign up / demo, also ads
+in ChatGPT; Lusha 306 active (2,155 published), ~42% video, median run 172 days, problem-first hooks. Long runs show
+sustained spend, not proof of payback — they have $1k+ ACV, sales teams, big retargeting pools.
+Our economics: ~$0.66 revenue per eligible visitor; break-even CPC ≈ $0.53 at an assumed 80% margin; target CAC < $50.
+Cold video (Meta, LinkedIn, broad YouTube pre-roll) costs ~$1–3.6 per site click → **rejected**. A $0.05 YouTube view
+is not a $0.05 visit (2% click-through = $2.50 per visit).
+Ranking: (1) **video on the selling pages, $0, do now** — e.g. a real tutorial on /bulk-linkedin-url-finder near the
+CTA (it has none; /linkedin-url-finder has one); (2) video in warm reactivation emails, later; (3) retargeting
+high-intent visitors $30–50, only if the audience is big enough and beats free email; (4) **one $100 YouTube in-feed
+test** — 10 days × $10, US/UK/CA/AU/IE, bulk-intent searches only ("find LinkedIn profiles from CSV", "name and
+company to LinkedIn"…, not "how to find my LinkedIn URL"), 2 real-product creatives, landing /bulk-linkedin-url-finder
+with UTMs; stop at $50 without bulk activations/checkouts; verdict on first payers: 0–1 no, 2 maybe, 3+ replicate.
+Count no views/view-through as success. Needs the owner's go and a Google Ads account (not created).
