@@ -230,3 +230,25 @@ must be fixed first: verify "valid" leads before sending). The decision rule abo
 in the list); row disarmed again. v6 of the function fixes bodiless DELETEs (Instantly refuses a Content-Type
 without a body). Owner: he sends at high volume, so the $3-mailbox economics are the relevant ones; he wants 1–2
 more follow-ups on top (Explee's hot leads come at touch 2–8).
+
+## 9 Dec 2026 — market scan: cheaper sending AND better delivery (owner's question)
+
+Owner's goal: lower cost per lead on two levers at once — cheaper per email, more replies per email — across the
+whole outbound market, not just Instantly. Findings (sources: formanorden.com cost-per-send breakdown, getmacha.com
+inbox-provider survey (sponsored, no placement data), danishleadco.io 1.69M-send Google vs Microsoft data):
+
+- **The sequencer is not where the cost is.** Instantly Growth / Smartlead Base ≈ $0.001 per email at 40–50k/month,
+  unlimited mailboxes. Switching tool changes little.
+- **The mailbox is.** Instantly DFY pre-warmed ≈ $10/box (ours); real Google Workspace from resellers (Zapmail,
+  InboxKit, Premium Inboxes, Inboxlogy) ≈ $3.3–4.1/box incl. domain; shared-IP/own-SMTP ≈ $0.5–2.5/box (MailDeck,
+  Mailforge, Maildoso) with no placement data. At 20 sends/box/working day: real Google ≈ $0.009/email.
+- **Delivery data that exists favours real Google Workspace**: 1.35% reply / 1.49% bounce vs Microsoft 365 0.89% /
+  5.72% (one agency, 1.69M sends; positive replies per send equal). No independent inbox-placement benchmark proves a
+  vendor delivers "way better"; cheap shared SMTP had low replies on a small sample.
+- Explee's 1.1% reply / 1.1% bounce is close to that Google benchmark, so the realistic reply upside of own
+  infrastructure is +10–30%, not ×2. **The big lever is price per touch.**
+
+Stack to test: real Google Workspace boxes (~$3.5) + Instantly (already paid) + MillionVerifier (~$0.001–0.002/lead,
+gets bounces < 2%) + 3–4 touches per prospect instead of 2. Cost per email ≈ $0.009 box + $0.001 tool + $0.001
+verify + leads ($0.022/lead ÷ touches) → ≈ $0.024 at 1.75 touches (−40% vs Explee $0.040), ≈ $0.016 at 4 touches
+(−60%). Per prospect: 4 touches for ≈ $0.064 vs Explee's 1.75 touches for $0.070.
