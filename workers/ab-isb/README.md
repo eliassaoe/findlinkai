@@ -185,3 +185,37 @@ Instantly list into one before any new run.
   963 with p1, 181 already contacted. `fill_fallback` not needed.
 - LLM cost for all P1 lines (831 written): about **$0.55**.
 - Gates `personalize` and `pme-industrielles` disarmed; crons `ab-isb-p1`, `ab-isb-p1-list`, `ab-isb-fill` removed.
+
+## 9 Dec 2026, 11:00 Paris — first read-out (ChatGPT-reviewed)
+
+`ab-isb-campaign` v5 adds read-only `stats`, `lead_audit`, `drop_risky_dry` (work disarmed) and `drop_risky`
+(armed: removes from the campaign the not-yet-contacted leads Explee marked catch-all; they stay in the list).
+
+| | Arm A Explee (322338, all time) | Arm B Instantly (4–9 Dec) |
+|---|---|---|
+| Prospects contacted | 17,463 | 272 |
+| Emails | 30,506 | 391 |
+| Human replies | 1.1% | 2 (0.7%): one "non merci", one neutral; + 11 out-of-office |
+| Bounces | 1.1% | **11 (4.0%)** |
+| Hot / booked | 25 (0.14%) | 0 (0.4 expected at arm A's rate) |
+
+**Bounces are not a catch-all problem**: contacted "valid" (per Explee) bounced 8/237 = 3.4%, catch-all 3/36 = 8%.
+Explee's own "valid" status is not good enough for our mailboxes; Explee's sending absorbs that, ours doesn't.
+
+**Economics (corrected — the "2x cheaper" assumption was wrong):** it priced sending at $0.009/email and left out
+the mailboxes. Real cost at 20 sends/mailbox/day: mailbox ≈ $0.024/email + leads ≈ $0.013/email = $0.036/email
+floor before Instantly's fee, vs Explee $0.040 all-in. Today (5 mailboxes, ~2,100 emails/month): **≈ $0.059/email,
+$0.104/prospect, ~48% more than Explee** → at Explee's hot rate, ≈ $72 per hot lead vs $49. Even at large scale the
+best case is ~9% cheaper. Own sending only wins if it books clearly more meetings, and nothing points that way.
+
+**Statistics:** 0 hot from 272 had a 68% chance even at equal performance; 1,000 prospects still has a 24% chance of
+0. A real test would need ~55,000 prospects per arm (hot) or ~7,000 (replies). So this is a budget decision, not a
+significance test.
+
+**Decision rule (agreed with ChatGPT):** no new spend (no more mailboxes, leads, or plan upgrade). Run out what is
+paid. Safety stop: pause if bounces after cleanup > 2% over the next 200 contacted, or any sign of provider blocking.
+At ~500 clean prospects: no qualified positive reply → stop. At the renewal date: **cancel Instantly + the 5
+mailboxes by default**, unless ≥ 3 hot leads per 1,000 prospects (≤ $35 per hot lead). Put the money back on the
+Explee campaigns that book.
+
+Pending the owner's go: `drop_risky` (87 not-contacted catch-all leads out of the campaign).

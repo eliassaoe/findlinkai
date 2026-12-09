@@ -147,11 +147,75 @@ async function addLeads(s: any) {
   return { in_list: leads.length, added_to_campaign: added };
 }
 
+// Read-only results for the A/B read-out: counters only, never a prospect's name or address.
+async function stats(s: any) {
+  const id = s.campaign_id;
+  const camp = await ins("GET", `/api/v2/campaigns/${id}`);
+  const analytics = await ins("GET", `/api/v2/campaigns/analytics?id=${id}`);
+  let steps: unknown = null;
+  try { steps = await ins("GET", `/api/v2/campaigns/analytics/steps?campaign_id=${id}`); } catch (e) { steps = String((e as Error).message).slice(0, 200); }
+  // Replies received: interest label + day + first 160 chars of the reply body with addresses masked.
+  const replies: unknown[] = [];
+  let after: string | undefined;
+  for (let p = 0; p < 10; p++) {
+    const q = `/api/v2/emails?campaign_id=${id}&email_type=received&limit=100` + (after ? `&starting_after=${after}` : "");
+    const page = await ins("GET", q);
+    for (const m of page.items ?? []) {
+      const body = String(m.body?.text ?? m.content_preview ?? "").replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, "<email>").replace(/\+?\d[\d .-]{7,}\d/g, "<phone>");
+      replies.push({ at: m.timestamp_email ?? m.timestamp_created, i_status: m.i_status ?? null, ai_interest: m.ai_interest_value ?? null, step: m.step ?? null, text: body.replace(/\s+/g, " ").slice(0, 160) });
+    }
+    after = page.next_starting_after;
+    if (!after || !(page.items ?? []).length) break;
+  }
+  return { status: camp.status, daily_limit: camp.daily_limit, analytics, steps, replies };
+}
+
+// All leads of the campaign (read-only).
+async function campaignLeads(id: string) {
+  const out: any[] = [];
+  let after: string | undefined;
+  for (let i = 0; i < 30; i++) {
+    const page = await ins("POST", "/api/v2/leads/list", { campaign: id, limit: 100, ...(after ? { starting_after: after } : {}) });
+    out.push(...(page.items ?? []));
+    after = page.next_starting_after;
+    if (!after || !(page.items ?? []).length) break;
+  }
+  return out;
+}
+const emailStatus = (l: any) => String(l.payload?.email_status ?? l.payload?.emailStatus ?? l.payload?.status ?? "?");
+const contacted = (l: any) => !!l.timestamp_last_contact;
+
+// 9 Dec 2026 (ChatGPT review): bounce audit, counts only. Groups leads by Instantly status, verification and
+// the email status Explee gave at extraction, split contacted / not contacted.
+async function leadAudit(s: any) {
+  const leads = await campaignLeads(s.campaign_id);
+  const groups: Record<string, number> = {};
+  for (const l of leads) {
+    const k = `contacted=${contacted(l)}|status=${l.status}|verif=${l.verification_status ?? "-"}|esp=${l.esp_code ?? "-"}|explee=${emailStatus(l)}`;
+    groups[k] = (groups[k] ?? 0) + 1;
+  }
+  return { total: leads.length, sample_payload_keys: Object.keys(leads[0]?.payload ?? {}), groups };
+}
+
+// Removes from the campaign the NOT-yet-contacted leads whose address Explee marked catch-all (any kind).
+// The leads stay in the source list. Contacted leads are never touched.
+async function dropRisky(s: any, dry: boolean) {
+  const leads = await campaignLeads(s.campaign_id);
+  const risky = leads.filter((l) => !contacted(l) && /catch/i.test(emailStatus(l)));
+  if (dry) return { would_remove: risky.length, of_not_contacted: leads.filter((l) => !contacted(l)).length };
+  let removed = 0;
+  for (const l of risky) { await ins("DELETE", `/api/v2/leads/${l.id}`); removed++; }
+  return { removed };
+}
+
 Deno.serve(async (req) => {
   try {
     const { action } = await req.json().catch(() => ({}));
     const run = await getRun();
     // Read-only or fixing calls that spend nothing are allowed while disarmed.
+    if (action === "stats") return json(await stats(run?.state ?? {}));
+    if (action === "lead_audit") return json(await leadAudit(run?.state ?? {}));
+    if (action === "drop_risky_dry") return json(await dropRisky(run?.state ?? {}, true));
     if (action === "update_sequence") return json(await updateSequence(run?.state ?? {}));
     if (action === "pause") return json(await ins("POST", `/api/v2/campaigns/${run?.state?.campaign_id}/pause`, {}));
     if (!run || !run.armed) return json({ error: "not armed" }, 403);
@@ -159,6 +223,7 @@ Deno.serve(async (req) => {
     if (action === "names") return json(await names());
     if (action === "create") return json(await create(s));
     if (action === "add_leads") return json(await addLeads(s));
+    if (action === "drop_risky") return json(await dropRisky(s, false));
     if (action === "activate") return json(await ins("POST", `/api/v2/campaigns/${s.campaign_id}/activate`, {}));
     return json({ error: "unknown action" }, 400);
   } catch (e) {
