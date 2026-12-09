@@ -42,12 +42,16 @@ account is **out of credits**, the answer keeps n8n's status and fields and adds
 `upgrade_url: https://linkfinderai.com/app?action=upgrade` (the plan picker,
 signed-in, no hard-coded plan). A wrong key gets no link. n8n's real answer to a
 wrong key, checked 9 Dec: `403 {"code":403,"message":"Enter a valid API key"}`.
-Its out-of-credits wording was **not** checked (no empty test account): the
-worker matches "credit" in the message. If the first real out-of-credits answer
-after deploy has no `upgrade_url`, read its message and fix `isOutOfCredits`.
+Its out-of-credits answer, seen live 9 Dec through the connector's empty
+account: `403 "You do not have enough credits. Enable auto-top up or buy new
+credits"` — matched by the "credit" test in `isOutOfCredits`.
 
-**Status:** fix written and tested here; **not deployed yet** (needs the paste
-above).
+**Status: deployed 9 Dec 2026 10:50 Paris (version 8b59bd18), pasted through the
+dashboard editor.** Checked in production right after: made-up key → 403 "Enter
+a valid API key" (was 500); made-up key on a profile lookup → 202, then
+`/status` = `error` with the reason at once (was "processing" for 10 min);
+connector's empty account → 403 "You do not have enough credits…". Funded-key
+rows below still to run.
 
 ## Release check (production, after the paste)
 
