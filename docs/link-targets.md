@@ -539,3 +539,6 @@ replacement link request; the Elastic Email link for us moves to the next exchan
 - **timtis.com** (no swaps, $500 listicle / $230 article): passed; offered $50 for a standard article if ever possible.
 - **xamsor.com** (verifier test, DR 50): asks for a LinkedIn profile before talking. Not answered: MentionAgent's draft
   holds a LinkedIn URL I could not verify; waiting for the owner's real profile URL.
+- 9 Dec ~19:00 — **saasylinks.com archived** (owner: 12 months of Pro for one listing in an off-topic roundup is not worth
+  it). Our last email confirmed the deal; if Vikas comes back with an account email, do not grant the plan without
+  asking the owner.
