@@ -57,3 +57,14 @@ Not doing during the sprint: new SEO pages, more link buying, paid sponsorships,
   free 50-row sample by reply); B = 97 confirmed free users with 5+ name → LinkedIn lookups, farms and test accounts
   removed (bulk upload link + help with first 50 rows). ChatGPT's edits applied: no "that's now our main thing", no
   "send me your list", concierge for the sample only. Blocked: both PostHog connectors return "Invalid access token".
+- **9 Dec, Action 4 started** (ChatGPT: cut recruitment, fund 2 audiences, hard cap ~$50 each, CTA = "is this a problem
+  you have? free 50-row sample", no meeting ask, Clay email shows the $49 price, CRM email doesn't). Explee project
+  30475, US/UK/IE/CA/AU, English, no links in emails (Explee refuses them), auto-created then patched with
+  `explee-campaign-patch` (now also accepts offer, customer_problem, instructions, followup_instructions; `target_url`
+  and `keywords` are refused by the API):
+  - **590697** "Clay agencies & data enrichment specialists - bulk name to LinkedIn (EN)"
+  - **590705** "CRM migration & data cleanup consultants (HubSpot, Salesforce) - bulk name to LinkedIn (EN)"
+  Both started (Explee default $10/day each). **Stop both on 15 Dec** if not paused before (≈$50 each).
+- **Precision audit blocked**: 13 `get_linkedin_profile_info` jobs through our MCP stayed "processing" for 10+ minutes
+  and expired, none landed in `enrichment_history`. That is itself a product bug to check (async profile lookups via
+  MCP/API never complete). Audit to redo by another route.
