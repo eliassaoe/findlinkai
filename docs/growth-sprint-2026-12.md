@@ -109,3 +109,8 @@ Agreed with ChatGPT, not built:
 - Then the signup worker: `isBlockedCountry` → false outside the allowlist, `startingCredits` → 0 there.
 - Measure 30 days: signups, checkout starts, first payers, MRR vs packs, refunds/chargebacks, unpaid credit use (must
   be 0). Rollback = one line each.
+
+**9 Dec 11:05 (owner's go on all three):** workflow 32 sent to 21 matched past payers, workflow 33 to 87 matched free
+users (PostHog batch runs queued; 6 + 10 emails had no PostHog person). Instantly: 86 catch-all leads removed.
+Paid-only worldwide: blocked at the browser step (extension disconnected; the tasks-worker edit was not saved) —
+redo: tasks-worker guardrail first, then the signup worker.

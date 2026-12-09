@@ -225,3 +225,8 @@ sends/box/day, Instantly $47): 5 boxes ≈ $0.042/email (Explee +5%), 12 boxes /
 ~100 boxes on a higher plan ≈ $0.022 (−45%). So own sending CAN be cheaper, but only at volume and only if
 $3 boxes deliver as well as the pre-warmed $10 ones (new boxes need 2–3 weeks of warm-up, and today's 4% bounce
 must be fixed first: verify "valid" leads before sending). The decision rule above still applies to the test.
+
+**9 Dec 11:05 (owner's go):** `drop_risky` removed **86** not-contacted catch-all leads from the campaign (they stay
+in the list); row disarmed again. v6 of the function fixes bodiless DELETEs (Instantly refuses a Content-Type
+without a body). Owner: he sends at high volume, so the $3-mailbox economics are the relevant ones; he wants 1–2
+more follow-ups on top (Explee's hot leads come at touch 2–8).

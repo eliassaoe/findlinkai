@@ -22,7 +22,8 @@ async function ins(method: string, path: string, body?: unknown) {
   const key = (Deno.env.get("INSTANTLY_API_KEY") ?? "").trim().replace(/^bearer\s+/i, "");
   const r = await fetch(IN + path, {
     method,
-    headers: { Authorization: "Bearer " + key, "Content-Type": "application/json" },
+    // No Content-Type without a body: Instantly refuses a bodiless DELETE that claims JSON (FST_ERR_CTP_EMPTY_JSON_BODY).
+    headers: body === undefined ? { Authorization: "Bearer " + key } : { Authorization: "Bearer " + key, "Content-Type": "application/json" },
     body: body === undefined ? undefined : JSON.stringify(body),
   });
   const t = await r.text();
