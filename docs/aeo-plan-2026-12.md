@@ -36,3 +36,20 @@ Measure: PostHog `acquisition_source`, `mcp_client`, first successful call, firs
 - Head-to-head test (comparisons, step 4) needs: the owner's Derrick session (app.derrick-app.com asks to log in) and his
   go to open free Wiza and Clay accounts. Same 30 LinkedIn URLs through each tool, every found email verified with
   BounceVerify, publish aggregates only (found rate, deliverable rate, cost per deliverable email), no personal data.
+
+## 10 Dec 00:30 — AI-cited roundups to target (ChatGPT: "switch 80% of MentionAgent to these")
+Found with web search on 6 buyer prompts (what search-grounded assistants read). LinkFinder AI is in none of them.
+Ask for **inclusion as an entry** (free test credits, accurate pricing, screenshots), not just a link.
+- Independent / editorial (best odds): popupsmart.com/blog/linkedin-email-extractor · theguidex.com/resources/best-email-finder-tools-for-linkedin ·
+  cleverly.co/blog/linkedin-email-finder · emailanalytics.com/linkedin-email-finders · lilachbullock.com/wiza-alternatives ·
+  syncgtm.com/blog/wiza-alternatives · addtocrm.com/alternatives/wiza · moderninbound.com/blog/best-wiza-alternatives ·
+  withorbital.com/data/wiza-alternatives · spotsaas.com/list/wiza-free-alternative (already talking, $100 offered) ·
+  instantly.ai/blog/email-to-linkedin-lookup-6-tools-ranked-by-match-rate-cost-and-agency-features (6 tools ranked: fits /linkedin-search-by-email) ·
+  pipedrive.com/en/blog/look-up-email · woodpecker.co/blog/derrick-app
+- Vendor roundups (swap only): pipeline.zoominfo.com (linkedin-email-finder, wiza-alternatives), snov.io (3 posts), phantombuster.com
+  (linkedin email finder tools), salesforge.ai, mailshake.com, cognism.com, apollo.io/insights/wiza-alternatives,
+  saleshandy.com/blog/wiza-alternatives (we already traded a link with Saleshandy), warmly.ai, overloop.com, cufinder.io, prospeo.io.
+- Directories LLMs cite on "X alternatives": Capterra / GetApp (Wiza alternatives pages in 10 countries), SoftwareSuggest,
+  softwares.com, peerpush.com, Slashdot "email extractors for LinkedIn", G2 (reverse email lookup category).
+- Bulk name/company → LinkedIn URL: the results are **all Apify actors**. Idea: publish a LinkFinder AI actor on the Apify
+  store (rides that ranking and the Apify audience; console.apify.com already sends us ~100 people).
