@@ -261,3 +261,6 @@ not-contacted leads with a bad verdict). Verifier picked: `blessiticus/email-ver
 ~$0.85/1,000 → ~$0.50 for the 596 left). **Blocked: Apify refused the run — "Too many outstanding invoices" on the
 owner's Apify account.** Once paid: arm, `export_csv`, run the actor with `csvUrl`, `peek_verification`, then
 `apply_verification` with the invalid/unknown verdicts, disarm. One CSV from 9 Dec stays in the private bucket.
+
+**Price check (owner, 9 Dec):** Explee was $0.03/email and is now **$0.04** (the +25% is already in). The $0.04
+used above is the current price; savings vs Explee: ≈ −40% at the same 1.75 emails/prospect, ≈ −60% at 3–4.
