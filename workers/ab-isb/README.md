@@ -304,3 +304,10 @@ replaces its value in Supabase → Edge Functions → Secrets; then: arm, `start
   owner's deliverability assumption holds.
 - Fail = bounces ≥ 2% after verification, or replies < 0.6% at 800, or any provider block. Stop and keep Explee.
 - On "go": Premium Inboxes (or Zapmail) real Google Workspace boxes + domains, 3 weeks warm-up, then shift volume.
+
+**9 Dec 13:40 — verification done.** Owner replaced `APIFY_TOKEN` in Supabase (the key he had pasted in chat was not
+used and he was asked to revoke it). BounceVerify checked the 596 not-contacted addresses: 855 ok / 63 bad / 46
+catch-all rows (the actor returns more rows than addresses sent; matching is by address) → **73 removed** from the
+campaign (≈12% of what was about to be sent). pg_cron `ab-isb-verify` polled, applied, unscheduled itself and
+disarmed the run. Campaign now ≈ 804 leads (281 contacted + ≈ 523 verified to go). Bounces measured from here on
+are the ones the pass/fail rule uses.
