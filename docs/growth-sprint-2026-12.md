@@ -1,0 +1,42 @@
+# Growth sprint, 9–22 Dec 2026: sell bulk LinkedIn profile finding (Claude × ChatGPT session)
+
+Owner, 9 Dec: "work as a team with ChatGPT, argue step by step". Session in the owner's ChatGPT ("Prioriser l'adoption
+CSV"), three rounds. Data from Supabase (`enrichment_history` since 19 May 2026, accounts with `subscription_id` or
+`customer_id`, internal domains excluded). No customer names here.
+
+## What the data said
+- 43 paying accounts with usage. Weeks with at least one lookup: 1 week 27 payers, 2 weeks 7, **3+ weeks 9**.
+  Repeat users are not one segment (a solo power user, a GTM SaaS, an agency with tiny volume, bursts of 3k–15k).
+- Lookups by type among payers: **name + company → LinkedIn URL 56,265 (29 of 43 payers)**, company → website 7,272,
+  LinkedIn → phone 5,569, LinkedIn → full profile 4,107, domain → employees 3,528, email → LinkedIn 2,796,
+  **LinkedIn → email 1,113 (6 payers)**.
+- **First lookup ever** of the 43 payers: name → LinkedIn 17, LinkedIn → profile 8, domain → employees 6, phone 4,
+  email → LinkedIn 4, company → website 2, AI lead search 2, **LinkedIn → email 0**. 21 of 43 started by finding
+  LinkedIn URLs. The homepage and most SEO pages sell an email finder.
+
+## Where we landed (after pushback both ways)
+- ChatGPT opened with "sell recurring enrichment to outbound agencies"; dropped it after the data.
+- Agreed: position as **bulk LinkedIn profile finding** (names / companies / emails → LinkedIn URLs, in CSV, Sheets,
+  CRM, API), email and phone as extras. Matches the Derrick benchmark (`derrick-benchmark.md`).
+- **Don't reprice yet.** But packaging manufactures subscribe-and-cancel: packs cost $20–25 per 1,000 credits, Pro
+  $4.95, so a one-off list buys a subscription and cancels. Later: "project" (one-off, per row) vs "continuous" offers.
+- ChatGPT: cut AffiliateFinder now. Owner already set a kill date (20 Jan, zero sales = cancel); kept.
+- Caveat: volume of a 1-credit lookup is not willingness to pay (phone lookups weigh 5× more in credits).
+
+## The 14 days (success bar in brackets)
+1. **Dec 9–10, quality and baseline**: hand-check 100 name → LinkedIn results [precision ≥ 95% of returned, ≥ 70% of
+   rows matched]; cost per 1,000 lookups; conversion by first lookup type for free users too; funnel events landing →
+   signup → CSV → success → checkout → second batch.
+2. **Dec 11–12, positioning**: `/bulk-linkedin-profile-finder` page; homepage headline "Find LinkedIn profiles in bulk";
+   bulk CTAs on `/linkedin-url-finder` and `/linkedin-search-by-email`; deep-link to CSV after signup; pricing shown
+   as lookups ("5,000 LinkedIn URLs for $49").
+3. **Dec 13–14, warm base**: email up to 150 people — the 29 payers who used name → LinkedIn ("another list to
+   enrich?"), free users who uploaded a CSV, free users with several name → LinkedIn lookups.
+4. **Dec 15–19, outbound**: 3 × 100 prospects, same job, three audiences: Clay / enrichment / automation specialists,
+   recruitment and staffing, RevOps / CRM consultants (HubSpot partners, CRM migration). Offer: enrich a sample of
+   their own list.
+5. **Dec 20–22, close and decide**: scorecard targets 22 qualified replies, 11 datasets tested, 3 new payers (4 with
+   reactivations), $200 new MRR, 3 with a recurring need. 4+ payers → double down; 1–3 → fix objections and quality;
+   0 with strong sample demand → look at match quality and pricing.
+
+Not doing during the sprint: new SEO pages, more link buying, paid sponsorships, new LTDs, repricing.
