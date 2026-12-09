@@ -264,3 +264,19 @@ owner's Apify account.** Once paid: arm, `export_csv`, run the actor with `csvUr
 
 **Price check (owner, 9 Dec):** Explee was $0.03/email and is now **$0.04** (the +25% is already in). The $0.04
 used above is the current price; savings vs Explee: ≈ −40% at the same 1.75 emails/prospect, ≈ −60% at 3–4.
+
+## 9 Dec 2026 — target stack and the plan (owner wants it in place)
+
+Explee only for **finding leads** (search is free) → emails via **LinkFinder's backend** (Filtrat ≈ $0.0086/email at
+$60/175k credits × 25, ≈ $0.0063 if renegotiated to $50/200k; Apify actors ≈ $0.01/email as complement; owner
+expects 80–90% found) → Explee email (1.5 credits) only for the rest → **verification** (~$0.001/lead) → **own
+sending**: Instantly + real Google Workspace boxes at ~$3, 20 sends/box/working day, 3–4 touches.
+
+Per $1,000 of Explee volume (25,000 emails ≈ 14,300 prospects): emails ~$143 + verification ~$14 + ~60 boxes ~$180 +
+Instantly ~$47 ≈ **$385, ≈ $460 with a 20% buffer → ~$550–600 saved (55–60%)**. Cost per hot lead at Explee's
+rate: ~$49 → ~$20–30. Holds only if replies stay near Explee's.
+
+Order: (1) finish the 5-box deliverability test (bounces < 2%, real replies ≥ ~0.9%, ≥ 1 hot / 1,000 prospects);
+(2) LinkFinder find rate + agreement with Explee on 100 test leads (~$1); (3) 30-box pilot at $3; (4) move Explee
+campaigns one by one, Explee kept for lead search only. Blockers today: Apify unpaid invoices (verification); the
+account to bill step 2 to; boxes need 2–3 weeks of warm-up, so buying them before step 1 ends saves ~3 weeks.
