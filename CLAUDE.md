@@ -60,6 +60,7 @@ into a file here in the same session, or it is gone.
 | Storyboards | `claude/guidee/scripts/`, catalog in `claude/guidee/catalog.json` |
 | App UI ground truth (never invent a label) | `claude/guidee/app-ui.md` |
 | CSV enrichments in History | `docs/csv-enrichment-history.md` |
+| **The public API worker (`api.linkfinderai.com`, live name `linkedfinderapiaccess`)** — master copy, the 9 Dec 2026 refused-key fix (500 "text is not defined"), how to deploy | `workers/api-worker/README.md`; `tests/api-worker.test.mjs` pins it |
 | The `api_first_call_succeeded` event: what fires it today, the 20-line patch the API worker still needs, and the CORS headers the Run-it-now buttons depend on | `workers/api-first-call/README.md` |
 | **How CSV / Google Sheets / API / CRM are offered in the app** — inside the result, never as a popup; which prompts were retired and why | `docs/next-step-routing.md` — read it before adding any nudge, banner or popup to `app.html` |
 | **Single lookup is the default mode in `/app`; bulk is one click away** (bulk-first was tried 9 Oct 2026 and rolled back: activation fell 68% → 41%) | `docs/bulk-first-default.md` — read the "Result" section before changing the mode toggle, `currentMode`, or the quick-start cards; `tests/default-mode.test.mjs` pins it |
