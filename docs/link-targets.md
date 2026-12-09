@@ -532,6 +532,9 @@ replacement link request; the Elastic Email link for us moves to the next exchan
 - **textify.ai**: confirmed placement in the enrichment/emails section of textify.ai/phantombuster-linkedin-automation-2026/
   ("LinkedIn email finder" → /linkedin-email-finder). Ours after theirs is live: dofollow to that guide on
   /phantombuster-alternative within 48 h.
+  9 Dec 23:12 (owner's go): asked Nitish, before they publish, to point the link at /phantombuster-alternative with
+  anchor "PhantomBuster alternative" (page ~5, on the target list; closer match to a PhantomBuster guide); ours would
+  then move to /linkedin-profile-scraper (PhantomBuster comparison section). Original pairing still accepted if they refuse.
 - **feedough.com** (DR 71, no swaps, $250–500 listicle / $265 article): countered at $50 for a #5-10 listicle spot or
   12 months Starter in kind (80% rule). If yes, the owner's go is needed before paying.
 - **grumspot.com** (DR 54, ~76 visits): passed on $300; proposed a swap — their Shopify CRM integrations guide →
