@@ -83,3 +83,29 @@ ready, production verification pending" until then.
 Precision audit rule (ChatGPT): 100 name→LinkedIn finds, recorded by source
 (original Google step vs Apify rescue). 0–1 wrong = pass, 2 = conditional,
 3–4 = look at the pattern, 5+ = don't push matching harder in marketing.
+
+## 9 Dec, late morning — what was done, what waits for the owner
+
+Done:
+- API worker fix live and checked in production (`workers/api-worker/README.md`).
+- PostHog drafts created, not sent: workflow 32 (27 past payers, "another list of names?") and 33 (97 free
+  name→LinkedIn users, "finding LinkedIn profiles in bulk").
+- Instantly vs Explee read-out + decision rule (`workers/ab-isb/README.md`): own sending is ~48% more expensive
+  per prospect at our size; no new spend; cancel at renewal unless ≥ 3 hot / 1,000.
+
+Agreed with ChatGPT, not built:
+- Recurring-use hook after a list (D): it already exists since Sep (bulk next-step panel) — 23 views / 17 people /
+  0 clicks in 90 days. Frozen.
+- Credit rollover (A): deferred. $19 keep-alive downgrade (B): killed for now (cannibalises Starter).
+- Priority = acquisition: with 7 subscribers, retention features can't move MRR; more payers can.
+
+**Paid-only for every country outside the allowlist** (ChatGPT: "highest-leverage acquisition change this week"):
+- Evidence: India paid-only since 21 Nov → 174 signups, 4 checkouts, **1 payer**; all allowlisted countries in the
+  same window → 0 payers. ~140 Google sign-ins/week are still refused in other countries.
+- Guardrail found first: `onboarding-tasks-worker` pays the survey (500), LinkedIn share (150) and YouTube (100)
+  with no check, so a "0-credit" India account can still collect 750 free credits. Fix prepared in the live
+  editor (not deployed): `FREE_TASK_COUNTRIES` (= the signup allowlist) + `freeTasksBlocked(request)` → 403
+  `tasks_paid_only` in `/tasks/complete`; G2/Trustpilot reviews stay open (verified).
+- Then the signup worker: `isBlockedCountry` → false outside the allowlist, `startingCredits` → 0 there.
+- Measure 30 days: signups, checkout starts, first payers, MRR vs packs, refunds/chargebacks, unpaid credit use (must
+  be 0). Rollback = one line each.
