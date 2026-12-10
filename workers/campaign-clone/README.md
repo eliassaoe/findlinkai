@@ -1,0 +1,75 @@
+# Campaign clone — run a proven Explee campaign on our own machine (owner, 10 Dec 2026)
+
+Owner's model: a new client starts on Explee. Once a campaign's cost per hot lead is proven there, we **clone** it:
+Explee is used only to find the leads (its search API, the campaign's own targeting), and everything else runs on
+our side — LinkFinder AI's email finder, verification on Apify, the email written per lead from the campaign's own
+instructions, sending from our own Instantly mailboxes, up to 4 follow-ups.
+
+Economics and the tests behind it: `workers/ab-isb/README.md` (overlap test, 10 Dec: our search returns the
+campaign's own person ~40% of the time, same companies ~57% — "same targeting", not "same people").
+
+## What Explee's API does and doesn't give (checked 10 Dec on api.explee.com/public/api/openapi.json)
+- `GET /autogtm/campaigns/{id}`: the whole brief — offer, problem, target_role, geography, size, positive/negative
+  criteria, keywords, `instructions` (how to write email 1), `followup_instructions`, `reply_instructions`.
+  Explee writes every email per lead with an LLM from these; there is no fixed template to copy.
+- `GET /autogtm/campaigns/{id}/leads`: only people already emailed (limit ≤ 5000, offset/cursor). The not-yet-emailed
+  pool (`leads_pool_pending`, e.g. 10,104 on ISB PME) is **not** exportable by API; `collected-leads` previews 100
+  without emails. So the clone finds its own people with `POST /search/people` (page/page_size ≤ 1000,
+  `exclude_lists` ≤ 100 dedup lists, excluded people are not charged; 1 credit per person + 0.1 per criterion).
+- `POST /dedup/people` makes immutable exclusion lists; that is how "never pay twice" is enforced.
+
+## Pipeline (edge function `campaign-clone`, tables `clone_campaigns`, `clone_leads`)
+| Step | Action | Cost |
+|---|---|---|
+| 1 | `prepare` — read the brief, `nl-to-filters` (people + company filters, keeps the company AI criteria), dedup list of everyone the Explee campaign already emailed | free |
+| 2 | `search` — Explee people search, page 1 every time with all exclusion lists (campaign + every person the clone already bought); each batch becomes a new dedup list | ~$0.013/person (1 + 3×0.1 credits) |
+| 3 | `find` — LinkFinder's own n8n `linkedin_profile_to_email` on leads with a LinkedIn URL (no Explee email; owner trusts his finder); people without LinkedIn are skipped | LinkFinder's own cost |
+| 4 | `verify_start` / `verify_apply` — BounceVerify on Apify; only `valid` goes on (catch-all, risky, unknown are dropped) | $0.89/1k |
+| 5 | `write` — subject + email 1 per lead, from the campaign's `instructions` and the company's website, checked (length, no links, banned words) | ~$0.001/lead |
+| 6 | follow-ups — `followups_draft` writes 4 follow-ups from `followup_instructions` (distinct angles); the owner approves with `followups_approve` | once per campaign |
+| 7 | `instantly_create` — Instantly campaign, created **paused**: step 1 = `{{subject1}}`/`{{body1}}`, then the 4 approved follow-ups (+3, +4, +5, +7 days), Mon–Fri 08:00–17:00, text only, no tracking, stop on reply, the client's mailboxes | free |
+| 8 | `push` — written leads into the campaign (`skip_if_in_workspace`) | free |
+| — | `status` — counts per stage, credits used; `tick` (pg_cron) runs the stages in order up to the daily target | |
+
+Gates: every paid action needs `clone_campaigns.armed = true` and stays within `budget_credits` (Explee search).
+Nothing is sent until the owner activates the Instantly campaign. Responses carry counts only, except `preview`
+(company + subject + body with the first name replaced by [prénom]) so copy can be checked before any push.
+
+## Needs from the owner before sending
+1. Mailboxes bought and warmed (per client: their own domains), daily limit 35–40 set on each account.
+2. Instantly Hypergrowth (contact cap).
+3. Approve the 4 follow-ups and a `preview` sample per campaign.
+4. Replies: Explee answers with an AI using `reply_instructions`; here `ab-isb-autoreply` drafts answers (preview
+   only today). Until it sends, replies are handled by hand in Instantly's Unibox.
+
+## Built and dry-run, 10 Dec 2026 (nothing sent, both clones disarmed at the end)
+- Deployed: edge function `campaign-clone` v5 (verify_jwt, called with the vault key `edge_fn_key`), tables
+  `clone_campaigns` / `clone_leads` (migration `20261210130000_campaign_clone.sql`, applied by MCP), pg_cron
+  `campaign-clone-tick` every 2 min (only acts on armed clones). Tests: `tests/campaign-clone.test.mjs`.
+- Clones prepared: `isb-pme` (Explee 322338, 24,434 already-emailed people excluded) and `isb-sante` (315146, 4,336
+  excluded). Settings live in `clone_campaigns.state`: PME 4 paragraphs / 45 words, Santé 5 / 85 words (its model email
+  is ~74 words), banned words per brief, follow-up caps 35 / 50 words, Santé `exclude_companies` = the national groups
+  the brief excludes (Clariane/Korian, emeis/Orpea, DomusVi, Ramsay, Elsan, Colisée, LNA, Vivalto, Domidep).
+- Dry run: 50 people per campaign (130 credits ≈ $1.30).
+  | | PME | Santé |
+  |---|---|---|
+  | people returned | 48 (24 with LinkedIn) | 50 (all with LinkedIn) |
+  | excluded national groups | — | **10 (20%)** — now dropped at search time |
+  | emails found by our finder | ~15 (≈ 31% of people; name → LinkedIn added for the 24 without) | 14 (≈ 35%) |
+  | verified valid | all checked so far | 2 bad |
+  | email 1 written | 7 (2 failed the checks) | 5 |
+- **Find rate per searched person is ~30–35%, not the 68% measured on 9 Dec** (that test only used people Explee had
+  already found an email for). Economics at 10k leads/month: ~30k people searched ($390) + lookups + boxes + Instantly
+  ≈ $830–910 vs $2,000 on Explee (≈ −55%), not −70%. Lookups that time out (110 s) end as `find_error`; retried later.
+- Copy checked on samples: PME emails follow Explee's instructions word for word ("J'ai vu que vous dirigez une usine à
+  Charmes." + P2–P4); Santé follows its 5-sentence model. Follow-up drafts (Claude Sonnet, checked): PME 4 short ones
+  ending "Je vous laisse tranquille"; Santé #1 = Explee's own relance, #2–#4 new angles. Waiting for the owner's approval.
+- Known gaps: Santé people search still returns finance directors (priority 5 in the brief); reply handling is manual
+  (Instantly Unibox) until `ab-isb-autoreply` sends; Instantly's custom-variable rendering of {{l1}}..{{l5}} not yet
+  seen in a real sent email — check the first send in the Instantly preview before activating.
+
+## To go live on a clone
+1. Mailboxes warmed and in the Instantly workspace; daily limit set per account (35–40).
+2. `followups_approve` (or pass edited texts), then `instantly_create` with the mailbox list (campaign is created paused).
+3. Set `budget_credits` and `daily_target` (new people per day), `state.autopush = true`, `armed = true`.
+4. Owner checks a few leads in Instantly's preview, then activates the campaign in Instantly.
