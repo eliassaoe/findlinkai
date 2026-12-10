@@ -1,0 +1,5 @@
+-- Applied 10 Dec 2026 as migration `referral_paid_bonus` (owner's go, ChatGPT lever 3).
+-- Referrer gets +500 credits once, when the person they referred pays (subscription_id or is_unlimited).
+-- Only attributions signed up after 2026-12-10; flagged and self-referrals skipped. Cron: referral-paid-bonus, hourly at :41.
+-- Ledger: public.referral_paid_bonus (one row per referred user). See the live function for the exact body:
+--   select pg_get_functiondef('public.referral_grant_paid_bonus'::regproc);

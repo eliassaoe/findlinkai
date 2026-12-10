@@ -8289,6 +8289,9 @@ function renderNextStepPanel(context, opts) {
             + (currentInputType === 'linkedin_profile' && currentOutputType === 'email'
                 ? '<button type="button" class="ns-route" onclick="nsAddPhones()"><b><i class="fas fa-mobile-alt"></i> Add mobile numbers to this list</b><span>Same file, LinkedIn &rarr; phone. ' + getCreditCost('linkedin_profile', 'phone') + ' credits a number. You see the cost before it runs.</span></button>'
                 : '')
+            // 10 Dec 2026 (ChatGPT lever 3): customer referrals. +500 for the friend at signup,
+            // +500 for them once the friend pays (referral_grant_paid_bonus), plus 25% recurring.
+            + '<a href="/affiliate?src=bulk_next_step" class="ns-route" onclick="nextStepClicked(\'refer\',\'bulk\')"><b><i class="fas fa-gift"></i> Know someone with a list like this?</b><span>Your link gives them 500 free credits. When they become a customer you get 500 credits, plus 25% of what they pay.</span></a>'
             + (hubspotConnected === true
                 ? (crmApplicable ? '<button type="button" class="ns-route ns-crm" onclick="nextStepClicked(\'crm_send\',\'bulk\'); sendBulkToHubspot()"><b><i class="fab fa-hubspot"></i> Send all to HubSpot</b><span>' + rows.toLocaleString() + ' contacts, one click.</span></button>' : '')
                 : '<a href="#" class="ns-route ns-crm" onclick="nextStepClicked(\'crm\',\'bulk\'); return false;"><b><i class="fab fa-hubspot"></i> Sync to my CRM</b><span>Lists like this land in HubSpot on their own.</span></a>')

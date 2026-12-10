@@ -117,3 +117,12 @@ redo: tasks-worker guardrail first, then the signup worker.
 
 **9 Dec 12:35:** paid-only worldwide LIVE (signup dc9b1501) after the free-task guard (tasks worker 0e1c5a24).
 Details and rollback: `workers/signup/README.md`.
+
+## 10 Dec 2026 — the four levers with ChatGPT (owner: "higher conversion + less churn + more referral + more money per person")
+Shipped: gate resumes the lookup after signup · list offer opens bulk on the page's search · pricing modal on Monthly + "≈ 500
+work emails" · cancel flow pay-as-you-go exit · "add mobile numbers to this list" after LinkedIn → email bulk · customer referral:
++500 credits to the referrer once the referred person pays (`referral_grant_paid_bonus`, hourly) + card in the bulk next-step panel.
+Owner said yes (10:46) to rollover, the renewal reminder and referral credits.
+- Rollover: subscription credits are granted by an n8n workflow (Dodo endpoint scalelinkfinderai-production…/webhook/9ffa2c7e…),
+  behind the n8n login. 9 of 24 Starter subscribers sit at exactly 5,000 credits → renewals look like a reset. Needs the owner's n8n
+  session to change "set credits = plan" into "credits + plan, capped at 2× plan".
