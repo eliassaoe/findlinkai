@@ -222,3 +222,9 @@ Change: `js/lf-gate.js` maps the tool page to its pair (`TOOL_PAIRS`, 9 pages) a
 (also sent as `pair` on `first_result_offer_clicked`); `maybeShowRouteChooser()` in `app.html` reads it for `intent=csv`
 and calls `quickStartBulk(input, output)` — upload box highlighted. Re-check ~24 Dec: csv_uploaded / csv-intent signups
 (was 3/33).
+
+## 10 Dec 2026 (2) — the free-limit gate resumes the lookup after signup (ChatGPT lever 1, change 1)
+30 days: 348 signups, only 89 (26%) ever ran a lookup; the tool-page gate was shown to 498 anonymous visitors mid-lookup.
+`js/lf-gate.js`: a gate sign-up click stores `lf_pending` = {pair, input, ts} (and `pair` on `free_limit_cta_clicked`).
+`app.html` `maybeShowRouteChooser()`: with no `intent`, a `lf_pending` under 2 hours old calls `quickStart(pair, input)` and runs it
+(name → LinkedIn is only pre-filled: it needs a company). Event `pending_lookup_resumed`. Re-check ~24 Dec: signup → first lookup (was 26%).

@@ -91,7 +91,18 @@
             var props = {
                 placement: isOffer ? 'first_result' : inGate ? 'gate_modal' : 'page'
             };
-            if (inGate) props.method = el.getAttribute('data-lf-method') || 'email';
+            if (inGate) {
+                props.method = el.getAttribute('data-lf-method') || 'email';
+                // 10 Dec 2026: they hit the free limit in the middle of a lookup. Keep the
+                // search and what they typed so /app can run it right after signup
+                // (30 days: 26% of new accounts ever ran a lookup). Same origin as /app.
+                var gPair = toolPair();
+                var gInput = visitorInput();
+                if (gPair && gInput) {
+                    props.pair = gPair;
+                    try { localStorage.setItem('lf_pending', JSON.stringify({ pair: gPair, input: gInput.slice(0, 300), ts: Date.now() })); } catch (err) {}
+                }
+            }
             if (isOffer) {
                 props.variant = 'spreadsheet';
                 props.route = el.getAttribute('data-lf-route') || 'csv';

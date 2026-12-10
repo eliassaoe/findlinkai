@@ -6695,6 +6695,21 @@ function maybeShowRouteChooser() {
         const forced = params.get('route_test') === '1';
         let intent = params.get('intent');
         if (!intent) { intent = localStorage.getItem('lf_intent'); }
+        // 10 Dec 2026: signed up from a tool page's free-limit gate mid-lookup. Run that
+        // same lookup now (left by js/lf-gate.js, valid 2 hours). Name -> LinkedIn needs a
+        // company too, so that one is only pre-filled, not run.
+        if (!intent) {
+            let pending = null;
+            try { pending = JSON.parse(localStorage.getItem('lf_pending') || 'null'); localStorage.removeItem('lf_pending'); } catch (e) {}
+            const pm = pending && /^([a-z_]+)__([a-z_]+)$/.exec(pending.pair || '');
+            if (pm && pending.input && (Date.now() - (pending.ts || 0)) < 2 * 3600 * 1000 &&
+                typeof creditCosts === 'object' && creditCosts && creditCosts[pm[1] + '_to_' + pm[2]] != null) {
+                const run = pm[1] !== 'lead_full_name';
+                try { posthog.capture('pending_lookup_resumed', { pair: pending.pair, auto_run: run }); } catch (e) {}
+                setTimeout(() => quickStart(pm[1], pm[2], String(pending.input), undefined, run), 400);
+                return;
+            }
+        }
         if (intent) {
             localStorage.removeItem('lf_intent');
             // Signed up from /lifetime-deal: send them straight back to buy.
