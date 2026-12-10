@@ -363,3 +363,10 @@ at 1,000 contacts/month. Same volume as $2,000/month of Explee (50,000 emails at
 Gets near $600–750 only if a flat-price lead source replaces Explee search + emails (LeadOcean LTD $49: 100k searches +
 10k enrichments a week, allowed for our own prospecting) — untested on French SMEs. All of it assumes replies hold
 (arm B read-out ~5 Jan).
+Owner's setup (10 Dec 12:58): 35–40 sends per mailbox per day, up to 4 follow-ups (≤5 emails per lead), LinkFinder
+finder only (no Explee email fallback), Explee search kept for leads, LeadOcean tried on the side. Same 50,000 emails/month:
+~10–11k leads → search 14.7–16.3k people (68% find rate) $147–163 · LinkFinder lookups $90–140 · verification ~$10 ·
+57–65 boxes (770–880 sends/box/month) $188–215 · ~20 domains $25–28 · Instantly Hypergrowth $107 (≤25k contacts)
+→ **≈ $570–660/month vs $2,000 (≈ −70%)**. Risks: 35–40/day per Google box is above the usual 20–30 (watch bounces < 2%,
+spam flags, keep warm-up on); fewer distinct leads (~10k vs ~28.6k), so the bet is that touches 3–5 book what Explee's
+2nd–8th touches book.
