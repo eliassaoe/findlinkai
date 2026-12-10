@@ -228,3 +228,9 @@ and calls `quickStartBulk(input, output)` — upload box highlighted. Re-check ~
 `js/lf-gate.js`: a gate sign-up click stores `lf_pending` = {pair, input, ts} (and `pair` on `free_limit_cta_clicked`).
 `app.html` `maybeShowRouteChooser()`: with no `intent`, a `lf_pending` under 2 hours old calls `quickStart(pair, input)` and runs it
 (name → LinkedIn is only pre-filled: it needs a company). Event `pending_lookup_resumed`. Re-check ~24 Dec: signup → first lookup (was 26%).
+
+## 10 Dec 2026 (3) — "Add mobile numbers to this list" after a LinkedIn → email bulk run (ChatGPT lever 4)
+Bulk next-step panel, only when the run was linkedin_profile → email: a route that switches to linkedin_profile → phone and reloads
+the same file (`window.__lfLastBulkFile`, set in `handleFile`); the normal preview/cost step still comes before anything runs.
+Event `next_step_clicked {route: 'add_phones'}`. Phones are 50 credits each, so one Starter month covers ~100.
+(Lever 4's other idea, sizing the plan to the list before checkout, already exists: `bulk_credits_gated` + `planIndex`.)

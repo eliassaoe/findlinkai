@@ -7216,6 +7216,7 @@ async function lfLiSearchRun() {
 
 function handleFile(file){
     if(!lfConfigured()){ lfAskForPair(); return; }
+    window.__lfLastBulkFile = file;   // kept for "add mobile numbers to this list" (nsAddPhones)
     const n = (file.name||'').toLowerCase();
     lfUploadedFileName = file.name || '';
     if(/\.(xlsx|xlsm|xls|ods)$/.test(n)){
@@ -8284,6 +8285,10 @@ function renderNextStepPanel(context, opts) {
             // 7 Dec 2026 (owner, docs/derrick-benchmark.md): the next list should run where it lives. Sheets leads.
             + '<a href="' + SHEETS_ADDON_URL + '" target="_blank" rel="noopener" class="ns-route ns-sheets" onclick="nextStepClicked(\'sheets\',\'bulk\')"><b><i class="fas fa-table"></i> Your next list: do it in Google Sheets</b><span>Emails, phones and LinkedIn URLs fill the column in your sheet. Same credits, no export, no re-import.</span></a>'
             + '<button type="button" class="ns-route ns-api" onclick="nextStepClicked(\'api\',\'bulk\')"><b>&lt;/&gt; Automate this run</b><span>The API call that does exactly this, nightly if you like.</span></button>'
+            // 10 Dec 2026 (ChatGPT lever 4): after LinkedIn -> email, offer the phones on the same list.
+            + (currentInputType === 'linkedin_profile' && currentOutputType === 'email'
+                ? '<button type="button" class="ns-route" onclick="nsAddPhones()"><b><i class="fas fa-mobile-alt"></i> Add mobile numbers to this list</b><span>Same file, LinkedIn &rarr; phone. ' + getCreditCost('linkedin_profile', 'phone') + ' credits a number. You see the cost before it runs.</span></button>'
+                : '')
             + (hubspotConnected === true
                 ? (crmApplicable ? '<button type="button" class="ns-route ns-crm" onclick="nextStepClicked(\'crm_send\',\'bulk\'); sendBulkToHubspot()"><b><i class="fab fa-hubspot"></i> Send all to HubSpot</b><span>' + rows.toLocaleString() + ' contacts, one click.</span></button>' : '')
                 : '<a href="#" class="ns-route ns-crm" onclick="nextStepClicked(\'crm\',\'bulk\'); return false;"><b><i class="fab fa-hubspot"></i> Sync to my CRM</b><span>Lists like this land in HubSpot on their own.</span></a>')
@@ -8404,6 +8409,12 @@ function nsHandlePanelFile(file, how) {
     const bulk = document.getElementById('bulkSearch');
     if (bulk && bulk.scrollIntoView) bulk.scrollIntoView({ behavior: 'smooth', block: 'center' });
     handleFile(file);
+}
+function nsAddPhones() {
+    try { posthog.capture('next_step_clicked', { route: 'add_phones', context: 'bulk', input_type: currentInputType, output_type: currentOutputType }); } catch (e) {}
+    const f = window.__lfLastBulkFile;
+    quickStartBulk('linkedin_profile', 'phone');
+    if (f) setTimeout(() => { try { handleFile(f); } catch (e) {} }, 500);
 }
 function nsDropFile(ev) {
     ev.preventDefault();
