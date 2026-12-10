@@ -1,4 +1,4 @@
-# Explee follow-ups — linkfinderai — 2026-12-10 01:34 UTC
+# Explee follow-ups — linkfinderai — 2026-12-10 21:03 UTC
 
 **SENT 0 emails**
 
@@ -19,13 +19,12 @@ To take someone out of the loop: open the lead in the [inbox](https://explee.com
 | skip: already handled (note marker) | 4 |
 | skip: queued until 2027-03-04 | 2 |
 | skip: queued until 2027-01-05 | 1 |
+| skip: nudge 1 due in 0.8d | 1 |
 
 ## Everyone else who replied
 
 | who | campaign | they said | status |
 |---|---|---|---|
-| Marko (Optivion Engineering) | Niches B2B ultra-spécifique… | Hello Eliasse,     I was on the meeting, did I pick the wrong slot?     From: Eliasse Ham… | none - booked in the note |
-| Philibert (Etude Marquis) | Niches B2B ultra-spécifique… | J’ai choisi 9h00 sur votre site   *Philibert Marquis* Architecte, président ÉTUDE MARQUIS… | none - unknown |
 | Bruno (Aureon Core) | Niches B2B ultra-spécifique… | Bonjour Eliasse, Merci pour votre message. Le sujet peut m'intéresser, à condition que ce… | none - 3 follow-ups sent, that is the limit |
 | Kevin (Blooming) | Niches B2B ultra-spécifique… | Bonjour,  Veuillez prendre connaissance de la proposition soumise par Blooming Strategy, … | none - unknown |
 | antoine.pietri (PREVACTIO) | Niches B2B ultra-spécifique… | NonEnvoyé depuis mon appareil Galaxy -------- Message d'origine --------De : Eliasse Hamo… | none - unknown |
@@ -39,7 +38,9 @@ To take someone out of the loop: open the lead in the [inbox](https://explee.com
 | David (Mt2 Consulting) | Niches B2B ultra-spécifique… | Bonjour,  Je ne suis pas disponible et sans accès à ma boite mail pendant une durée indét… | none - unknown |
 | Sebastien (Optiflax Africa) | Niches B2B ultra-spécifique… | Bonjour Eliasse ,  Dsl pr ce message tardif, peut on decaler notre call a demain matin ? … | none - booked |
 | Noemi (VitaWork) | Niches B2B ultra-spécifique… | Bonjour Eliasse,  Merci pour votre retour et pour les précisions concernant vos services.… | none - negative |
+| Marko (Optivion Engineering) | Niches B2B ultra-spécifique… | Hello Eliasse,     I was on the meeting, did I pick the wrong slot?     From: Eliasse Ham… | none - booked in the note |
 | Jérôme (Katalyz.ai) | Niches B2B ultra-spécifique… | Bonjour Eliasse Merci pour votre réponse, claire et rapide. Le modèle me convient, le pri… | none - 3 follow-ups sent, that is the limit |
+| Philibert (Etude Marquis) | Niches B2B ultra-spécifique… | J’ai choisi 9h00 sur votre site   *Philibert Marquis* Architecte, président ÉTUDE MARQUIS… | none - unknown |
 | Camila (Kizeo) | Niches B2B ultra-spécifique… | Bonjour Eliasse,  Quelle est votre société et sur quelle zone géographique êtes vous ?  C… | none - 3 follow-ups sent, that is the limit |
 | Laurent (KLEVA FACILITIES MANAGE…) | Niches B2B ultra-spécifique… | Bonjour Monsieur, Contrairement à ce que je vous avais écris la dernière fois je ne suis … | none - 3 follow-ups sent, that is the limit |
 | Alexandre (ACTEMISS) | Niches B2B ultra-spécifique… | Bonjour,  Est-ce vous même ou est-ce une agence ? Cela peut m'interresser et il  faudrait… | re-engage on 2027-03-04 |
@@ -1520,11 +1521,11 @@ To take someone out of the loop: open the lead in the [inbox](https://explee.com
 | Stéphanie (Equoranda) | Organismes de formation FR/… | Bonjour, Je suis absente , de retour jeudi 17 septembre. En cas de demande urgente, merci… | none - auto_reply |
 | Patrice (Emergence Académie) | Organismes de formation FR/… | Bonjour, Vous êtes bien sur ma messagerie. Je ne suis pas disponible pour le moment. En r… | none - unknown |
 | David (Afc Prevention) | Organismes de formation FR/… | Bonjour,     Oui, je veux bien plus d’explication.     Cordialement,       De : Tanner Fo… | none - booked in the note |
-| Anke (Ecosystem Services) | Distribution partners — dea… | I made an appointment for intro this thursday.  Hartelijke groeten / Kind regards  Anke K… | none - booked in the note |
 | Kateryna (Business Nest) | Distribution partners — dea… | Dear Eliasse, Thank you for reaching out and for your interest in Business Nest. I sincer… | none - Explee will not accept a reply |
 | Yuri (FindWise) | Distribution partners — dea… | You haven't answered my questions. | none - unknown |
 | Vignesh (aitechbyte) | Distribution partners — dea… | Not intersted  --  Sent via Hostinger Email  Sent with Hostinger Mail | none - unknown |
 | Kerry (Synapses Ventures) | Distribution partners — dea… | Hi Eliasse,  Thank you for your info. We've reviewed it and it doesn't fit our portolio..… | none - unknown |
+| Anke (Ecosystem Services) | Distribution partners — dea… | I made an appointment for intro this thursday.  Hartelijke groeten / Kind regards  Anke K… | none - booked in the note |
 | Lakshay (Anantya.ai) | Distribution partners — dea… | Hi Lakshay,  To make the 15 minutes worth it, I'll prepare from what Anantya.ai does, so … | none - Explee will not accept a reply |
 | Britney (League of Innovators Ac…) | Distribution partners — dea… | Hey Eliasse!  I was just waiting on the meeting link but wasn't too sure if you would be … | none - 3 follow-ups sent, that is the limit |
 | Martin (Lion Century) | Distribution partners — dea… | Thank you for all your emails. I would prefer to get some sort of the simple business-inv… | none - unknown |
@@ -1742,6 +1743,7 @@ To take someone out of the loop: open the lead in the [inbox](https://explee.com
 | Cary (Infostack) | Deal-blast partners: market… | Hi Eliasse,  Yes, I'm the guy.  Do you have a few minutes this week to jump on a call?  I… | none - Explee will not accept a reply |
 | Daniela (NachoNacho) | Deal-blast partners: market… | Hi Eliasse,   Thanks for your interest in joining NachoNacho! 🚀   We’re excited to learn … | none - unknown |
 | Sébastien (Istrium) | Top niches B2B — sourcing/e… | non merci   *Sébastien Langer* Directeur associé Prendre rendez-vous <https://calendar.ap… | none - Explee will not accept a reply |
+| services@mubashirnazar.… (Mubashir Nazar) | Affiliates - B2B tool revie… | Hi Eliasse,  Thanks for reaching out. I’m currently working with Dripify and have also wr… | 2026-12-11 |
 | info@agentspointee.com (AgentsPointee) | Affiliates - B2B tool revie… | Hi,  Thank you for reaching out.  Our available promotional options are:  Guest post: $49… | ANSWER THIS ONE YOURSELF in the inbox |
 
 ## Hot leads Explee flagged (136)
@@ -1749,8 +1751,6 @@ To take someone out of the loop: open the lead in the [inbox](https://explee.com
 | who | title | campaign | went hot | in the loop |
 |---|---|---|---|---|
 | Bruno (Aureon Core) | Chief Executive Officer | Niches B2B ultra-spécifique… | 2026-12-03 | yes |
-| Marko (Optivion Engineering) | Chief Executive Officer | Niches B2B ultra-spécifique… | 2026-11-23 | yes |
-| Philibert (Etude Marquis) | Architect | Niches B2B ultra-spécifique… | 2026-11-23 | yes |
 | Camila (Kizeo) | Operational Director | Niches B2B ultra-spécifique… | 2026-11-23 | yes |
 | Alexandre (ACTEMISS) | Chief Executive Officer | Niches B2B ultra-spécifique… | 2026-11-20 | yes |
 | Théo (FRL Recrutement) | Founder | Niches B2B ultra-spécifique… | 2026-11-17 | yes |
@@ -1848,11 +1848,12 @@ To take someone out of the loop: open the lead in the [inbox](https://explee.com
 | Raphaël (GROUPE LEVINERGY) | Founder | Niches B2B ultra-spécifique… | 2026-10-14 | yes |
 | Caroline (DELTAZUR EQUIPEMENTS) | Business Owner | Niches B2B ultra-spécifique… | 2026-10-14 | yes |
 | Mathieu (Brain E-Log) | Co-Owner | Niches B2B ultra-spécifique… | 2026-10-13 | yes |
+| Fabrice (Republik Formation) | Operations Director | Niches B2B ultra-spécifique… | 2026-10-13 | no reply thread yet |
+| Noa (RECYCLE) | Sales Development Manager | Niches B2B ultra-spécifique… | 2026-10-13 | no reply thread yet |
 | Maurice (L'Arte Noir) | Chief Executive Officer | high ticket offer linkfinde… | 2026-09-19 | yes |
 | Axel (Globe Créateur) | Co-Founder | high ticket offer linkfinde… | 2026-08-29 | yes |
 | Frantz (Odyssey Export) | Chief Executive Officer | High ticket FR services B2B | 2026-09-15 | yes |
 | Kateryna (Business Nest) | Chief Executive Officer | Distribution partners — dea… | 2026-11-27 | yes |
-| Anke (Ecosystem Services) | Managing Director | Distribution partners — dea… | 2026-11-23 | yes |
 | Clara (Fundación Fulgencio Mes…) | Entrepreneurship Coordinator | Distribution partners — dea… | 2026-10-26 | yes |
 | Oscar (Cámara de Comercio de G…) | Business Development Manager | Distribution partners — dea… | 2026-10-26 | yes |
 | Aayush (Review.Ai) | Chief Executive Officer | Distribution partners — dea… | 2026-10-25 | no reply thread yet |
@@ -1884,3 +1885,4 @@ To take someone out of the loop: open the lead in the [inbox](https://explee.com
 | Sudhansu (Subserve IT Solutions P…) | Founder | Distribution partners — dea… | 2026-10-19 | yes |
 | Obaloluwa (The Breakdown AI) | Founder | Deal-blast partners: market… | 2026-10-27 | yes |
 | Sampath (SaaS Mantra) | Co-Founder | Deal-blast partners: market… | 2026-10-19 | yes |
+| there (Mubashir Nazar) | Website team | Affiliates - B2B tool revie… | 2026-12-10 | yes |
