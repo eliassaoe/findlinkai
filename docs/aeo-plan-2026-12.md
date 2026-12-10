@@ -53,3 +53,12 @@ Ask for **inclusion as an entry** (free test credits, accurate pricing, screensh
   softwares.com, peerpush.com, Slashdot "email extractors for LinkedIn", G2 (reverse email lookup category).
 - Bulk name/company → LinkedIn URL: the results are **all Apify actors**. Idea: publish a LinkFinder AI actor on the Apify
   store (rides that ranking and the Apify audience; console.apify.com already sends us ~100 people).
+
+## 10 Dec ~10:10 — MentionAgent retargeted (ChatGPT step 2)
+Before: the queue mixed off-topic posts (podcast lists, real-estate leads, Fivetran alternatives, Zendesk MX, investor guides).
+Change applied via Campaign settings → plain-English box: prioritise roundups/comparison tables where LinkFinder AI can be an
+**entry** (LinkedIn email finders, email finder tools, LinkedIn email extractors, reverse email lookup / email→LinkedIn, B2B data
+enrichment, alternatives to Wiza, Kaspr, Lusha, Apollo, ContactOut, Hunter, RocketReach, Derrick, Clay, PhantomBuster); emails ask
+to be included as an entry, not only for a link; 109 off-topic search terms retired. Drafts already queued keep the old wording.
+Note: a roundup entry links the homepage with the brand as anchor (MentionAgent's rule); in-article mentions keep
+/linkedin-search-by-email + the 4 "More pages". Re-check the queue's topics on ~13 Dec.
