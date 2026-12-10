@@ -73,3 +73,25 @@ Nothing is sent until the owner activates the Instantly campaign. Responses carr
 2. `followups_approve` (or pass edited texts), then `instantly_create` with the mailbox list (campaign is created paused).
 3. Set `budget_credits` and `daily_target` (new people per day), `state.autopush = true`, `armed = true`.
 4. Owner checks a few leads in Instantly's preview, then activates the campaign in Instantly.
+
+## Prescient (Explee project 37293), checked 10 Dec 2026 evening — owner wants to start the clone there
+Explee numbers, all time:
+| Campaign | Sent | Hot | Emails per hot | Demos / calls | Pool |
+|---|---|---|---|---|---|
+| DTC nutrition & beauté 187263 | 9,402 | 11 | ~855 | 5 demos, 1 call booked | **exhausted** (5,858 of ~5,900 emailed) |
+| Écoles & formation 187262 | 7,590 | 8 | ~950 | 2 demos | 719 left |
+| Travaux haut de gamme 187184 (paused) | 2,734 | 2 | ~1,370 | | 2 left |
+| Prescient studio 1 171549 (paused) | 5,233 | 1 | 5,233 | | |
+| E-commerce alimentation & boissons 588466 | 0 (in review) | | | | **3,631 collected, untouched** |
+| E-commerce maison, literie & déco 588480 | 0 (in review) | | | | 650 collected |
+(ISB PME for comparison: ~1,450 emails per hot.)
+
+- Clone `prescient-dtc` prepared (5,858 emailed people excluded; people_per_company_limit 1 as the brief demands;
+  French titles added; 4 paragraphs / 95 words; banned words from the brief). Search with the brief's filters
+  returned **0**, and 1 person once the Romandie-canton filter was dropped (1.3 credits spent, clone disarmed):
+  Explee has already emailed this whole niche. Cloning DTC saves nothing — there is nobody left to send to.
+- Explee really sends "Chez DigitHelp, on pilote…" (the brief's P3 is copied word for word, DigitHelp is the
+  outbound brand) and switches the whole email to Dutch for Flemish leads. The clone copies P3 verbatim too.
+- Next clone to prepare: **588466 (food & drinks e-commerce, same leaders-only targeting and same copy as DTC)** —
+  never sent by Explee, so running it on our stack from day one costs nothing twice and doubles as the
+  Instantly-vs-Explee test against DTC's ~855 emails per hot lead.
