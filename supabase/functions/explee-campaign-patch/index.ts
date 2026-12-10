@@ -8,7 +8,7 @@ import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 
 const SB = Deno.env.get("SUPABASE_URL")!;
 const SR = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
-const ALLOWED = ["positive_criteria", "negative_criteria", "target_role", "target_company_size", "target_geography", "example_clients", "offer", "customer_problem", "instructions", "followup_instructions", "target_url", "language"];
+const ALLOWED = ["positive_criteria", "negative_criteria", "target_role", "target_company_size", "target_geography", "example_clients", "offer", "customer_problem", "instructions", "followup_instructions", "target_url", "language", "reply_instructions"];
 const json = (o: unknown, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { "Content-Type": "application/json" } });
 
 async function armed(id: string) {

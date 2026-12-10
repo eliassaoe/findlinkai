@@ -549,3 +549,16 @@ replacement link request; the Elastic Email link for us moves to the next exchan
   guest post $150, insertion $100, "best tools" list entry $200, usual terms (B2B only, refused niches, permanent, no sponsored
   tag, we review, PayPal upfront, live within 48 h). Not answered yet: **Emma Watson** (13:17) asking $30 per regular order
   — below the $100 / $80 floor.
+
+## 10 Dec 2026, ~19:30 — MentionAgent inbox (owner: "answer all replies")
+- **textify.ai**: Nitish accepted the change → "PhantomBuster alternative" → `/phantombuster-alternative` in their
+  PhantomBuster guide. Confirmed ours: dofollow, permanent, to their guide from the PhantomBuster comparison section of
+  `/linkedin-profile-scraper`, within 48 h of their live URL.
+- **socialatoz.com** (DR 55): their "submit software" form is a $349 paid listing → declined, offered a free swap.
+- **codyarsenault.com** ($200 insertion), **favtutor.com** ($250), **joshwp.com** ($150): all countered under the 80% rule
+  (free swap, or $40 / $50 / $30 upfront once dofollow is confirmed). Any yes still needs the owner's go before paying.
+- **outrank.so**: they nudged; replied that we pass on their paid articles.
+- **saasylinks.com: NOT answered, owner decision needed.** Vikas placed the dofollow link (checked by MentionAgent,
+  FAQ of saasylinks.com/blog/backlink-monitoring-tools/ → `/linkedin-search-by-email`) and created the account
+  vikas@saasylinks.com, as our 9 Dec email had confirmed. He asks for the 12 months of Professional. The deal was
+  "archived" internally on 9 Dec after our confirmation went out; we delivered nothing yet.
