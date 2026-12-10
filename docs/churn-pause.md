@@ -92,3 +92,10 @@ on 21 Dec: if annual clicks fall far below the old monthly clicks, revisit.
   (Apps Script requests carry the `Google-Apps-Script` user agent; the app sends the session token, the API a key).
 - Blind spot still open: failed-card churn (Dodo webhook secrets, owner).
 - PostHog billing: 2 unpaid invoices, subscription cancelled (seen 8 Dec). The churn emails run on it.
+
+## 10 Dec 2026 — "switch to pay as you go" in the notUsing branch (ChatGPT, lever 2)
+PostHog, 120 days: 28 cancel flows, 19 cancellations; reasons notUsing 12, missingFeature 3, other 2, technical 1, tooExpensive 1;
+save offers accepted 0. The notUsing step now also offers: cancel the plan, keep the account, buy a $25 / 1,000-credit pack when the
+next list comes (pack credits never expire). Event `cancel_switch_to_payg_chosen`. Also fixed two untrue lines in the competitor
+branch ("Native Zapier" → Sheets/API/n8n/HubSpot; "Credits never expire" → "Credit packs never expire").
+Owner decision pending: one-cycle credit rollover for subscribers (ChatGPT's #1 churn change).
