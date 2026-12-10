@@ -318,3 +318,20 @@ domain/different address, 6 different domain; 8 n8n errors; ~28 s per lookup. Cr
 disarmed. Below the owner's 80–90% expectation on these French SMEs, still enough: email cost per lead ≈ 0.68 ×
 ~$0.009 + 0.32 × Explee ~$0.018 ≈ **$0.012 vs $0.022** (−45%). The 10 differing addresses go through verification
 like the rest; the 8 errors are worth a look in n8n (owner rule: wrong/failed results get fixed there).
+
+## 10 Dec 2026 — overlap test: does Explee's search API return the campaign's own people? (owner, $5-10)
+Owner's plan if yes: Explee API only to find the SAME leads the AutoGTM campaigns pick (minus everyone already in the
+campaign or in Instantly), emails via LinkFinder's backend, verification on Apify, sending from Instantly + $3 boxes.
+- Function `supabase/functions/ab-isb-overlap` (gate `ab_isb_runs('overlap')`, counts only). `probe` (free) on campaign
+  322338: **24,434 leads**, all sent (no queued-but-unsent leads exposed), 16,743 with a LinkedIn URL, statuses: 23 Hot,
+  5 Call booked, 1 Demo, 36 Lost, 16 Unqualified. Lead rows carry `person_id` — matching uses person_id, LinkedIn slug,
+  then first+last name+domain.
+- `run` = test 1: people-by-domains on the 200 most recently emailed companies with the campaign's 20 job titles
+  (≤2 per company) → share of the campaign's person found; test 2: search/people with the campaign's people + company
+  filters (incl. its 3 AI company criteria), limit 400 → share already in the campaign. Worst case 920 credits (~$9.20).
+- Previous evidence it may not match: the 4–7 Dec extraction ran dry at ~1,000 people in 5 regions while the campaign
+  had emailed 17k+; in Sept the agency campaign's search found ~270 people vs 3,276 reached by AutoGTM.
+- **10 Dec 12:40: Explee returned 402 "Insufficient balance"** on the first call — nothing spent, gate disarmed.
+  Waiting for the owner to top up ~$10. Then: deploy the local copy (balance reads `remain`), arm with 950 credits, `run`.
+- Read: test 1 ≥ 70% and test 2 high (most of our results already in the campaign) → same leads, own sending can take
+  over; test 1 ~30% or test 2 low → our list differs from Explee's, expect different reply rates.
