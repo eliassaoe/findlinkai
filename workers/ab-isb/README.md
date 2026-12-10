@@ -335,3 +335,14 @@ campaign or in Instantly), emails via LinkFinder's backend, verification on Apif
   Waiting for the owner to top up ~$10. Then: deploy the local copy (balance reads `remain`), arm with 950 credits, `run`.
 - Read: test 1 ≥ 70% and test 2 high (most of our results already in the campaign) → same leads, own sending can take
   over; test 1 ~30% or test 2 low → our list differs from Explee's, expect different reply rates.
+
+### 10 Dec 2026, 12:45 — overlap test result (owner topped up Explee; 490 credits ≈ $4.90 spent)
+| | Result |
+|---|---|
+| Test 1: 200 most recently emailed companies → people-by-domains, campaign's 20 titles, 2 per company | 400 people back, at 177 of the 200 companies; **the campaign's own person found at 81 = 40.5%** (45.8% where the company returned anyone) |
+| Test 2: search/people with the campaign's people + company filters (3 AI criteria) | only **100** returned (limit 400 asked); **33% are people the campaign already has, 57% are companies it already has** |
+- Verdict: **not the same leads.** Same company universe for the most part, but our search picks the campaign's person
+  well under half the time; Explee's agent selects people its own way. "Same description" ≠ "same people".
+- What still answers the money question: arm B (Instantly) already sends to API-found leads of this exact kind, so its
+  read-out (~5 Jan: bounces < 2%, real replies ≥ 0.9%, ≥ 1 hot) measures "API leads + own sending" end to end, which is
+  what replacing Explee means. Gate `overlap` disarmed by the function (budget left 460).
