@@ -545,3 +545,7 @@ replacement link request; the Elastic Email link for us moves to the next exchan
 - 9 Dec ~19:00 — **saasylinks.com archived** (owner: 12 months of Pro for one listing in an off-topic roundup is not worth
   it). Our last email confirmed the deal; if Vikas comes back with an account email, do not grant the plan without
   asking the owner.
+- 10 Dec 13:40 (support inbox): **Ashley / mybacklinks.co** ("sponsored content on your blog?") — owner: send our prices. Sent
+  guest post $150, insertion $100, "best tools" list entry $200, usual terms (B2B only, refused niches, permanent, no sponsored
+  tag, we review, PayPal upfront, live within 48 h). Not answered yet: **Emma Watson** (13:17) asking $30 per regular order
+  — below the $100 / $80 floor.
