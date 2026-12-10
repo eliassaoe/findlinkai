@@ -126,3 +126,7 @@ Owner said yes (10:46) to rollover, the renewal reminder and referral credits.
 - Rollover: subscription credits are granted by an n8n workflow (Dodo endpoint scalelinkfinderai-production…/webhook/9ffa2c7e…),
   behind the n8n login. 9 of 24 Starter subscribers sit at exactly 5,000 credits → renewals look like a reset. Needs the owner's n8n
   session to change "set credits = plan" into "credits + plan, capped at 2× plan".
+- Bulk gate banner now shows "Your preview: X of N found. A row that finds nothing is charged 25% of the lookup." (event
+  `bulk_gate_preview_rate_shown`). ChatGPT's 3 extra ideas: (1) more fields on a finished list (phones shipped; others later),
+  (2) "enrich new rows automatically" via Sheets, (3) this preview/miss-cost line. ChatGPT + me: renewal reminder only as a
+  "credits now roll over" message once rollover ships (5 churn/recap emails already run). Next: let the data come in (~24 Dec).

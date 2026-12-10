@@ -5870,6 +5870,17 @@ function showUpgradeBanner(processedCount, totalCount) {
     // how many times over, every month, because the next list is coming too.
     const sized = sizePlanForRows(lockedCount);
     window.__lfBulkGate = { totalRows: totalCount, lockedRows: lockedCount, credits: sized.needed, planKey: sized.plan.key, planIndex: sized.index };
+    // 10 Dec 2026 (ChatGPT, conversion): show what the preview actually found, and that a
+    // miss is billed at 25% of the lookup (docs/find-rate.md), so the price is not a blind bet.
+    let previewLine = '';
+    try {
+        const done = (bulkResults || []).filter(r => r && r.status !== 'Locked');
+        const hits = done.filter(r => r.status === 'Found').length;
+        if (done.length > 0) {
+            previewLine = '<div style="font-size: 0.8rem; color: var(--gray-600); margin-top: 0.25rem;">Your preview: <strong>' + hits + ' of ' + done.length + ' found</strong>. A row that finds nothing is charged 25% of the lookup.</div>';
+            posthog.capture('bulk_gate_preview_rate_shown', { hits: hits, done: done.length, input_type: currentInputType, output_type: currentOutputType });
+        }
+    } catch (e) {}
     banner.innerHTML = `
         <div style="display: flex; align-items: center; gap: 0.75rem;">
             <i class="fas fa-lock" style="color: #f59e0b; font-size: 1.25rem;"></i>
@@ -5880,6 +5891,7 @@ function showUpgradeBanner(processedCount, totalCount) {
                 <div style="font-size: 0.875rem; color: var(--gray-600);">
                     ${sized.plan.name} ($${sized.plan.monthlyPrice}/mo) gives ${sized.monthlyCredits.toLocaleString()} credits a month &mdash; ${sized.times >= 2 ? 'this list ' + sized.times + '&times; over' : 'this whole list'}, and the next one.
                 </div>
+                ${previewLine}
             </div>
         </div>
         <div style="display: flex; gap: 0.5rem; align-items: center;">
