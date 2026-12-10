@@ -240,3 +240,7 @@ AF finds plenty of creators but gives 150 emails a month. So: export AF's result
 - **Capacity conflict**: the 5 mailboxes are set to 20 sends/day each = 100/day, all used by the ISB test. Adding 25/day either
   slows the ISB test (~read-out a week later) or needs the per-box limit raised to 25. Owner's call before `activate`.
 - Websites (762, 707 without an email): next would be company/domain → email through our own backend, not done yet.
+- **Verification (BounceVerify, 455 checked)**: 223 valid (147 free-provider), 196 risky (177 catch-all domains, 19 unconfirmed),
+  36 invalid. Only `valid` goes to the campaign.
+- **Instantly Growth caps uploads at 1,000 contacts/month: 96 left on 10 Dec**, so `add_leads` was refused (nothing added, nothing
+  marked). Needs the owner's call: plan upgrade, or 96 now. Combined with the mailbox capacity above, the campaign stays paused.

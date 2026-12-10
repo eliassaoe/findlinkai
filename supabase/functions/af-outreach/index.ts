@@ -125,9 +125,9 @@ export const VERIFY_ACTOR = "bounceverify~bounceverify-email-verifier";
 export function verdict(row: any): "ok" | "bad" | "catch_all" {
   const vals = ["overall", "status", "result", "verdict", "deliverability", "state", "reachable"]
     .map((k) => row?.[k]).filter((v) => typeof v === "string").map((v: string) => v.toLowerCase());
-  if (row?.disposable === true || row?.isDisposable === true) return "bad";
+  if (row?.disposable === true || row?.isDisposable === true || row?.is_disposable === true || row?.is_spamtrap === true) return "bad";
   if (vals.some((v) => /invalid|undeliverable|bounce|disposable|unknown|error|not.?exist|no.?mx|syntax/.test(v))) return "bad";
-  if (vals.some((v) => /catch.?all|accept.?all|risky/.test(v)) || row?.catchAll === true || row?.isCatchAll === true) return "catch_all";
+  if (vals.some((v) => /catch.?all|accept.?all|risky/.test(v)) || row?.catchAll === true || row?.isCatchAll === true || row?.is_catch_all === true) return "catch_all";
   if (vals.some((v) => /^(valid|deliverable|ok|safe|good)$/.test(v)) || row?.safeToSend === true) return "ok";
   return "bad";
 }
@@ -236,6 +236,18 @@ Deno.serve(async (req) => {
         }
       }
       return json({ checked: items.length, fields: sample, ...c });
+    }
+
+    if (body.action === "verify_peek") {
+      // Counts only: which verdict strings and flags produced "catch_all" / "bad".
+      const vr = state.verify_run; if (!vr) return json({ error: "no run" });
+      const items = await apify(`/datasets/${vr.dataset}/items?clean=true&limit=10000`);
+      const k: Record<string, number> = {};
+      for (const it of items) {
+        const key = [it.status, it.risk_type, it.reason, it.is_catch_all ? "catchall" : "", it.is_free_provider ? "free" : "", it.is_role_based ? "role" : ""].join("|");
+        k[key] = (k[key] ?? 0) + 1;
+      }
+      return json(k);
     }
 
     if (body.action === "campaign_create") {
