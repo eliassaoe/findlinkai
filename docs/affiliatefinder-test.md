@@ -244,3 +244,8 @@ AF finds plenty of creators but gives 150 emails a month. So: export AF's result
   36 invalid. Only `valid` goes to the campaign.
 - **Instantly Growth caps uploads at 1,000 contacts/month: 96 left on 10 Dec**, so `add_leads` was refused (nothing added, nothing
   marked). Needs the owner's call: plan upgrade, or 96 now. Combined with the mailbox capacity above, the campaign stays paused.
+- 10 Dec 13:45 — **Sabek Hasan** (LeadGen with Sabek, ~146 avg views) countered: 1–2 min sponsored integration for $35 +
+  LinkedIn/IG share + 25%. Owner's answer, sent via AF: no fixed fee yet at ~150 views; first video on commission, a real
+  ~10-minute tutorial (LinkedIn URLs → work emails, or a Google Sheet), 25% recurring + $50 after 2 customers reach their
+  2nd paid month + 500 audience credits + recording credits; if it brings signups and paying customers, $50 per video on top
+  of the commission, long term.
