@@ -346,3 +346,20 @@ campaign or in Instantly), emails via LinkFinder's backend, verification on Apif
 - What still answers the money question: arm B (Instantly) already sends to API-found leads of this exact kind, so its
   read-out (~5 Jan: bounces < 2%, real replies ≥ 0.9%, ≥ 1 hot) measures "API leads + own sending" end to end, which is
   what replacing Explee means. Gate `overlap` disarmed by the function (budget left 460).
+
+### 10 Dec 2026, 13:05 — economics corrected before the owner buys (owner asked: "$2,000 on Explee → $600?")
+The 9 Dec "−55–60%" figure was wrong on two counts: it treated Explee search as free (it is **1 credit ≈ $0.01 per person
+returned** — the overlap test billed 490 credits for 500 people) and priced Instantly at Growth ($47), which caps uploads
+at 1,000 contacts/month. Same volume as $2,000/month of Explee (50,000 emails at $0.04, 1.75 per prospect ≈ 28,600 prospects):
+| Item | Basis | $/month |
+|---|---|---|
+| Explee search | 28,600 × $0.01 | 286 |
+| Emails | 68% LinkFinder backend × ~$0.009 + 32% Explee email 1.5 credits | 312 |
+| Verification | BounceVerify $0.89/1k | 26 |
+| Mailboxes | 50,000 ÷ 440 per box/month ≈ 114 boxes × ~$3.3 | 376 |
+| Domains | ~38 × $15/yr | 48 |
+| Instantly | Hypergrowth $107 (25k contacts) + outreach add-on $87 (+25k) | 194 |
+| **Total** | | **≈ 1,240 → ≈ 38% saved (~$760/month), not 70%** |
+Gets near $600–750 only if a flat-price lead source replaces Explee search + emails (LeadOcean LTD $49: 100k searches +
+10k enrichments a week, allowed for our own prospecting) — untested on French SMEs. All of it assumes replies hold
+(arm B read-out ~5 Jan).
