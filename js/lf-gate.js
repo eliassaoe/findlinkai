@@ -58,6 +58,25 @@
         return text.slice(0, 40) || 'unknown';
     }
 
+    // Tool page -> the app's bulk search (input__output, keys of app.html creditCosts).
+    var TOOL_PAIRS = {
+        'linkedin-email-finder': 'linkedin_profile__email',
+        'linkedin-phone-number-finder': 'linkedin_profile__phone',
+        'linkedin-profile-scraper': 'linkedin_profile__linkedin_info',
+        'linkedin-url-finder': 'lead_full_name__linkedin_url',
+        'linkedin-search-by-email': 'email__linkedin_url',
+        'company-url-finder': 'company_name__website',
+        'company-phone-finder': 'company_name__phone',
+        'find-company-employee-count': 'company_name__employee_count',
+        'linkedin-company-scraper': 'linkedin_company__linkedin_info'
+    };
+    function toolPair() {
+        try {
+            var slug = (location.pathname || '').replace(/^\/+|\/+$/g, '').replace(/\.html$/, '').toLowerCase();
+            return TOOL_PAIRS[slug] || '';
+        } catch (e) { return ''; }
+    }
+
     document.addEventListener('click', function (e) {
         var el = e.target && e.target.closest ? e.target.closest('button, a') : null;
         if (!el) return;
@@ -76,6 +95,14 @@
             if (isOffer) {
                 props.variant = 'spreadsheet';
                 props.route = el.getAttribute('data-lf-route') || 'csv';
+                // 10 Dec 2026: remember which lookup this page runs, so the app opens bulk
+                // mode on the same search after signup instead of asking "pick a search"
+                // (30 days: 32 csv-intent signups, only 3 uploaded a list). Same origin as /app.
+                var pair = toolPair();
+                if (pair) {
+                    props.pair = pair;
+                    try { localStorage.setItem('lf_pair', pair); } catch (err) {}
+                }
             }
             capture(event, props);
             return;

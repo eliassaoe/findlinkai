@@ -6711,6 +6711,18 @@ function maybeShowRouteChooser() {
                 setTimeout(() => quickStartBulk('lead_full_name', 'linkedin_url'), 300);
                 return;
             }
+            // 10 Dec 2026: a tool page's "Enrich my list" offer leaves lf_pair (e.g.
+            // linkedin_profile__email). Open bulk on that same search, upload box ready.
+            if (intent === 'csv') {
+                let pair = '';
+                try { pair = localStorage.getItem('lf_pair') || ''; localStorage.removeItem('lf_pair'); } catch (e) {}
+                const m = /^([a-z_]+)__([a-z_]+)$/.exec(pair);
+                if (m && typeof creditCosts === 'object' && creditCosts && creditCosts[m[1] + '_to_' + m[2]] != null) {
+                    try { localStorage.setItem(ROUTE_PICKED_KEY, 'csv'); posthog.capture('onboarding_route_picked', { route: 'csv', source: 'intent', pair: pair }); } catch (e) {}
+                    setTimeout(() => quickStartBulk(m[1], m[2]), 300);
+                    return;
+                }
+            }
             if (ROUTE_INTENTS.indexOf(intent) !== -1) {
                 setTimeout(() => pickRoute(intent, 'intent'), 300);
                 return;

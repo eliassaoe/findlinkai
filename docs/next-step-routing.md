@@ -213,3 +213,12 @@ from History never saw it) and its Sheets route got 0 clicks.
   (`sheets_next_list_shown` / `sheets_addon_clicked` source=`history_download`). Inline, never a popup.
 - Re-check ~7 Jan 2027: `sheets_addon_clicked` by source; anything under 5% of `sheets_next_list_shown` means
   the line is ignored and the answer is not another surface.
+
+## 10 Dec 2026 — the list offer now opens bulk on the page's own search
+PostHog, 30 days to 10 Dec: `first_result_offer_shown` 3,349 people → CSV offer clicked 166 → sign-up page 157 →
+`signup_success` 33 → `onboarding_route_picked` csv 32 → **`csv_uploaded` 3**. After signup, `intent=csv` opened bulk mode
+with no search picked ("Pick a search, then drop your list"), and 9 of them switched back to single lookups.
+Change: `js/lf-gate.js` maps the tool page to its pair (`TOOL_PAIRS`, 9 pages) and stores `lf_pair` on the offer click
+(also sent as `pair` on `first_result_offer_clicked`); `maybeShowRouteChooser()` in `app.html` reads it for `intent=csv`
+and calls `quickStartBulk(input, output)` — upload box highlighted. Re-check ~24 Dec: csv_uploaded / csv-intent signups
+(was 3/33).
