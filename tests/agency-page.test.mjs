@@ -79,7 +79,8 @@ test('a paid annual agency plan shows the setup call booking prompt', () => {
 test('pricing modal never opens on pay-as-you-go by default', () => {
     const open = app.match(/function showPricingModal\(trigger, extra\) \{([\s\S]*?)const modalTitle/)[1];
     assert.doesNotMatch(open, /billingMode = 'payg'/);
-    assert.match(open, /billingMode = 'annual'/);
+    // 10 Dec 2026: monthly by default (no annual pick ever paid in 60 days); agency visitors keep annual.
+    assert.match(open, /billingMode = agencyOfferActive\(\) \? 'annual' : 'monthly'/);
 });
 
 test('cold visitors can enrich a few leads before signing up', () => {

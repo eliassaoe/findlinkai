@@ -78,3 +78,10 @@ Owner call after the country numbers (12 months: India 978 signups, 1 payer;
 US 456 / 13). Indian visitors can sign up again but start with **0 credits**;
 they can buy a pack or a plan. Other blocked countries stay refused. Details,
 the three code edits and the rollback: `workers/signup/README.md`.
+
+## 10 Dec 2026 — pricing modal opens on Monthly, cards lead with emails (owner + ChatGPT, lever 1)
+PostHog, 60 days: `pricing_modal_opened` mostly from the header button (`buy_credits_btn` 101 people); 10 of 90 openers in 30 days
+picked a plan. **5 people picked an annual plan, none paid; every subscription payment was monthly Starter (2) + one pack.**
+So `showPricingModal()` now opens on Monthly (agency visitors keep Annual, their offer). Cards now read
+"≈ 500 work emails, or ~5,000 LinkedIn URLs, or ~100 phone numbers" instead of "≈ 5,000 enrichments" (emails cost 10 credits).
+Test `tests/agency-page.test.mjs` updated. Re-check ~24 Dec: plan_selected / pricing openers (was 11%) and payments.

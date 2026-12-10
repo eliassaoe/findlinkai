@@ -2517,7 +2517,10 @@ function renderPlansGrid() {
         const anchorPhone = Math.floor(anchorCredits/50).toLocaleString();
         const periodWord = isAnnual ? 'year' : 'month';
         const anchorPrice = isAnnual ? annualTotal : monthlyEquiv;
-        const valueAnchor = '<div style="font-size:0.68rem;color:var(--gray-500);line-height:1.4;margin-top:0.5rem;padding-top:0.5rem;border-top:1px dashed var(--gray-200);">$'+anchorPrice+'/'+periodWord+' &asymp; '+anchorLinkedIn+' enrichments<br>(~'+anchorLinkedIn+' LinkedIn URLs or ~'+anchorPhone+' phone lookups)</div>';
+        // Lead with work emails (10 credits each), the lookup most buyers come for:
+        // "5,000 enrichments" read as 5,000 emails when it is ~500.
+        const anchorEmails = Math.floor(anchorCredits/10).toLocaleString();
+        const valueAnchor = '<div style="font-size:0.68rem;color:var(--gray-500);line-height:1.4;margin-top:0.5rem;padding-top:0.5rem;border-top:1px dashed var(--gray-200);">$'+anchorPrice+'/'+periodWord+' &asymp; <strong>'+anchorEmails+' work emails</strong><br>or ~'+anchorLinkedIn+' LinkedIn URLs, or ~'+anchorPhone+' phone numbers</div>';
         const socialProofLine = '<div style="font-size:0.68rem;color:var(--gray-400);margin-top:0.35rem;">'+(socialProof[plan.key] || 'Used by solo founders and small teams')+'</div>';
         return '<div class="plan-item '+(isPopular && !isCurrentPlan ?'plan-item-popular':'')+'" onmouseenter="window.__lfLastHoveredPlanIndex='+index+'">'
             + (isPopular && !isCurrentPlan && !(index === recommendedIndex && lifetimeEnrichments > 0) ? '<div class="plan-popular-badge">Most Popular</div>' : '')
@@ -3200,8 +3203,11 @@ function showPricingModal(trigger, extra) {
     // because billingMode is global that choice then stuck for every later
     // open, whatever the trigger - so most people met the modal on one-time
     // packs. PAYG stays one click away on its tab.
-    // Everyone opens on Annual, /agency visitors included: annual is their offer.
-    billingMode = 'annual';
+    // 10 Dec 2026 (ChatGPT lever 1, change 2): opens on Monthly. 60 days of PostHog:
+    // 5 people picked an annual plan and none paid; every subscription payment was
+    // monthly Starter (2) plus one pack. Annual stays one click away (Save 40%).
+    // /agency visitors keep Annual: it is their offer (free setup call).
+    billingMode = agencyOfferActive() ? 'annual' : 'monthly';
     if (agencyOfferActive()) {
         try { posthog.capture('agency_offer_modal_shown', { trigger: trigger || null, offer: 'annual_setup_call' }); } catch(e) {}
     }
