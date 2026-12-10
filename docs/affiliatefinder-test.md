@@ -200,3 +200,24 @@ Not re-sent: Jake Dawson, Tin (Fuel Your Digital), Fahim (closed).
   + 500 bonus credits for viewers; **$150 bonus once 3 referred customers reach their second paid month** (no refunds/chargebacks);
   angle "build B2B lead lists with AI for agency/freelance clients" (LinkedIn → work email, CSV enrichment), test credits + demo
   flow from us, he films; tracked link in description + pinned comment + affiliate disclosure; no income or verified-email claims.
+
+## 10 Dec 2026 — affiliate strategy with ChatGPT (owner: "affiliates are the way forward": find, convince, remind)
+Diagnosis (ChatGPT): the bottleneck is publication, not recruitment (11 partners joined in 30 days, 0 sales). Optimise for
+published content, not signups. Reply rate check: ~16 replies / ~260 emails ≈ 6% per email.
+- **A. Find**: AF competitors changed to Apollo, ZoomInfo, Lusha, **Wiza, Kaspr** (Seamless.AI, Cognism out: LinkedIn-email-finder
+  creators fit us best). AF Pro now caps keywords at 10: kept the email/LinkedIn/Sheets ones, dropped CRM-data, direct dials,
+  phone-finder. Targets for the next waves: YouTube 200–20,000 subs with recent tutorials/comparisons (100/month) + niche sites
+  with email-finder roundups (50/month); TikTok/Instagram paused. Check a creator's last 5 relevant videos before spending a credit.
+  **AF email credits: 0 of 150 left until 23 Dec** (reset date), so no new emails can be found before then without a top-up.
+- **B. Convince**: AF Outreach → perks now say: $50 bonus once 2 referred customers reach their second paid month; 500 bonus
+  credits for the audience; and the ask is ONE specific tutorial (LinkedIn URLs → work emails, or a Google Sheet enriched)
+  published within 14 days, with outline + example profiles + test credits from us. "verified" removed from the product line.
+  Fixed fees: our break-even is ~$9.50 per 1,000 avg views (1 payer / 20k views × $190 net), so fees only below that.
+  The $50 performance bonus is paid by hand (PayPal) when it is earned; check referral_commissions monthly.
+- **C. Remind**: PostHog workflow 31 now runs J+2 (bonus + help), J+7 (check-in), **J+14 (send the link or a new date)**,
+  **J+21 (last note, link stays active)**. Published 10 Dec 11:37 (version 2).
+- Replied 10 Dec to Sabek Hasan (LeadGen with Sabek, 191 subs, ~146 avg views, channel about email-finding tools): commission +
+  $50 bonus after 2 paying customers + 500 test credits, no fixed fee.
+- Weekly scorecard (ChatGPT): qualified outreach 35–40 · positive replies 4+ · publication commitments 3+ · content live 2+ ·
+  clicks / signups / sales per creator. **AF renewal 23 Dec: renew only with ≥4 new live placements and real attributable
+  traffic; by 23 Jan the channel must cover its cost.**
