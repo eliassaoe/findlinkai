@@ -95,3 +95,17 @@ Explee numbers, all time:
 - Next clone to prepare: **588466 (food & drinks e-commerce, same leaders-only targeting and same copy as DTC)** —
   never sent by Explee, so running it on our stack from day one costs nothing twice and doubles as the
   Instantly-vs-Explee test against DTC's ~855 emails per hot lead.
+- 10 Dec ~20:15: `prepare` now excludes everyone emailed by **every campaign of the same Explee project** (a new
+  segment must not re-contact a client's older leads) and survives an empty list; follow-up prompt made generic (it
+  still said "heating" from ISB) and now copies a brief's own 1st/2nd/3rd relance models in order, dropping links.
+  Deployed v6; tests pass.
+- Clone `prescient-food` (588466, 17,041 Prescient contacts excluded). **People search cannot reproduce Explee's
+  campaign targeting here:** the brief's filters (3 AI criteria incl. "active ads", Shopify/Woo/Presta, FR/BE/CH/LU)
+  return 1 person; with one criterion and no tech filter, 20 people came back, nearly all off-target (Nestlé,
+  Nespresso, Fleury Michon, German/Dutch/Czech/UK brands — the geo filter did not hold). Explee itself collected 3,631
+  leads for this campaign through its own pipeline (site-level AI checks), and that pending pool cannot be exported.
+  Spent ≈ 25 Explee credits + ~10 LinkFinder lookups (the cron's `find` ran once while armed). Clone disarmed, the
+  off-target leads marked `excluded`.
+- Conclusion: for narrow niches (Prescient), the bottleneck is lead **sourcing**, not sending. Candidate source to
+  test: advertisers found in Meta Ad Library / Google Ads Transparency (FR, food/supplements, Shopify) via Apify →
+  Explee `people-by-domains` (leaders only) → our finder. The brief's "active ads" rule is then true by construction.

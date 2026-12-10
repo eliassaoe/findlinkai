@@ -192,8 +192,14 @@ async function prepare(id: string, b: any) {
   people_filters.job_titles = [...new Set(titles)].slice(0, 20);
   const company_filters = { ...(f.companies_filters ?? f.company_filters ?? {}) };
   if (Array.isArray(company_filters.criteria)) company_filters.criteria = company_filters.criteria.slice(0, 3);
-  const contacted = await contactedPeople(cid);
-  const dl = await dedupList(`clone-${id}-explee-${Date.now()}`, contacted);
+  // Exclude everyone ANY campaign of the same Explee project already emailed (a new segment of a client must not
+  // re-contact people from its older campaigns), not only this campaign's own leads.
+  const lst = await ex("GET", `/autogtm/campaigns`);
+  const all = lst?.campaigns ?? items(lst);
+  const sibling = all.filter((x: any) => Number(x.project_id) === Number(d.project_id)).map((x: any) => Number(x.id));
+  const contacted: any[] = [];
+  for (const sid of [...new Set([cid, ...sibling])]) contacted.push(...(await contactedPeople(sid)));
+  const dl = contacted.length ? await dedupList(`clone-${id}-explee-${Date.now()}`, contacted) : { id: null, total: 0 };
   const state = {
     ...(existing?.state ?? {}),
     brief: { name: d.name, language: d.language ?? "fr", offer: d.offer, customer_problem: d.customer_problem, instructions: d.instructions,
@@ -360,9 +366,10 @@ async function followupsDraft(c: any) {
   const system = [
     `You write 4 follow-up emails (touches 2 to 5) of a cold email sequence, in ${br.language === "fr" ? "French" : br.language ?? "French"}, sent in the same thread with no subject.`,
     "Campaign offer: " + (br.offer ?? ""),
-    "The campaign's follow-up instructions (written for ONE follow-up):\n" + String(br.followup_instructions ?? "").slice(0, 4000),
-    "Follow-up 1 = the campaign's own follow-up, following its model and its word-for-word sentences.",
-    "Follow-ups 2, 3 and 4 keep the same rules (tone, length, forbidden words, vouvoiement, no link) but must NOT repeat any sentence of another follow-up or of the model: new content each time. Angles: 2) a simple question about their current heating / situation, 3) how little effort it asks of them (one short visit, we handle the paperwork), 4) a short, polite last note (no guilt, door left open).",
+    "The campaign's follow-up instructions:\n" + String(br.followup_instructions ?? "").slice(0, 4000),
+    "If those instructions define several follow-ups (first, second, third...), follow-ups 1..N are exactly those, in order, following each model and its word-for-word sentences; only the remaining ones are new. If they define one, it is follow-up 1.",
+    "New follow-ups keep the same rules (tone, length, forbidden words, vouvoiement, no link) and must NOT repeat any sentence of another follow-up or of the model. Angles for new ones, in this order of use: a simple question about their current situation; how little effort the next step asks of them; a short, polite last note (no guilt, door left open). The sequence always ends with the polite last note.",
+    "Never write a link: where a model shows [lien] or a booking link, drop that sentence.",
     'Output JSON only: {"followups": [["paragraph", ...], ...]} — 4 items, each a list of short paragraphs, no greeting line, no signature.',
   ].join("\n\n");
   // One-off per campaign, so a stronger model; each follow-up is checked like email 1 (word cap, banned words, no link).
