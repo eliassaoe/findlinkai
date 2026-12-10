@@ -221,3 +221,22 @@ published content, not signups. Reply rate check: ~16 replies / ~260 emails ≈ 
 - Weekly scorecard (ChatGPT): qualified outreach 35–40 · positive replies 4+ · publication commitments 3+ · content live 2+ ·
   clicks / signups / sales per creator. **AF renewal 23 Dec: renew only with ≥4 new live placements and real attributable
   traffic; by 23 Jan the channel must cover its cost.**
+
+## 10 Dec 2026 — contacting AF's creators ourselves (owner: "use the creators, find their emails on Apify, contact them from Instantly")
+AF finds plenty of creators but gives 150 emails a month. So: export AF's results, find the emails ourselves, send from Instantly.
+- **Export**: 3,021 AF results → table `af_creators` (RLS on, no policy; contacts never in git, logs or responses).
+  Exported from the AF page with its tRPC `affiliateResults.getAffiliateResults` (`researchId`, ≤100 per call); AF's CSP blocks
+  Supabase, so rows go by postMessage to a linkfinderai.com tab that posts them to the function.
+- **Function** `supabase/functions/af-outreach` (gate `ab_isb_runs('af_outreach')`, armed): `import`, `stats`, `yt_start` /
+  `yt_apply` (Apify `lurkapi~youtube-channel-email-scraper`, scans linked sites), `verify_start` / `verify_apply` (BounceVerify),
+  `campaign_create`, `add_leads` (only `email_check = ok`, not `contacted_before`, each row once, `skip_if_in_workspace`), `activate`.
+- **Emails found**: YouTube 468 of 689 (AF had 182; Apify added the rest, 446 channel matches). TikTok 110, Instagram 103 (AF's own).
+  Websites 55, all already contacted by us (Explee campaign 488202). Not yet contacted with an email: ~465 unique addresses
+  (YouTube 281 unique — several channels share an agency/MCN address — Instagram 97, TikTok 87).
+- All 456 unverified ones sent to BounceVerify (scraper "valid" re-checked too: these mailboxes carry the ISB test, bounces < 2%).
+- **Campaign** "Affiliates - creators from AffiliateFinder (own outreach)" in the ISB Instantly workspace, created **paused**:
+  same 5 knitemboldennook mailboxes, 25/day, plain text, no tracking, stop on reply, Mon–Fri 9–17 Detroit; 3 English emails
+  (day 0 tutorial ask + 25% recurring + $50 bonus + 500 audience credits; +4 days other formats; +9 days last note).
+- **Capacity conflict**: the 5 mailboxes are set to 20 sends/day each = 100/day, all used by the ISB test. Adding 25/day either
+  slows the ISB test (~read-out a week later) or needs the per-box limit raised to 25. Owner's call before `activate`.
+- Websites (762, 707 without an email): next would be company/domain → email through our own backend, not done yet.
