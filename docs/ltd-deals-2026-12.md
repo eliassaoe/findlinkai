@@ -42,3 +42,13 @@ and find the ones that could really move LinkFinder AI. Read before buying any L
 
 Nothing was bought: purchases are the owner's (no card entry by the agent). SEOAgent's Google signup was left on the
 account picker for the owner.
+
+## Press Ranger one-week trial (owner, 10 Dec 12:37: "try it a week, then decide the LTD")
+- A free Press Ranger account for "LinkFinder AI" already existed (owner's login, company profile Paris/France, categories
+  Advertising & Marketing, HR, Small Business, AI, Software). It already holds earlier "Pitched" journalist relationships.
+- Free tier on 10 Dec: dashboard suggestions are off-target (spirits, luxury, cosmetics journalists; MSN France, Les Échos);
+  article search "email finder" and "lead generation" returned nothing; journalist bio search "sales prospecting" returned
+  1 profile. Billing shows "Upgrade" only (no trial). So the free tier can't really judge the database.
+- To judge it properly within the refund window: the $74 LTD (tier 1, 60-day refund) is the cheaper test than the $79/month
+  plan. Week test once bought: 30 relevant contacts (B2B sales/marketing tech journalists, sales/lead-gen podcasts,
+  guest-post / link-insertion sites), 20 pitches sent from Press Ranger's mail, count replies and placements.
