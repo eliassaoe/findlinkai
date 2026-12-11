@@ -133,3 +133,12 @@ weeks in Instantly, same ISB list/copy on both, compare replies/bounces in Janua
   Caveat: ISB mail from "linkfinderai-…" domains; move ISB to neutral domains if it scales.
 - Instantly "My Organization" workspace: Hyper Growth $107 (25k contacts) was set to cancel ~19 Dec → owner un-cancels.
 - Timeline: warm-up in Instantly over the holidays (prospects away ~19 Dec–4 Jan), launch ISB 5 Jan, compare with Explee.
+- **Done 11 Dec (Inframail order #15189, account hamoureliasse@gmail.com):** 5 free .com domains (atelierthermo,
+  renovsolis, thermaexpertise, chaleurconseil, ecoatelierpro), DMARC rua postmaster@each, no tracking domain,
+  15 Microsoft mailboxes "Clement Moreau" (clement@ / clement.moreau@ / c.moreau@ on each), no forwarders,
+  plain redirect of each domain to https://isbecologis.fr, warm-up on at 5/day in the export.
+  The blacklist monitor bought by mistake ($149) is being refunded by Inframail support.
+- **Left for the owner (credentials):** connect to Instantly, either Inframail → File Exports → Instantly CSV →
+  Instantly → Email accounts → Add → Bulk import (the CSV holds the mailbox passwords: never commit it), or
+  Inframail "Connect API" with an Instantly API key typed by the owner. Then check warm-up is on for the 15 boxes.
+- Still to approve: migrating the 9 Namecheap domains ($5 each, 5 per day max).
