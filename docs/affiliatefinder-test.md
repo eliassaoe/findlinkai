@@ -271,3 +271,14 @@ ToolJunction lowered to $130 one-off for the ZoomInfo alternatives guide (no tra
   creative freedom, no script approval; target keyword **"Apollo alternative"** (vidIQ: ~10k searches/month, +98%,
   competition 18, buyers already paying for a prospecting tool), secondary "email finder" (~53k/month, competition
   16, but mostly IN/BD/PK). Payment now 50% at start / 50% when live, PayPal.
+- 11 Dec 19:10 — owner: "Apollo alternative" does not fit our positioning (we enrich lists people already have, we
+  are not a lead database). The Apollo message had already gone out at ~18:55. Keyword re-picked from the positioning
+  (docs/derrick-benchmark.md), vidIQ:
+  | keyword | searches/mo | competition | fit |
+  |---|---|---|---|
+  | **lead enrichment** | ~19.5k | 41 | exact positioning: enrich the list you already have |
+  | data enrichment tools | ~3.6k | 23 | category term, buyers comparing tools |
+  | how to find emails from clay ai | ~4.6k | 8 | people with a Clay/Sheets table who need the emails |
+  | find linkedin profile by email (our best-converting page) | <750 | 19 | too small on YouTube |
+  | Apollo alternative | ~10k | 18 | wrong: Apollo users want a database |
+  Correction to ToolTalk drafted, NOT sent (owner: send nothing yet).
