@@ -109,3 +109,13 @@ Explee numbers, all time:
 - Conclusion: for narrow niches (Prescient), the bottleneck is lead **sourcing**, not sending. Candidate source to
   test: advertisers found in Meta Ad Library / Google Ads Transparency (FR, food/supplements, Shopify) via Apify →
   Explee `people-by-domains` (leaders only) → our finder. The brief's "active ads" rule is then true by construction.
+
+## Sending infrastructure: Google vs Microsoft for ISB (checked 11 Dec 2026)
+Recipient side measured (MX records via dns.google, 128 ISB domains: 50 contacted by Explee on PME 322338 + the
+two clones' leads): **Microsoft 365 ~45%**, security gateways (Proofpoint, Mailinblack, Vade… usually in front of
+Microsoft) ~25%, own servers/other ~14%, OVH ~11%, **Google ~3%**. The usual "Outlook senders land worse at Gmail"
+argument barely applies to ISB: its prospects are almost all on Microsoft. Public sender-side data is vendor-made
+and thin (Google 94–98% vs Microsoft 92–95% inbox per Mailpool; Microsoft's limits are tenant-wide since Apr 2025).
+Real risk of flat-fee Microsoft resellers (Inframail ~$99/mo unlimited boxes): shared tenant (one ban hits many
+boxes) — test, don't assume. Plan: Inframail month-to-month + ~10 domains + a few Google boxes as control, warm 2–3
+weeks in Instantly, same ISB list/copy on both, compare replies/bounces in January.
