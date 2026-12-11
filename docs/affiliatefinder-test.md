@@ -267,3 +267,7 @@ ToolJunction lowered to $130 one-off for the ZoomInfo alternatives guide (no tra
   ~10–14k views per recent video, B2B/CRM/sales-tool reviews. Break-even ≈ 1–2 paying customers (LTV ≈ $200).
   Not answered yet: Review Insider / YTRanker ($320 pilot) and Fred ($100 via Binance, audience = AI video) —
   owner leaning no on both.
+- 11 Dec 19:00 (owner: let them make the video freely, we only pick the keyword): follow-up sent to ToolTalk — full
+  creative freedom, no script approval; target keyword **"Apollo alternative"** (vidIQ: ~10k searches/month, +98%,
+  competition 18, buyers already paying for a prospecting tool), secondary "email finder" (~53k/month, competition
+  16, but mostly IN/BD/PK). Payment now 50% at start / 50% when live, PayPal.
