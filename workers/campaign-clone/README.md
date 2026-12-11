@@ -142,3 +142,8 @@ weeks in Instantly, same ISB list/copy on both, compare replies/bounces in Janua
   Instantly → Email accounts → Add → Bulk import (the CSV holds the mailbox passwords: never commit it), or
   Inframail "Connect API" with an Instantly API key typed by the owner. Then check warm-up is on for the 15 boxes.
 - Still to approve: migrating the 9 Namecheap domains ($5 each, 5 per day max).
+- 11 Dec 23:30 (owner): 4 mailboxes per domain (all 14 domains → ~56 boxes, ~560 emails/day at 10/box); 9 Namecheap
+  domains queued for migration ($45, owner pays via Stripe, processed when Inframail's daily limit resets). Mailboxes
+  are on Inframail's own server, one dedicated IP 52.162.206.219 (SPF/DKIM/DMARC p=reject checked live), not Microsoft.
+  Owner pauses client prospecting the last week of the year; Inframail launch 5 Jan, Explee kept running in parallel
+  on part of the list for the comparison.
