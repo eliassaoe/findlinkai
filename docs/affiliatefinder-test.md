@@ -249,3 +249,10 @@ AF finds plenty of creators but gives 150 emails a month. So: export AF's result
   ~10-minute tutorial (LinkedIn URLs → work emails, or a Google Sheet), 25% recurring + $50 after 2 customers reach their
   2nd paid month + 500 audience credits + recording credits; if it brings signups and paying customers, $50 per video on top
   of the commission, long term.
+
+## 11 Dec 2026, 12:50 — ToolTalk (YouTube, ~15.3k subs, 12–15k views/video, 70+ brand deals)
+They asked whether we have a budget for a dedicated video. Sent (owner's line: be frank, don't take all the risk on
+video 1): video 1 = small fixed fee **around $100** + 25% recurring commission with their own link + free account
+with credits; budget goes up on later videos once video 1 gives clicks / signups / paying customers, commission
+always on top. Waiting. Not answered yet: **AI Builders Academy (Fred) quotes $600** for a dedicated video + 25%;
+ToolJunction lowered to $130 one-off for the ZoomInfo alternatives guide (no traffic data).
