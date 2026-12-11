@@ -562,3 +562,11 @@ replacement link request; the Elastic Email link for us moves to the next exchan
   FAQ of saasylinks.com/blog/backlink-monitoring-tools/ → `/linkedin-search-by-email`) and created the account
   vikas@saasylinks.com, as our 9 Dec email had confirmed. He asks for the 12 months of Professional. The deal was
   "archived" internally on 9 Dec after our confirmation went out; we delivered nothing yet.
+
+## 11 Dec 2026, ~22:00 — MentionAgent inbox
+- **sidemail.io** (DR 49): Kristyna asked for details. Proposed swap: hers = line on sidemail.io/tools/email-validator/
+  → `/linkedin-search-by-email`, anchor "find LinkedIn profile by email"; ours = Sidemail (dofollow, homepage) in
+  `/top-best-marketing-automation-platforms` (hand-edited page). Offered to go first: if she says yes, place ours and send the URL.
+- **textify.ai**: confirmed again; waiting for their live URL, then ours on `/linkedin-profile-scraper` within 48 h.
+- **saasylinks.com**: still not answered (12 months Professional for vikas@saasylinks.com) — owner's call.
+- timtis.com offered placements on sister sites (Biogpt $80, Inboxaly $50, Firmcritics $80): not answered, above the 80% rule.
