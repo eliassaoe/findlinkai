@@ -260,3 +260,10 @@ ToolJunction lowered to $130 one-off for the ZoomInfo alternatives guide (no tra
   account, budget up after results). **ToolJunction** declined ($130, no traffic data), swap or affiliate left open.
   The 4 other "needs reply" threads are closed no's (TalenTube floor $250, AIChief, Fuel Your Digital, Fahim AI): no
   answer sent.
+- 11 Dec 18:52 (owner: "go"): **ToolTalk accepted at $250** (their floor) + 25% recurring. Terms sent: PayPal, 50% at
+  script approval / 50% when live; video = LinkedIn profile → work email + CSV/Sheets list enrichment; script shown
+  before recording; free account + their affiliate link (description + pinned comment), 500 bonus credits for viewers.
+  Waiting for their PayPal address + outline. **Payment is the owner's to make.** Channel (vidIQ): 15.3k subs,
+  ~10–14k views per recent video, B2B/CRM/sales-tool reviews. Break-even ≈ 1–2 paying customers (LTV ≈ $200).
+  Not answered yet: Review Insider / YTRanker ($320 pilot) and Fred ($100 via Binance, audience = AI video) —
+  owner leaning no on both.
