@@ -282,3 +282,7 @@ ToolJunction lowered to $130 one-off for the ZoomInfo alternatives guide (no tra
   | find linkedin profile by email (our best-converting page) | <750 | 19 | too small on YouTube |
   | Apollo alternative | ~10k | 18 | wrong: Apollo users want a database |
   Correction to ToolTalk drafted, NOT sent (owner: send nothing yet).
+- 11 Dec 19:08 (owner OK): correction sent to ToolTalk — keyword "lead enrichment" (not Apollo alternative), title
+  suggestion "Best Lead Enrichment Tool in 2026? Emails, Phones & LinkedIn URLs (LinkFinder AI Review)" (vidIQ 91 on
+  their channel; their best video is "Dreamina Review | …" at 80.6k, their lists "7 Best FREE Email Apps for 2026"
+  24.7k). Title and content stay theirs. Positioning order to keep in any brief: email, phone, LinkedIn URL.
