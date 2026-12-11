@@ -256,3 +256,7 @@ video 1): video 1 = small fixed fee **around $100** + 25% recurring commission w
 with credits; budget goes up on later videos once video 1 gives clicks / signups / paying customers, commission
 always on top. Waiting. Not answered yet: **AI Builders Academy (Fred) quotes $600** for a dedicated video + 25%;
 ToolJunction lowered to $130 one-off for the ZoomInfo alternatives guide (no traffic data).
+- 11 Dec 12:50 (owner's go): **Fred / AI Builders Academy** got the same video-1 offer (~$100 + 25% recurring + free
+  account, budget up after results). **ToolJunction** declined ($130, no traffic data), swap or affiliate left open.
+  The 4 other "needs reply" threads are closed no's (TalenTube floor $250, AIChief, Fuel Your Digital, Fahim AI): no
+  answer sent.
