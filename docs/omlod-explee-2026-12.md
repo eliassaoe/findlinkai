@@ -24,3 +24,18 @@ Originals saved in `ab_isb_runs('explee-patch').state.omlod_backup_2026_12_10` (
   Explee → Auto-replies. `explee-campaign-patch` now accepts `reply_instructions` anyway (harmless; Explee refuses it).
 - ENX does not publish a public list of TISAX label holders (results are shared only among registered participants),
   so "exclude companies already labelled" cannot be automated.
+
+## 11 Dec 2026, ~10:00 (owner: "go the changes and reply")
+- **CPage answered** in Explee at 09:55 (sent 08:55 UTC). The RSSI (Jérôme, cpage.fr) had joined the thread, so
+  the reply goes to Marie with him in Cc: thanks, offer to send him the 5-line HDS requirement list, one question.
+  Explee's auto-reply had NOT answered this hot lead in 24 h (it holds hot leads for a human): check the inbox daily.
+- Since the 10 Dec fixes: +568 emails, only out-of-office / email changed / 1 not interested. Too early: replies
+  answer emails written before the change. Read-out ~17–18 Dec (≈1,500 emails with the new copy).
+- **NIS2 Belgium (576250, never started)**: its offer and customer_problem were pasted twice into themselves
+  (garbled). Cleaned through `explee-campaign-patch` (originals in `ab_isb_runs('explee-patch').state.
+  omlod_nis2be_backup_2026_12_11`). Its brief already avoids "cyber" (sells ISO 27001 as the NIS2 proof). Starting it
+  spends money: owner's call. NIS2 Luxembourg (576232) text is clean.
+- **Hiring-signal test blocked**: clone `omlod-tisax-hiring` prepared (all Omlod contacts excluded; criteria = tier-2/3
+  auto supplier + "open job offer for information security / TISAX / ISO 27001 / quality / compliance";
+  `hiring_is` = true), but Explee's search balance is at **−220 credits** (`/billing/balance`), so the search
+  returned 402. Campaign sending is separate (postpaid, fine). Needs a top-up of search credits; clone disarmed.
