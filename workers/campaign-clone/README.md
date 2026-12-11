@@ -119,3 +119,17 @@ and thin (Google 94–98% vs Microsoft 92–95% inbox per Mailpool; Microsoft's 
 Real risk of flat-fee Microsoft resellers (Inframail ~$99/mo unlimited boxes): shared tenant (one ban hits many
 boxes) — test, don't assume. Plan: Inframail month-to-month + ~10 domains + a few Google boxes as control, warm 2–3
 weeks in Instantly, same ISB list/copy on both, compare replies/bounces in January.
+
+## Own sending test — setup decided 11 Dec 2026 (owner: "go")
+- Explee sends ISB from a **shared pool of ~1,900 mailboxes on ~1,600 generic domains** (explee `/projects/56317/mailboxes`),
+  i.e. a few emails per mailbox per day. We copy that: **5–10 emails per mailbox per day**.
+- Inframail (checked on inframail.io 11 Dec): **Unlimited plan $147/month monthly** (≈30% less yearly), unlimited
+  Microsoft inboxes, 1 dedicated US IP, API, own domains accepted, cancel anytime, code `5FREECOM` = 5 free .com
+  domains at signup. They still recommend warming new inboxes. (Earlier "$99" figures in this doc were wrong.)
+- Domains (owner's Namecheap, all moved to Inframail): linkfinderai-contact/-marketing/-outbound/-partnerships/-team/
+  -with.com (Google Workspace MX today: their Google mailboxes stop when MX moves — owner's call), linkfinderai-sales.com
+  (no mail), unlimited-leads.net, agenceiacleenmain.com (Namecheap forwarding) + 5 free .com → ~14 domains × 3 ≈ 42
+  mailboxes × ~8/day ≈ 330 emails/day. Never linkfinderai.com, linkfinderaiapp.com, linkfinderaihq.com, urbatik.com.
+  Caveat: ISB mail from "linkfinderai-…" domains; move ISB to neutral domains if it scales.
+- Instantly "My Organization" workspace: Hyper Growth $107 (25k contacts) was set to cancel ~19 Dec → owner un-cancels.
+- Timeline: warm-up in Instantly over the holidays (prospects away ~19 Dec–4 Jan), launch ISB 5 Jan, compare with Explee.
