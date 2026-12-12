@@ -295,3 +295,8 @@ ToolJunction lowered to $130 one-off for the ZoomInfo alternatives guide (no tra
   **0 of 150** until 23 Dec; sending cap 30/day (owner's Gmail), Wave 2 at 67%. Discover shows 999+ more affiliates.
 - Own outreach (Instantly, ISB workspace, paused since 10 Dec): 223 BounceVerify-valid creator emails ready; blocked by the
   Growth upload cap (96 left this month) and the 5 knitemboldennook boxes being used by the ISB test.
+- 12 Dec 11:50 — **ToolTalk looks like bought/ad-driven views (owner: "I believe it's a scam")**, vidIQ on the last 50
+  long videos: every video lands at ~9–16k views whatever the topic (bank CRM, 3D printing, AI music), with **0–20 likes
+  and 0–20 comments per ~10k views (≈0.1% like rate; real channels ≈1–4%)**. Newest: 7,257 views / 0 likes / 0 comments
+  (10 Dec), 14,169 views / 3 likes (9 Dec). Subscribers +3.2k for +720k views in 3 months. Nothing paid yet (payment was
+  conditional on the account being set up first). Recommendation: no fixed fee; commission-only or drop.

@@ -39,3 +39,21 @@ Originals saved in `ab_isb_runs('explee-patch').state.omlod_backup_2026_12_10` (
   auto supplier + "open job offer for information security / TISAX / ISO 27001 / quality / compliance";
   `hiring_is` = true), but Explee's search balance is at **−220 credits** (`/billing/balance`), so the search
   returned 402. Campaign sending is separate (postpaid, fine). Needs a top-up of search credits; clone disarmed.
+
+## 12 Dec 2026, ~12:00 — refocus on NIS2 + ISO 27001 (client feedback, owner: "go")
+Client (omlod): best bets are **NIS2 and/or ISO 27001**; HDS, TISAX, eIDAS are niche. NIS2 law already in force in
+Belgium and Luxembourg, not yet in France. Sectors = NIS2 annexes I and II.
+- Found: the two NIS2 campaigns (BE 576250, LU 576232) had **no NIS2 sentence** in their writing instructions (P2 only
+  offered TISAX/HDS/eIDAS cases) and LU carried Belgian examples/keywords. Rewritten (backups in
+  `ab_isb_runs('explee-patch').state.omlod_nis2_backup_2026_12_12`):
+  P2 « La loi NIS2 s'applique déjà aux entreprises de votre secteur en Belgique. » / « …maintenant… au Luxembourg. »,
+  suppliers « Vos clients soumis à NIS2 vont exiger une preuve de conformité de leurs fournisseurs. »;
+  P3 « On prépare toute l'entreprise jusqu'à la certification ISO 27001, qui le prouve. »;
+  P4 « Voulez-vous la liste de ce qu'il faut avoir en place ? »; subject « nis2 {entreprise} »; follow-up angle =
+  management responsibility + proof asked by clients/tenders. Targeting: annex I/II sectors (10 criteria ≤200 chars),
+  **50–500 employees** (NIS2 threshold), exclude public bodies, banks/insurers, ISO/cyber consultancies, IT roles.
+- Explee API refuses `daily_limit_usd` (and criteria >200 chars). Budgets changed in the Explee dashboard
+  (Daily cap column): **TISAX $13 → $5, HDS $12 → $5** (total $25 → $10/day until January). A typo briefly set TISAX
+  to $513 on a Saturday (no sending day) and was corrected within a minute.
+- NIS2 BE/LU are "Not started — pool building": nothing sends until started. **Plan: start both on 5 Jan with daily
+  caps BE $8, LU $7** (total back to ~$25). ISO 27001 France later, once NIS2 numbers exist.
