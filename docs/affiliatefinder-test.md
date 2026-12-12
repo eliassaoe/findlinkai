@@ -286,3 +286,12 @@ ToolJunction lowered to $130 one-off for the ZoomInfo alternatives guide (no tra
   suggestion "Best Lead Enrichment Tool in 2026? Emails, Phones & LinkedIn URLs (LinkFinder AI Review)" (vidIQ 91 on
   their channel; their best video is "Dreamina Review | …" at 80.6k, their lists "7 Best FREE Email Apps for 2026"
   24.7k). Title and content stay theirs. Positioning order to keep in any brief: email, phone, LinkedIn URL.
+
+## 12 Dec 2026, 11:40 — ToolTalk go, and the state of affiliate outreach
+- ToolTalk agreed ($125 upfront via their PayPal link, $125 after we approve the final draft, before publication; they
+  show the script first). Owner: account + credits first, then pay. Sent from AF Inbox: sign up on /sign-up, reply with the
+  email → we add recording credits + set up the 500 viewer credits, link on /affiliate → then the first $125 (owner pays).
+- AF numbers: Wave 2 = 345 emails sent, **20 replies (13.9%), 20 opportunities**; Test 1 = 57 sent, 1 reply. Email credits
+  **0 of 150** until 23 Dec; sending cap 30/day (owner's Gmail), Wave 2 at 67%. Discover shows 999+ more affiliates.
+- Own outreach (Instantly, ISB workspace, paused since 10 Dec): 223 BounceVerify-valid creator emails ready; blocked by the
+  Growth upload cap (96 left this month) and the 5 knitemboldennook boxes being used by the ISB test.
