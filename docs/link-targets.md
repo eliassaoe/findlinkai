@@ -570,3 +570,7 @@ replacement link request; the Elastic Email link for us moves to the next exchan
 - **textify.ai**: confirmed again; waiting for their live URL, then ours on `/linkedin-profile-scraper` within 48 h.
 - **saasylinks.com**: still not answered (12 months Professional for vikas@saasylinks.com) — owner's call.
 - timtis.com offered placements on sister sites (Biogpt $80, Inboxaly $50, Firmcritics $80): not answered, above the 80% rule.
+- 12 Dec 10:20 — **workello.com** (DR 48; their page ~23 visits/mo): proposes an A>B>C swap (their link to us from
+  Workello, ours to tryredacted.com). Replied: OK in principle, asked what TryRedacted covers and which page/anchor;
+  our ask = line on workello.com/director-of-recruiting-job-description/ → `/linkedin-search-by-email`, anchor
+  "find LinkedIn profile by email". Check TryRedacted is B2B / not spammy before placing our side.
