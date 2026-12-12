@@ -60,3 +60,7 @@ Belgium and Luxembourg, not yet in France. Sectors = NIS2 annexes I and II.
 - 12 Dec 13:15 (owner: "stop TISAX and HDS, full focus NIS2"): **TISAX and HDS paused** in the Explee dashboard
   (0 of 8 running, $0/day). Replies still arrive in the inbox. NIS2 BE/LU still "Not started — pool building".
   Explee project balance −$11.88.
+- 12 Dec 13:30 (owner: "launch now, 14–19 Dec"): **NIS2 Belgium (576250) and Luxembourg (576232) started** from each
+  campaign page's own "Start campaign" button (the dashboard menu's "Start campaign" opens a project onboarding wizard:
+  avoid it). Both "Finding leads — pool building". Project daily budget $10 → **$15** (Explee splits it; per-campaign caps
+  appear once they send). Run 14–19 Dec, then pause for the holidays; read-out with ~1,500 emails.
