@@ -57,3 +57,6 @@ Belgium and Luxembourg, not yet in France. Sectors = NIS2 annexes I and II.
   to $513 on a Saturday (no sending day) and was corrected within a minute.
 - NIS2 BE/LU are "Not started — pool building": nothing sends until started. **Plan: start both on 5 Jan with daily
   caps BE $8, LU $7** (total back to ~$25). ISO 27001 France later, once NIS2 numbers exist.
+- 12 Dec 13:15 (owner: "stop TISAX and HDS, full focus NIS2"): **TISAX and HDS paused** in the Explee dashboard
+  (0 of 8 running, $0/day). Replies still arrive in the inbox. NIS2 BE/LU still "Not started — pool building".
+  Explee project balance −$11.88.
