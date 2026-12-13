@@ -26,3 +26,6 @@
   - `Primary--FiE`: start command = the same script, base64-embedded (image service, no repo).
   - Not yet: `Worker-g9lq`, `Webhook processor` (the latter runs unpinned `n8nio/n8n`: pin it before any redeploy).
 - Expected outage next time: ~5–6 minutes instead of hours.
+- The customer's two payments were at 09:17 and 10:06 (Paris), both inside the outage, paid under another email than
+  the account's but carrying the account token in Dodo metadata. The new billing history (workers/billing-portal)
+  finds them by that token: tested 13 Dec, both listed, invoice PDF downloads, a wrong token is refused.
