@@ -13,3 +13,16 @@
   account could be credited twice: check its balance.
 - **Still to check**: other Dodo payments in the 08:25–10:43 window, the "upgrade dodo" executions (needs the owner's n8n
   login), and a readiness alert (none fired; the outage was found through a support chat).
+
+## Root cause and the watchdog (13 Dec, ~11:00)
+- Railway redeployed the `Postgres` service on its own at 08:24 (Paris) — no user on the deployment; the database
+  "was not properly shut down" and recovered at 08:25. n8n's connection pool never reconnected.
+- **Watchdog added** (owner's go): `watchdog.sh` runs n8n, asks `/healthz/readiness` every minute after a 3-minute
+  boot grace, and after 3 consecutive 5xx answers stops n8n and exits 1 → Railway restarts the container (restart
+  policy ALWAYS). Connection errors never count, so a busy or booting n8n is never killed.
+  - `scalelinkfinderai`: repo eliassaoe/scalelinkfinderai (Dockerfile pinned to `n8nio/n8n:2.28.5`, was `latest`;
+    `railway.json` start command `sh /home/node/watchdog.sh n8n start`); service `dockerfilePath` set to Dockerfile
+    (a dashboard redeploy fell back to Railpack and failed the build; the running deployment was untouched).
+  - `Primary--FiE`: start command = the same script, base64-embedded (image service, no repo).
+  - Not yet: `Worker-g9lq`, `Webhook processor` (the latter runs unpinned `n8nio/n8n`: pin it before any redeploy).
+- Expected outage next time: ~5–6 minutes instead of hours.
