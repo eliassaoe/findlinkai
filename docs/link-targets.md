@@ -582,3 +582,7 @@ replacement link request; the Elastic Email link for us moves to the next exchan
   `/linkedin-search-by-email`, anchor "find LinkedIn profile by email".
 - Selling side: Cardone Marketing (gmail sender, "SaaS client in data analysis") asked about a collaboration fee. Sent the
   usual rates (guest post $150, insertion $100, best-tools list entry $200) and terms. Counts toward the 3–4 paid/month cap.
+- 13 Dec ~20:00 — **marketingupgrade.pro** (DR 24, ~1.5k visits/mo): Joris accepted the swap and asked us to go first.
+  Ours (placed, dofollow): end of step 5 "Merge duplicates" in `/resources/clean-stale-crm-contact-records` →
+  marketingupgrade.pro/blog/crm-hygiene-ai-agent (article checked: on-topic, no spam). Theirs (pending, same day per
+  Joris): line in "What to settle first" of that article → `/resources/clean-stale-crm-contact-records`.
