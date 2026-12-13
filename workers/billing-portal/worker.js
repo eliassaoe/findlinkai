@@ -39,7 +39,7 @@ export default {
     if (action === 'history') {
       if (!user.found) return json({ error: 'unknown_user' }, 404);
       const ids = await customerIdsFor(user, env);
-      const payments = await paymentsFor(ids, env);
+      const payments = await paymentsFor(ids, token, env);
       return json({ payments });
     }
 
@@ -47,7 +47,8 @@ export default {
       if (!user.found || !payment_id) return json({ error: 'bad_request' }, 400);
       const ids = await customerIdsFor(user, env);
       const p = await dodo(`/payments/${encodeURIComponent(payment_id)}`, env);
-      if (!p || !p.customer || !ids.includes(p.customer.customer_id)) return json({ error: 'not_found' }, 404);
+      const mine = p && ((p.customer && ids.includes(p.customer.customer_id)) || (p.metadata && p.metadata.user_token === token));
+      if (!mine) return json({ error: 'not_found' }, 404);
       const r = await fetch(`${DODO_API_BASE}/invoices/payments/${encodeURIComponent(payment_id)}`, {
         headers: { Authorization: `Bearer ${env.DODO_PAYMENTS_API_KEY}` },
       });
@@ -123,12 +124,19 @@ async function customerIdsFor(user, env) {
   return [...ids];
 }
 
-async function paymentsFor(ids, env) {
+async function paymentsFor(ids, token, env) {
+  // A buyer can pay with another email than the account's (13 Dec 2026: a customer's two packs were under a
+  // personal Gmail). So read every payment (few hundred in all, 100 per page, at most 20 pages) and keep those
+  // of this account's Dodo customers or carrying this account's token in their metadata (set by dodo-checkout).
+  const want = new Set(ids);
   const out = [];
-  for (const id of ids.slice(0, 10)) {
-    const data = await dodo(`/payments?customer_id=${encodeURIComponent(id)}&page_size=100`, env);
-    for (const p of (data && data.items) || []) {
-      if (p.status !== 'succeeded' && p.refund_status == null && p.status !== 'refunded') continue;
+  for (let page = 0; page < 20; page++) {
+    const data = await dodo(`/payments?page_size=100&page_number=${page}`, env);
+    const items = (data && data.items) || [];
+    for (const p of items) {
+      const mine = (p.customer && want.has(p.customer.customer_id)) || (p.metadata && p.metadata.user_token === token);
+      if (!mine) continue;
+      if (p.status !== 'succeeded' && !p.refund_status) continue;
       out.push({
         payment_id: p.payment_id,
         date: p.created_at,
@@ -138,6 +146,7 @@ async function paymentsFor(ids, env) {
         kind: p.subscription_id ? 'Subscription' : 'Credit pack / one-time',
       });
     }
+    if (items.length < 100) break;
   }
   out.sort((a, b) => String(b.date).localeCompare(String(a.date)));
   return out;
