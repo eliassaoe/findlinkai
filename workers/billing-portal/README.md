@@ -17,7 +17,7 @@ A customer paid two $25 packs during the n8n outage (docs/incidents/2026-12-13-n
 - `POST {token, action:"invoice", payment_id}` → the invoice PDF, only if the payment's customer is one of this
   account's customers.
 
-## Release order
+## Release order (done 13 Dec 2026: worker deployed, history + invoice tested on a real account, wrong token refused)
 1. Deploy `worker.js` (dashboard paste). Check: `history` with a real token returns `payments`.
 2. Then merge branch `billing-history` (the `account.html` card). Before the worker is live the card shows
    "We couldn't load your payments right now".
