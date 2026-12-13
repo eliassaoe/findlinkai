@@ -574,3 +574,11 @@ replacement link request; the Elastic Email link for us moves to the next exchan
   Workello, ours to tryredacted.com). Replied: OK in principle, asked what TryRedacted covers and which page/anchor;
   our ask = line on workello.com/director-of-recruiting-job-description/ → `/linkedin-search-by-email`, anchor
   "find LinkedIn profile by email". Check TryRedacted is B2B / not spammy before placing our side.
+
+## 13 Dec 2026
+- **onhires.com** (DR 40, ~400 visits/mo per MentionAgent; SEMrush not checked: no SEMrush login in the owner's Chrome).
+  Offered $250 paid or a mutual mention. Accepted the mutual mention (owner's go): ours = OnHires → onhires.com in
+  `/best-recruitment-software-tools` (offered to go first); theirs = their LinkedIn prospecting tools post →
+  `/linkedin-search-by-email`, anchor "find LinkedIn profile by email".
+- Selling side: Cardone Marketing (gmail sender, "SaaS client in data analysis") asked about a collaboration fee. Sent the
+  usual rates (guest post $150, insertion $100, best-tools list entry $200) and terms. Counts toward the 3–4 paid/month cap.
