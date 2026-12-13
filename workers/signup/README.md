@@ -160,3 +160,34 @@ Other free-credit paths checked: referral +500 needs credits > 0 at signup; star
 Rollback: `PAID_ONLY_EVERYWHERE_ELSE = false` (signup) — the tasks guard can stay.
 Measure 30 days (to 8 Jan): signups outside the allowlist, checkout starts, first payers, MRR vs packs,
 refunds/chargebacks (Dodo), credits used by 0-grant accounts without a purchase (must be 0).
+
+## 13 Dec 2026: 25 credits outside the allowlist (owner's call, agreed with ChatGPT)
+
+Every country outside `ALLOWED_COUNTRIES` (India included) now starts with **25 credits** instead of 0, so people
+can test before paying (median user spends 9; 25 = 2 email lookups or 25 LinkedIn lookups; phone, 50, is out of
+reach). Free tasks stay closed (`onboarding-tasks-worker` `FREE_TASK_COUNTRIES`), every anti-farm rule is kept. Live
+**version f883d2f5** (dashboard editor, read back with the Cloudflare connector):
+
+```js
+const PAID_ONLY_EVERYWHERE_ELSE = true; const OUTSIDE_ALLOWLIST_CREDITS = 25;
+// grant: (... paid-only conditions ...) ? OUTSIDE_ALLOWLIST_CREDITS : giftCode ? ...
+```
+
+Rollback: `OUTSIDE_ALLOWLIST_CREDITS = 0`. No holdout (agreed: too few signups for a randomized control, and more code
+in a worker that has failed open before), so the comparison is pre/post and the baselines stay **separate**:
+outside allowlist 9–12 Dec = 66 signups / 4.55% checkout / 0% paid; India 18 paid-only days = 174 / 2.30% / 0.57%.
+Log any other change that moves signups (lifecycle emails, SEO) in this section's timeline so the grant is not
+credited for it. Abuse signals: repeated IP ranges or business domains, unusually fast exhaustion, duplicate inputs
+across accounts, daily lookup cost. Reviews: **16 Dec** (abuse, cost, correctness), **20 Dec** (activation),
+**27 Dec** (checkout, first payers), **12 Jan** (keep or roll back), 11 Feb.
+
+Note: `PROVISION_SECRET` is still not bound, so email/password signups are not capped at `VERIFY_CAP` and get the
+full grant (Google is 76% of signups anyway).
+
+**Hole closed the same day:** the partner-link audience bonus (`grant_referral_audience_bonus`, +500) only required
+`credits > 0`, which excluded these countries while they started at 0. With 25 it would have let anyone create a
+partner code and mint 525-credit accounts. The condition is now `credits >= 50` (the allowlist grant); migration
+`referral_audience_bonus_allowlist_only`, tested in a rolled-back transaction (25 → 25, 50 → 550 once, repeat
+attribution pays nothing). 0 bonuses had ever been paid. Known limits: it is a balance check, not an eligibility
+flag; if verification provisioning is fixed, unverified allowlist email signups (10 credits) miss the bonus too.
+Long-term fix: store an immutable `signup_tier` on the account at signup and test that instead.

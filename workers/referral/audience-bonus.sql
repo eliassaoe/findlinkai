@@ -5,7 +5,7 @@
 -- Granted by the database, not the browser: when the referral worker writes the attribution row.
 -- Guards: the attribution is not flagged (same-domain / self-referral), the account is new (created in the
 -- last 7 days, so an existing user clicking a link later gets nothing), and the account started with credits
--- (0-credit countries such as India stay at 0, so a farm gains nothing). One grant per account, ever.
+-- (13 Dec 2026: now credits >= 50, the allowlist grant; non-allowlist countries start at 25 and get nothing). One grant per account, ever.
 
 create table if not exists public.referral_audience_bonus (
   referred_email text primary key,
@@ -24,7 +24,7 @@ begin
   update linkfinderai_users set credits = coalesce(credits, 0) + bonus
    where lower(email) = lower(new.referred_email)
      and created_at > now() - interval '7 days'
-     and coalesce(credits, 0) > 0;
+     and coalesce(credits, 0) >= 50;
   get diagnostics n = row_count;
   if n > 0 then
     insert into referral_audience_bonus(referred_email, code, credits) values (lower(new.referred_email), new.code, bonus);
