@@ -147,3 +147,9 @@ weeks in Instantly, same ISB list/copy on both, compare replies/bounces in Janua
   are on Inframail's own server, one dedicated IP 52.162.206.219 (SPF/DKIM/DMARC p=reject checked live), not Microsoft.
   Owner pauses client prospecting the last week of the year; Inframail launch 5 Jan, Explee kept running in parallel
   on part of the list for the comparison.
+- 14 Dec 10:45: the 9 Namecheap domains were NOT migrated (Inframail shows 5 domains, 0 migrated/scheduled): flow
+  #15190 (11 Dec) never reached payment and now blocks every new attempt ("already scheduled in bulk flow 15190,
+  checkout may still be unpaid"); Restore shows an empty form, no cancel button. All 9 re-entered ($5 each, all
+  "Available"), support asked via the in-app chat to cancel #15190 or send its checkout link. Next: owner pays $45
+  (Stripe Link OTP), then Setup Host → 4 mailboxes per domain (same "Clement Moreau" pattern + a 4th) → 4th box on
+  the 5 .com domains → Instantly CSV export for the owner.
