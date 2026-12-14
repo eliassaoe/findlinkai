@@ -586,3 +586,7 @@ replacement link request; the Elastic Email link for us moves to the next exchan
   Ours (placed, dofollow): end of step 5 "Merge duplicates" in `/resources/clean-stale-crm-contact-records` →
   marketingupgrade.pro/blog/crm-hygiene-ai-agent (article checked: on-topic, no spam). Theirs (pending, same day per
   Joris): line in "What to settle first" of that article → `/resources/clean-stale-crm-contact-records`.
+- 14 Dec 2026 (selling side, owner's rules, sent to Ashley / mybacklinks.co, $80 accepted by the owner): no casino, CBD,
+  crypto or vaping, B2B topics only (sales, lead gen, marketing, data, SaaS); link insertions accepted; **English only**;
+  **turnaround 24 h from payment** (was "48 h" in earlier replies). Samples sent: `/resources/scraped-vs-purchased-
+  email-lists-deliverability`, `/resources/clean-stale-crm-contact-records` (we have no guest post published yet).
