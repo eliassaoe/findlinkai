@@ -153,3 +153,9 @@ weeks in Instantly, same ISB list/copy on both, compare replies/bounces in Janua
   "Available"), support asked via the in-app chat to cancel #15190 or send its checkout link. Next: owner pays $45
   (Stripe Link OTP), then Setup Host → 4 mailboxes per domain (same "Clement Moreau" pattern + a 4th) → 4th box on
   the 5 .com domains → Instantly CSV export for the owner.
+- 14 Dec 18:40 (owner: "on lance"): Inframail support (Eman) will migrate the 9 domains manually from the backend.
+  Sent: $45 charge on the card on file authorized; 4 inboxes per domain clement@ / clement.moreau@ / c.moreau@ /
+  moreau@, sender Clement Moreau, no forwarding, redirect to https://isbecologis.fr, platform Instantly, DMARC rua
+  postmaster@, warm-up on; plus a 4th inbox moreau@ on the 5 existing .com domains → 56 inboxes. When done: File
+  Exports → Instantly CSV → owner imports (CSV holds passwords, never commit). Reminder: moving MX off Google ends the
+  Google Workspace mailboxes on the 6 linkfinderai-* domains (owner's call, "tous les domaines").
