@@ -590,3 +590,8 @@ replacement link request; the Elastic Email link for us moves to the next exchan
   crypto or vaping, B2B topics only (sales, lead gen, marketing, data, SaaS); link insertions accepted; **English only**;
   **turnaround 24 h from payment** (was "48 h" in earlier replies). Samples sent: `/resources/scraped-vs-purchased-
   email-lists-deliverability`, `/resources/clean-stale-crm-contact-records` (we have no guest post published yet).
+- 14 Dec 2026 — **snov.io swap completed.** Theirs (live, checked): LinkFinder AI as entry #2 right after Snov.io in
+  snov.io/blog/data-enrichment-tools/ → `/enrichlayer-alternative`, dofollow (rendered as raw markdown text, asked them
+  to fix the anchor). Ours (their Google Doc): FAQ "Do I need to be connected to the person?" on `/linkedin-email-finder`
+  now ends with their sentence, anchor "email finder Chrome extension" → snov.io/extension. The FR/DE/ES versions drop
+  that FAQ, so localize.py was not re-run (it also fails today on 4 untranslated list-card strings, pre-existing).
