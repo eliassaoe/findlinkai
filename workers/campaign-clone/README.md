@@ -163,3 +163,9 @@ weeks in Instantly, same ISB list/copy on both, compare replies/bounces in Janua
   step = set the nameservers of the 9 Namecheap domains to ns1.a6ay.oaklinelegalgroup.com / ns2.a6ay.oaklinelegalgroup.com
   (checked: the same NS already serve atelierthermo.com and renovsolis.com), then tell them; they add DNS records and send
   the Instantly CSV. Waiting on the owner (Namecheap → Domain List → Manage → Nameservers → Custom DNS, ×9).
+- 15 Dec 12:35 (owner logged in to Namecheap, "fais tout"): nameservers of the 9 domains set to
+  ns1/ns2.a6ay.oaklinelegalgroup.com (old: Cloudflare on 7, AWS Route 53 on linkfinderai-sales.com, Namecheap BasicDNS
+  on agenceiacleenmain.com). Registry (Verisign RDAP) confirms 8/9 at once; agenceiacleenmain.com saved, registry
+  pending. Inframail support told; waiting for their DNS records + the Instantly CSV (56 inboxes).
+  Side effects: Google Workspace mail on the linkfinderai-* domains and Namecheap email forwarding on
+  agenceiacleenmain.com stop; anything hosted via Cloudflare/AWS DNS on these domains stops resolving.
