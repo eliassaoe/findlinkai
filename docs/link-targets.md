@@ -605,3 +605,12 @@ replacement link request; the Elastic Email link for us moves to the next exchan
   "always name the linkedin-search-by-email page" to: link `/linkedin-url-finder` (LinkedIn profiles, LinkedIn tools,
   prospecting lists; preferred when both fit) or `/linkedin-search-by-email` (emails, email finders, reverse lookup),
   never the homepage.
+- 15 Dec 2026 — MentionAgent inbox:
+  - **imagetotable.ai** (DR 25, their roundup page has no search traffic): proposed swap. Ours = line at the "Open
+    Google Sheets" step of `/resources/find-linkedin-url-google-sheets` → imagetotable.ai/convert/extract-to-google-sheets;
+    theirs = downstream note in their Sheets extraction add-ons roundup → `/linkedin-url-finder`, anchor "LinkedIn URL
+    finder". We place ours once they agree.
+  - **mailsfinder.com** (DR 8, cited by ChatGPT): swap from September revived; they add our entry to their reverse email
+    lookup roundup first, then send their page + anchor; we place theirs within 24 h.
+  - **favtutor.com** (DR 45, ~26k visits): accepted our $50 offer (link in favtutor.com/articles/no-code-tools/, paid upfront
+    once dofollow is confirmed). Not answered: buying is the owner's call.
