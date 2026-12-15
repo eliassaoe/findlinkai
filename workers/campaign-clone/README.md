@@ -159,3 +159,7 @@ weeks in Instantly, same ISB list/copy on both, compare replies/bounces in Janua
   postmaster@, warm-up on; plus a 4th inbox moreau@ on the 5 existing .com domains → 56 inboxes. When done: File
   Exports → Instantly CSV → owner imports (CSV holds passwords, never commit). Reminder: moving MX off Google ends the
   Google Workspace mailboxes on the 6 linkfinderai-* domains (owner's call, "tous les domaines").
+- 15 Dec 12:10: Inframail shows 14 domains (5 registered + 9 migrated), 4 inboxes each (56). Support (Eman): last
+  step = set the nameservers of the 9 Namecheap domains to ns1.a6ay.oaklinelegalgroup.com / ns2.a6ay.oaklinelegalgroup.com
+  (checked: the same NS already serve atelierthermo.com and renovsolis.com), then tell them; they add DNS records and send
+  the Instantly CSV. Waiting on the owner (Namecheap → Domain List → Manage → Nameservers → Custom DNS, ×9).
