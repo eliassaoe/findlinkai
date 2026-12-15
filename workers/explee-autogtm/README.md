@@ -825,3 +825,14 @@ and size cut to 5+ employees on 8–9 Dec, so the leads since then are the weake
 1.9 hot per 1,000 vs supplements 10.4. Fix proposed to the owner: stop 187263, and spend on the two e-commerce
 campaigns already built and waiting in review (588466 food & drinks, 3,631 leads, 8.6 hot per 1,000 on 187263 but
 from only 347 sends; 588480 home/bedding/decor, 650 leads, untested), ideally from 5 Jan.
+- 15 Dec 10:40 — **what replied, all campaigns of 37293** (Explee "replied" tabs, 31 positive = Hot / Demo / Call booked):
+  - 187263 DTC (18 positive): supplements & natural health **12** (drops, CBD gels, probiotics, capsules, spirulina,
+    collagen, sap, "formules"), food & drinks **3** (honey, wine, gift boxes), cosmetics 1. Unqualified: perfume,
+    serums, skincare, coffee. **~7 of 18 outside France**: Swiss (FR and German), Germany (call booked), Dutch (NL/BE).
+  - 187262 Écoles & formation (10 positive): vocational/compliance training, languages, private/bilingual schools,
+    Swiss schools (3). DigitHelp only qualifies e-commerce, so not reusable for this client.
+  - 187184 Travaux haut de gamme 2, 171549 Prescient studio 1 2 (mostly unqualified "acquisition chez…").
+  - Conclusion: the winning niche is supplements / natural health, and the French pool is used up; the open pool is
+    the same niche in **Switzerland (German), Germany, Austria, Netherlands/Flanders**, local language.
+- State seen in the Explee UI the same morning: 187263 already **Paused**; 588466 food & drinks and 588480 home/decor
+  **Active** (3 sends each, caps $12 / $13); project balance **−$3.60** (no sending without a top-up).
