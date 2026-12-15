@@ -221,3 +221,42 @@ and bots, not people. Real visitors: about 5 a week before, about 14 a week afte
 Signups: 11 before (6 weeks), 6 after (2 weeks); 3 used the app, 2 uploaded a
 CSV, **0 payments** in either period. Visitors after 14 Nov: IN 127, US 63, PK 26,
 FR 24.
+
+### Read-out, 15 Dec 2026 (scheduled check: did anything change?)
+
+YouTube Analytics, 27 Nov–12 Dec (data stops at 12 Dec): **155 views/day,
+60 engaged/day** over 16 days; **1–12 Dec alone 170 / 65**, i.e. back at the
+5-a-day level of 15–26 Nov (170 / 70), against 51 / 29 before the waves.
+11 subscribers in 16 days. Traffic: YouTube search 65% of views (1,617 of
+2,486), subscriber feed 14%, Shorts feed 9% (16 engaged of 230), external 7%.
+
+By family, videos public 27 Nov–9 Dec, views 27 Nov–12 Dec (uploaded360 ×
+schedule1000):
+
+| Family | Videos | Avg views |
+| --- | --- | --- |
+| alt shorts, email ("X Alternative: … Emails Free #shorts") | 9 | 44 (27 without Dropcontact's 179, mostly Shorts feed, 12 engaged) |
+| Best series long | 7 | 33 (Best Free Domain Finder 62, Apollo.io Alternative 49, Best B2B Lead Generation Tool 48) |
+| alt long phone / email / linkedin | 7 / 13 / 2 | 13 / 12 / 11 |
+| alt shorts, phone | 7 | 11 |
+| 360 industry "Leads With Phone Numbers (Bulk)" shorts | 3 | 6 |
+
+Older videos still carry a good share: the Aug "Find Someone's Phone Number in
+10 Seconds" short (173, 74 engaged), Best LinkedIn Email Finder (54), Free Email
+Finder Tool 2026 (53).
+
+Site (PostHog, `utm_source=youtube` or a youtube referrer, people by first
+YouTube visit; method counts sessions ≥ 30 s, so not strictly the same as the
+29 Nov figures): 14–28 Nov 374 visitors, 37 stayed 30 s+, 4 signups, 1 CSV;
+**29 Nov–14 Dec 326 visitors, 53 stayed 30 s+, 19 signups (18 signed up within
+minutes of the YouTube visit), 5 CSV uploads, 0 payments.** Signups mostly IN,
+US, BD; the best converters were "Apollo.io Alternative" (3) and "Scrape
+LinkedIn Profiles Without Apify" (2).
+
+Daily task: ran 13, 14 and 15 Dec at 07:37 UTC, 10 uploads each, 0 failed;
+uploaded through 5 Jan 2027. 606 posts of `schedule1000.json` not uploaded yet
+(clients, head, industry, 360; ~2 months of waves at 10/day). Best series and
+alt are used up. `reprioritize.py` not re-run: its ranking already puts head and
+clients before industry/360 and no new family has data to justify a change.
+Still the next thing to build: more Best-series and "X Alternative" videos
+(the two families that bring views and the signups).
