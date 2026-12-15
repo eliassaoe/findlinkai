@@ -138,3 +138,6 @@ consultants). The PATCH + start on 9 Dec left them at Explee's lead-review step,
 UI; nothing to pause, no 'yes' replies to answer. Project 30475: daily budget $20, autopilot off; 30-day project total
 114 sent / 50 replies / 7 hot leads / $4.56 (all from older campaigns). Decision pending (owner + ChatGPT): approve the
 review and run them to the ~$50 cap each, or drop the test.
+ChatGPT (15 Dec, "Augmenter les conversions CSV"): **drop the Explee test**, put the planned ~$100 and the time on
+`/linkedin-url-finder` (relevant backlinks, AI-cited roundups, internal links). Measure over 30 days: non-branded organic
+clicks, CSV uploads and attributed paid revenue for that page. Both campaigns left in review (they cannot send).
