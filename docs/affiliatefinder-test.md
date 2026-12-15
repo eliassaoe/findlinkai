@@ -300,3 +300,11 @@ ToolJunction lowered to $130 one-off for the ZoomInfo alternatives guide (no tra
   and 0–20 comments per ~10k views (≈0.1% like rate; real channels ≈1–4%)**. Newest: 7,257 views / 0 likes / 0 comments
   (10 Dec), 14,169 views / 3 likes (9 Dec). Subscribers +3.2k for +720k views in 3 months. Nothing paid yet (payment was
   conditional on the account being set up first). Recommendation: no fixed fee; commission-only or drop.
+
+## 15 Dec 2026 — Speak About Digital (Chet), YouTube, refuses affiliate-only
+- Channel (vidIQ): 36.6k subs, niche "Business Software Tutorials" (Pipedrive, sales automation), ~3 videos/day,
+  ~152k long-form views over 30 days for 103 videos → **~1.5k views per video** (lifetime avg 2.7k). Views look organic.
+- Break-even rule (~$9.50 per 1,000 avg views) puts a fixed fee worth **~$15–25 per video**; anything above is a bet.
+- Reply sent via AF: one paid tutorial + 25% recurring commission, paid once the video is live; asked for their
+  rate (single and pack), 90-day avg views on software tutorials, audience countries, sample sponsored videos;
+  offered a free account with credits. No amount offered.
