@@ -810,3 +810,18 @@ $103.92, $20.78 per hot lead; all time 5,491 contacted, 163 replied, 21 hot, 35 
     follow-ups inherited from the project (DigitHelp template). Compare hot leads per 1,000 sent after ~1,500 sends.
   - Campaigns are created in the UI (explee.com/app-auto-gtm/p/<project>/new, auto-create), then targeting is patched
     with `explee-campaign-patch`.
+
+## 15 Dec 2026 — DigitHelp / prescient.studio: why the cost per hot lead doubled (owner: "$20 → $40+")
+Only campaign sending is **187263 DTC nutrition & beauté** ($25/day):
+| Window | Sent | Replies | Hot | Spend | Per hot |
+|---|---|---|---|---|---|
+| 30 days to ~8 Dec (earlier read) | 2,598 | 20 | 5 | $104 | **$21** |
+| last 30 days | 4,801 | 31 | 3 | $192 | **$64** |
+| last 7 days | 2,205 | 11 (all auto-replies) | 0 | $88 | — |
+| all time | 10,960 | 84 | 10 | $438 | $44 |
+Causes: (1) the good pool ran out on 8 Dec (`lead_pool_exhausted`, 106 left); to refill it the revenue rule was dropped
+and size cut to 5+ employees on 8–9 Dec, so the leads since then are the weaker remainder; (2) December: the last
+7 days' 15 replies are all out-of-office, and e-commerce founders are in peak season; (3) cosmetics converted at
+1.9 hot per 1,000 vs supplements 10.4. Fix proposed to the owner: stop 187263, and spend on the two e-commerce
+campaigns already built and waiting in review (588466 food & drinks, 3,631 leads, 8.6 hot per 1,000 on 187263 but
+from only 347 sends; 588480 home/bedding/decor, 650 leads, untested), ideally from 5 Jan.
