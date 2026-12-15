@@ -842,3 +842,14 @@ from only 347 sends; 588480 home/bedding/decor, 650 leads, untested), ideally fr
   removed); target role = founders/CEOs/owners/MDs only. Positive: French-speaking e-commerce brand, monthly ad spend
   above threshold, founder-led. Negative: no paid acquisition, pure lead-gen. **Not started** (start blocked for
   owner confirmation; project balance −$3.60). The archived 1 Dec "E-commerces France 5 000 €+" campaign never sent.
+- 15 Dec ~11:10 (owner): campaign 628839 filtered via `explee-campaign-patch` — size 5-50 employees (ideal 5-20,
+  exclude >50), positive "ad pixel = priority", negative ">50 employees, chains, marketplaces (Shein, ManoMano, Jules)";
+  campaign agent asked in chat to drop >50-employee / marketplace leads from the 10,320 pending and send pixel companies
+  first (new search queued). Daily cap $8.
+- 15 Dec ~11:00-11:25 — relance of every interested Prescient/DigitHelp lead except call booked (owner): **excluded**
+  Jonathan Blondiau (CBX) and Philipp Fitz (Avelion), call booked; Soyana (declined) and Vitamoon (complaint).
+  **Sent** (cal.com link of Sébastien): Minérasève (Jérémie), NYM (Mustapha, cc'd), AlguaThera (Eve), Apyforme
+  (Yoann), Gramme 7 (Sandie), signed by the thread persona (Sébastien or Tom). **Blocked**: One Supplements (Explee
+  follow-up limit), Beauvence, Beesdream, Domaine Sainte-Marie (Tom's sending mailbox no longer exists), Your Healthy
+  Fix (3 replies already). **Skipped**: Blob Lab (told in October their budget is too small). Blozenn: send clicked
+  when Chrome disconnected, unverified. SwissBioLab and the 14 non-e-commerce leads (schools, works, coaching): not done.
