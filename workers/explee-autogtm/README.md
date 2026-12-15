@@ -836,3 +836,9 @@ from only 347 sends; 588480 home/bedding/decor, 650 leads, untested), ideally fr
     the same niche in **Switzerland (German), Germany, Austria, Netherlands/Flanders**, local language.
 - State seen in the Explee UI the same morning: 187263 already **Paused**; 588466 food & drinks and 588480 home/decor
   **Active** (3 sends each, caps $12 / $13); project balance **−$3.60** (no sending without a top-up).
+- 15 Dec 11:00 (owner: "ne te limite pas au complément alimentaire", French only): new campaign **628839 "E-commerces
+  francophones tous secteurs avec pub Meta/Google (dirigeants)"** created in 37293, FR/BE/LU/CH, all e-commerce
+  sectors. Explee's defaults fixed: example clients = Leleshop, One Supplements, Beesdream, Beauvence (big brands
+  removed); target role = founders/CEOs/owners/MDs only. Positive: French-speaking e-commerce brand, monthly ad spend
+  above threshold, founder-led. Negative: no paid acquisition, pure lead-gen. **Not started** (start blocked for
+  owner confirmation; project balance −$3.60). The archived 1 Dec "E-commerces France 5 000 €+" campaign never sent.
