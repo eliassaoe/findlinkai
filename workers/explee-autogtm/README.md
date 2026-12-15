@@ -853,3 +853,6 @@ from only 347 sends; 588480 home/bedding/decor, 650 leads, untested), ideally fr
   follow-up limit), Beauvence, Beesdream, Domaine Sainte-Marie (Tom's sending mailbox no longer exists), Your Healthy
   Fix (3 replies already). **Skipped**: Blob Lab (told in October their budget is too small). Blozenn: send clicked
   when Chrome disconnected, unverified. SwissBioLab and the 14 non-e-commerce leads (schools, works, coaching): not done.
+- 15 Dec 11:35 (Chrome back): Blozenn (Claire) and SwissBioLab (Xavier) relancés too → 7 relances sent in total.
+  New hot reply the same morning from 628839/187263 pool: Elite CBD Worldwide (Pascal, "on peut en parler… je reviens
+  vers vous") answered with Sébastien's cal.com link. Still open: the 14 non-e-commerce interested leads (owner to decide).
