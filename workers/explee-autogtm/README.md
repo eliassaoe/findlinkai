@@ -856,3 +856,9 @@ from only 347 sends; 588480 home/bedding/decor, 650 leads, untested), ideally fr
 - 15 Dec 11:35 (Chrome back): Blozenn (Claire) and SwissBioLab (Xavier) relancés too → 7 relances sent in total.
   New hot reply the same morning from 628839/187263 pool: Elite CBD Worldwide (Pascal, "on peut en parler… je reviens
   vers vous") answered with Sébastien's cal.com link. Still open: the 14 non-e-commerce interested leads (owner to decide).
+- 15 Dec ~12:10 — non-e-commerce interested leads (owner: "s'il y a encore des gens à relancer, relance"): Anne Crosset
+  (Yelsi) sent. Kate Doherty (Lennen) typed but the Send click missed (window resized), not sent. Ibtissam Saad (ICARE)
+  typed, send blocked by auto mode pending the owner's explicit OK. Rachid (Wake Up Success) and Christophe (LBM Paris):
+  Tom's mailbox gone. Jacques (villas), Marco (CFPAE), Franck (ECS): Explee follow-up limit. Not checked yet: Khaled
+  (Kality), Jérôme (Coursathome), Jean-Marie (Transitions Pro), Mila (UNIL MBA). German-speaking (SkillForward, BWSZO)
+  left out: DigitHelp works in French only.
