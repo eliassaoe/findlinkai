@@ -614,3 +614,8 @@ replacement link request; the Elastic Email link for us moves to the next exchan
     lookup roundup first, then send their page + anchor; we place theirs within 24 h.
   - **favtutor.com** (DR 45, ~26k visits): accepted our $50 offer (link in favtutor.com/articles/no-code-tools/, paid upfront
     once dofollow is confirmed). Not answered: buying is the owner's call.
+- 15 Dec 2026 — favtutor.com checked in Semrush (RankerFox, US db): Authority Score 35, US organic ~4.7k/month (−25%),
+  4.2k ref. domains; audience = programming students (top pages: Python/Java/C++/SQL tutorials, homework help). The
+  proposed page `/articles/no-code-tools/` has no traffic, no keywords, 0 backlinks in Semrush. No page close to
+  B2B prospecting. Recommendation to the owner: don't pay the $50 (off-topic audience, falling traffic, zero-traffic
+  target page); a free swap only.
