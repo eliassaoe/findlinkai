@@ -308,3 +308,7 @@ ToolJunction lowered to $130 one-off for the ZoomInfo alternatives guide (no tra
 - Reply sent via AF: one paid tutorial + 25% recurring commission, paid once the video is live; asked for their
   rate (single and pack), 90-day avg views on software tutorials, audience countries, sample sponsored videos;
   offered a free account with credits. No amount offered.
+- 15 Dec 19:00 — owner spotted it, vidIQ confirms: the last 50 long videos (30 Nov–10 Dec, Lodgify / GoHighLevel
+  batches published 10–30 at a time) sit at **0–70 views, median ~12**. The 2.7k lifetime average comes from old
+  videos; the "~1.5k per video over 30 days" was the back catalogue, not new uploads. A new sponsored video would
+  likely get tens of views → **worth no fixed fee**. Verdict: commission-only or drop.
