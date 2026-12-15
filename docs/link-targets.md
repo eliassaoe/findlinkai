@@ -38,8 +38,14 @@ Search Console, paying countries (US, GB, CA, AU, DE, FR, AE), 5 Nov – 4 Dec 2
 | `/phantombuster-alternative` | 135 | 53 | PhantomBuster alternative |
 | `/linkedin-email-finder`, best email finder / best LinkedIn pages | | 13–40 | the page's keyword |
 
-Every swap asks first for `/linkedin-search-by-email` until it reaches the top 5, then `/linkedin-url-finder`, then
-the three alternatives above. Never the homepage (a directory listing is the only exception). Stack links on one page.
+**Update 15 Dec 2026 (owner: "both pages are worth it"):** `/linkedin-search-by-email` and `/linkedin-url-finder`
+are now co-priority, alternate between them swap by swap. Why: 3 of the 4 new buyers of December (CA, IN, US) and the
+loyal US subscriber landed from Google on `/linkedin-url-finder` and paid within the hour (CSV upload → gated
+results → direct checkout, or plan picked before signup). It sits at 4–5 on "linkedin finder" / "linkedin profile
+finder" (~40 clicks per 2 weeks, flat), so a move to the top 3 should roughly double its clicks. Anchors: LinkedIn
+URL finder · find LinkedIn profile URL · LinkedIn profile finder.
+
+Every swap asks for one of these two pages until both are in the top 3–5, then the three alternatives above. Never the homepage (a directory listing is the only exception). Stack links on one page.
 
 ## Priority 1 — page 2-3, mid-size competitor: links move these most
 
