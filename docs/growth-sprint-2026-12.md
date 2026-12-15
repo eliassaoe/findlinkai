@@ -130,3 +130,11 @@ Owner said yes (10:46) to rollover, the renewal reminder and referral credits.
   `bulk_gate_preview_rate_shown`). ChatGPT's 3 extra ideas: (1) more fields on a finished list (phones shipped; others later),
   (2) "enrich new rows automatically" via Sheets, (3) this preview/miss-cost line. ChatGPT + me: renewal reminder only as a
   "credits now roll over" message once rollover ships (5 churn/recap emails already run). Next: let the data come in (~24 Dec).
+
+## 15 Dec 2026 — Action 4 (Explee 590697 / 590705) read-out: the test never ran
+explee-read (armed, then disarmed): both campaigns are `status: review`, `status_reason: pipeline_completed` since 9 Dec,
+**0 emails sent, 0 replies, $0 spent**; leads waiting for review: 4,899 (590697 Clay/enrichment) and 5,991 (590705 CRM
+consultants). The PATCH + start on 9 Dec left them at Explee's lead-review step, which needs an approval in the Explee
+UI; nothing to pause, no 'yes' replies to answer. Project 30475: daily budget $20, autopilot off; 30-day project total
+114 sent / 50 replies / 7 hot leads / $4.56 (all from older campaigns). Decision pending (owner + ChatGPT): approve the
+review and run them to the ~$50 cap each, or drop the test.
