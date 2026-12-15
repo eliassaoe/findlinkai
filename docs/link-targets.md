@@ -601,3 +601,7 @@ replacement link request; the Elastic Email link for us moves to the next exchan
   to fix the anchor). Ours (their Google Doc): FAQ "Do I need to be connected to the person?" on `/linkedin-email-finder`
   now ends with their sentence, anchor "email finder Chrome extension" → snov.io/extension. The FR/DE/ES versions drop
   that FAQ, so localize.py was not re-run (it also fails today on 4 untranslated list-card strings, pre-existing).
+- 15 Dec 2026: MentionAgent workspace "LinkFinder AI" → Voice → voice & tone notes changed (saved, read back) from
+  "always name the linkedin-search-by-email page" to: link `/linkedin-url-finder` (LinkedIn profiles, LinkedIn tools,
+  prospecting lists; preferred when both fit) or `/linkedin-search-by-email` (emails, email finders, reverse lookup),
+  never the homepage.
