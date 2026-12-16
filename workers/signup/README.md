@@ -191,3 +191,17 @@ partner code and mint 525-credit accounts. The condition is now `credits >= 50` 
 attribution pays nothing). 0 bonuses had ever been paid. Known limits: it is a balance check, not an eligibility
 flag; if verification provisioning is fixed, unverified allowlist email signups (10 credits) miss the bonus too.
 Long-term fix: store an immutable `signup_tier` on the account at signup and test that instead.
+
+### 16 Dec review (day 3: abuse, cost, correctness)
+- Signups 13 Dec 12:00 → 16 Dec 10:00 Paris: 66 `signup_success` (PostHog), ~58 outside the allowlist (IN 38, PK 4,
+  NG 3, KE 2, …). About 22/day vs ~16.5/day in the 9–12 Dec baseline (rough, pre/post only).
+- Supabase, new non-paying accounts: 42 ran at least one lookup, 144 lookups in all (mostly name → LinkedIn URL);
+  no account exhausted 25 credits in burst beyond the demo pattern (top: 29 lookups in 2 min on one gmail account).
+- Duplicate inputs across accounts: only the onboarding examples (Satya Nadella / Microsoft on 14 accounts, etc.).
+- `referral_audience_bonus` rows since 13 Dec: **0** (the >= 50 fix holds).
+- Abuse signal: **10 disposable-mail accounts** (getmail.tech, mailgero.co.in, growmailers.com, butcherity.com,
+  addrslabs.com, ocltp.com, hidingpost.net, moiff.com, chancetofind.com, datingbomb.com), email/password signups
+  (PROVISION_SECRET still unbound). 4 lookups among them. Cost negligible today; fix = block disposable domains at
+  email signup, to agree with ChatGPT before deploying. No change made.
+- Checkout from outside the allowlist: 2 users reached checkout, 1 payment succeeded, 1 failed (country approximated
+  from PostHog GeoIP). Too early to read; next review 20 Dec (activation).
