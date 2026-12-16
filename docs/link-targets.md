@@ -667,3 +667,9 @@ replacement link request; the Elastic Email link for us moves to the next exchan
   `/resources/find-linkedin-email`, after the "Download the enriched list" step → marketingupgrade.pro/blog/
   build-cold-email-list-ai-agent. Theirs pending (same day per Joris): approval step of that article, "LinkedIn
   profile finder" → `/linkedin-url-finder`. softsnoop.com agreed to turn their plain-text row into a link.
+- 16 Dec ~22:50 — **joshwp.com, Semrush (US) on the two pages they offered for $30 (USDT)**:
+  `/oxylabs-vs-proxyshare/` page AS 2, 1 ref. domain, 0 organic traffic/keywords; `/webshare-proxy-vs-proxyshare/`
+  page AS 2, **87 ref. domains / 287 backlinks**, 0 organic traffic/keywords. Site: ~790 US visits/month (−66%),
+  traffic mostly from JPG/PNG→PDF converter subdomains and a Doola review; their best proxy page
+  (`/best-proxy-providers/`) gets ~12 visits. Best of the two = webshare-proxy-vs-proxyshare (link equity only, no
+  readers). Payment only in crypto, which we don't do. Recommendation: no.
