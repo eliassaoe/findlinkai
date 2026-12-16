@@ -55,3 +55,12 @@ Paid YouTube/affiliate tests, link swaps toward other pages, new SEO page famili
   The FR/DE/ES versions were not regenerated (localize.py still stops on 4 untranslated strings, pre-existing).
   **No title/H1 change before 30 Dec.** Baseline to compare (GSC 18 Nov–15 Dec): `/linkedin-url-finder` 182 clicks
   pos 8.9 (US 3, pos 12); `/linkedin-search-by-email` 325 clicks pos 16.6 (US 10, pos 26). Re-check 30 Dec and 13 Jan.
+- 16 Dec — lever 1 checked live on all 4 pages.
+- 16 Dec — **lever 2 blocked on the owner**: the Google Cloud console in the owner's Chrome shows "Google Cloud access
+  blocked" (2-step verification enforced since 12 Oct 2025) for the signed-in account, so the Marketplace SDK
+  Store listing status could not be read. The public listing still shows the old title and 0 reviews.
+- 16 Dec — **lever 3 cannot be measured yet**: every `enrichment_history` row has `source = 'app'` (142k rows / 120
+  days), so API / Sheets add-on / n8n / HubSpot lookups are not told apart; `dodo_webhook_events` holds only 2
+  `payment.succeeded` rows (no cancellations). PostHog shows the interest (sheets_addon_clicked 259 users, api_key_copied
+  95, crm_audit_sync_connected 2) but not repeat use. First step = tag the channel on each lookup (API worker +
+  add-on + n8n node send a source), then compare retention after 4–6 weeks. To agree with ChatGPT before building.
