@@ -647,3 +647,12 @@ replacement link request; the Elastic Email link for us moves to the next exchan
   goodday.work, zeroado.com, siteefy.com, saleshandy.com, teamed.global, saascrmreview.com, apollotechnical.com,
   hothawk.ai, nextinhr.com, toflow.ai, leadhaste.com. Skipped (deal pages, not swaps): fastlancer.org, ecomify.net,
   blog.laratranslate.com, outlierkit.com; mailmodo.com (paid); work-management.org (archived).
+- 16 Dec evening (support@ inbox): **Danish Lead Co** (Sarah Nielsen) chased the 16 Nov deal. Their article
+  (danishleadco.io/blog/10-best-outbound-sales-agencies-for-b2b-lead-generation) checked: our link is **not** there.
+  Replied: still yes, as agreed ("Kaspr alternative" → `/kaspr-alternative`), and we add Danish Lead Co to
+  `/best-b2b-lead-generation-agencies` within 24 h once theirs is live. Kept off the money pages on purpose
+  (link-farm profile: 305k backlinks from 10.1k domains, 646 visits/month).
+- 16 Dec — **Johnson Gaius** (johnsongaius615@gmail.com, Reddit & Quora + AI visibility + email marketing offer):
+  replied per owner: no upfront payment for unproven work; start commission-only through the affiliate program
+  (25% recurring), paid engagement only after first results. Asked how he works Reddit/Quora (aged accounts?),
+  proof for a similar SaaS, and whether he'd start commission-only for 1–2 months.
