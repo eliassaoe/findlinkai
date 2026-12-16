@@ -663,3 +663,7 @@ replacement link request; the Elastic Email link for us moves to the next exchan
   Considering" reads "LinkedIn URL finder" as **plain text, no link**, no brand name, price "$29/Month". Asked them
   to link it (dofollow → `/linkedin-url-finder`), name it "LinkFinder AI (LinkedIn URL finder)", and gave an accurate
   price ("from $29/month (annual) or $25 one-time packs"). Ours stays live.
+- 16 Dec ~22:30 — **marketingupgrade.pro second swap agreed and ours placed** (checked live): bulk section of
+  `/resources/find-linkedin-email`, after the "Download the enriched list" step → marketingupgrade.pro/blog/
+  build-cold-email-list-ai-agent. Theirs pending (same day per Joris): approval step of that article, "LinkedIn
+  profile finder" → `/linkedin-url-finder`. softsnoop.com agreed to turn their plain-text row into a link.
