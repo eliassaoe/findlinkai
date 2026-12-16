@@ -619,3 +619,17 @@ replacement link request; the Elastic Email link for us moves to the next exchan
   proposed page `/articles/no-code-tools/` has no traffic, no keywords, 0 backlinks in Semrush. No page close to
   B2B prospecting. Recommendation to the owner: don't pay the $50 (off-topic audience, falling traffic, zero-traffic
   target page); a free swap only.
+- 16 Dec 2026 — MentionAgent inbox:
+  - **imagetotable.ai**: George agreed. Ours placed and checked live (dofollow, "Open Google Sheets" step of
+    `/resources/find-linkedin-url-google-sheets` → imagetotable.ai/convert/extract-to-google-sheets). Waiting for theirs
+    (Sheets extraction add-ons roundup → `/linkedin-url-finder`, anchor "LinkedIn URL finder").
+  - **softsnoop.com** (DR 18, their roundup page has no search traffic): proposed a short entry in their technographic
+    data roundup → `/linkedin-url-finder`, anchor "LinkedIn URL finder"; in return a dofollow mention of SoftSnoop on a
+    relevant page of ours (asked which of their pages; MentionAgent's draft linked the homepage, rewritten).
+  - **moneywisehub.org**: declined (consumer finance site). Closed with a thank-you.
+  - **textify.ai**: re-confirmed their side within 24–48 h; no reply sent (we already confirmed twice). Ours on
+    `/linkedin-profile-scraper` within 48 h of their live URL.
+  - **joshwp.com**: accepted $30 but only on proxy comparison posts (oxylabs-vs-proxyshare / webshare-proxy-vs-proxyshare,
+    not the scraping guide we asked for) and only in USDT crypto. Not answered: owner's call (recommendation: no).
+  - **saasylinks.com**: Vikas asks again for the 12 months of Professional on vikas@saasylinks.com, now renewing every
+    year while the listing stays live. Not answered: owner's call.
