@@ -637,3 +637,13 @@ replacement link request; the Elastic Email link for us moves to the next exchan
     `/best-intent-data-providers`, after the technographic-signals paragraph, anchor "technographic data platforms" →
     softsnoop.com/blog/best-technographic-data-platforms/. Theirs pending: entry under "Other Technographic Data Tools
     Worth Considering" → `/linkedin-url-finder`, anchor "LinkedIn URL finder".
+- 16 Dec ~13:30 — **second-swap campaign (owner: "with partners, two swaps rather than one")**. Sent in each MentionAgent
+  thread to the 16 closed partners with a single exchange: uprawmedia.com, outx.ai, instantdm.com, socialthink.io,
+  chasedimond.com, nudgify.com, ourcodeworld.com, aureliatalent.com, pixteller.com, adaptlypost.com, sorank.com,
+  peopledb.co, lymlyt.pro, apiserpent.com, flowengine.cloud, outreachbloom.com. Ask: theirs → `/linkedin-url-finder`
+  ("LinkedIn profile finder") or `/linkedin-search-by-email` ("find a LinkedIn profile by email"), from an article where
+  a LinkedIn lookup fits; ours = dofollow to a page of their choice, from a different page of ours than the first
+  swap; we offer to go first. Skipped (already 2+ exchanges or a 2nd already proposed): oneup.today, postoria.io,
+  goodday.work, zeroado.com, siteefy.com, saleshandy.com, teamed.global, saascrmreview.com, apollotechnical.com,
+  hothawk.ai, nextinhr.com, toflow.ai, leadhaste.com. Skipped (deal pages, not swaps): fastlancer.org, ecomify.net,
+  blog.laratranslate.com, outlierkit.com; mailmodo.com (paid); work-management.org (archived).
