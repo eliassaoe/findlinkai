@@ -1,0 +1,47 @@
+# One-month growth plan, 16 Dec 2026 → 16 Jan 2027
+
+Owner (16 Dec): focus on what moves `MRR = new customers per month ÷ churn × ARPU`; core positioning = **find
+LinkedIn URLs** (from name + company, or from email); emails, phones, websites and scraping are second enrichments.
+Link swaps continue but only toward the two money pages. Affiliate/YouTube paid tests stop.
+
+## Numbers refreshed 16 Dec (Search Console 18 Nov–15 Dec vs 21 Oct–17 Nov; PostHog; Supabase)
+
+| | Now | Note |
+| --- | --- | --- |
+| Organic clicks, 28 days | 4,965 | −12% vs the previous 28 days (5,655) |
+| … India | 2,482 (50%) | mostly `/linkedin-phone-number-finder` (2,107 clicks site-wide) |
+| … US | 569 site-wide; 320 attributed by page | **193 land on the homepage**; `/linkedin-url-finder` 3 clicks (pos 12), `/linkedin-search-by-email` 10 (pos 26) |
+| `/linkedin-url-finder`, all countries | 182 clicks, pos 8.9 | |
+| LinkedIn-finder queries, 90 days | 781 clicks, avg pos 4.7 | "linkedin profile finder" pos 5.1, "linkedin finder" pos 5.5, "find linkedin profile" pos 6.1: page-1 but not top 3 |
+| `checkout_payment_success` | Sep 4 payers · Oct 3 · Nov 2 · Dec (to 16th) 4 | still ~3/month |
+| Sheets add-on listing (1096371450007) | title still "Linkedin profile URL Finder : LinkFinder AI", ~228 users, **0 reviews** | the 7 Dec retitle + v7 sent to review is **not live** 9 days later |
+
+## The three levers, and the first moves
+
+### 1. More paying visitors on the LinkedIn-finder pages (target: 3 → 10 new customers/month)
+- The US barely reaches the money pages: in the US, Google sends the LinkedIn-finder searches to the homepage, and the
+  two tool pages sit at positions 12 and 26. Work on the head terms where we are page-1 but not top 3:
+  "linkedin profile finder", "linkedin finder", "find linkedin profile", "linkedin url finder", "email to linkedin".
+- Internal links: `/linkedin-phone-number-finder` (2,107 clicks/28 d), `/linkedin-email-finder` (431), the homepage
+  and `/linkedin-profile-scraper` should link to `/linkedin-url-finder` / `/linkedin-search-by-email` with keyword anchors.
+- Page work on `/linkedin-url-finder`: title/H1 around "LinkedIn profile finder", answer the query above the fold,
+  list input (CSV / Sheets) right there, FAQ from the real queries. Re-check positions after 2 and 4 weeks.
+- Link swaps: only toward these two pages (already in MentionAgent's voice notes, 15 Dec).
+
+### 2. The Google Sheets add-on listing as a second channel
+- Find out why the 7 Dec listing/v7 is not live (Google Cloud → Marketplace SDK → Store listing: still in review,
+  rejected, or never published). Owner's Google account; nothing is changed without his go.
+- Title keyword-first (Derrick: "LinkedIn, Email, Phone Finder & AI — Derrick", 34K installs, 343 reviews).
+- Reviews: ask real active add-on users after a successful run, **no reward** (Marketplace policy forbids incentivized
+  ratings).
+
+### 3. Halve churn (22% → 11%/month)
+- Most leavers run one list in 1–3 days. Move them to recurring use: Sheets add-on, CRM, API (`docs/derrick-benchmark.md`,
+  `docs/churn-pause.md`). First step: measure churn by usage channel (CSV-only vs Sheets/API/CRM) from Dodo +
+  `enrichment_history.source`, to confirm the lever before building.
+
+## Not doing this month
+Paid YouTube/affiliate tests, link swaps toward other pages, new SEO page families, new Explee campaigns for LinkFinder.
+
+## Log
+- 16 Dec: numbers refreshed, plan written; to agree with ChatGPT ("Augmenter les conversions CSV" chat) before shipping.
