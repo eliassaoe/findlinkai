@@ -656,3 +656,10 @@ replacement link request; the Elastic Email link for us moves to the next exchan
   replied per owner: no upfront payment for unproven work; start commission-only through the affiliate program
   (25% recurring), paid engagement only after first results. Asked how he works Reddit/Quora (aged accounts?),
   proof for a similar SaaS, and whether he'd start commission-only for 1–2 months.
+- 16 Dec ~22:00 — **marketingupgrade.pro** swap confirmed live both ways (theirs checked: "CRM cleanup checklist" →
+  `/resources/clean-stale-crm-contact-records`, no nofollow). Joris offered more; proposed a second swap → 
+  `/linkedin-url-finder` ("LinkedIn profile finder"), our side a second article of theirs from another page of ours.
+- 16 Dec ~22:00 — **softsnoop.com** says added, but checked: the row in "Other Technographic Data Tools Worth
+  Considering" reads "LinkedIn URL finder" as **plain text, no link**, no brand name, price "$29/Month". Asked them
+  to link it (dofollow → `/linkedin-url-finder`), name it "LinkFinder AI (LinkedIn URL finder)", and gave an accurate
+  price ("from $29/month (annual) or $25 one-time packs"). Ours stays live.
