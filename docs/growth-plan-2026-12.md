@@ -45,3 +45,13 @@ Paid YouTube/affiliate tests, link swaps toward other pages, new SEO page famili
 
 ## Log
 - 16 Dec: numbers refreshed, plan written; to agree with ChatGPT ("Augmenter les conversions CSV" chat) before shipping.
+- 16 Dec 12:40: ChatGPT agreed (order, internal links first, wait 14 days before touching title/H1 of
+  `/linkedin-url-finder`, keyword ownership: homepage = brand/broad, `/linkedin-url-finder` = profile finder by name +
+  company, `/linkedin-search-by-email` = by email; track tier-1 non-branded clicks and payments separately).
+- 16 Dec ~13:30 — **lever 1 shipped (internal links only)**: one line under the hero CTA of the homepage ("One person? Use
+  the LinkedIn profile finder … or find a LinkedIn profile by email") and one line under the intro of
+  `/linkedin-phone-number-finder`, `/linkedin-email-finder`, `/linkedin-profile-scraper` ("Don't have the LinkedIn URL
+  yet? Get it first with the LinkedIn profile finder (name and company), or find the LinkedIn profile by email").
+  The FR/DE/ES versions were not regenerated (localize.py still stops on 4 untranslated strings, pre-existing).
+  **No title/H1 change before 30 Dec.** Baseline to compare (GSC 18 Nov–15 Dec): `/linkedin-url-finder` 182 clicks
+  pos 8.9 (US 3, pos 12); `/linkedin-search-by-email` 325 clicks pos 16.6 (US 10, pos 26). Re-check 30 Dec and 13 Jan.
