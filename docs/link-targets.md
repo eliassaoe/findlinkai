@@ -633,3 +633,7 @@ replacement link request; the Elastic Email link for us moves to the next exchan
     not the scraping guide we asked for) and only in USDT crypto. Not answered: owner's call (recommendation: no).
   - **saasylinks.com**: Vikas asks again for the 12 months of Professional on vikas@saasylinks.com, now renewing every
     year while the listing stays live. Not answered: owner's call.
+  - 16 Dec ~12:00 — **softsnoop.com** agreed. Ours placed and checked live (dofollow): ZoomInfo section of
+    `/best-intent-data-providers`, after the technographic-signals paragraph, anchor "technographic data platforms" →
+    softsnoop.com/blog/best-technographic-data-platforms/. Theirs pending: entry under "Other Technographic Data Tools
+    Worth Considering" → `/linkedin-url-finder`, anchor "LinkedIn URL finder".
