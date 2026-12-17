@@ -704,3 +704,7 @@ replacement link request; the Elastic Email link for us moves to the next exchan
   "The Hidden Productivity Costs of Poor Digital Device Management", anchor "CleanMyPhone" → macpaw.com/cleanmyphone
   (MacPaw, legit software; fits "tech, software and B2B topics"). Confirmed, asked for a business-team angle
   (sales/remote/field teams). Content due next week; then send the PayPal invoice (owner).
+- 17 Dec 18:22 — **selling: Agata Batko (Linkhouse, agata@linkhousehub.com)** asked for sponsored article / link
+  insertion / brand mention rates. Sent: guest post $150, link insertion or brand mention with link $100; tech,
+  software, marketing, sales and B2B only, English, no casino/betting/crypto/forex/loans/CBD/vaping/adult/pharma/dating;
+  dofollow permanent; PayPal invoice upfront; live within 24 h of payment + content.
