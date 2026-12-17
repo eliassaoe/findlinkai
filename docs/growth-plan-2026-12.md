@@ -64,3 +64,19 @@ Paid YouTube/affiliate tests, link swaps toward other pages, new SEO page famili
   `payment.succeeded` rows (no cancellations). PostHog shows the interest (sheets_addon_clicked 259 users, api_key_copied
   95, crm_audit_sync_connected 2) but not repeat use. First step = tag the channel on each lookup (API worker +
   add-on + n8n node send a source), then compare retention after 4–6 weeks. To agree with ChatGPT before building.
+
+## 17 Dec — real US search volumes (Semrush keyword overview, US, monthly)
+**LinkedIn-finder cluster (`/linkedin-url-finder`, `/linkedin-search-by-email`) — 20 head terms ≈ 1,750/month:**
+find linkedin url 260 (KD 43) · find someone on linkedin 260 (31) · linkedin lookup 140 (58) · linkedin profile lookup
+140 (41) · linkedin profile search by name 140 (27) · email to linkedin 110 (53) · find linkedin profile by name and
+company 110 (44) · linkedin finder 90 (49) · linkedin search by email 90 (36) · linkedin email lookup 70 (28) · linkedin
+profile finder 70 (39) · find linkedin profile 50 · find linkedin profile by email 50 (KD 10) · search linkedin by email 50 ·
+linkedin url finder 30 · 5 more at 10–20.
+**LinkedIn-email cluster (`/linkedin-email-finder`) — 10 terms ≈ 3,330/month, easier:** linkedin email finder 1,000 (KD 30) ·
+email finder from linkedin 880 (26) · linkedin email extractor 390 (21) · find email from linkedin 320 (20) · how to find
+someone's email on linkedin 260 (17) · linkedin email scraper 260 (38) · get email from linkedin 140 (15) · others ≤40.
+(Informational "how to find my linkedin url" 3,600 is people looking for their own URL: not buyers.)
+**Read:** today the three pages get ~40 US clicks/month (url-finder 3, search-by-email 10, email-finder 25 at pos 14.5).
+Top 3 on both clusters ≈ 20% CTR on ~5,100 head searches + long tail → **~1,500–2,000 US visits/month (×40–50)**; at
+0.5–1% visit-to-paid, **+8 to +20 customers/month**. The email-finder cluster is twice the volume with lower KD: link
+building should cover `/linkedin-email-finder` too, not only the two LinkedIn-URL pages.
