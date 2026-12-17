@@ -100,3 +100,9 @@ NIS2 project are exactly the excluded ones, so directors forward and nothing com
   d'adopter la loi NIS2 : plus de 18 000 entreprises françaises sont concernées, dont votre secteur. »; P3 « On prépare
   l'entreprise jusqu'à la certification ISO 27001, la preuve de conformité la plus simple. »; P4 « Est-ce vous qui
   portez ce sujet chez {entreprise} ? ». Start **5 Jan 2027** (holidays), $10/day, read-out at ~1,500 emails.
+- 17 Dec ~10:50 — owner relays the client: **aim at compliance people**. NIS2 BE 576250 patched again: target_role =
+  responsable conformité / compliance officer, responsable qualité / QHSE / certifications, GRC, DPO; RSSI only as a
+  fallback; no DG, no IT (DSI/IT manager moved to the negative criterion). Instructions: « On écrit au responsable
+  conformité, qualité ou certifications (à défaut le RSSI). » Explee moved the campaign from review to **discovery**
+  (new lead search with the new role; the old CEO list is no longer the one waiting). The search may stall while the
+  search balance is negative. France spec uses the same persona.
