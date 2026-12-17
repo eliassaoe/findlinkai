@@ -673,3 +673,8 @@ replacement link request; the Elastic Email link for us moves to the next exchan
   traffic mostly from JPG/PNG→PDF converter subdomains and a Doola review; their best proxy page
   (`/best-proxy-providers/`) gets ~12 visits. Best of the two = webshare-proxy-vs-proxyshare (link equity only, no
   readers). Payment only in crypto, which we don't do. Recommendation: no.
+- 17 Dec 09:45 — **imagetotable.ai swap completed** (theirs checked live: "Which Tool Is Right for Your Sheets
+  Workflow?" section of imagetotable.ai/blog/best-google-sheets-document-extraction-addons, "LinkedIn URL finder" →
+  `/linkedin-url-finder`, no nofollow). Proposed a second swap → `/linkedin-search-by-email`.
+- 17 Dec — **softsnoop.com**: row still plain text (checked). Re-asked for the link; declined their paid top-3
+  offer (page has no search traffic).
