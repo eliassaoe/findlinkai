@@ -686,3 +686,9 @@ replacement link request; the Elastic Email link for us moves to the next exchan
     anchor "LinkFinder AI" → `/linkedin-url-finder`.
   - **lymlyt.pro** (Jay, DR 12, ~18 visits): agreed, will send the URL once live; asked which LymLyt page they want
     on our side (we'll propose the spot before placing it).
+- 17 Dec ~11:10 — **lymlyt.pro second swap done, 2 for 2** (theirs checked live, no nofollow):
+  "find a LinkedIn profile by email" → `/linkedin-search-by-email` (lymlyt.pro/blog/how-to-build-an-ideal-customer-profile,
+  "5. The buying committee") and "LinkedIn profile finder" → `/linkedin-url-finder` (lymlyt.pro/blog/who-invented-gtm-engineer,
+  step 4). Ours (checked live): "B2B lead magnets" → lymlyt.pro/blog/lead-magnets-that-still-work/ on `/b2b-lead-lists`
+  (edited in `seo_2026_11/pages_c_leads.py` too, the page is generated) and "free email marketing tools" →
+  lymlyt.pro/blog/best-free-email-marketing-tools/ on `/resources/scraped-vs-purchased-email-lists-deliverability`.
