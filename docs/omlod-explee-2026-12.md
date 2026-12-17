@@ -78,3 +78,25 @@ All time: **5,015 emails, 38 replies (0.8%), 12 auto-replies, 2 "hot", $200.60, 
 - Luxtram (Anthony Mopty, Directeur Nouvelles Lignes) answered in Explee 17 Dec ~10:35: asked who to send the NIS2
   list to (RSSI / DSI / qualité), offered to send it to him directly.
 - NIS2 BE never sent: the 12 Dec "start" left it at Explee's lead-review step (same trap as LinkFinder 590697/590705).
+
+## 17 Dec 2026, ~11:00 — owner: "optimise au maximum : bon angle, bonnes personnes, bonne certification, France"
+**Root cause of the "transmis au service concerné" replies:** every NIS2 campaign was briefed to write to the CEO/DG
+and to **exclude DSI, RSSI, CISO, IT managers** (target_role + a negative criterion). The people who carry an ISO 27001 /
+NIS2 project are exactly the excluded ones, so directors forward and nothing comes back.
+- **NIS2 Luxembourg 576232 paused** (pool exhausted 921/988; it was only sending follow-ups, ~$7/day). 0 of 10 running.
+- **NIS2 Belgium 576250 patched** (backup `ab_isb_runs('explee-patch').state.omlod_nis2be_backup_2026_12_17`):
+  target_role = RSSI/CISO, DSI, responsable informatique/SI, responsable qualité/conformité/QHSE, not the DG;
+  negative criterion "contacts informatiques" replaced by "direction générale"; email 1 now written to that person,
+  P4 = « Est-ce vous qui portez ce sujet chez {entreprise} ? » (qualifies the person instead of a forwardable "list").
+  Still in review with the 3,882 leads collected under the old CEO role: **do not approve that list**; it must be
+  re-searched with the new role first.
+- **Blocker: Explee search balance is −5,004 credits** (`/billing/balance`) and project balance −$50.04: no new lead
+  search (Belgium re-search, France campaign) can run until the owner tops up.
+- **France, the new bet:** Parliament definitively adopted the French NIS2 transposition (loi « résilience ») on
+  **15 Dec 2026** — "plus de 18 000 entités dans 18 secteurs critiques" (minister, Senate vote, sudradio/AFP 15 Dec);
+  details by decree, ANSSI to give "un temps d'adaptation". Fresh, true, dated news = the angle. Campaign spec ready:
+  France, NIS2 annex I/II sectors, 50–500 employees, private companies (no collectivités: no fines for them),
+  persona = RSSI / DSI / responsable SI / responsable qualité-conformité. Email 1: P1 detail; P2 « Le Parlement vient
+  d'adopter la loi NIS2 : plus de 18 000 entreprises françaises sont concernées, dont votre secteur. »; P3 « On prépare
+  l'entreprise jusqu'à la certification ISO 27001, la preuve de conformité la plus simple. »; P4 « Est-ce vous qui
+  portez ce sujet chez {entreprise} ? ». Start **5 Jan 2027** (holidays), $10/day, read-out at ~1,500 emails.
