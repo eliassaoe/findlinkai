@@ -118,7 +118,7 @@ PAGES = [
         sections=[
             ("Why build B2B lead lists instead of buying them", """
       <p>A purchased B2B list was accurate the day it was compiled. People change jobs often, so every month a share of the list points at someone who has left. The same list is sold to everyone in your market, and nobody can tell you how the emails were collected or whether they still deliver.</p>
-      <p>A list you build is current when you build it, matches your exact target, and is yours. See also <a href="https://linkfinderai.com/resources/scraped-vs-purchased-email-lists-deliverability">scraped versus purchased email lists</a> for the deliverability side.</p>"""),
+      <p>A list you build is current when you build it, matches your exact target, and is yours. See also <a href="https://linkfinderai.com/resources/scraped-vs-purchased-email-lists-deliverability">scraped versus purchased email lists</a> for the deliverability side. If you would rather have prospects come to you, <a href="https://lymlyt.pro/blog/lead-magnets-that-still-work/">B2B lead magnets</a> are the inbound complement to a built list.</p>"""),
             ("How to build one with LinkFinder AI", """
       <p>Two starting points, depending on what you have:</p>
       <h3 class="sub">From criteria</h3>""" + LEAD_SEARCH + """
