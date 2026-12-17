@@ -678,3 +678,11 @@ replacement link request; the Elastic Email link for us moves to the next exchan
   `/linkedin-url-finder`, no nofollow). Proposed a second swap → `/linkedin-search-by-email`.
 - 17 Dec — **softsnoop.com**: row still plain text (checked). Re-asked for the link; declined their paid top-3
   offer (page has no search traffic).
+- 17 Dec ~09:55 — second-swap replies:
+  - **outreachbloom.com** (Shannen): only brand-name anchors + ranked list entries; asked which of our lists we'd add
+    them to. Note: OutreachBloom is **already linked from 3 of our lists** (`/best-b2b-lead-generation-agencies`,
+    `/ai-tools-for-sales-teams`, `/best-ai-sales-enablement-for-gtm-teams`, all dofollow to outreachbloom.com).
+    Replied with that, and asked for LinkFinder AI as a ranked entry on a lead-gen/prospecting list of theirs,
+    anchor "LinkFinder AI" → `/linkedin-url-finder`.
+  - **lymlyt.pro** (Jay, DR 12, ~18 visits): agreed, will send the URL once live; asked which LymLyt page they want
+    on our side (we'll propose the spot before placing it).
