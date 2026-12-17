@@ -699,3 +699,8 @@ replacement link request; the Elastic Email link for us moves to the next exchan
   step 4). Ours (checked live): "B2B lead magnets" → lymlyt.pro/blog/lead-magnets-that-still-work/ on `/b2b-lead-lists`
   (edited in `seo_2026_11/pages_c_leads.py` too, the page is generated) and "free email marketing tools" →
   lymlyt.pro/blog/best-free-email-marketing-tools/ on `/resources/scraped-vs-purchased-email-lists-deliverability`.
+- 17 Dec 12:55 — **selling: Ivy Brown (ivy.brown@linkbooster.pro)** asked to approve topic + anchor for the guest post
+  agreed 8 Dec ($150, 1,000+ words, 1 dofollow, PayPal invoice upfront, live within 48 h of payment + content). Topic
+  "The Hidden Productivity Costs of Poor Digital Device Management", anchor "CleanMyPhone" → macpaw.com/cleanmyphone
+  (MacPaw, legit software; fits "tech, software and B2B topics"). Confirmed, asked for a business-team angle
+  (sales/remote/field teams). Content due next week; then send the PayPal invoice (owner).
