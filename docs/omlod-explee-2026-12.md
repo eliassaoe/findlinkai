@@ -64,3 +64,17 @@ Belgium and Luxembourg, not yet in France. Sectors = NIS2 annexes I and II.
   campaign page's own "Start campaign" button (the dashboard menu's "Start campaign" opens a project onboarding wizard:
   avoid it). Both "Finding leads — pool building". Project daily budget $10 → **$15** (Explee splits it; per-campaign caps
   appear once they send). Run 14–19 Dec, then pause for the holidays; read-out with ~1,500 emails.
+
+## 17 Dec 2026, ~10:40 — read-out after $200 (owner: "catastrophique, il faut faire quelque chose")
+All time: **5,015 emails, 38 replies (0.8%), 12 auto-replies, 2 "hot", $200.60, 0 meeting.**
+| Campaign | Status | Sent | Replies | Hot | Spend |
+| --- | --- | --- | --- | --- | --- |
+| TISAX 565705 | paused | 1,763 | 16 | 0 | $70.52 |
+| HDS 565702 | paused | ~1,000 | ~13 | 1 (CPage, forwarded to RSSI, no answer since 11 Dec) | ~$40 |
+| eIDAS 565728 | paused | 404 | 3 | 0 | ~$16 |
+| NIS2 LU 576232 | outreach, **lead_pool_exhausted** (921/988 used) | 1,255 | 6 (0.5%) | 1 (Luxtram) | $50.20 |
+| NIS2 BE 576250 | **review / pipeline_completed: 3,882 leads waiting for approval, 0 sent** | 0 | 0 | 0 | $0 |
+- The "hot" leads are both polite hand-offs ("transmis aux services concernés", "forwarded to our RSSI"), not interest.
+- Luxtram (Anthony Mopty, Directeur Nouvelles Lignes) answered in Explee 17 Dec ~10:35: asked who to send the NIS2
+  list to (RSSI / DSI / qualité), offered to send it to him directly.
+- NIS2 BE never sent: the 12 Dec "start" left it at Explee's lead-review step (same trap as LinkFinder 590697/590705).
