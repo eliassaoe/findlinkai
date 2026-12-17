@@ -708,3 +708,12 @@ replacement link request; the Elastic Email link for us moves to the next exchan
   insertion / brand mention rates. Sent: guest post $150, link insertion or brand mention with link $100; tech,
   software, marketing, sales and B2B only, English, no casino/betting/crypto/forex/loans/CBD/vaping/adult/pharma/dating;
   dofollow permanent; PayPal invoice upfront; live within 24 h of payment + content.
+- 17 Dec 20:25 — **brainybe.es** (DR 58, ~6.6k visits) asked "your DR is 40 and traffic 685, correct?". Replied:
+  Ahrefs estimates undercount; Search Console ≈ 5,000 organic clicks / 28 days. Proposed: line in their email finder
+  guide after "email verification APIs" (or an entry in their email verification roundup), "LinkedIn email finder" →
+  `/linkedin-email-finder`; ours: dofollow to a brainybe.es page of their choice. (MentionAgent's draft pointed to
+  `/enrichlayer-alternative`: rewritten.)
+- 17 Dec — **outreachbloom.com** counters: for a 4th link they want a NEW list on linkfinderai.com ("Best Cold Email
+  Outreach Agencies" or "Best Reddit Marketing Agencies"), written by them, with OutreachBloom at #1; in return LinkFinder
+  AI on their B2B lead generation tools list → `/linkedin-url-finder`. Not answered: a self-written list ranking the
+  author #1 is a disguised ad (honesty rule) and a new page. Owner's call.
