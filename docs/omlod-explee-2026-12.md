@@ -106,3 +106,12 @@ NIS2 project are exactly the excluded ones, so directors forward and nothing com
   conformité, qualité ou certifications (à défaut le RSSI). » Explee moved the campaign from review to **discovery**
   (new lead search with the new role; the old CEO list is no longer the one waiting). The search may stall while the
   search balance is negative. France spec uses the same persona.
+- 17 Dec ~11:15 (owner: "feu vert pour la France", don't worry about the Explee balance): **campaign 646251 "NIS2
+  France - responsables conformité et qualité, PME 50-500 secteurs NIS2" created** (New campaign, geography France
+  only) and filled through `explee-campaign-patch`: offer/problem built on the 15 Dec vote, persona = conformité /
+  qualité / QHSE / certifications / GRC / DPO (RSSI fallback, no DG, no IT), 50–500 employees, annex I/II criteria,
+  no public bodies/banks/competitors, email 1 P2 « Le Parlement vient d'adopter la loi NIS2 : plus de 18 000
+  entreprises françaises sont concernées. », P4 « Est-ce vous qui portez ce sujet chez {entreprise} ? », one
+  follow-up on the decrees + clients/tenders asking for proof. Auto-filled example clients (VusionGroup, Econocom:
+  large groups) removed. State: "Finding leads"; sending waits for the list approval. **Approve on 5 Jan** (scheduled
+  check 5 Jan 09:13), FR ~$10/day, BE ~$5/day.
