@@ -45,7 +45,14 @@ results → direct checkout, or plan picked before signup). It sits at 4–5 on 
 finder" (~40 clicks per 2 weeks, flat), so a move to the top 3 should roughly double its clicks. Anchors: LinkedIn
 URL finder · find LinkedIn profile URL · LinkedIn profile finder.
 
-Every swap asks for one of these two pages until both are in the top 3–5, then the three alternatives above. Never the homepage (a directory listing is the only exception). Stack links on one page.
+**Update 17 Dec 2026 (owner): `/linkedin-email-finder` is the third target, after the two profile pages.** US volumes
+(Semrush): its cluster ≈ 3,330 searches/month at KD 15–38 ("linkedin email finder" 1,000, "email finder from
+linkedin" 880, "linkedin email extractor" 390, "find email from linkedin" 320), vs ≈ 1,750 for the profile cluster;
+it sits at ~11.6 overall, 14.5 in the US. Anchors: LinkedIn email finder · email finder from LinkedIn · find email
+from LinkedIn. Use it when a partner already linked both profile pages, or when the article is about email rather
+than profiles.
+
+Every swap asks for one of these two pages until both are in the top 3–5, then `/linkedin-email-finder`, then the three alternatives above. Never the homepage (a directory listing is the only exception). Stack links on one page.
 
 ## Priority 1 — page 2-3, mid-size competitor: links move these most
 
