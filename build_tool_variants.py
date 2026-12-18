@@ -88,6 +88,8 @@ CATALOG = {
         csv="email",
         why="Work addresses match far better than personal ones: the domain names the employer, and the employer plus the local part narrows to one person. Gmail and Outlook addresses still resolve, but expect more blanks.",
         sources="person",
+        # Link swap with imagetotable.ai (18 Dec 2026, docs/link-targets.md).
+        sources_extra=' Starting from a stack of business cards? Turn them into a spreadsheet of names and emails with a <a href="https://imagetotable.ai/convert/business-card-scanner-to-excel">business card scanner to Excel</a> first, then upload that file here.',
     ),
     "linkedin-url-finder": dict(
         name="LinkedIn URL Finder", op="lead_full_name_to_linkedin_url",
@@ -440,7 +442,7 @@ def build_bulk(parent, t, op, slug):
         credits=esc(credits_line(op)), csv_header=esc(t["csv"]), csv_row=esc(ex_row), site=SITE, slug=slug,
         parent=parent, sheets=sheets, api=api, why=esc(t["why"]),
         cols_sentence=esc(", ".join(cols[:-1]) + " and " + cols[-1] if len(cols) > 1 else "a " + cols[0].replace("_", " ") + " column"),
-        sources=source_links(t["sources"]),
+        sources=source_links(t["sources"]) + t.get("sources_extra", ""),
         strip=strip_html(slug, "bulk", links_for(parent, t)),
     )
     return body + tail('<script src="/js/lf-highticket-cta.js"></script>')

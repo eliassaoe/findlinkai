@@ -717,3 +717,16 @@ replacement link request; the Elastic Email link for us moves to the next exchan
   Outreach Agencies" or "Best Reddit Marketing Agencies"), written by them, with OutreachBloom at #1; in return LinkFinder
   AI on their B2B lead generation tools list → `/linkedin-url-finder`. Not answered: a self-written list ranking the
   author #1 is a disguised ad (honesty rule) and a new page. Owner's call.
+
+## 18 Dec 2026 — support@ inbox and MentionAgent
+- **Linkhouse (Agata Batko)**: they pay after publication through their panel (credited within 3 business days), not by
+  PayPal upfront. Owner: accept. Replied yes, same prices ($150 guest post / $100 insertion) and conditions.
+- **Gareth McGray (meida.org, reply-to mediarbn3@gmail.com)** asked about casino/betting links, do-follow/unmarked, price.
+  Replied: no casino/betting (B2B only, usual exclusion list); do-follow, permanent, not labelled sponsored; $150 guest
+  post / $100 insertion, live within 24 h of payment; asked for topic + target URL.
+- **imagetotable.ai, 2nd swap** (owner's "2 swaps per partner"): theirs = "find a LinkedIn profile by email" →
+  `/linkedin-search-by-email` in "Where ImageToTable.ai Fits, and Where It Stops" of
+  imagetotable.ai/blog/email-signature-parsing-contact-data. Ours placed (dofollow): "business card scanner to Excel" →
+  imagetotable.ai/convert/business-card-scanner-to-excel, "Where your list came from" on `/bulk-linkedin-search-by-email`
+  (source: `sources_extra` in `build_tool_variants.py`; the page was hand-edited the same way because the script does
+  not rewrite existing pages, and a full run moves the variant strips on ~30 pages — don't commit that).
