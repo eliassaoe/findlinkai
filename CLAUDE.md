@@ -140,7 +140,7 @@ lookup" claim in a video script (see git history on
 user-facing — don't extrapolate from the `company_name_to_*` pattern.
 
 **Plans** (checked in `app.html` 10 Nov 2026): Starter $49 / 5,000 mo · Professional $99 / 20,000 · **Scale** $249 / 70,000 — annual is 40% off. Older notes said Pro $89 and Scale $149 / 50,000. `app.html` stores the ANNUAL figure and divides by 12 — that is not a
-bug. **Packs**: $25 / 1,000 · $75 / 3,500 · $200 / 10,000 (+ $10 / 300 "Mini", never-paid accounts only, see `docs/payg-mini.md`).
+bug. **Packs** (repriced 18 Dec 2026, `docs/payg-repricing-2026-12.md`): Essential $50 / 2,000 · Business $100 / 5,000 (Recommended) · Volume $250 / 15,000 — keys still `payg_small/medium/large`; credits are granted by n8n "upgrade dodo" from the **product id**, so a new pack product must be added there too. (+ $10 / 300 "Mini", switched off, see `docs/payg-mini.md`).
 
 **"Scale" is a display name; the plan KEY is still `enterprise`.** The $149 tier
 was called Enterprise until a sales-led tier took that name. The key was left
