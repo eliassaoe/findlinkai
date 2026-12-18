@@ -92,3 +92,22 @@ subs/month, $56 ARPU, 20% churn: status quo $1.2k MRR at 3 months / $1.4k at 6; 
 payers ×2 and churn 10% → $2.0k / $2.8k. Target: $2,000 MRR at 3–4 months, $2,600 at 6. Report new subs, renewals and
 packs separately (packs are revenue even if not MRR). First step: PostHog funnel signup → first result → CSV upload →
 gated results → payment, by cohort and country, then fix the biggest drop.
+
+## 18 Dec, ~12:00 — implementation (owner: "go, mets ça en place")
+Funnel diagnosis (PostHog 60 d per person): 680 signups → 525 used the tool → 72 CSV → 54 hit a credit wall → 172 saw a
+price → 14 checkouts → 6 paid. Supabase free accounts 1 Nov–10 Dec, excluding 228 blocked-country accounts (0 credits,
+0 lookups): 43% never ran a real lookup, 35% ran ~7 and left with credits, 21% used up their credits (~11% of those
+paid). ChatGPT validated the four actions with two changes (cohort windows J14/J30; pack shown by list size).
+1. **Done — PostHog dashboard "Growth x3 — weekly"** (id 2525848, pinned): funnel signup → `enrich_started` →
+   `pricing_viewed` → `checkout_session_created` → `checkout_payment_success`, 14-day window, blocked countries
+   excluded (first read: 345 → 171 → 34 → 3 → 1 over 60 d, strict ordered funnel); payments / renewals /
+   cancellations per week; new payments by `plan_key` × `billing` per month.
+2. **Built, not deployed — channel of each lookup**: table `lookup_channel_events` (migration applied, anon
+   insert-only, tested), API worker writes one row per call (`workers/api-worker/README.md`). Deploy = owner signs in
+   to Cloudflare and pastes `worker.js`. App lookups never hit the worker, so "no row" = app only.
+3. **Credit wall — not changed (owner):** annual stays first. One customer paid Professional annual ($713) when
+   annual led the gate; for the owner, annual up front is the best anti-churn lever. The pack stays the third button.
+4. **Activation:** the start-screen paste box is not coming back (owner's call 7 Nov; the search cards stay). The
+   "you signed up but haven't run anything" email already exists (workflow 3, +1 day, active). Proposed to the owner
+   instead: turn it into a done-for-you offer ("reply with up to 10 names + companies, I send back their LinkedIn
+   URLs") — needs someone to answer the replies, so his call.
