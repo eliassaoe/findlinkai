@@ -123,3 +123,10 @@ HTML (personal-looking mail lands in Primary more often than the old template). 
 answered within a day** (run them through the LinkFinder MCP, reply with the results + the link to run the rest).
 Next to test: DMARC to `p=quarantine` once DMARC reports confirm all senders pass; workflow 7 sent later (it overlaps
 the day-1 email).
+
+## 18 Dec 2026 — owner decision: keep through 2027, consider selling early 2028
+Keep LinkFinder AI for all of 2027 (SEO mostly automated, churn and conversion work), prepare the numbers in
+December 2027, decide and list in January 2028 (sale window Feb–Apr 2028; Acquire.com + direct approach to
+competitors). Earlier sale only on: 3 months of falling revenue, a LinkedIn/provider crackdown, an unsolicited offer
+above ~4× yearly profit. Valuation is NOT "at least $100k": base case $50–100k; **$100k needs ≈ $3–4k MRR with churn
+under ~10%/month, ~60%+ margin and 12 months of clean, single-processor revenue** — that is the 2027 target.
