@@ -140,3 +140,6 @@ quiet contact with 5–10 potential acquirers).
 yearly revenue and ~$300/month costs (≈ $8k profit). Implied ≈ 3.5× revenue. At that multiple: $100k ≈ $2.4k MRR,
 $250k ≈ $6k MRR — targets for the Jan 2028 hold-or-sell rule. Estimates from listing sites run high; real offers
 usually land below the midpoint.
+Acquire's method (owner): **5× yearly profit** ($40k ≈ 5 × ~$8k). With costs ≈ $3.6k/yr fixed + ~15% of revenue
+(data providers, fees): $100k = $20k profit ≈ $28k revenue ≈ **$2.3k MRR**; $250k = $50k profit ≈ $63k revenue ≈
+**$5.3k MRR**. Every $100/month cut in costs adds ~$6k to the sale price.
