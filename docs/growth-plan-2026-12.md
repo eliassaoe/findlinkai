@@ -111,3 +111,15 @@ paid). ChatGPT validated the four actions with two changes (cohort windows J14/J
    "you signed up but haven't run anything" email already exists (workflow 3, +1 day, active). Proposed to the owner
    instead: turn it into a done-for-you offer ("reply with up to 10 names + companies, I send back their LinkedIn
    URLs") — needs someone to answer the replies, so his call.
+
+## 18 Dec, ~12:10 — emails (owner: "tout ce qui peut convertir, fais-le")
+Deliverability (PostHog email stats, 30 d): sender support@linkfinderai.com verified (SES DKIM, SPF includes
+amazonses, DMARC `p=none`), 0 spam complaints, bounces ~1–2%. Opens: workflow 3 (activation) ~24%, clicks ~3%;
+workflow 7 (bulk J+1) ~14%; workflow 5 (pricing seen) ~18%; workflow 2 (credit wall) ~36%. Mail is delivered;
+opens are moderate (Apple privacy inflates them, Gmail Promotions likely deflates them).
+**Published:** workflow 3's day-1 "no lookup" email is now a done-for-you offer — subject "want me to run your first
+10 for you?", reply with up to 10 names/LinkedIn URLs/CSV, we send back profiles + work emails free; short plain
+HTML (personal-looking mail lands in Primary more often than the old template). **Replies land in support@ and must be
+answered within a day** (run them through the LinkFinder MCP, reply with the results + the link to run the rest).
+Next to test: DMARC to `p=quarantine` once DMARC reports confirm all senders pass; workflow 7 sent later (it overlaps
+the day-1 email).
