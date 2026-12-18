@@ -80,3 +80,15 @@ someone's email on linkedin 260 (17) · linkedin email scraper 260 (38) · get e
 Top 3 on both clusters ≈ 20% CTR on ~5,100 head searches + long tail → **~1,500–2,000 US visits/month (×40–50)**; at
 0.5–1% visit-to-paid, **+8 to +20 customers/month**. The email-finder cluster is twice the volume with lower KD: link
 building should cover `/linkedin-email-finder` too, not only the two LinkedIn-URL pages.
+
+## 18 Dec — x2/x3 strategy check with ChatGPT (owner asked: SEO, affiliates, conversion or churn?)
+Fresh numbers: signups (Supabase, non-blocked countries) Nov ~308, Dec 396 to the 18th; `checkout_payment_success`
+Jul 7 · Aug 7 · Sep 4 · Oct 3 · Nov 2 · Dec 4 → signup→paid ≈ 1%. `subscription_renewed` Jul 17 · Aug 15 · Sep 12 ·
+Oct 12 · Nov 10 · Dec 4 (to 18th). MRR ≈ $870 ($400 Dodo + ~$470 Gumroad legacy).
+ChatGPT (agreed): conversion first (40% of effort), retention/recurring use (35%), commercial SEO on
+/linkedin-url-finder + /linkedin-search-by-email (25%), all in parallel. Don't lead with annual (no annual choice has
+ever been paid). No paid trial (the $25 pack is the paid entry). YouTube: commission only, no new spend. Model at 4 new
+subs/month, $56 ARPU, 20% churn: status quo $1.2k MRR at 3 months / $1.4k at 6; payers ×2 → $1.8k / $2.2k; both
+payers ×2 and churn 10% → $2.0k / $2.8k. Target: $2,000 MRR at 3–4 months, $2,600 at 6. Report new subs, renewals and
+packs separately (packs are revenue even if not MRR). First step: PostHog funnel signup → first result → CSV upload →
+gated results → payment, by cohort and country, then fix the biggest drop.
