@@ -136,3 +136,7 @@ under ~10%/month, ~60%+ margin and 12 months of clean, single-processor revenue*
 seriously whatever the date. Risks of waiting: LinkedIn/provider crackdown, AI search eating SEO clicks, cheaper
 AI contact finding. 2027 also builds the strategic-buyer track (US top 3 traffic, agency/API/Enterprise accounts,
 quiet contact with 5–10 potential acquirers).
+**Acquire.com free valuation (owner, 18 Dec 2026, 22:54):** ~$40k midpoint, range ≈ $15k–60k, on ~$11–12k
+yearly revenue and ~$300/month costs (≈ $8k profit). Implied ≈ 3.5× revenue. At that multiple: $100k ≈ $2.4k MRR,
+$250k ≈ $6k MRR — targets for the Jan 2028 hold-or-sell rule. Estimates from listing sites run high; real offers
+usually land below the midpoint.
