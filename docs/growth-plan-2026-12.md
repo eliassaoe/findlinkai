@@ -130,3 +130,9 @@ December 2027, decide and list in January 2028 (sale window Feb–Apr 2028; Acqu
 competitors). Earlier sale only on: 3 months of falling revenue, a LinkedIn/provider crackdown, an unsolicited offer
 above ~4× yearly profit. Valuation is NOT "at least $100k": base case $50–100k; **$100k needs ≈ $3–4k MRR with churn
 under ~10%/month, ~60%+ margin and 12 months of clean, single-processor revenue** — that is the 2027 target.
+**Jan 2028 hold-or-sell rule (agreed 18 Dec 2026):** MRR ≥ $4k and still growing ~5%+/month → hold to early 2029
+(aim $8–10k MRR, ~$250k sale; owner's "life-changing" number); $2.5–4k with growth slowing → sell in 2028
+(~$80–120k unless a strategic buyer pays more); < $2.5k or falling → sell in 2028. Any $200k+ offer is taken
+seriously whatever the date. Risks of waiting: LinkedIn/provider crackdown, AI search eating SEO clicks, cheaper
+AI contact finding. 2027 also builds the strategic-buyer track (US top 3 traffic, agency/API/Enterprise accounts,
+quiet contact with 5–10 potential acquirers).
