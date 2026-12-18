@@ -312,3 +312,15 @@ ToolJunction lowered to $130 one-off for the ZoomInfo alternatives guide (no tra
   batches published 10–30 at a time) sit at **0–70 views, median ~12**. The 2.7k lifetime average comes from old
   videos; the "~1.5k per video over 30 days" was the back catalogue, not new uploads. A new sponsored video would
   likely get tens of views → **worth no fixed fee**. Verdict: commission-only or drop.
+
+## 18 Dec 2026 (evening) — Instantly replies: AriaCodez, Brave Bytes
+- **AriaCodez** (@ariacodez, Shorts/IG/TikTok, YT 2.9k subs, ~2.9k views per Short): packages $6,000 / $8,000 /
+  $12,950 + 25% on top. **Brave Bytes** (@bravebytess, YT 2.9k subs, ~16k views per Short, TikTok 100k): paid only,
+  asks for a budget. Expected return of one short-form video for us ≈ $20–60.
+- Owner's line: de-risk — small flat fee on top of the commission (commission-only unlikely). Offer drafted:
+  **$100 flat for one dedicated Short/Reel (link in bio 7 days) + 25% recurring + $50 bonus at 2 customers in their
+  2nd paid month + 500 audience credits**; real budget only after signups and customers.
+- **Not sent:** Instantly's Unibox send (and the API) now require the Hyper Growth plan ($107/mo); the workspace has
+  no active paid plan since ~18 Dec. Owner to decide: re-subscribe, or send from the mailbox itself.
+- Review Insider (YTRanker) $320 final: declined in principle (views look ad-driven, ~5–9k flat on every topic;
+  expected 0.2–0.3 customers). AF renewal 23 Dec: not renewing (0 live placements, 0 sales).
