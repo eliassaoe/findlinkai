@@ -24,7 +24,7 @@ const TOKEN = process.env.LF_CANARY_USER_TOKEN || '';
 const EMAIL = process.env.LF_CANARY_EMAIL || '';
 const PLAN = process.env.LF_CANARY_PLAN || 'payg_small';
 // Keep in sync with DODO_DIRECT_PRODUCTS in app.html (tests/checkout-second-door.test.mjs pins it).
-const DIRECT_PRODUCT = 'pdt_0Nj62gByZ53OzYoz3bCBr';
+const DIRECT_PRODUCT = 'pdt_0NuLmDpgkwpsDv8PAwKyw';
 // Only rendered text counts: Dodo's page ships its whole translation bundle
 // as JSON ("linkExpired":{"title":"Payment Link Expired"}) on every load, so
 // the words alone prove nothing. A real error state is a text node between

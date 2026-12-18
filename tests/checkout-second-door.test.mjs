@@ -37,9 +37,9 @@ test('the direct-link product map covers every checkout plan key with its live D
     ['starter_annual', 'pdt_0Nfl5q5bWWWymf2XQnJUD'],
     ['pro_annual', 'pdt_0Nfl5zzZR6gaiA1YQPxqj'],
     ['enterprise_annual', 'pdt_0Nfl68GPfL6s7UCzsoxwr'],
-    ['payg_small', 'pdt_0Nj62gByZ53OzYoz3bCBr'],
-    ['payg_medium', 'pdt_0Nj62kQhG7EzZWogTmjfE'],
-    ['payg_large', 'pdt_0Nj62scEtjXTicj4P2thT'],
+    ['payg_small', 'pdt_0NuLmDpgkwpsDv8PAwKyw'],
+    ['payg_medium', 'pdt_0NuLmMk9nCcVXNK7qjpO4'],
+    ['payg_large', 'pdt_0NuLmTLNYcLJ2OndqzPyy'],
   ]) {
     assert.match(mapSrc[0], new RegExp(`${key}:\\s*'${id}'`), `${key} must map to ${id}`);
   }
@@ -91,7 +91,7 @@ test('the error toast renders the direct link and a contact line', () => {
 
 test('the canary tests the same worker, the same product, and both doors', () => {
   assert.match(canary, /dodo-checkout\.hamoureliasse\.workers\.dev/, 'same worker app.html calls');
-  assert.match(canary, /pdt_0Nj62gByZ53OzYoz3bCBr/, 'second door uses the payg_small product from the app map');
+  assert.match(canary, /pdt_0NuLmDpgkwpsDv8PAwKyw/, 'second door uses the payg_small product from the app map');
   assert.match(canary, /process\.exit\(1\)/, 'must fail loudly');
   assert.match(workflow, /cron: '17 \* \* \* \*'/, 'hourly');
   assert.match(workflow, /node workers\/dodo-checkout\/canary\.mjs/, 'runs the canary');

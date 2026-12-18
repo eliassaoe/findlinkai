@@ -24,7 +24,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "lp"
 
-PLANS = "Starter $49/month for 5,000 credits · Professional $99 for 20,000 · Scale $249 for 70,000 · annual plans 40% off · or a one-off pack from $25 for 1,000 credits"
+PLANS = "Starter $49/month for 5,000 credits · Professional $99 for 20,000 · Scale $249 for 70,000 · annual plans 40% off · or a one-off pack from $50 for 2,000 credits"
 
 PAGES = [
     {

@@ -10,9 +10,9 @@
 // tests/auto-topup-pricing.test.mjs compares this table against every other
 // place the packs appear and fails on any disagreement. Change one, change all.
 const TOPUP_PACKS = {
-    payg_small:  { credits: 1000,  amount_cents: 2500  }, // $25 for 1,000 credits
-    payg_medium: { credits: 3500,  amount_cents: 7500  }, // $75 for 3,500 credits
-    payg_large:  { credits: 10000, amount_cents: 20000 }, // $200 for 10,000 credits
+    payg_small:  { credits: 2000,  amount_cents: 5000  }, // $50 for 2,000 credits
+    payg_medium: { credits: 5000,  amount_cents: 10000 }, // $100 for 5,000 credits
+    payg_large:  { credits: 15000, amount_cents: 25000 }, // $250 for 15,000 credits
 };
 
 function json(data, status = 200) {

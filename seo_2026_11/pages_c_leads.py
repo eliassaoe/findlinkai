@@ -267,7 +267,7 @@ PAGES = [
           <tr><td>Phone from a LinkedIn profile</td><td>50</td></tr>
           <tr><td>People at a company, per person</td><td>2</td></tr>
         </tbody></table></div>
-      <p style="margin-top:1rem;">Plans start at $49 a month for 5,000 credits; credit packs start at $25 for 1,000.</p>"""),
+      <p style="margin-top:1rem;">Plans start at $49 a month for 5,000 credits; credit packs start at $50 for 2,000.</p>"""),
             ("A minimal prospecting stack for a small team", """
       <ol>
         <li>One tool to find and enrich leads (LinkFinder AI, for example).</li>
@@ -279,7 +279,7 @@ PAGES = [
         faq=[
             ("What is a lead prospecting tool?", "Software that helps you find potential customers and the details needed to contact them: databases, LinkedIn tools, email finders, enrichment APIs and sequencers."),
             ("Which prospecting tool do I need first?", "A tool that finds the right people and their verified emails. A sequencer is only useful once you have a clean list."),
-            ("How much do prospecting tools cost?", "From free tiers to several hundred dollars per seat per month. LinkFinder AI starts at $49 a month for 5,000 credits, or $25 for a 1,000-credit pack."),
+            ("How much do prospecting tools cost?", "From free tiers to several hundred dollars per seat per month. LinkFinder AI starts at $49 a month for 5,000 credits, or $50 for a 2,000-credit pack."),
         ],
         related=[
             ("lead-sourcing", "Lead sourcing", "Where good leads come from"),

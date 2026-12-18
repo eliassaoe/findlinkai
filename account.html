@@ -1015,9 +1015,9 @@ function openCustomPlanCall(source) {
 
 function renderPaygCards() {
    const packs = [
-    { name: 'Pay As You Go — Small',  credits: 1000,  price: 25,  perCredit: '0.0250' },
-    { name: 'Pay As You Go — Medium', credits: 3500,  price: 75,  perCredit: '0.0214', featured: true },
-    { name: 'Pay As You Go — Large',  credits: 10000, price: 200, perCredit: '0.0200' }
+    { name: 'Credit Pack — Essential', credits: 2000,  price: 50,  perCredit: '0.0250' },
+    { name: 'Credit Pack — Business',  credits: 5000,  price: 100, perCredit: '0.0200', featured: true },
+    { name: 'Credit Pack — Volume',    credits: 15000, price: 250, perCredit: '0.0167' }
 ];
 
     return packs.map(function(pack, index) {
@@ -1184,9 +1184,9 @@ async function proceedToCheckoutDirect(index, btnEl) {
 
 async function proceedToPaygCheckout(index, btnEl) {
     const packs = [
-        { key: 'payg_small',  name: 'Pay As You Go — Small',  price: 25  },
-        { key: 'payg_medium', name: 'Pay As You Go — Medium', price: 75  },
-        { key: 'payg_large',  name: 'Pay As You Go — Large',  price: 200 }
+        { key: 'payg_small',  name: 'Credit Pack — Essential', price: 50  },
+        { key: 'payg_medium', name: 'Credit Pack — Business',  price: 100 },
+        { key: 'payg_large',  name: 'Credit Pack — Volume',    price: 250 }
     ];
     const pack = packs[index];
 
@@ -1549,7 +1549,7 @@ function showSolutionForReason(reason) {
       </div>
       <div class="solution-card">
         <h3><i class="fas fa-coins"></i> Only need it now and then? Switch to pay as you go</h3>
-        <p>Cancel the monthly plan and keep your account and history. Next time you have a list, buy a pack: $25 for 1,000 credits (about 100 work emails), and pack credits never expire. No subscription.</p>
+        <p>Cancel the monthly plan and keep your account and history. Next time you have a list, buy a pack: $50 for 2,000 credits (about 200 work emails), and pack credits never expire. No subscription.</p>
         <button onclick="try{posthog.capture('cancel_switch_to_payg_chosen',{reason:selectedCancellationReason})}catch(e){};declineAllSolutions()" class="btn" style="width:100%;"><i class="fas fa-coins"></i> Cancel the plan, keep pay as you go</button>
       </div>
       <div class="btn-group"><button class="btn btn-danger" onclick="declineAllSolutions()">No, Continue to Cancel</button></div>`,
@@ -2295,9 +2295,9 @@ const ATU_SETTINGS_WORKER = 'https://auto-topup-settings.hamoureliasse.workers.d
 const ATU_AUTHORIZE_WORKER = 'https://auto-topup-authorize.hamoureliasse.workers.dev/';
 
 const ATU_PACKS = [
-    { key: 'payg_small',  credits: 1000,  price: 25  },
-    { key: 'payg_medium', credits: 3500,  price: 75  },
-    { key: 'payg_large',  credits: 10000, price: 200 },
+    { key: 'payg_small',  credits: 2000,  price: 50  },
+    { key: 'payg_medium', credits: 5000,  price: 100 },
+    { key: 'payg_large',  credits: 15000, price: 250 },
 ];
 
 let atuSettings = { enabled: false, threshold: null, pack_key: null, dodo_subscription_id: null, status: 'disabled' };

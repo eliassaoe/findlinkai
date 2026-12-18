@@ -49,9 +49,11 @@ const PRODUCT_IDS = {
   pack_power:         'pdt_0Ngb1URNW4fRAC4F3jyow',
   pack_pro:           'pdt_0Ngb1YZbYwRS1gxfVaN9R',
   payg_mini:          'pdt_0NrUVU7FcbHe2odqgY1WA', // $10, first purchase only (docs/payg-mini.md)
-  payg_small:         'pdt_0Nj62gByZ53OzYoz3bCBr',
-  payg_medium:        'pdt_0Nj62kQhG7EzZWogTmjfE',
-  payg_large:         'pdt_0Nj62scEtjXTicj4P2thT',
+  // Repriced 18 Dec 2026 (docs/payg-repricing-2026-12.md); old $25/$75/$200 products kept for rollback:
+  // small pdt_0Nj62gByZ53OzYoz3bCBr, medium pdt_0Nj62kQhG7EzZWogTmjfE, large pdt_0Nj62scEtjXTicj4P2thT
+  payg_small:         'pdt_0NuLmDpgkwpsDv8PAwKyw', // $50 / 2,000
+  payg_medium:        'pdt_0NuLmMk9nCcVXNK7qjpO4', // $100 / 5,000
+  payg_large:         'pdt_0NuLmTLNYcLJ2OndqzPyy', // $250 / 15,000
 };
 
 const PACK_CREDITS = {
@@ -59,9 +61,9 @@ const PACK_CREDITS = {
   pack_power: 3000,
   pack_pro: 10000,
   payg_mini: 300,
-  payg_small: 1000,
-  payg_medium: 3500,
-  payg_large: 10000,
+  payg_small: 2000,
+  payg_medium: 5000,
+  payg_large: 15000,
 };
 
 // The only codes the browser may request, and the plans each one may be

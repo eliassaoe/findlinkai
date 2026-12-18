@@ -1587,34 +1587,34 @@ body.sp-has-pick #creditCost{display:none !important;}
                         <div class="cim-tier-price">$10</div>
                     </div>
                 </div>
-                <div class="cim-tier" data-index="0" data-credits="1000" data-price="25" onclick="cimSelectTier(this)">
+                <div class="cim-tier" data-index="0" data-credits="2000" data-price="50" onclick="cimSelectTier(this)">
                     <span class="cim-tier-check">✓</span>
-                    <div class="cim-tier-name">Small</div>
+                    <div class="cim-tier-name">Essential</div>
                     <div class="cim-tier-right">
-                        <div class="cim-tier-credits">1,000</div>
-                        <div class="cim-tier-price">$25</div>
+                        <div class="cim-tier-credits">2,000</div>
+                        <div class="cim-tier-price">$50</div>
                     </div>
                 </div>
-                <div class="cim-tier selected" data-index="1" data-credits="3500" data-price="75" onclick="cimSelectTier(this)">
+                <div class="cim-tier selected" data-index="1" data-credits="5000" data-price="100" onclick="cimSelectTier(this)">
                     <span class="cim-tier-check">✓</span>
-                    <span class="cim-tier-badge">Best value</span>
-                    <div class="cim-tier-name">Medium</div>
+                    <span class="cim-tier-badge">Recommended</span>
+                    <div class="cim-tier-name">Business</div>
                     <div class="cim-tier-right">
-                        <div class="cim-tier-credits">3,500</div>
-                        <div class="cim-tier-price">$75</div>
+                        <div class="cim-tier-credits">5,000</div>
+                        <div class="cim-tier-price">$100</div>
                     </div>
                 </div>
-                <div class="cim-tier" data-index="2" data-credits="10000" data-price="200" onclick="cimSelectTier(this)">
+                <div class="cim-tier" data-index="2" data-credits="15000" data-price="250" onclick="cimSelectTier(this)">
                     <span class="cim-tier-check">✓</span>
-                    <div class="cim-tier-name">Large</div>
+                    <div class="cim-tier-name">Volume</div>
                     <div class="cim-tier-right">
-                        <div class="cim-tier-credits">10,000</div>
-                        <div class="cim-tier-price">$200</div>
+                        <div class="cim-tier-credits">15,000</div>
+                        <div class="cim-tier-price">$250</div>
                     </div>
                 </div>
             </div>
 
-            <button class="cim-cta" id="cimCta" onclick="cimGetCreditsNow(this)">Get 3,500 credits for $75 →</button>
+            <button class="cim-cta" id="cimCta" onclick="cimGetCreditsNow(this)">Get 5,000 credits for $100 →</button>
         </div>
 
         <hr class="cim-divider">
@@ -2305,9 +2305,11 @@ const DODO_DIRECT_PRODUCTS = {
     pro_annual:         'pdt_0Nfl5zzZR6gaiA1YQPxqj',   // Annual Professional     $708/yr
     enterprise_annual:  'pdt_0Nfl68GPfL6s7UCzsoxwr',   // Annual Enterprise       $1,788/yr
     payg_mini:          'pdt_0NrUVU7FcbHe2odqgY1WA',   // Pay As You Go Mini      $10 (8 Nov 2026, first purchase only)
-    payg_small:         'pdt_0Nj62gByZ53OzYoz3bCBr',   // Pay As You Go Small     $25
-    payg_medium:        'pdt_0Nj62kQhG7EzZWogTmjfE',   // Pay As You Go Medium    $75
-    payg_large:         'pdt_0Nj62scEtjXTicj4P2thT'    // Pay As You Go Large     $200
+    // Packs repriced 18 Dec 2026 (docs/payg-repricing-2026-12.md). Old products kept for rollback:
+    // small $25 pdt_0Nj62gByZ53OzYoz3bCBr, medium $75 pdt_0Nj62kQhG7EzZWogTmjfE, large $200 pdt_0Nj62scEtjXTicj4P2thT
+    payg_small:         'pdt_0NuLmDpgkwpsDv8PAwKyw',   // Credit Pack Essential   $50  / 2,000
+    payg_medium:        'pdt_0NuLmMk9nCcVXNK7qjpO4',   // Credit Pack Business    $100 / 5,000
+    payg_large:         'pdt_0NuLmTLNYcLJ2OndqzPyy'    // Credit Pack Volume      $250 / 15,000
 };
 const DODO_DIRECT_RETURN_URL = 'https://linkfinderai.com/app';
 
@@ -2613,14 +2615,14 @@ function openEnterpriseCall(source) {
 // NEW: PAYG card renderer — reuses your exact plan-item-* class names so styling matches automatically
 function renderPaygCards() {
    const packs = [
-    { name: 'Pay As You Go — Small',  credits: 1000,  price: 25,  perCredit: '0.0250' },
-    { name: 'Pay As You Go — Medium', credits: 3500,  price: 75,  perCredit: '0.0214', featured: true },
-    { name: 'Pay As You Go — Large',  credits: 10000, price: 200, perCredit: '0.0200' }
+    { name: 'Credit Pack — Essential', credits: 2000,  price: 50,  perCredit: '0.0250' },
+    { name: 'Credit Pack — Business',  credits: 5000,  price: 100, perCredit: '0.0200', featured: true },
+    { name: 'Credit Pack — Volume',    credits: 15000, price: 250, perCredit: '0.0167' }
 ];
 
     return packs.map(function(pack, index) {
         return '<div class="plan-item '+(pack.featured ? 'plan-item-popular' : '')+'">'
-            + (pack.featured ? '<div class="plan-popular-badge">Best Value</div>' : '')
+            + (pack.featured ? '<div class="plan-popular-badge">Recommended</div>' : '')
             + '<div class="plan-item-name">'+pack.name+'</div>'
             + '<div class="plan-item-price"><span class="plan-item-amount">$'+pack.price+'</span></div>'
             + '<div class="plan-item-annual">one-time · never expires</div>'
@@ -3086,9 +3088,9 @@ async function proceedToCheckoutDirect(index, btnEl) {
 
 async function proceedToPaygCheckout(index, btnEl) {
     const packs = [
-        { key: 'payg_small',  name: 'Pay As You Go — Small',  price: 25  },
-        { key: 'payg_medium', name: 'Pay As You Go — Medium', price: 75  },
-        { key: 'payg_large',  name: 'Pay As You Go — Large',  price: 200 },
+        { key: 'payg_small',  name: 'Credit Pack — Essential', price: 50  },
+        { key: 'payg_medium', name: 'Credit Pack — Business',  price: 100 },
+        { key: 'payg_large',  name: 'Credit Pack — Volume',    price: 250 },
         { key: 'payg_mini',   name: 'Pay As You Go — Mini',   price: 10  }
     ];
     const pack = packs[index];
@@ -3576,9 +3578,9 @@ function cimRescuePick(reason) {
 // needs no subscription, and the call pays 1,000 credits for fifteen minutes.
 function cimPriceFallbackHtml() {
     return '<strong>Fair.</strong> Two things, and both are real:'
-        + '<br><br>1. The smallest top-up is $25 for 1,000 credits. No subscription, no renewal.'
+        + '<br><br>1. The smallest top-up is $50 for 2,000 credits. No subscription, no renewal.'
         + '<br>2. Or give me 15 minutes and I will put <strong>1,000 credits on your account for free</strong>. '
-        + 'That is the same pack, at no cost, for a conversation I want anyway.'
+        + 'That is half the smallest pack, at no cost, for a conversation I want anyway.'
         + '<br><a class="cim-rescue-cta" href="' + CIM_CALL_URL + '" target="_blank" rel="noopener" '
         + 'onclick="cimRescueCta(\'price_call\')">Book 15 minutes, get 1,000 credits</a>';
 }
@@ -3598,7 +3600,7 @@ async function cimPriceBranch() {
         cimRescueAnswer(
             '<strong>Then earn them instead of buying them.</strong><br><br>'
             + 'Answering <strong>4 questions</strong> about your work is worth 500 credits and takes a minute. '
-            + 'A review on G2 is worth <strong>1,000</strong> &mdash; more than the $25 pack costs. No card either way.'
+            + 'A review on G2 is worth <strong>1,000</strong> &mdash; $25 worth of credits. No card either way.'
             + '<br><button type="button" class="cim-rescue-cta" onclick="cimRescueCta(\'earn_credits\');cimHardClose();openOnboardingTasksPopupManually()">'
             + 'Show me how to earn credits</button>'
         );
@@ -3737,7 +3739,7 @@ async function cimGetCreditsNow(btnEl) {
 }
 
 // The one-line subscription pitch under the packs, from the cheapest plan this
-// visitor can buy (Pro for agency accounts). Compared with the $75 / 3,500
+// visitor can buy (Pro for agency accounts). Compared with the $100 / 5,000
 // credits pack the wall leads with. It used to be static and quoted the
 // yearly credit figure as monthly.
 function updateCreditWallSubLine() {
@@ -3745,7 +3747,7 @@ function updateCreditWallSubLine() {
     const plan = plans[0];
     if (!line || !plan) return;
     const monthly = Math.round(plan.credits / 12);
-    const ratio = (75 / 3500) / (plan.monthlyPrice / monthly);
+    const ratio = (100 / 5000) / (plan.monthlyPrice / monthly);
     line.textContent = 'Need credits regularly? ' + plan.name + ' gives ' + monthly.toLocaleString('en-US')
         + ' credits/mo for $' + plan.monthlyPrice + ' — ' + (Math.round(ratio * 10) / 10) + '× cheaper per credit.';
 }
@@ -5792,9 +5794,9 @@ function sizePlanForRows(rows) {
 // be wrong for them, they change plan inside the modal.
 // See docs/paste-a-list.md, "The list-stopped banner".
 const LF_GATE_PACKS = [
-    { index: 0, credits: 1000,  price: 25  },
-    { index: 1, credits: 3500,  price: 75  },
-    { index: 2, credits: 10000, price: 200 }
+    { index: 0, credits: 2000,  price: 50  },
+    { index: 1, credits: 5000,  price: 100 },
+    { index: 2, credits: 15000, price: 250 }
 ];
 function lfGatePackFor(needed) {
     for (let i = 0; i < LF_GATE_PACKS.length; i++) if (LF_GATE_PACKS[i].credits >= needed) return LF_GATE_PACKS[i];
