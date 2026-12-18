@@ -64,3 +64,14 @@ rows below still to run.
 
 The funded-key rows need a key from an account the owner chooses; never a
 customer's.
+
+## 18 Dec 2026 — channel of every lookup (growth plan, churn by channel)
+`channelOf()` + `logChannel()` write one row per accepted call to `public.lookup_channel_events`
+(token, type, channel, is_bulk) with the publishable key; the table is insert-only for anon (no select).
+Channel: the body's own `source` if it is `[a-z_]{2,20}`, else User-Agent `Google-Apps-Script` → `sheets`,
+`n8n` → `n8n`, `Zapier` → `zapier`, `Make/`/`Integromat` → `make`, `HubSpot` → `hubspot`, Origin
+linkfinderai.com → `app_api_test` (the Run-it-now buttons), anything else → `api`. Lookups made inside the app
+never reach this worker, so an account with lookups in `enrichment_history` and no row here used the app only.
+Fire-and-forget through `ctx.waitUntil`: a Supabase outage never slows or fails a lookup.
+**Status: committed, not deployed** — needs the owner signed in to Cloudflare (dashboard paste, as above).
+Check after deploy: one API call → one row in `lookup_channel_events`.

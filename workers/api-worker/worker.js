@@ -164,6 +164,9 @@ export default {
 
       requestData.token = apiKey;
 
+      // Channel of each lookup (18 Dec 2026, growth plan: churn by channel). Best effort, never blocks the call.
+      ctx.waitUntil(logChannel(apiKey, requestData, channelOf(request, requestData)));
+
       if (!env.jobs_kv) {
         return jsonResponse({ error: 'Configuration error', message: 'JOBS_KV binding is not configured.' }, 500, allowedOrigin);
       }
@@ -298,6 +301,35 @@ export default {
     }
   },
 };
+
+// Lookups made inside the app go straight to n8n; only API, Sheets add-on, n8n/Zapier/Make
+// and MCP calls pass here. So an account with no row in lookup_channel_events used the app.
+const CHANNEL_LOG_URL = 'https://snxhsboboatjywgwdeds.supabase.co/rest/v1/lookup_channel_events';
+const CHANNEL_LOG_KEY = 'sb_publishable_RKidGRs4ch1ixmRfXoYSww_UsQMSe5w'; // publishable key, insert-only table
+
+function channelOf(request, requestData) {
+  const own = typeof requestData.source === 'string' ? requestData.source.toLowerCase() : '';
+  if (/^[a-z_]{2,20}$/.test(own)) return own;
+  const ua = (request.headers.get('User-Agent') || '').toLowerCase();
+  if (ua.includes('google-apps-script')) return 'sheets';
+  if (ua.includes('n8n')) return 'n8n';
+  if (ua.includes('zapier')) return 'zapier';
+  if (ua.includes('make/') || ua.includes('integromat')) return 'make';
+  if (ua.includes('hubspot')) return 'hubspot';
+  const origin = (request.headers.get('Origin') || '').toLowerCase();
+  if (origin.includes('linkfinderai.com')) return 'app_api_test';
+  return 'api';
+}
+
+async function logChannel(apiKey, requestData, channel) {
+  try {
+    await fetch(CHANNEL_LOG_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', apikey: CHANNEL_LOG_KEY, Prefer: 'return=minimal' },
+      body: JSON.stringify({ token: String(apiKey).slice(0, 200), type: String(requestData.type).slice(0, 60), channel, is_bulk: !!requestData.is_bulk }),
+    });
+  } catch (e) { /* the lookup never depends on this */ }
+}
 
 const RAILWAY_URL = 'https://webhook-processor-production-a61c.up.railway.app/webhook/linkfinderapp';
 
