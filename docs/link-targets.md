@@ -733,3 +733,9 @@ replacement link request; the Elastic Email link for us moves to the next exchan
 - **theadcompare.com** (Amy, DR 22, 19 Dec 2026): swap. Theirs: CRM roundup (theadcompare.com/software/email-marketing-crm/),
   note on completing email-only CRM contacts, dofollow "find a LinkedIn profile by email" → `/linkedin-search-by-email`.
   Ours placed: "best CRMs for email marketers" → their roundup, on `/enrich-crm-contact-list` (source `generate_icp_pages.py`).
+- **saasylinks.com** (Vikas, 19 Dec 2026): their link is live in saasylinks.com/blog/backlink-monitoring-tools/ (FAQ,
+  "find a LinkedIn profile by email" → `/linkedin-search-by-email`). Owner approved: vikas@saasylinks.com got +20,000
+  `protected_credits` (is_unlimited, plan_type 0) and refills to 20,000 on the 19th of each month for 12 months via the
+  scheduled task "SaasyLinks monthly credit refill" (checks the link first; stops after Nov 2027). Renewal NOT automatic.
+  Asked him to try the tool and join the affiliate program (newsletter mention). Owner's view: link worth ~$50–150;
+  future swaps capped at about a pack's value in credits.
