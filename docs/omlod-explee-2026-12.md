@@ -115,3 +115,15 @@ NIS2 project are exactly the excluded ones, so directors forward and nothing com
   follow-up on the decrees + clients/tenders asking for proof. Auto-filled example clients (VusionGroup, Econocom:
   large groups) removed. State: "Finding leads"; sending waits for the list approval. **Approve on 5 Jan** (scheduled
   check 5 Jan 09:13), FR ~$10/day, BE ~$5/day.
+
+### 19 Dec 2026 — holiday check (scheduled task), read with explee-read (gate re-disarmed)
+
+| Campaign | State | Sent | Replies | Hot | Spend | Pool used |
+| --- | --- | --- | --- | --- | --- | --- |
+| LU 576232 | listening, user_pause (since 17 Dec) | 1,256 | 7 | 1 | $50.24 | 920 / 988 |
+| BE 576250 | review, pipeline_completed | 0 | 0 | 0 | $0 | 0 |
+| FR 646251 | review, pipeline_completed | 0 | 0 | 0 | $0 | 0 |
+
+Project 80950 all time: 5,016 emails, 39 replies, 12 auto-replies, 2 hot leads, $200.64. Nothing is sending:
+LU is paused, BE and FR wait for list approval in "review" — so nothing to pause for the holidays. Route note:
+a campaign is read at `/public/api/v1/autogtm/campaigns/{id}`; `projects/80950/campaigns/{id}` is a 404.
