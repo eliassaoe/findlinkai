@@ -739,3 +739,11 @@ replacement link request; the Elastic Email link for us moves to the next exchan
   scheduled task "SaasyLinks monthly credit refill" (checks the link first; stops after Nov 2027). Renewal NOT automatic.
   Asked him to try the tool and join the affiliate program (newsletter mention). Owner's view: link worth ~$50–150;
   future swaps capped at about a pack's value in credits.
+
+### 19 Dec 2026 (evening)
+- **theadcompare.com — swap complete.** Their link is live on https://theadcompare.com/software/email-marketing-crm/
+  ("Pro tip" box): anchor "find a LinkedIn profile by email" → `/linkedin-search-by-email`, rel="noopener" only
+  (do-follow), page index,follow. Thanked Amy and offered future swaps.
+- **textify.ai** — promised the link to `/phantombuster-alternative` within 24–48h on 15 Dec; still absent from
+  https://textify.ai/phantombuster-linkedin-automation-2026/ on 19 Dec. Nudged Nitish. Our reciprocal link to their
+  guide (on `/linkedin-profile-scraper`) stays unpublished until theirs is live.
