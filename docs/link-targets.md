@@ -730,3 +730,6 @@ replacement link request; the Elastic Email link for us moves to the next exchan
   imagetotable.ai/convert/business-card-scanner-to-excel, "Where your list came from" on `/bulk-linkedin-search-by-email`
   (source: `sources_extra` in `build_tool_variants.py`; the page was hand-edited the same way because the script does
   not rewrite existing pages, and a full run moves the variant strips on ~30 pages — don't commit that).
+- **theadcompare.com** (Amy, DR 22, 19 Dec 2026): swap. Theirs: CRM roundup (theadcompare.com/software/email-marketing-crm/),
+  note on completing email-only CRM contacts, dofollow "find a LinkedIn profile by email" → `/linkedin-search-by-email`.
+  Ours placed: "best CRMs for email marketers" → their roundup, on `/enrich-crm-contact-list` (source `generate_icp_pages.py`).

@@ -874,7 +874,7 @@ PAGES.append({
       </ul>
       <a href="{site}/sign-up" class="btn btn-full"><i class="fas fa-cloud-upload-alt"></i> Upload a contact export &mdash; 10 free credits</a>
       <div class="next-step">
-        <p style="margin:0;">Using HubSpot? There is a direct integration on <a href="{site}/hubspot-crm-enrichment">HubSpot CRM enrichment</a>.</p>
+        <p style="margin:0;">Using HubSpot? There is a direct integration on <a href="{site}/hubspot-crm-enrichment">HubSpot CRM enrichment</a>. Still choosing where to keep your enriched contacts? Compare the <a href="https://theadcompare.com/software/email-marketing-crm/">best CRMs for email marketers</a>.</p>
       </div>
     </div>
   </div>
