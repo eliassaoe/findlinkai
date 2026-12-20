@@ -747,3 +747,8 @@ replacement link request; the Elastic Email link for us moves to the next exchan
 - **textify.ai** — promised the link to `/phantombuster-alternative` within 24–48h on 15 Dec; still absent from
   https://textify.ai/phantombuster-linkedin-automation-2026/ on 19 Dec. Nudged Nitish. Our reciprocal link to their
   guide (on `/linkedin-profile-scraper`) stays unpublished until theirs is live.
+- **20 Dec 23:32 — selling: Dennis Walsh (dennis.walsh.office@gmail.com)** asked if we accept link placements, dofollow,
+  indexed. Replied from support@: guest post $150, link insertion $100; dofollow, permanent, not labelled sponsored,
+  indexable; B2B/tech only, usual exclusion list; live within 24 h of payment; asked for topic + target URL.
+  (The support@ inbox is Namecheap Private Email: https://privateemail.com/spm/mail/INBOX/ in the owner's Chrome,
+  not Gmail.)
