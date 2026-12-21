@@ -773,3 +773,7 @@ replacement link request; the Elastic Email link for us moves to the next exchan
   Invoice: PayPal, $150, billed to HOMD Consulting Limited (Hong Kong, BR 70600765, fin@homdconsulting.com), not to
   Ivy; they pay within 72 working hours. Our details on the invoice: Hamour Eliasse EI, France, SIRET 937 788 172
   00016, VAT FR02937788172, legal entity. Their terms: refund if the article is deleted/changed.
+  - 21 Dec 10:57: PayPal invoice **#0004**, $150 USD, sent to fin@homdconsulting.com (HOMD Consulting Limited, contact
+    Olga Konstantynova; their reg. numbers + our SIRET/VAT in the note). Status "Exigible". 10:58: Ivy told (live URL,
+    invoice sent, our country/account type/SIRET/VAT, images not carried over — offered to add them if sent as files).
+    **Check payment by ~24 Dec** (72 working hours).
