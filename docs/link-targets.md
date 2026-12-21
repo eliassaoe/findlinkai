@@ -752,3 +752,12 @@ replacement link request; the Elastic Email link for us moves to the next exchan
   indexable; B2B/tech only, usual exclusion list; live within 24 h of payment; asked for topic + target URL.
   (The support@ inbox is Namecheap Private Email: https://privateemail.com/spm/mail/INBOX/ in the owner's Chrome,
   not Gmail.)
+
+### 21 Dec 2026 — MentionAgent
+- **krowdbase.com** (DR 27, ~25k visits/mo; they had asked $349 in Oct, then offered an exchange on 2 Nov): swap agreed.
+  Ours placed: "Findymail alternatives" → krowdbase.com/alternatives/findymail, Findymail section of
+  `/best-email-finder-api` (hand-written page, no generator). Asked for theirs: LinkFinder AI entry on that same
+  Findymail alternatives page, dofollow "LinkedIn email finder" → `/linkedin-email-finder` (third priority target;
+  Findymail is an email tool, so email rather than profile anchor). MentionAgent's draft (their Zoho CRM page →
+  `/enrichlayer-alternative`) was not sent.
+- **bloggeroutreach.io** — paid placements only. Declined (exchange only; fails the ~80%-off rule), archived.
