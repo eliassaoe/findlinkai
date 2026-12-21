@@ -792,3 +792,8 @@ replacement link request; the Elastic Email link for us moves to the next exchan
 - **mentionova.com** (GTM 80/20, ~4 visits/mo) chased its Nov offer (our link in their solo-founder tools post vs GTM
   80/20 at #2–3 in `/best-ai-sales-enablement-for-gtm-teams`). Declined (no ranked entries traded for a mention;
   traffic ~0), archived.
+- **talentheromedia.com — swap 1 complete (21 Dec ~18:57).** Theirs live: LinkFinder AI in the Contact/Email Finders
+  section of talentheromedia.com/recruiting-software-tools/ → `/linkedin-email-finder` (dofollow, index,follow).
+  19:10: proposed swap 2 (owner: "always go for a second exchange"): theirs = "LinkedIn profile finder" →
+  `/linkedin-url-finder` in a recruiting/sourcing post of theirs; ours = dofollow link to an article of their choice
+  from another relevant page of ours.
