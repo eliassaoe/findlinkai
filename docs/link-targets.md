@@ -761,3 +761,7 @@ replacement link request; the Elastic Email link for us moves to the next exchan
   Findymail is an email tool, so email rather than profile anchor). MentionAgent's draft (their Zoho CRM page →
   `/enrichlayer-alternative`) was not sent.
 - **bloggeroutreach.io** — paid placements only. Declined (exchange only; fails the ~80%-off rule), archived.
+- **poweredbyai.app** (DR 41, ~16k visits/mo; Chandni, SEO) asked for our URL and collaboration details. Proposed:
+  theirs = mention in a sales / lead-gen / CRM / AI-tools post, dofollow "LinkedIn URL finder" → `/linkedin-url-finder`
+  (co-priority, last swaps went to the email pages); ours = link to a guide of their choice within 24 h of theirs.
+  MentionAgent's draft described the product wrongly ("intent signals from public professional content"): not sent.
