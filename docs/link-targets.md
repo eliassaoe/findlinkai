@@ -797,3 +797,8 @@ replacement link request; the Elastic Email link for us moves to the next exchan
   19:10: proposed swap 2 (owner: "always go for a second exchange"): theirs = "LinkedIn profile finder" →
   `/linkedin-url-finder` in a recruiting/sourcing post of theirs; ours = dofollow link to an article of their choice
   from another relevant page of ours.
+- **talentheromedia.com — swap 2 (21 Dec ~19:40).** Ours placed: "New York tech salary data" →
+  nexusitgroup.com/new-york-tech-salaries/ (a tech recruiting firm Zack works with), end of the "That part is a batch
+  job" paragraph on `/for-recruiting-teams` (source: `generate_icp_pages.py`, edited too). Theirs promised: our
+  sentence with "LinkedIn profile finder" → `/linkedin-url-finder` in the opening of their candidate rediscovery tools
+  list. Waiting for the URL.
