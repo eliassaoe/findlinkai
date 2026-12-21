@@ -777,3 +777,18 @@ replacement link request; the Elastic Email link for us moves to the next exchan
     Olga Konstantynova; their reg. numbers + our SIRET/VAT in the note). Status "Exigible". 10:58: Ivy told (live URL,
     invoice sent, our country/account type/SIRET/VAT, images not carried over — offered to add them if sent as files).
     **Check payment by ~24 Dec** (72 working hours).
+
+### 21 Dec 2026 (evening) — MentionAgent
+- **talentheromedia.com** (Zack, DR 47, ~18k visits/mo): swap. Ours placed: "best applicant tracking systems" →
+  talentheromedia.com/the-23-best-applicant-tracking-systems-ats/, end of the FAQ answer "We tested 47 recruitment
+  software tools…" on `/best-recruitment-software-tools` (hand-written page). Theirs: LinkFinder AI in the
+  Contact/Email Finders section of talentheromedia.com/recruiting-software-tools/; they proposed the homepage, we asked
+  for `/linkedin-email-finder` (recruiters = email from a LinkedIn profile). Accept the homepage if they insist (tool
+  directory = the allowed exception).
+- **thekeyword.co** (Kole / tripledouble.marketing, DR 70): paid only. Offered ~$50 for a permanent dofollow listing in
+  their B2B lead generation comparison (80%-off rule); nothing agreed or paid.
+- **poweredbyai.app**: offered a link insertion for **$19.99** in /blog/invisible-ai-technologies-behind-everyday-apps.
+  Not answered — purchase, owner's call.
+- **mentionova.com** (GTM 80/20, ~4 visits/mo) chased its Nov offer (our link in their solo-founder tools post vs GTM
+  80/20 at #2–3 in `/best-ai-sales-enablement-for-gtm-teams`). Declined (no ranked entries traded for a mention;
+  traffic ~0), archived.
