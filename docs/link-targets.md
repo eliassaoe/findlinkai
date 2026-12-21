@@ -765,3 +765,11 @@ replacement link request; the Elastic Email link for us moves to the next exchan
   theirs = mention in a sales / lead-gen / CRM / AI-tools post, dofollow "LinkedIn URL finder" → `/linkedin-url-finder`
   (co-priority, last swaps went to the email pages); ours = link to a guide of their choice within 24 h of theirs.
   MentionAgent's draft described the product wrongly ("intent signals from public professional content"): not sent.
+- **21 Dec 2026 ~10:55 — PAID PLACEMENT #1 published: Ivy Brown / linkbooster.pro, $150 guest post.**
+  Page: `/resources/device-management-productivity-costs` ("The Hidden Productivity Costs of Poor Digital Device
+  Management", their text, lightly copy-edited, no images: the docx images could not be carried over). Commercial link:
+  "CleanMyPhone" → https://macpaw.com/cleanmyphone (dofollow, no sponsored tag, their condition); one extra editorial
+  link to apqc.org. Linked from `/resources` index + sitemap. Owner's call: publish first, then invoice.
+  Invoice: PayPal, $150, billed to HOMD Consulting Limited (Hong Kong, BR 70600765, fin@homdconsulting.com), not to
+  Ivy; they pay within 72 working hours. Our details on the invoice: Hamour Eliasse EI, France, SIRET 937 788 172
+  00016, VAT FR02937788172, legal entity. Their terms: refund if the article is deleted/changed.
