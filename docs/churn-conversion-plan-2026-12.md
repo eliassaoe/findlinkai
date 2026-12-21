@@ -38,4 +38,16 @@ PostHog dashboard "Growth x3 — weekly" (2525848). Targets by end of Feb 2027: 
 signup → paid ≥ 2%. Read-out every Monday with the MRR review.
 
 ## Status
-- 21 Dec: plan written, to validate with ChatGPT before building.
+- 21 Dec: plan written; **validated by ChatGPT 21 Dec ~20:45** with these changes, which win over the text above:
+  1. **Order: pause check first** (full path, billing and reactivation included — quick job), then list watch, then
+     win-back at day 30.
+  2. **List watch = pilot with 5–10 subscribers**, job/company changes only. Guardrails: **opt-in, never on by
+     default**; spend cap (e.g. 20% of monthly credits), configurable; monthly report of changes found and credits
+     spent; customer controls keeping/deleting the lists (GDPR).
+  3. **Not zero cost**: credits that used to go unused become real provider calls. Measure cost per watched contact
+     and margin per subscriber.
+  4. Win-back at day 30 shows **changes actually detected** when we have them, not "your list has probably aged".
+  5. **Cheaper "watch only" plan: postponed** until the pilot shows people want it (Starter cannibalisation risk).
+  6. Conversion order validated; don't force CSV upload artificially (list users likely have higher intent anyway).
+- Next: pause check (cancel worker `cancel-subscription.hamoureliasse.workers.dev`, Dodo pause), then list-watch
+  pilot design (who: subscribers active in the last 90 days with a list of LinkedIn profiles in history).
