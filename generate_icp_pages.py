@@ -1083,7 +1083,7 @@ PAGES.append({
     <div class="container narrow">
       <h2>The week this gives back</h2>
       <p>Sourcing is not usually the bottleneck. A good recruiter can build a shortlist of sixty strong candidates in an afternoon. What takes the rest of the week is opening sixty profiles one at a time, hunting for a personal email, giving up on the ones with no contact route, and starting the outreach three days later than planned.</p>
-      <p>That part is a batch job. Export the shortlist, upload it, get sixty contactable people back, and start the outreach the same afternoon.</p>
+      <p>That part is a batch job. Export the shortlist, upload it, get sixty contactable people back, and start the outreach the same afternoon. If you're hiring tech talent in New York, check what the role pays first with this <a href="https://nexusitgroup.com/new-york-tech-salaries/">New York tech salary data</a>, built from 1,313 job postings with published pay.</p>
     </div>
   </section>
 
