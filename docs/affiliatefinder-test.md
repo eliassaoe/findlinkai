@@ -324,3 +324,13 @@ ToolJunction lowered to $130 one-off for the ZoomInfo alternatives guide (no tra
   no active paid plan since ~18 Dec. Owner to decide: re-subscribe, or send from the mailbox itself.
 - Review Insider (YTRanker) $320 final: declined in principle (views look ad-driven, ~5–9k flat on every topic;
   expected 0.2–0.3 customers). AF renewal 23 Dec: not renewing (0 live placements, 0 sales).
+
+## 21 Dec 2026 — Course Territory (Charles), YouTube, paid only
+- Channel (AF): 17.2k subs, ~1.1k avg views, 0.66% engagement, 3 videos/week; replied after Wave 2 email 4.
+- Reply sent via AF (usual line, as for Speak About Digital): one dedicated tutorial paid once live + 25% recurring;
+  asked their rate (single and pack), 90-day avg views on software tutorials, audience countries, sample sponsored
+  videos; offered a free account with credits. No amount offered. At ~1.1k views the break-even rule
+  (~$9.50 per 1,000 avg views) puts a fixed fee around **$10–20**, so expect commission-only or drop.
+- Still open in the AF inbox, no action taken: genovaflow (Karam, $499 video / $100 short — too high), YTRanker $320
+  (declined in principle), ToolJunction directory upsell, ToolTalk asking for the $125 (suspected bought views, unpaid),
+  Mr Fred (wants Binance crypto payment — we don't pay in crypto).
