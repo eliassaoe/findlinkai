@@ -78,6 +78,7 @@ into a file here in the same session, or it is gone.
 | **Affiliate emails sent outside AffiliateFinder (Instantly/Inframail) reuse AF Wave 2's copy word for word** (13.9% replies; owner rule 12 Dec) | `docs/affiliate-outreach-copy.md` |
 | **Outreach demand test (21 Nov → 21 Dec 2026)**: Outreach tab + "Reach them on LinkedIn" after a list → HeyReach (affiliate); decides whether to white-label a LinkedIn outreach tool | `docs/outreach-test.md` — `tests/outreach-test.test.mjs` pins it |
 | **Export is disabled while a list runs** (a prospect exported 1 row mid-run and thought the tool had stopped) | `docs/export-while-running.md`; `tests/export-while-running.test.mjs` pins it |
+| **Big-list prospects: internal alert (credit wall on a list or 500+ rows → support@) and an automatic founder check-in email to anyone uploading 200+ rows (24 h later)** — two PostHog workflows, live 22 Dec 2026 | `docs/big-list-alert.md` |
 | **Leo Grindarss (LPS Studio) ideas → decisions**: big-list prospect alert (PostHog workflow, live), YouTube RPM = 0 $ (0 payments from 15.7k views since Aug), partners test, result-first Shorts test | `docs/leo-grindarss-2026-12.md` |
 | What the account page counts as "found" | `docs/account-value-summary.md` |
 | **/liste-gratuite** (free 50-profile list, FR): one person at a time, end-of-run signup popup, and the app downloads the saved list after signup | `docs/liste-gratuite.md` — read it before touching `run()`/`processOne` there or `lfDownloadFreeList` in `app.html`; `tests/liste-gratuite.test.mjs` pins it |
