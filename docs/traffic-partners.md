@@ -15,6 +15,14 @@ Creators already contacted through AffiliateFinder are in `docs/affiliatefinder-
 
 | Date | Partner | Type | Audience / subscribers | Countries | Ask | Price quoted | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-22 | GTM Vault (gtmvault.co, also "GTMgrub") | Newsletter (Substack) + podcast + tool index | revenue architecture for AI-native GTM, operators; 231 issues, last ~17 Dec; subs locked on Reletter/InboxReads | not shown | affiliate + rates | has a sponsorship page (Notion), price not readable from the cloud | sourced — email pending (no Gmail this run); best fit of this batch (stack/tools angle) |
+| 2026-12-22 | The Daily Sales | Newsletter (daily) | sales reps; "30,000" (CRO Club, self-reported) | not shown | affiliate + rates | — | sourced — email pending; contact address not yet checked |
+| 2026-12-22 | CRM Buyer (Paved listing) | Newsletter | CRM and sales-software buyers; "10,000" (Paved) | not shown | rates (sponsor route = Paved) | price on Paved, not public | sourced — email pending; Sheets/CRM enrichment fit |
+| 2026-12-22 | The Sales Jam (InboxReads) | Newsletter (beehiiv, weekly) | curated sales tips; recent issue on AI sales tools; subs locked | not shown | affiliate + rates | — | sourced — email pending; contact via InboxReads profile |
+| 2026-12-22 | Hustle in the Darkness (InboxReads) | Newsletter (beehiiv, weekly Tue) | sales, BD, partnerships, AI; subs locked | not shown | affiliate + rates | — | sourced — email pending; contact via InboxReads profile |
+| 2026-12-22 | The Noble Seller (InboxReads) | Newsletter (beehiiv, weekly Wed) | psychology of B2B selling; subs locked | not shown | affiliate first | — | sourced — email pending; essay format, affiliate angle mainly |
+| 2026-12-22 | AI Sales Revolution (InboxReads) | Newsletter (weekly) | AI for salespeople; subs locked | not shown | affiliate + rates | — | sourced — email pending; no contact route on listing, check own site |
+| 2026-12-22 | The Transaction (thetransaction.substack.com) | Podcast + Substack | GTM / AI-first pipeline; subs "hundreds" (page meta) | not shown | affiliate first | — | sourced — email pending; small, podcast guest/affiliate angle only |
 | 2026-12-15 | OpsGrit Brief (getopsgrit.com) | Newsletter (own site) | ops, RevOps, automation teams; subs not public | not shown | affiliate + rates | short sponsor slot in weekly email, price not public | sourced — email pending (no Gmail this run); advertise page on site |
 | 2026-12-15 | The Ops Table (theops-table.com) | Newsletter | marketing ops, RevOps, CRM admins (Sheets/CRM enrichment fit); subs not public | not shown | affiliate + rates | occasional labelled B2B-tool sponsor, price not public | sourced — email pending |
 | 2026-12-15 | The Micro by MicroConf (microconf.com/emails) | Newsletter | B2B SaaS founders, weekly; subs not public | not shown | affiliate + rates | sponsorship "subject to fit", price not public | sourced — email pending |
@@ -45,7 +53,13 @@ Skipped 8 Dec: Growth Decode (no issue for a year), GTM Guys (no issue for ~10 m
 publication, sponsorship likely far above our $150 cap — revisit only through its affiliate angle), Dupple network
 (pay-per-click ad network, not a partner; check its CPC only if we ever test paid newsletters).
 
+Skipped 22 Dec: The GTM Engineer (published by Clay's team, vendor-owned), AI Automation Blueprints (outbound agency
+selling an Apollo-based service, last issue Sep 2025), SalesFolk (cold-email agency), Inside.com (general business, not sales).
+
 ## Run notes
+- **22 Dec 2026:** third cloud run with no Claude in Chrome / Gmail → no replies read, no email sent. Queue is now
+  28 partners, all "email pending". Sources: InboxReads sales listings, Paved, Dupple, Reletter. Same fix as before:
+  "Require this computer" on the scheduled task, or one manual session with Chrome to send the queue.
 - **15 Dec 2026:** still no Claude in Chrome / Gmail in the cloud run → no replies read (Gmail, AffiliateFinder inbox),
   no email sent. Queue is now 20 partners (8 Dec + 15 Dec), all "email pending". Sources: CRO Club and Mailshake sales
   newsletter lists, Dupple's "sales newsletters to advertise in", Reletter. Counts are self-reported on those lists.
