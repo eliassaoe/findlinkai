@@ -119,3 +119,19 @@ run it after any change to the worker or the n8n API workflow.
 
 The sample list is the first thing many new users run, so its two wrong rows are worth fixing first (prefer the `.com` result when the name is a global brand, or drop LinkedIn/Box from the sample). The reactions result is returned but not rendered: the n8n branch now answers in search-result shape, and the app's result renderer does not read `link/title/snippet`. Not fixed yet.
 | `company_name_to_email` | a bare domain (308 tool-review sites, 24 Nov) | 111 of 280 emails on an unrelated company's domain (e.g. damgun.com → @dunkinbrands.com) | an address on that domain, or "not found" |
+
+## 22 Dec 2026 — name → LinkedIn (`lead_full_name_to_linkedin_url`): Google redirect links + wrong people (owner's CSV test, a user complaint)
+Owner enriched a 12-row LinkedIn-connections export (name + company, true profile URL known) in the app.
+- **8/12 correct** (same profile as the source URL).
+- **2/12 Google redirect links returned as the LinkedIn URL**, status "Found", credits charged:
+  `https://www.google.com/goto?url=CAES…&gsessionid=…` (Michael Thompson / John Hancock, Kapya Kaoma / Boston
+  University). Not decodable to a profile. **Started 19 Dec 2026 10:00 UTC**: since then 11 of 161 name → LinkedIn
+  lookups (7%), 10 different users, carry a `google.com/goto` result; 0 before. Cause: the original Google step returns
+  Google's new redirect link instead of the target; nothing checks the result is a `linkedin.com/in/` URL.
+- **2/12 wrong person** (checked with profile lookup): Russell Frye / Frye Productions (President) →
+  `russell-frye-7a0156366` = sports information at Wallace State Community College; David Needle / "Self",
+  technology writer → `david-needle-94b57218a` = tour guide. The returned profile's company/headline isn't checked
+  against the typed company.
+- **Fix proposed (n8n draft, owner publishes):** (1) after the Google step, accept only `linkedin.com/in/` URLs; a
+  `google.com/goto` or any other link counts as not found → rescue path / refund; (2) refund the 11 broken lookups;
+  (3) later: reject a result whose current company doesn't share a word with the typed company.
