@@ -51,3 +51,43 @@ signup → paid ≥ 2%. Read-out every Monday with the MRR review.
   6. Conversion order validated; don't force CSV upload artificially (list users likely have higher intent anyway).
 - Next: pause check (cancel worker `cancel-subscription.hamoureliasse.workers.dev`, Dodo pause), then list-watch
   pilot design (who: subscribers active in the last 90 days with a list of LinkedIn profiles in history).
+
+## 22 Dec 2026 — pause check: it is broken
+Worker `cancel-subscription` (Cloudflare, not in this repo), live mode, key present (probe with a fake id → Dodo 404).
+- **Wrong call.** Pause sends `PATCH /subscriptions/{id}` with `{"status":"on_hold"}`. In Dodo, `on_hold` is the
+  *failed-payment* state, reactivated only through Update Payment Method (which charges the dues). Since Dodo
+  v1.113.6 a real pause is `{"status":"paused"}` (sent alone), resume `{"status":"active"}`. Pausing also revokes
+  access in Dodo's portal wording. Either Dodo refuses `on_hold` (user sees "Something went wrong") or the customer
+  lands in a dunning state.
+- **No auto-resume.** The UI promises "resumed automatically" after 1 month; nothing schedules the resume
+  (Dodo has no resume date). A paused customer would stay paused forever = silent churn.
+- **No auth.** The worker accepts pause / cancel / resume for any `subscription_id` from anyone (CORS `*`), and its
+  error body echoes the first 8 characters of the Dodo API key.
+- **Discount may be fake.** Without `DODO_DISCOUNT_ID` it answers `ok` "handled: manual" and the page tells the
+  customer "30% discount applied" — nothing is applied unless someone does it by hand. Secret not visible from here.
+- **Evidence.** PostHog: `retention_pause` 2 and `retention_discount` 4, all in May 2026, none since. The cancel flow
+  itself is almost unused since September (`cancellation_flow_started` 2, 4, 2, 1 per month Sep–Dec;
+  `subscription_cancelled` last seen 1 Oct, `subscription_cancel_failed` ×2 in Oct). So most subscriptions now end
+  **outside our flow** (Dodo portal, or failed payments) — the cancel-flow offers reach almost nobody.
+
+### Fix proposed (needs owner go: live billing worker)
+1. Pause = `{"status":"paused"}`; store `(subscription_id, resume_at = +30 days)` in Supabase; a daily job sends
+   `{"status":"active"}` at `resume_at` and emails the customer 3 days before.
+2. Worker checks the caller's Supabase session owns the subscription; drop the key prefix from errors.
+3. Discount: confirm `DODO_DISCOUNT_ID` exists in the worker secrets, else stop promising it.
+4. Check n8n's Dodo webhook handling of `subscription.paused` / `active` so credits aren't wiped or regranted wrongly.
+5. Owner checks in Dodo: Settings → Subscriptions → "Allow Subscription Pause"; and in Subscriptions, how many ended
+   as cancelled vs on_hold/failed in the last 90 days (our side cannot see it).
+
+## 22 Dec 2026 — what others report (research)
+- **Involuntary churn (failed payments) = 20–40% of churn**; Churnkey's data on 5.4M failed payments: 22%. Dunning
+  (retries + emails + a personal note) recovers ~25–40% of them; pre-expiry card emails prevent some entirely.
+  → Find out our split first (point 5 above); if failed payments are a big share, a dunning email sequence is the
+  cheapest win.
+- **Pause beats discount at cancel**: Churnkey reports paused subscribers resuming at up to 89% vs 22% retained with
+  save-discounts — but only with a *scheduled resume*. Well-run cancel flows save 10–34% of explicit cancellations.
+- **Annual plans churn ~⅓ as much as monthly** — keeps "annual first at the credit wall" (already the rule).
+- **Free → paid**: freemium averages ~2.6–5.8% (First Page Sage); we are <1%. Reverse trial (full access for a
+  short time, then back to the free tier) is the commonly cited unlock for stuck freemium conversion.
+- **Activation**: a personal founder email to paying users inactive by day 7–10 is repeatedly cited; usage-drop
+  alerts (14 days without a lookup) as the churn predictor.
