@@ -350,3 +350,8 @@ ToolJunction lowered to $130 one-off for the ZoomInfo alternatives guide (no tra
   Email Finder)" 82, "LinkedIn Email Extractor: Get Emails From Any LinkedIn Profile (2027)" 74; Short "This
   LinkedIn Email Finder Turned 100 Profiles Into Emails" 82. Keywords: linkedin email finder (~5k/mo, competition
   23), email extractor (~37k/mo), linkedin email extractor, extract emails from linkedin.
+- 22 Dec 11:30 — Course Territory, title update sent (owner: give a title/Short idea only, he creates freely):
+  "How To Scrape LinkedIn in Bulk: 500 Profiles to Emails & Phone Numbers" (vidIQ 84 on his channel; "linkedin
+  scraper" ~13.5k searches/mo, competition 10, +109% vs "linkedin email finder" ~5k, competition 23). Short: a list of
+  profiles turning into emails/phones in seconds. Asked to keep "free" out of title and thumbnail (owner: "free"
+  brings non-buyers). Audience countries: he sent two screenshots (not opened); owner chose to go ahead anyway.
