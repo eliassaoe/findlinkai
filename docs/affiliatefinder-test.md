@@ -360,3 +360,6 @@ ToolJunction lowered to $130 one-off for the ZoomInfo alternatives guide (no tra
   Microsoft, Salesforce, Airbnb, Stripe, NVIDIA, Google…). **Not** profiles from our users' enrichment history (owner
   suggested Supabase): those are our customers' lists, sharing them with a third party is a privacy breach. Billing
   details sent: Hamour Eliasse EI, Stains, SIRET/VAT, PayPal invoice to hamoureliasse650@gmail.com ($35 + $35).
+- 22 Dec 12:37 — Course Territory's first PayPal invoice includes a **$10 "bank charge"** on top of $35 (his
+  withdrawal cost; paying a PayPal invoice costs the buyer nothing, fees are the seller's). Owner accepts it: first
+  payment $45. If the second invoice carries it too, total = $90 instead of $70. Owner pays the invoices himself.
