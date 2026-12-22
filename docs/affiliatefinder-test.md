@@ -363,3 +363,11 @@ ToolJunction lowered to $130 one-off for the ZoomInfo alternatives guide (no tra
 - 22 Dec 12:37 — Course Territory's first PayPal invoice includes a **$10 "bank charge"** on top of $35 (his
   withdrawal cost; paying a PayPal invoice costs the buyer nothing, fees are the seller's). Owner accepts it: first
   payment $45. If the second invoice carries it too, total = $90 instead of $70. Owner pays the invoices himself.
+- 22 Dec 13:20 — **Tracking check for Course Territory's link** (`?ref=9hxrvcyscv`): visit sets the `lf_ref` cookie and
+  logs a `referral_clicks` row (test click deleted); signup is attributed by `lfAttributeReferral()` in `app.html`
+  (→ `referral_attributions`); payments become `referral_commissions` only via signed Dodo webhooks; per-partner
+  totals in the `referral_partner_monthly` view. Program-wide so far: 22 partners, 23 clicks, 1 attribution,
+  1 commission (Oct), **0 audience bonuses ever granted**.
+  **Gap:** the 500-credit audience bonus is only granted to accounts that started with ≥ 50 credits (allowlist
+  countries, `audience-bonus.sql`). Signups from non-allowlist countries (likely part of his audience: Nigeria…)
+  get nothing, though the offer says "500 bonus credits". Owner to decide (see chat 22 Dec).
