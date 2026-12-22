@@ -334,3 +334,8 @@ ToolJunction lowered to $130 one-off for the ZoomInfo alternatives guide (no tra
 - Still open in the AF inbox, no action taken: genovaflow (Karam, $499 video / $100 short — too high), YTRanker $320
   (declined in principle), ToolJunction directory upsell, ToolTalk asking for the $125 (suspected bought views, unpaid),
   Mr Fred (wants Binance crypto payment — we don't pay in crypto).
+- 22 Dec 10:36 — Course Territory: rate **$150 for 1 long video + 1 Short**; AF now shows ~1.8k avg views, 17.3k subs;
+  says almost all his videos are sponsored. Created his LinkFinder account → **+500 test credits** added (25 → 525,
+  no subscription touched). Owner: negotiate to $50–75 for a first, de-risked test. Offer sent: **$50 for the first long
+  video + Short, paid once both are live; +$25 bonus if ≥1 paying customer through his link in 30 days; 25% recurring
+  on top**; normal rate and a regular series if it converts. Nothing paid yet.
