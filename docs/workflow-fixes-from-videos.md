@@ -135,3 +135,19 @@ Owner enriched a 12-row LinkedIn-connections export (name + company, true profil
 - **Fix proposed (n8n draft, owner publishes):** (1) after the Google step, accept only `linkedin.com/in/` URLs; a
   `google.com/goto` or any other link counts as not found → rescue path / refund; (2) refund the 11 broken lookups;
   (3) later: reject a result whose current company doesn't share a word with the typed company.
+
+### 22 Dec 2026 — fix saved as draft (owner publishes): node `Name→LI: pick profile`
+Inserted between `HTTP Request64` (Serper) and `If35` in app v4 (`LntSghdJrXAAFYmr`), draft versionId 65b74f8d…; live 65ed0f17… unchanged.
+- Looks at the first 6 Google results instead of blindly taking `organic[0]`.
+- Keeps only `linkedin.com/in/…` links (drops `google.com/goto?url=…`); strips `?trk=` etc.
+- First and last name must be in the result title.
+- If a company was typed, one significant company word (≥3 chars, not inc/llc/group/self…, and not a word of the person's
+  name — "Russell Frye · Frye Productions") must appear in title or snippet. No company → the job title (4th "·" part)
+  is used the same way when present.
+- Nothing safe → empty result → `If35` false → the existing LI rescue (company page → harvest) or the refund. A wrong
+  profile is now a refunded miss instead of a charged wrong answer.
+- Dry-run on the owner's cases: goto link → rescue; Russell Frye (Wallace State) → rescue; David Needle (tour guide) →
+  rescue; Satya Nadella / Microsoft, John Finley / Epiphany School, Melanie Perkins / Canva (au.linkedin.com) → kept.
+- Publishing also publishes the 28 Nov draft nodes `RE b2b:*` and `PH b2b:*` (owner-requested fallbacks, docs/find-rate.md).
+- Rollback: delete the node and reconnect `HTTP Request64` → `If35`, or restore version 65ed0f17….
+- To do after publish: re-run the owner's 12-row sample and log the result here.
