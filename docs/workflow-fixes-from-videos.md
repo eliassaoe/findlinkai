@@ -151,3 +151,15 @@ Inserted between `HTTP Request64` (Serper) and `If35` in app v4 (`LntSghdJrXAAFY
 - Publishing also publishes the 28 Nov draft nodes `RE b2b:*` and `PH b2b:*` (owner-requested fallbacks, docs/find-rate.md).
 - Rollback: delete the node and reconnect `HTTP Request64` → `If35`, or restore version 65ed0f17….
 - To do after publish: re-run the owner's 12-row sample and log the result here.
+
+### 22 Dec 2026, 18:45 — after publish: owner's 12 rows re-run (API, name + company)
+- Before: 8 right, 2 google.com/goto links, 2 wrong people. After v1: **9 right, 0 goto, 1 wrong, 2 misses** (misses are refunded).
+  - Fixed: Michael Thompson (now the real profile), Russell Frye (wrong → miss).
+  - Misses: Kapya Kaoma, Gary Binford — in both the right person was result #1 but behind a google.com/goto link.
+  - Still wrong: David Needle / "Self" → david-needle-5b374313a (title is the bare name, "Self" carries no info; via the
+    API there is no job title to check. Through the app the 4th "·" part — job title — is checked.)
+- Finding: Serper/Google now returns most `organic` links as `google.com/goto?url=…`; one GET without following redirects
+  returns **302 → linkedin.com/in/<slug>** (tested from n8n on Kapya Kaoma → drkapyajkaoma-educatorscholar, the right one).
+- v2 saved as draft (versionId e671a12b…, live 65b74f8d…): goto results that pass the name/company check are resolved with
+  `this.helpers.httpRequest` (no redirect follow, 8 s timeout, max 3 per lookup); authwall `sessionRedirect` also parsed.
+  Owner publishes.
