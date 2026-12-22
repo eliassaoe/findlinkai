@@ -339,3 +339,14 @@ ToolJunction lowered to $130 one-off for the ZoomInfo alternatives guide (no tra
   no subscription touched). Owner: negotiate to $50–75 for a first, de-risked test. Offer sent: **$50 for the first long
   video + Short, paid once both are live; +$25 bonus if ≥1 paying customer through his link in 30 days; 25% recurring
   on top**; normal rate and a regular series if it converts. Nothing paid yet.
+- 22 Dec 11:12 — **Course Territory deal: $70 for 1 long video + 1 Short** (he countered at $70, owner approved).
+  Payment: **PayPal invoices only (no crypto)** — $35 invoice now, $35 invoice once both videos are live; owner pays.
+  Affiliate partner row created for him (code `9hxrvcyscv`, link `https://linkfinderai.com?ref=9hxrvcyscv`, same format
+  the referral worker makes). Viewer offer = the existing 500 bonus credits on signup through his link (no coupon).
+  Asked: link in a **pinned comment** and **at the top of the description**. Ideas sent (he keeps creative control):
+  vidIQ on his channel (17.3k subs; last 30 days ~5.9k views per long video): his best on-topic videos are email
+  extractors — "How To Extract Emails From LinkedIn for FREE 2023" 17k, Facebook groups extractor 19.9k / 17.8k,
+  Google Maps scraper 21.6k. Titles scored for his channel: "How To Extract Emails From LinkedIn in Bulk (LinkedIn
+  Email Finder)" 82, "LinkedIn Email Extractor: Get Emails From Any LinkedIn Profile (2027)" 74; Short "This
+  LinkedIn Email Finder Turned 100 Profiles Into Emails" 82. Keywords: linkedin email finder (~5k/mo, competition
+  23), email extractor (~37k/mo), linkedin email extractor, extract emails from linkedin.
