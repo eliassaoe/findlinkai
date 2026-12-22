@@ -802,3 +802,9 @@ replacement link request; the Elastic Email link for us moves to the next exchan
   job" paragraph on `/for-recruiting-teams` (source: `generate_icp_pages.py`, edited too). Theirs promised: our
   sentence with "LinkedIn profile finder" → `/linkedin-url-finder` in the opening of their candidate rediscovery tools
   list. Waiting for the URL.
+- **22 Dec 2026 — Danish Lead Co swap complete.** Theirs live (checked): "Kaspr alternative" → `/kaspr-alternative`
+  in danishleadco.io/blog/10-best-outbound-sales-agencies-for-b2b-lead-generation (rel=noopener only, indexable).
+  Ours placed after the CIENCE section of `/best-b2b-lead-generation-agencies`: an unranked "Also worth a look" note
+  with their sentence and a dofollow homepage link (not a ranked entry: we haven't reviewed them). Sarah thanked.
+- 22 Dec: Ivy (linkbooster) asks for the PayPal invoice link to pass to her client — PayPal session expired, owner
+  must log in again before we can copy the link from invoice #0004.
