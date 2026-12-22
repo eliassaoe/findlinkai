@@ -1444,7 +1444,7 @@ body.sp-has-pick #creditCost{display:none !important;}
         <h4 style="font-size:1rem;color:var(--gray-700);">Results</h4>
         <div style="display:flex;gap:0.5rem;">
             <button id="sendAllToHubspotBtn" onclick="sendBulkToHubspot()" class="btn btn-outline hidden"><i class="fab fa-hubspot"></i> Send all to HubSpot</button>
-            <button onclick="downloadResults()" class="btn"><i class="fas fa-download"></i> Export</button>
+            <button id="bulkExportBtn" onclick="downloadResults()" class="btn"><i class="fas fa-download"></i> Export</button>
         </div>
     </div>
     <div id="confidenceFilterBar" style="display:none;align-items:center;gap:0.75rem;margin-bottom:0.75rem;">
@@ -5426,6 +5426,7 @@ async function bulkFetchWithRetry(payload){
 // re-charged.
 async function processBulk(resuming) {
     isBulkProcessing = true;
+    lfSetExportRunning(true);
     setupRefreshWarning();
     showAlert('\u26a0\ufe0f Processing in progress - Please do not refresh or close this page until complete!','warning');
     
@@ -5688,6 +5689,7 @@ async function processBulk(resuming) {
     }
     
     isBulkProcessing = false;
+    lfSetExportRunning(false);
     removeRefreshWarning();
     renderKeepRunningNotice();
     btn.disabled = false;
@@ -7829,8 +7831,27 @@ function buildBulkCsvChunk(from, upTo, includeHeader){
     return csvRenderRange(csvCheckpointSrc, csvSrcOf(csvResumeFrom + upTo - 1), includeHeader);
 }
 
+// 22 Dec 2026: a prospect with 5,000 contacts clicked Export 22 s into a 12-row run,
+// got a 1-row file plus the paywall, and concluded the tool "only processed the first
+// row" (docs/export-while-running.md). While a list runs, Export waits for the end.
+function lfSetExportRunning(running){
+    const b = document.getElementById('bulkExportBtn');
+    if(!b) return;
+    b.disabled = !!running;
+    b.innerHTML = running
+        ? '<i class="fas fa-spinner fa-spin"></i> Export when done'
+        : '<i class="fas fa-download"></i> Export';
+}
+
 async function downloadResults(isPreviewOnly){
     if(bulkResults.length===0) return;
+    if(isBulkProcessing && !isPreviewOnly){
+        const done = bulkResults.filter(r => r && r.status !== 'Processing').length;
+        const total = (csvData && csvData.length) || bulkResults.length;
+        showAlert(`Still enriching: ${done} of ${total} rows done. Export once the list finishes.`, 'warning');
+        try { posthog.capture('bulk_export_clicked_while_running', { done: done, total: total }); } catch(e) {}
+        return;
+    }
     if (!isPreviewOnly) {
         const allowed = await ensureSubscribedForExport();
         if (!allowed) return; // ensureSubscribedForExport re-invokes downloadResults(true) itself for free users
