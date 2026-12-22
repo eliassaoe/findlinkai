@@ -163,3 +163,6 @@ Inserted between `HTTP Request64` (Serper) and `If35` in app v4 (`LntSghdJrXAAFY
 - v2 saved as draft (versionId e671a12b…, live 65b74f8d…): goto results that pass the name/company check are resolved with
   `this.helpers.httpRequest` (no redirect follow, 8 s timeout, max 3 per lookup); authwall `sessionRedirect` also parsed.
   Owner publishes.
+- Same 12 rows, LinkedIn URL → email (the prospect's real use case, a 5,000-contact LinkedIn export): **9/12 found**.
+  His bulk upload "processed only the first row" because the free account's credits ran out. Results and list sent
+  to him from support@ on 22 Dec.
