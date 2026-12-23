@@ -91,3 +91,15 @@ Worker `cancel-subscription` (Cloudflare, not in this repo), live mode, key pres
   short time, then back to the free tier) is the commonly cited unlock for stuck freemium conversion.
 - **Activation**: a personal founder email to paying users inactive by day 7–10 is repeatedly cited; usage-drop
   alerts (14 days without a lookup) as the churn predictor.
+
+## 23 Dec 2026 — failed-payment emails: already on in Dodo (owner asked after an AffiliateFinder dunning email)
+Dodo → Paramètres → Récupération des revenus (`/settings?tab=recovery`), all switched on:
+- **Payment retries**: standard schedule, recovery window 13 days (5 attempts in ~10.5 days); hard declines never retried.
+- **Dunning, subscription on hold**: 4 emails (day 1, 3, 5, 7) with the Update payment method button (Customer Portal).
+- **Subscription cancelled**: 4 reactivation emails (day 1, 3, 5, 7).
+- **Abandoned checkout** (3 emails) and **failed one-off payment** (3 emails).
+- **Discount code in these emails: 15%, valid 5 days.**
+Nothing to build. Gap on our side: no `*_server` event from `workers/dodo-webhook` has reached PostHog in 180 days,
+so we cannot count failed vs cancelled ourselves; Dodo's dashboard is the source.
+"Forgot the tool" side, already live in PostHog: 21 (subscriber quiet 14 days), 22/23 (quiet 30 days), 24 (weekly
+value recap, paid), 26 (win-back after cancel, 3 emails / 44 days). Workflow 12 (monthly value receipt) is still a draft.
