@@ -808,3 +808,13 @@ replacement link request; the Elastic Email link for us moves to the next exchan
   with their sentence and a dofollow homepage link (not a ranked entry: we haven't reviewed them). Sarah thanked.
 - 22 Dec: Ivy (linkbooster) asks for the PayPal invoice link to pass to her client — PayPal session expired, owner
   must log in again before we can copy the link from invoice #0004.
+
+### 23 Dec 2026 — MentionAgent
+- **onhires.com** (Vasyl, CEO; DR 40, ~400 visits/mo): mutual mention agreed. Ours placed and checked live (dofollow):
+  OnHires → https://www.onhires.com at the end of the FAQ answer "Do I need a full ATS or just a sourcing tool?" on
+  `/best-recruitment-software-tools` (hand-written page). Theirs promised once they check ours: "find LinkedIn profile
+  by email" → `/linkedin-search-by-email` in their LinkedIn prospecting tools post. Live URL sent; waiting for theirs.
+- **illustration.app** (Evan, DR 28, design/Figma): their Figma roundup is off-topic for us. Replied: only a post about
+  finding clients as a designer would fit ("find a decision-maker's email from LinkedIn" → `/linkedin-email-finder`);
+  asked whether they have one. No link given yet.
+- **poweredbyai.app**: $19.99 insertion still open — purchase, owner's call.
