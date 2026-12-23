@@ -371,3 +371,10 @@ ToolJunction lowered to $130 one-off for the ZoomInfo alternatives guide (no tra
   **Gap:** the 500-credit audience bonus is only granted to accounts that started with ≥ 50 credits (allowlist
   countries, `audience-bonus.sql`). Signups from non-allowlist countries (likely part of his audience: Nigeria…)
   get nothing, though the offer says "500 bonus credits". Owner to decide (see chat 22 Dec).
+
+## 23 Dec 2026, 08:30 UTC — scheduled "Wave 3" task: not launched
+- The routine (trig_019K3XqvaDYaAFhK1oFRQSa2, written on the 8 Dec go) asked to build and launch Wave 3 today.
+- Checked AF: **Email credits 0 of 150, "Resets 23 Dec"** — not reset at 08:30 UTC; Search credits 15/15; Inbox 10.
+- Not launched: the later decision (18 Dec, above) is **not renewing AF** (0 live placements, 0 sales). Since then one
+  paid deal came out of AF (Course Territory, $70, video not live yet). Owner to decide: renew for a Wave 3, or let
+  the plan lapse and disable the routine.
