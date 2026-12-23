@@ -378,3 +378,17 @@ ToolJunction lowered to $130 one-off for the ZoomInfo alternatives guide (no tra
 - Not launched: the later decision (18 Dec, above) is **not renewing AF** (0 live placements, 0 sales). Since then one
   paid deal came out of AF (Course Territory, $70, video not live yet). Owner to decide: renew for a Wave 3, or let
   the plan lapse and disable the routine.
+
+## 23 Dec 2026, 23:18 — Instantly replies (affiliates campaign, sent from adam@knitemboldennook.com via the web Unibox;
+the Instantly API/MCP returns 402 "no active paid plan", the web Unibox still sends)
+- **Jordan Lee** (@jorddanlee, n8n/AI automation, Toronto; best video "Build This Automated LinkedIn Lead System (N8N)"
+  6.3k views, most others 200–2k, last uploads early 2026): offered to work with us **for a monthly membership**.
+  Owner: accept. Sent: free monthly membership for as long as we work together, starting on **Professional (20,000
+  credits/month)**; video in the spirit of his LinkedIn lead system one (n8n workflow enriching LinkedIn leads with
+  LinkFinder via the API / HTTP Request node, `/n8n-linkedin-automation`), creative control his; next steps: he signs
+  up and replies with his email → we switch on the membership (credits) + partner link (25% recurring, 500 viewer
+  credits), link top of description + pinned comment; asked for a go-live date. **To do when he replies:** add the
+  credits monthly (no Dodo subscription), create his `referral_partners` row.
+- **Rajpalsinh Zala** (@Ai-with-Rajpalsinh, India, AI/n8n, ~1–5k views per video, hits 30–70k): fixed fee only.
+  Owner: ask his price. Sent: rate for one dedicated video (+ Shorts / mention), 90-day views, audience countries;
+  25% recurring on top. Nothing agreed.
