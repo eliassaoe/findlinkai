@@ -171,3 +171,8 @@ Inserted between `HTTP Request64` (Serper) and `If35` in app v4 (`LntSghdJrXAAFY
 `Score Candidates3` output 0 items when Google had no linkedin.com/in result → run stopped before the backups and the
 refund. Now emits a zero-score item → `Confident Match?3` false → Filtrat reverse email → Apify → not found/refund.
 Details: docs/quality-audit-2026-12.md. Draft 256360a0… also contains the 22 Dec goto v2.
+
+## 24 Dec 2026 — name → LinkedIn: LinkedIn search URLs in the name field; email → LinkedIn: Mawsool backup (draft 78b23a06)
+- 93 name → LinkedIn lookups in 30 days had a `linkedin.com/search/results/people/?keywords=…` URL as the name: 0 found. New node `Name→LI: clean input` extracts the name.
+- Email → LinkedIn: `oday/mawsool-email-linkedin-lookup` added after neuralverge (8/40 recent misses recovered, $0.002 a lookup).
+- Draft only; the owner publishes. Details: `docs/quality-audit-2026-12.md`.

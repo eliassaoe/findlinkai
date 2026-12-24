@@ -38,3 +38,41 @@ To grow to ~100 with other lookup types (public data only, the repo is public).
 5. **Weekly automatic audit** (found rate per type, empty answers, non-LinkedIn links) with an alert on drops.
 6. Phones to E.164 — lower priority, never guess the country code.
 Watch provider cost per correct result: extra backups cost money.
+
+## 24 Dec 2026 (later): toward 80% — draft 78b23a06 (not published)
+
+Owner goal: 80% found on every lookup, first name → LinkedIn and email → LinkedIn.
+
+**Name → LinkedIn (70% overall).** Split by what was typed in the name field (30 days, 1,036 lookups):
+
+| Input in the name field | Lookups | Found |
+| --- | --- | --- |
+| A real name | 935 | 77.1% |
+| A LinkedIn people-search URL (`linkedin.com/search/results/people/?keywords=First+Last+Company`) | 93 | 0% |
+| One word | 5 | 0% |
+
+The 93 URLs (9% of volume) all went to Google as the query. New Code node `Name→LI: clean input`
+(between Switch1 output 8 and HTTP Request64) pulls the name out of `keywords=` and drops the
+company, which is already in its own column. HTTP Request64, `Name→LI: pick profile`, If35 and
+`LI rescue: prepare` now read the cleaned input instead of `Webhook1`. Tested offline on the real
+inputs ("…keywords=Mark+Ridley+Savills+UK+%E2%80%94…" → "Mark Ridley"); real names pass through unchanged.
+Expected: ~76–77% overall from this alone, ~78–80% with the goto fix already in the draft.
+
+**Email → LinkedIn (45%).** 40 recent distinct misses (35 webmail) run through two Apify actors:
+
+| Actor | Found | Cost for 40 |
+| --- | --- | --- |
+| `oday/mawsool-email-linkedin-lookup` (exact match only) | 8 | ~$0.08 |
+| `b2bsearch/email-to-linkedin` | 5 (3 also found by Mawsool) | ~$0.03 |
+| Union | 10 / 40 (25%) | |
+
+Mawsool added as a backup after neuralverge (`Apify Found?3` false → `ETL Mawsool: lookup` →
+`ETL Mawsool: found?` (hasLinkedIn, matchType exact, linkedin.com/in) → `ETL Mawsool: respond`;
+not found → `RE b2b: reverse email` as before, so the refund path is unchanged).
+b2bsearch email-to-linkedin not added: only 2 finds Mawsool missed.
+Expected with the empty-answer fix: ~55–60%. **80% is not reachable on webmail with these sources**
+(68% of volume is gmail/yahoo etc.; most of those people never put that address on LinkedIn).
+The honest lever beyond that is the app: ask for name + company when the email is webmail.
+
+After publishing: one live email → LinkedIn lookup on a known miss (e.g. a Mawsool hit from the test)
+to check the Apify call and that the refund still fires once on a real miss.
