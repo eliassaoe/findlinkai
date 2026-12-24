@@ -39,7 +39,7 @@ To grow to ~100 with other lookup types (public data only, the repo is public).
 6. Phones to E.164 — lower priority, never guess the country code.
 Watch provider cost per correct result: extra backups cost money.
 
-## 24 Dec 2026 (later): toward 80% — draft 78b23a06 (not published)
+## 24 Dec 2026 (later): toward 80% — draft 78b23a06, now c9391922 (not published)
 
 Owner goal: 80% found on every lookup, first name → LinkedIn and email → LinkedIn.
 
@@ -76,3 +76,26 @@ The honest lever beyond that is the app: ask for name + company when the email i
 
 After publishing: one live email → LinkedIn lookup on a known miss (e.g. a Mawsool hit from the test)
 to check the Apify call and that the refund still fires once on a real miss.
+
+### Work emails: why only 52% (24 Dec 2026)
+
+216 email → LinkedIn lookups on non-webmail domains in 30 days, found 53%:
+
+| Local part | Lookups | Found | Empty `{}` (bug) |
+| --- | --- | --- | --- |
+| first.last / first_last | 78 | 79% | 9 |
+| one word (`john@`, `jsmith@`) | 125 | 39% | 32 |
+| initials (≤3 letters) | 9 | 44% | 0 |
+| generic (`info@`…) | 4 | 0% | 0 |
+
+- 41 of the 101 misses (19% of all work-email lookups) are the empty-answer bug: they skipped every backup. The draft fixes this.
+- About 24 "work" domains are really ISP webmail (comcast, bluewin, blueyonder, ziggo…), plus a few disposable and `info@`/`kontakt@` addresses. Those can't be expected to match.
+- The real gap is one-word local parts: `jane@piqins.com`, `rhayward@gasinc.us`.
+
+67 real work-email misses run through both actors: **b2bsearch/email-to-linkedin 8, Mawsool 5, union 12 (18%)**, with 1 overlap.
+b2bsearch is the better of the two on work emails, and misses are free ($0.006 per find only).
+It now runs after Mawsool in the draft (`ETL b2b e2l: lookup / found? / respond`, then `RE b2b: reverse email` as before).
+Draft **c9391922** includes everything since 256360a0.
+
+Expected for work emails after publishing: ~53% + 19% (empty fix, partly recovered) + ~18% of what's left. That gives **~65–70%**.
+Next lever (not built): for one-word local parts, a strict Google search on first name + company from the domain.
