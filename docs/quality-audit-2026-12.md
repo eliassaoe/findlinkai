@@ -118,3 +118,35 @@ New branch, last before `RE b2b: reverse email` (after Mawsool and b2bsearch e2l
 Logic tested offline on mocked results (Jane Bell / Piqins found, namesakes without the company rejected).
 Not tested against live Google: auto mode blocked a temporary test workflow with a public webhook.
 First live check after publishing: `jane@piqins.com`, `rhayward@gasinc.us`, `j.fakir@nisshametallizing.com`.
+
+### Right person, not just a result: name guard on every email → LinkedIn answer (draft 335412e2, 24 Dec 2026)
+
+Checked the 337 distinct email → LinkedIn finds of the last 30 days against the email itself:
+- **~27 (8%) were clearly the wrong person or junk**, for example:
+  - `first.last@company` answered with a colleague at the same company;
+  - slugs such as `hotmail-login-…`, `mail-ru-service-…`, `marguerite-undefined-…`.
+- Most came back with `confidence: high`.
+
+The **name → LinkedIn** finds look clean: 6 of 559 (1%) have neither the first nor the last name in the slug, and most of those 6 are custom slugs.
+
+Fix: a `nameguard` condition is added to all 8 IF nodes that accept an email → LinkedIn answer:
+- Exact Email Match;
+- Confident Match;
+- Filtrat;
+- neuralverge;
+- Mawsool;
+- b2bsearch e2l;
+- the one-word Google search;
+- b2b reverse email.
+
+When the guard fails, the chain goes on to the next source instead of answering. Rules:
+- Always rejected: slugs containing hotmail / gmail / yahoo / outlook / mail-ru / login / undefined / null.
+- `first.last@` (both parts 2+ letters): one name (4+ letters) must be in the slug, and the other must also show (its first 3 letters, its initial at the start, or it is an abbreviation).
+  - `bianchi.andrea` → `abianchi` kept.
+  - `ellah.bocala` → `brian-d-heureux` dropped.
+  - `john.doe` → `john-smith` dropped.
+- One-word local part on a domain that is the person's own name (`laura@lauragjones.com`): the rest of the domain (`jones`) must be in the slug, so `lauramicu` is dropped.
+- Anything else (handles such as `racersave2003@`, `jane@piqins`): unchanged; no name to check against.
+
+Replayed on the 30-day finds: drops the ~27 wrong ones. It also loses a few that may have been right but can't be confirmed: `kim.willbrand` → `kim-hamrick` (possibly a married name), `atul.vkga` → `atul-gupta`. That is the intended trade-off: precision first.
+In the 67-email test, every Mawsool / b2bsearch find that could be checked was the right person (`pbaker` → Paul Baker at Global Travel Management, `j.fakir` → Juliana Fakir at Nissha Metallizing…).
