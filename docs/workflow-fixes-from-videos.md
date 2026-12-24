@@ -166,3 +166,8 @@ Inserted between `HTTP Request64` (Serper) and `If35` in app v4 (`LntSghdJrXAAFY
 - Same 12 rows, LinkedIn URL → email (the prospect's real use case, a 5,000-contact LinkedIn export): **9/12 found**.
   His bulk upload "processed only the first row" because the free account's credits ran out. Results and list sent
   to him from support@ on 22 Dec.
+
+### 24 Dec 2026 — email → LinkedIn returned `{}` on 22% of lookups (fixed in draft, owner publishes)
+`Score Candidates3` output 0 items when Google had no linkedin.com/in result → run stopped before the backups and the
+refund. Now emits a zero-score item → `Confident Match?3` false → Filtrat reverse email → Apify → not found/refund.
+Details: docs/quality-audit-2026-12.md. Draft 256360a0… also contains the 22 Dec goto v2.
