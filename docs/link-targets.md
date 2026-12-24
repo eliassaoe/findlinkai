@@ -833,3 +833,5 @@ replacement link request; the Elastic Email link for us moves to the next exchan
 - **talentheromedia.com** — swap 2 complete per Zack ("our side is live", candidate rediscovery tools post).
 - Also seen, not yet handled: lymlyt.pro (18 Dec) asked to update their entry on `/best-ai-sales-enablement-for-gtm-teams`
   (pricing from $1,499/mo, plan names Starter / Single Track / Multiple Track, one con removed).
+- 24 Dec 10:15 — **krowdbase.com dropped** (owner: archived, we stop working with them). Our paragraph with the
+  "Findymail alternatives" link removed from `/best-email-finder-api`. The unsent USD 70 reply is not sent.
