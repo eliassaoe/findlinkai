@@ -169,3 +169,39 @@ Live email → LinkedIn checks through the public API right after publishing:
 Fix (draft 4911a0af): Score Candidates3 now returns only the best item (high name confidence first, then score). **Owner to publish.**
 
 Side note: the API's async `check_job_status` still said "processing" minutes after the n8n executions had finished. To look at in `workers/api-worker/`.
+
+## Employee search (company_domain_to_employees): input resolver (draft 19d17bc4, 24 Dec 2026)
+
+Live checks before the fix (public API, 3 employees each):
+- `https://www.jameco.com/`: 3 right people with emails (CFO, COO, Director of Sales).
+  So the empty answer on 11 Dec was probably a department/seniority filter, not the provider.
+- `harrisonclarke.com`, `vancityrv.com`: found.
+- `valencianatextil.com`: nothing, from either provider.
+- `https://www.linkedin.com/company/uvd-robots/`: **LinkedIn's own executives** (Daniel Shapero, Ryan Roslansky…), labelled "Faire", and charged.
+  The input was cut down to `linkedin.com`.
+- `UVD Robots` (a name): nothing. The name was cut down to its first word, `uvd`.
+
+Fix, at the start of Switch1 output 13, before If30:
+- `EMP: classify input` sorts the input into one of five kinds:
+  - LinkedIn company URL;
+  - email (its domain is used);
+  - URL or domain (host without `www.`);
+  - company name;
+  - unusable: linkedin.com/in, youtube, gmail…
+- `EMP: LinkedIn company lookup` (harvestapi/linkedin-company, $0.004 a company) runs only for LinkedIn URLs and names.
+- `EMP: resolve input` keeps the company's website domain:
+  - for a name, only if the LinkedIn company name matches the typed name;
+  - unusable input becomes `no-domain.invalid`, so no provider can return random people.
+- `Code in JavaScript13/14/17/18` and both `Employees: normalize b2bsearch` nodes now read `$('EMP: resolve input').first().json.body` instead of `$('Webhook1')…body`.
+
+Tested offline:
+- `linkedin.com/company/amplifymeofficial/people/` → amplifyme.com (harvestapi confirmed the website live);
+- `UVD ROBOTS AMERICAS INC.` → uvd-robots.com;
+- `infor@quanji-tech.com` → quanji-tech.com;
+- `youtu.be` and `linkedin.com/in/…` → nothing.
+
+Seen but not changed yet:
+- braveleads (the second provider) is always asked for `maxResults: 100`, whatever the user's limit.
+- Switch1 output 7 (`linkedin_company_to_employees`) is wired to nothing; no such lookup in 30 days.
+- A fallback when both providers miss was tested but not built: `harvestapi/linkedin-company-employees` returned the real Jameco and UVD Robots staff.
+  Its cheap mode gives `ACwAA…` profile URLs, not public slugs; the full mode costs $0.008 a profile.
