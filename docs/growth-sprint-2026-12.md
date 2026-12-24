@@ -141,3 +141,27 @@ review and run them to the ~$50 cap each, or drop the test.
 ChatGPT (15 Dec, "Augmenter les conversions CSV"): **drop the Explee test**, put the planned ~$100 and the time on
 `/linkedin-url-finder` (relevant backlinks, AI-cited roundups, internal links). Measure over 30 days: non-branded organic
 clicks, CSV uploads and attributed paid revenue for that page. Both campaigns left in review (they cannot send).
+
+## 24 Dec 2026 — re-check of the 10 Dec changes (routine trig_01Nf9VFcja9iE9QLaguTsM4c), with ChatGPT
+Windows: 26 Nov–10 Dec 12:00 vs 10 Dec 12:00–24 Dec 09:00 (PostHog). Caveat: paid-only worldwide went live 9 Dec.
+| Metric | Before | After |
+| --- | --- | --- |
+| Signups | 216 | 370 |
+| Signup → first lookup within 7 days | 25.9% | 53.2% |
+| — same, high-income countries only (US/UK/CA/AU/DE/FR/NL/IE/NZ/Nordics/CH/BE), after window 10–17 Dec | 67.2% (58) | 68.0% (25) |
+| — same, all other countries | 10.8% (158) | 40.7% (135) |
+| `pending_lookup_resumed` | 2 | 124 |
+| Signups → CSV upload within 7 days | 22 (10.2%) | 32 (8.6%) |
+| Pricing modal → plan selected (people) | 7/60 (11.7%) | 14/82 (17%) — monthly 11, annual 3, packs 2 |
+| `checkout_payment_success` (app) | 2 | 3 |
+| `cancel_switch_to_payg_chosen` | 0 | 0 (no cancellation went through our flow) |
+| Next-step clicks after a list | 8 | 13 — all CSV / Sheets / download; **0 add-phones, 0 refer** |
+| Saw the bulk-gate preview rate → plan / payment | — | 12 → 0 / 0 |
+| `referral_paid_bonus` rows | 0 | 0 (1 attribution since 10 Dec) |
+Dodo since 10 Dec: 9 successful payments (1 annual $353, several monthly — some may be renewals — 4 one-off); not reconciled.
+**Reading:** the activation doubling is all in non-allowlist countries (now 0-credit, paid-only): the gate resumes the
+lookup, so `enrich_started` fires, but those lookups hit the paywall — it is not proof of real activation. In
+high-income countries activation is flat (~67%).
+**Decision (ChatGPT + me):** keep everything (nothing costs anything); keep the pricing modal on Monthly and the credit
+wall on annual; freeze investment in add-phones, referral bonus and the preview line (0 use); no pricing changes for
+30 days. Still to do: reconcile Dodo vs PostHog (new subs / renewals / packs).
