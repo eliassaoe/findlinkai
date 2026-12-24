@@ -150,3 +150,22 @@ When the guard fails, the chain goes on to the next source instead of answering.
 
 Replayed on the 30-day finds: drops the ~27 wrong ones. It also loses a few that may have been right but can't be confirmed: `kim.willbrand` → `kim-hamrick` (possibly a married name), `atul.vkga` → `atul-gupta`. That is the intended trade-off: precision first.
 In the 67-email test, every Mawsool / b2bsearch find that could be checked was the right person (`pbaker` → Paul Baker at Global Travel Management, `j.fakir` → Juliana Fakir at Nissha Metallizing…).
+
+### Published 24 Dec 10:55 (335412e2): live checks, and one more bug (fix in draft 4911a0af)
+
+Live email → LinkedIn checks through the public API right after publishing:
+- `sachinlalwani51@gmail.com` → sachin-lalwani, via Mawsool (a miss before).
+- `pbaker@g-t-m.co.uk` → found, via b2bsearch e2l (a miss before).
+- `ellah.bocala@intrimgroup.com.au` → ellah-bocala (before: brian-d-heureux, the wrong person).
+- `rhayward@gasinc.us` → the Google step ran, nothing strict enough, so not found and refunded once.
+
+**Bug found in the ellah.bocala run:**
+- Score Candidates3 emits one item per search query (3 items).
+- The best item answered through Respond to Webhook69.
+- The other 2 went down the whole backup chain (Filtrat, neuralverge, Mawsool, b2b…) and ended in `ETL Postgres Refund Not Found1`.
+- So **a found first.last lookup was also refunded**, and the backups were paid for nothing.
+- This is older than today's changes.
+
+Fix (draft 4911a0af): Score Candidates3 now returns only the best item (high name confidence first, then score). **Owner to publish.**
+
+Side note: the API's async `check_job_status` still said "processing" minutes after the n8n executions had finished. To look at in `workers/api-worker/`.
