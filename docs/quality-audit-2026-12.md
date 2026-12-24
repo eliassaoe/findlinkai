@@ -99,3 +99,22 @@ Draft **c9391922** includes everything since 256360a0.
 
 Expected for work emails after publishing: ~53% + 19% (empty fix, partly recovered) + ~18% of what's left. That gives **~65–70%**.
 Next lever (not built): for one-word local parts, a strict Google search on first name + company from the domain.
+
+### One-word work emails get a strict Google search (draft ba7c5623, 24 Dec 2026)
+
+Checked first: Parse Email3 only gives `confidence: high` to `first.last@`. `jane@piqins.com` is `low`,
+`rhayward@gasinc.us` is `medium`, so High Confidence Name?3 sends them straight to Filtrat. They never got a Google search.
+
+New branch, last before `RE b2b: reverse email` (after Mawsool and b2bsearch e2l):
+- `ETL G1: build query`: skips webmail/ISP domains, generic boxes (`info@`, `kontakt@`…), domain labels under 4 letters, and first.last (already searched).
+- Queries sent: `jane piqins site:linkedin.com/in` and, for 5+ letters, `hayward gasinc site:linkedin.com/in`.
+- `ETL G1: Google` (same Serper setup as HTTP Request64) → `ETL G1: pick`.
+- A result counts only if:
+  - the name in the title fits the email: `jane` = first name, `rhayward` = R. Hayward, `j.fakir` = J. Fakir, `janebell` = Jane Bell;
+  - and the company from the domain is in the title or snippet.
+- Exactly one profile must pass, otherwise not found. Answer `confidence: medium`.
+- Not found or skipped → `RE b2b: reverse email` as before (refund path unchanged).
+
+Logic tested offline on mocked results (Jane Bell / Piqins found, namesakes without the company rejected).
+Not tested against live Google: auto mode blocked a temporary test workflow with a public webhook.
+First live check after publishing: `jane@piqins.com`, `rhayward@gasinc.us`, `j.fakir@nisshametallizing.com`.
