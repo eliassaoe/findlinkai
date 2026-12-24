@@ -818,3 +818,18 @@ replacement link request; the Elastic Email link for us moves to the next exchan
   finding clients as a designer would fit ("find a decision-maker's email from LinkedIn" → `/linkedin-email-finder`);
   asked whether they have one. No link given yet.
 - **poweredbyai.app**: $19.99 insertion still open — purchase, owner's call.
+
+### 24 Dec 2026 — MentionAgent
+- **mailsfinder.com** (Harsh, DR 8) — swap complete. Theirs live (checked: index,follow, dofollow): LinkFinder AI at
+  **#2** on mailsfinder.com/blog/best-free-reverse-email-lookup-tools → `/linkedin-search-by-email`, anchor
+  "LinkFinder AI". Ours: "Mailsfinder" → https://mailsfinder.com/ in an unranked "Also worth a look" note after #12
+  (Datagma) on `/best-email-finder-api`. Live URL sent.
+- **onhires.com** — swap complete. Theirs live (dofollow): "find LinkedIn profile by email" → `/linkedin-search-by-email`
+  in onhires.com/en/blog-post/the-best-linkedin-prospecting-tools-for-hiring-teams. At their request ours moved
+  from the collapsed FAQ into the intro of `/best-recruitment-software-tools` (same sentence, dofollow). Told them.
+- **krowdbase.com** — they now refuse the exchange they had agreed to and ask **USD 349** for #1 on their Findymail
+  alternatives page. Our link to them is already on `/best-email-finder-api`. Reply drafted, **not sent** (it names a
+  price): USD 70 max under the 80%-off rule, otherwise we take our link down. Owner's call.
+- **talentheromedia.com** — swap 2 complete per Zack ("our side is live", candidate rediscovery tools post).
+- Also seen, not yet handled: lymlyt.pro (18 Dec) asked to update their entry on `/best-ai-sales-enablement-for-gtm-teams`
+  (pricing from $1,499/mo, plan names Starter / Single Track / Multiple Track, one con removed).
