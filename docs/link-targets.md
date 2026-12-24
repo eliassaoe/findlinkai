@@ -835,3 +835,18 @@ replacement link request; the Elastic Email link for us moves to the next exchan
   (pricing from $1,499/mo, plan names Starter / Single Track / Multiple Track, one con removed).
 - 24 Dec 10:15 — **krowdbase.com dropped** (owner: archived, we stop working with them). Our paragraph with the
   "Findymail alternatives" link removed from `/best-email-finder-api`. The unsent USD 70 reply is not sent.
+
+## MentionAgent targeting widened (24 Dec 2026, owner's request)
+
+Why: only 7 of 40 cold emails went out on 24 Dec. The send limit was not the bottleneck: the last runs created 7, 0, 4, 7 and 1 drafts.
+The agent was running out of matching prospects. Schedule was already three times a day, any country, drafts on Auto.
+
+"Who to target" before:
+> Prioritise roundup and comparison articles that list tools, where LinkFinder AI could be added as an entry: best LinkedIn email finders, email finder tools, LinkedIn email extractors, reverse email lookup tools, B2B data enrichment tools, and alternatives to Wiza, Kaspr, Lusha, Apollo, ContactOut, Hunter, RocketReach, Derrick, Clay and PhantomBuster. Avoid articles about podcasts and real estate.
+
+After (the field has a character limit of about 500):
+> Prioritise tool roundups, comparisons and alternatives pages where LinkFinder AI fits as an entry (LinkedIn email finders, email finders, reverse email lookup, B2B data enrichment, alternatives to Wiza, Kaspr, Lusha, Apollo, Hunter, Clay). Also target English B2B and tech articles on sales prospecting, cold email, lead generation, CRM and CRM hygiene, RevOps, LinkedIn prospecting, recruiting and sourcing, and n8n, Make or Zapier automation. Avoid podcasts, real estate and consumer topics.
+
+The agent says existing keywords keep running until used up, so give it a few days. Check on ~28 Dec: drafts per run, and whether the reply rate (14.1% over 30 days) holds.
+
+Still a lever, not touched: the second inbox, eliasse@linkfinderaihq.com, has been paused for 26 days.
