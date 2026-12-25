@@ -850,3 +850,8 @@ After (the field has a character limit of about 500):
 The agent says existing keywords keep running until used up, so give it a few days. Check on ~28 Dec: drafts per run, and whether the reply rate (14.1% over 30 days) holds.
 
 Still a lever, not touched: the second inbox, eliasse@linkfinderaihq.com, has been paused for 26 days.
+- **25 Dec 2026, cybernaira.com** (DR 40, ~5.6k/mo, Lagos; founder Shamsudeen): replied "interested".
+  - Replaced MentionAgent's draft, which pointed at `/phantombuster-alternative` with a long product blurb.
+  - Proposed instead: anchor "LinkedIn profile finder" → `/linkedin-url-finder`, in the contact-finding part of `/blogger-outreach-tools/`.
+  - Asked which of their outreach / link-building pages gets the most organic traffic: MentionAgent says that post has none.
+  - Offered a dofollow link back, page and anchor of their choice.
