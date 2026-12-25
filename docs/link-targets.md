@@ -855,3 +855,9 @@ Still a lever, not touched: the second inbox, eliasse@linkfinderaihq.com, has be
   - Proposed instead: anchor "LinkedIn profile finder" → `/linkedin-url-finder`, in the contact-finding part of `/blogger-outreach-tools/`.
   - Asked which of their outreach / link-building pages gets the most organic traffic: MentionAgent says that post has none.
   - Offered a dofollow link back, page and anchor of their choice.
+- **26 Dec 2026, femaleswitch.com / blog.mean.ceo** (DR 58, ~2.3k/mo, Elona):
+  - She offered her Apollo alternatives article (https://blog.mean.ceo/alternatives-to-apollo/) instead of the Moz list.
+  - Sent: a short entry, with anchor "find a LinkedIn profile by email" → `/linkedin-search-by-email`, dofollow.
+  - She wants a link back to one of her projects: asked for the URL and anchor.
+  - We place it in a relevant article and send her the live link.
+  - MentionAgent's draft (homepage link, "scheduled CRM enrichment" pitch) was replaced.
