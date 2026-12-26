@@ -864,3 +864,10 @@ Still a lever, not touched: the second inbox, eliasse@linkfinderaihq.com, has be
   - 26 Dec 10:10: **we gave first.** Dofollow "cold email deliverability guide for founders" → femaleswitch.app/post/first-cold-email-campaign-deliverability-guide, in `/resources/scraped-vs-purchased-email-lists-deliverability`, section "What clean data cannot fix", after the "Sending 500 cold emails" paragraph. The page is hand-built, not generated.
   - Their terms: they add us within 24 h once Google has indexed our page with their link. The exchange lapses if it isn't indexed within 2 weeks.
   - **Owner: request indexing in Search Console** (URL Inspection → Request indexing). Check their Apollo alternatives entry by ~10 Jan.
+
+## Paid list placements on comparison pages: owner's prices (26 Dec 2026)
+- **#1: $500 one-time. Top 3 (#2–#3): $300 one-time.** Owner's reason: these pages get cited by AI assistants, so a top spot is worth more than a link insertion.
+- Includes: full entry written from their input, a do-follow link, a row in the comparison table. Permanent. PayPal invoice upfront, live within 48 h.
+- This overrides, for list entries only, the older rule that paid placements go under `/resources` or the blog and never on tool or alternative pages.
+- Log each placement here, to keep the monthly count.
+- 26 Dec 10:40: quoted to **Arslan Nasir / Leadsets** (leadsets.ai, B2B contact API + MCP, $29/mo) for `/coresignal-alternative`.
