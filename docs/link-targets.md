@@ -861,3 +861,6 @@ Still a lever, not touched: the second inbox, eliasse@linkfinderaihq.com, has be
   - She wants a link back to one of her projects: asked for the URL and anchor.
   - We place it in a relevant article and send her the live link.
   - MentionAgent's draft (homepage link, "scheduled CRM enrichment" pitch) was replaced.
+  - 26 Dec 10:10: **we gave first.** Dofollow "cold email deliverability guide for founders" → femaleswitch.app/post/first-cold-email-campaign-deliverability-guide, in `/resources/scraped-vs-purchased-email-lists-deliverability`, section "What clean data cannot fix", after the "Sending 500 cold emails" paragraph. The page is hand-built, not generated.
+  - Their terms: they add us within 24 h once Google has indexed our page with their link. The exchange lapses if it isn't indexed within 2 weeks.
+  - **Owner: request indexing in Search Console** (URL Inspection → Request indexing). Check their Apollo alternatives entry by ~10 Jan.
