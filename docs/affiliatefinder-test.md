@@ -400,3 +400,10 @@ the Instantly API/MCP returns 402 "no active paid plan", the web Unibox still se
 - **Michele Torti** (YouTube; agency owners and builders, ~5–15k views a video; owner rates the audience highly). Managed by Ash, who asked for our budget.
   - Sent from howard@: site, deliverable (6–10 min Google Sheets tutorial, tracking link), **$150 first video** + 25%; higher fee and a series if it converts.
 - **A1 Republic** ($150 asked earlier, ~200–600 views a video): owner says ignore. Their follow-up is not answered.
+
+### 26 Dec 12:50 — Michele Torti (Ash): counter sent
+Ash refused $150 for a dedicated 6–10 min video; Michele prefers integrations inside practical tutorials and asked our
+maximum. Sent (howard@knitemboldennook.com, owner's go): $300 fixed for a 60–90 s integration, n8n workflow with our
+API as the enrichment step (or the Google Sheets version) + 25% recurring, series at a higher fee if it converts.
+Owner's view: n8n/API viewers are the most likely to pay. Internal ceiling $400; above that, a results bonus
+(e.g. +$100 at the first paying customer) instead of a higher fixed fee. Never quote the ceiling.
