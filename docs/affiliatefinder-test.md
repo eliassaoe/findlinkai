@@ -392,3 +392,11 @@ the Instantly API/MCP returns 402 "no active paid plan", the web Unibox still se
 - **Rajpalsinh Zala** (@Ai-with-Rajpalsinh, India, AI/n8n, ~1–5k views per video, hits 30–70k): fixed fee only.
   Owner: ask his price. Sent: rate for one dedicated video (+ Shorts / mention), 90-day views, audience countries;
   25% recurring on top. Nothing agreed.
+
+## 26 Dec 2026 — creator fee replies (owner: test video cheap first, raise the fee after it converts)
+- **Alina Eshal / The Alina Lab** (Instagram, Perth; Gen Z, students and women in tech; one reel at 1.1M views).
+  - Asked $480: Reel, Shorts cross-post, link in bio 7 days, 30-day ad code.
+  - Countered from adam@: **$100 for the first Reel** + 25% + the $50 bonus, without the ad code; a proper rate after it converts.
+- **Michele Torti** (YouTube; agency owners and builders, ~5–15k views a video; owner rates the audience highly). Managed by Ash, who asked for our budget.
+  - Sent from howard@: site, deliverable (6–10 min Google Sheets tutorial, tracking link), **$150 first video** + 25%; higher fee and a series if it converts.
+- **A1 Republic** ($150 asked earlier, ~200–600 views a video): owner says ignore. Their follow-up is not answered.
