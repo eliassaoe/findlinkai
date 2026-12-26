@@ -169,3 +169,28 @@ weeks in Instantly, same ISB list/copy on both, compare replies/bounces in Janua
   pending. Inframail support told; waiting for their DNS records + the Instantly CSV (56 inboxes).
   Side effects: Google Workspace mail on the linkfinderai-* domains and Namecheap email forwarding on
   agenceiacleenmain.com stop; anything hosted via Cloudflare/AWS DNS on these domains stops resolving.
+
+## 26 Dec 2026 — the switch off Explee sending (owner: "never send with Explee again", start 4 Jan 2027)
+
+Explee stays the lead source only; every send goes through Instantly + the 55 Inframail boxes. Clones prepared
+(free `prepare`, exclusion list = everyone any campaign of the same Explee project already emailed):
+
+| Clone | Explee campaign | Excluded (already emailed) |
+| --- | --- | --- |
+| `ptitlog-devis` | 278496 Fabrication à la commande sur devis (Le P'tit Logiciel, ~$22/hot lead on Explee) | 31,608 |
+| `isb-pme` | 322338 PME industrielles chauffées gaz/fioul | 33,614 |
+| `isb-sante` | 315146 Santé — chaufferie gaz/fioul | 33,614 |
+| `omlod-tisax-hiring` | 565705 TISAX équipementiers auto | 3,810 |
+| `omlod-hds` | 565702 HDS hébergeurs santé | 3,810 |
+| `omlod-nis2-lux` | 576232 NIS2 → ISO 27001 Luxembourg | 3,810 |
+| `prescient-food` | 588466 E-commerce alimentation & boissons | 20,095 |
+| `lf-sourcing` | 487137 LinkFinder agency — sourcing / niches B2B | 53,144 |
+| `lf-ads-agencies` | 496764 LinkFinder agency — ads & media buying agencies (titles widened by hand to founder/CEO/MD/gérant/associé) | 53,144 |
+| `lf-cee` | copy of `lf-sourcing` (same brief and exclusions), company filters rewritten by hand for CEE consultancies / installers | 53,144 |
+
+Notes:
+- Prepares fired in parallel hit Explee 429 "too many concurrent requests": run `prepare` one at a time.
+- `lf-cee` targets CEE installers, which is ISB Eco-Logis's own trade: check with the owner before arming.
+- Nothing is armed, no budget set, no Instantly campaign created. Cost reference: ~1.3 Explee credits (~$0.013)
+  per person searched, ~27–35% get a verified email, so ~$0.04–0.05 of Explee per sendable lead.
+- In Instantly, turn on "skip leads already in another campaign" so two clones of one client never double-contact.
