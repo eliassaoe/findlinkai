@@ -64,3 +64,18 @@ bottom + 16px, and never above the sticky header, recomputed on scroll and resiz
 Same day: the app menu lost Outreach and Affiliates; the other tabs keep their look (owner: no "Next step" label,
 no blue tint). Affiliates is a one-time corner card after the 5th successful lookup
 (`lfAffiliateCard`, `affiliate_card_shown` / `_dismissed`, click = `affiliate_nav_clicked` source `affiliate_card`).
+
+## Bug found 26 Dec 2026: four tasks never pay (DB check constraint)
+`user_task_completions_task_name_check` only allows: youtube_subscribe, twitter_follow, linkedin_share, g2_review,
+trustpilot_review, referral. The worker's TASK_CONFIG also pays **product_survey (500), first_api_call (100),
+sheets_addon (100), hubspot_connected (300)**: every insert for those fails, so nobody has ever been credited for them
+(0 rows ever for sheets_addon). Found when Duane Buziak (annual Starter) asked where his Sheets bonus was; credited
+by hand (+100, 26 Dec), no task row possible until the constraint is fixed.
+Fix (owner to approve; auto mode blocked the migration), via apply_migration:
+```sql
+ALTER TABLE public.user_task_completions DROP CONSTRAINT IF EXISTS user_task_completions_task_name_check;
+ALTER TABLE public.user_task_completions ADD CONSTRAINT user_task_completions_task_name_check
+  CHECK (task_name = ANY (ARRAY['youtube_subscribe','twitter_follow','linkedin_share','g2_review','trustpilot_review','referral',
+                                'product_survey','first_api_call','sheets_addon','hubspot_connected']::text[]));
+```
+After it: check what the app shows a user when /tasks/complete fails (it probably displayed an error or nothing).
