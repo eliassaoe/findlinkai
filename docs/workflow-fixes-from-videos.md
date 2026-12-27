@@ -185,3 +185,5 @@ Chrome (Pixel 7): Playwright "reviewNotification intercepts pointer events". Fix
 `pointer-events:none; visibility:hidden`, only `.show` takes clicks. 30-day numbers before the fix: 36% of
 mobile /app users ever started a lookup vs 46% on desktop. Re-check the gap ~10 Jan.
 Pinned by `tests/hidden-card-no-taps.test.mjs`.
+Same day, owner's call: the founder-call card is removed entirely (almost no bookings, booked calls no-showed).
+`showCallPrompt()` returns at once, so its callers (first success, bulk halfway) stay but show nothing.

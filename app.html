@@ -1481,14 +1481,8 @@ body.sp-has-pick #creditCost{display:none !important;}
      to claim. Three destinations and a manual grant at the end. It now points at
      the write form and claims through the credits panel, which pays out on the
      spot. -->
-<div id="reviewNotification" class="review-notification">
-    <button class="review-notification-close" onclick="closeReviewNotification()">×</button>
-    <div class="review-notification-header"><span>&#128075;</span> <span id="reviewNotifHeader">Can I steal 15 minutes?</span></div>
-    <div>
-        <div id="reviewNotifLead"></div>
-        <button type="button" class="review-cta" onclick="openFounderCall()">Pick a time</button>
-    </div>
-</div>
+<!-- 27 Dec 2026 (owner): the founder-call corner card ("Can I steal 15 minutes?") was removed: almost no
+     bookings, and the booked calls did not show up. Hidden, it also swallowed taps on "Enrich Data" on phones. -->
 
 <!-- Pricing Modal -->
 <div id="pricingModal" class="modal-overlay">
@@ -7943,6 +7937,7 @@ const CALL_PROMPT_VARIANTS = {
 // responsive rather than hidden. Caps and the 3min auto-hide are set per
 // variant above.
 function showCallPrompt(variantName, leadOverride){
+    return; // 27 Dec 2026: card removed (owner). Callers kept so nothing else breaks.
     const variant = CALL_PROMPT_VARIANTS[variantName];
     if (!variant) return;
     const shown = parseInt(localStorage.getItem(variant.storageKey) || '0');
@@ -7985,7 +7980,7 @@ function maybeShowBulkCallPrompt(done, total, creditsExhausted){
         + 'Whatever you are building here, I would like to hear about it &mdash; 15 minutes '
         + 'with me, and <strong>1,000 credits</strong> on your account for showing up.');
 }
-function closeReviewNotification(){document.getElementById('reviewNotification').classList.remove('show');document.getElementById('reviewNotification').classList.add('hide');}
+function closeReviewNotification(){const c=document.getElementById('reviewNotification');if(!c)return;c.classList.remove('show');c.classList.add('hide');}
 
 // Books the founder call, not the done-for-you setup call. The corner card
 // used to ask for a G2 review; at this stage a conversation with a real user is
