@@ -286,7 +286,10 @@ window.__lfSanitize=function(p){['$current_url','$referrer','$initial_current_ur
     .pricing-faq-item{font-size:0.72rem;color:var(--gray-500);display:flex;align-items:center;gap:0.3rem;}
     .pricing-faq-item i{color:var(--success);}
     .review-notification{position:fixed;bottom:100px;right:20px;background:white;border-radius:12px;padding:1.25rem;width:320px;box-shadow:0 10px 25px -5px rgba(0,0,0,0.15);opacity:0;transform:translateY(20px);transition:all 0.4s ease;z-index:99998;border:1px solid #e5e7eb;font-size:0.875rem;line-height:1.5;}
-    .review-notification.show{opacity:1;transform:translateY(0);}
+    /* 27 Dec 2026: hidden (opacity 0) this card still caught taps. On phones it spans the bottom of the
+       screen, right where "Enrich Data" lands, so the button "did nothing". Only the shown card takes clicks. */
+    .review-notification{pointer-events:none;visibility:hidden;}
+    .review-notification.show{opacity:1;transform:translateY(0);pointer-events:auto;visibility:visible;}
     .review-notification.hide{opacity:0;transform:translateY(20px);}
     .review-notification-header{display:flex;align-items:center;gap:0.5rem;margin-bottom:0.75rem;font-weight:600;color:#1f2937;}
     .review-notification-close{position:absolute;top:0.75rem;right:0.75rem;background:transparent;border:none;color:#9ca3af;cursor:pointer;font-size:1.25rem;line-height:1;padding:0.25rem;}

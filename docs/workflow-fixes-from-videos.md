@@ -176,3 +176,12 @@ Details: docs/quality-audit-2026-12.md. Draft 256360a0… also contains the 22 D
 - 93 name → LinkedIn lookups in 30 days had a `linkedin.com/search/results/people/?keywords=…` URL as the name: 0 found. New node `Name→LI: clean input` extracts the name.
 - Email → LinkedIn: `oday/mawsool-email-linkedin-lookup` added after neuralverge (8/40 recent misses recovered, $0.002 a lookup).
 - Draft only; the owner publishes. Details: `docs/quality-audit-2026-12.md`.
+
+## 27 Dec 2026 — "nothing happens when I click Enrich Data" (support email, 50-credit new user)
+Not n8n: the app. `#reviewNotification` (founder-call corner card) is `position:fixed`, z-index 99998, and
+stays in the page at opacity 0 when hidden. On phones it spans the bottom 12–126 px of the screen, exactly
+where "Enrich Data" sits once the form is filled, so the tap hit the invisible card. Reproduced in headless
+Chrome (Pixel 7): Playwright "reviewNotification intercepts pointer events". Fix: hidden card gets
+`pointer-events:none; visibility:hidden`, only `.show` takes clicks. 30-day numbers before the fix: 36% of
+mobile /app users ever started a lookup vs 46% on desktop. Re-check the gap ~10 Jan.
+Pinned by `tests/hidden-card-no-taps.test.mjs`.
