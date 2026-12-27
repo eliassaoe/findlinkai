@@ -866,7 +866,7 @@ Still a lever, not touched: the second inbox, eliasse@linkfinderaihq.com, has be
   - **Owner: request indexing in Search Console** (URL Inspection → Request indexing). Check their Apollo alternatives entry by ~10 Jan.
 
 ## Paid list placements on comparison pages: owner's prices (26 Dec 2026)
-- **Corrected by the owner 27 Dec: #1 is never sold (it stays LinkFinder AI). #2: $500 · #3: $450 · #4 and below: $300**, all one-time. (The 26 Dec version said "#1 $500, top 3 $300": wrong, do not quote it.) Owner's reason: these pages get cited by AI assistants, so a top spot is worth more than a link insertion.
+- **Corrected by the owner 27 Dec: #1 is never sold (it stays LinkFinder AI). #2: $500 · #3: $400 · #4 and below: $300**, all one-time. (The 26 Dec version said "#1 $500, top 3 $300": wrong, do not quote it.) Owner's reason: these pages get cited by AI assistants, so a top spot is worth more than a link insertion.
 - Includes: full entry written from their input, a do-follow link, a row in the comparison table. Permanent. PayPal invoice upfront, live within 48 h.
 - This overrides, for list entries only, the older rule that paid placements go under `/resources` or the blog and never on tool or alternative pages.
 - Log each placement here, to keep the monthly count.
