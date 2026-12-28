@@ -407,3 +407,16 @@ maximum. Sent (howard@knitemboldennook.com, owner's go): $300 fixed for a 60–9
 API as the enrichment step (or the Google Sheets version) + 25% recurring, series at a higher fee if it converts.
 Owner's view: n8n/API viewers are the most likely to pay. Internal ceiling $400; above that, a results bonus
 (e.g. +$100 at the first paying customer) instead of a higher fixed fee. Never quote the ceiling.
+
+### 28 Dec 20:30 — commission-only test for creators whose fee we might pay (owner)
+Idea from Joe (AffiliateFinder): ask creators who quoted a fee for a small commission test on content already
+published. Owner: only for creators whose price we could actually pay later; never for Michele ($9,000).
+Offer sent: a line in the description + pinned comment of one existing video that still gets views, **40% for the
+customer's first 12 months** (instead of 25%), tracked link, we write the copy; a paid video follows if it sells.
+- AIVISOR ($300 quote) — sent from adam@.
+- Evian Zhou / remotewithev ($300 quote) — sent from diana@ (replaced an unsent Instantly AI decline draft).
+- Alina ($480 quote): **not sent**, our $100 offer of 26 Dec is still unanswered. Offer the test only if she refuses.
+- Skipped: Brain Storm / AI EXPLORE ($1,200–2,300), kyman.ai (fixed fee only, rate unknown).
+How to pay 40%: `referral_commissions` stores a rate per sale and payouts are manual, so top the commission up to 40%
+for these partners at payout time (no code change). No discount code: that needs a coupon created in Dodo (owner).
+Not renewing AffiliateFinder ($99) for now; re-check when newsletter search ships (Feb 2027).
