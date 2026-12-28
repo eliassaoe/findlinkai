@@ -871,3 +871,21 @@ Still a lever, not touched: the second inbox, eliasse@linkfinderaihq.com, has be
 - This overrides, for list entries only, the older rule that paid placements go under `/resources` or the blog and never on tool or alternative pages.
 - Log each placement here, to keep the monthly count.
 - 26 Dec 10:40: quoted to **Arslan Nasir / Leadsets** (leadsets.ai, B2B contact API + MCP, $29/mo) for `/coresignal-alternative`.
+
+## 28 Dec 2026 ~10:30 — MentionAgent inbox (6 waiting)
+- **adaptlypost.com** (Taras): second swap agreed. Theirs: "LinkedIn profile finder" → `/linkedin-url-finder` from
+  adaptlypost.com/blog/how-to-find-hire-social-media-manager. He first wanted the live URL of swap 1: sent
+  (`/best-instagram-api-for-automations`, AdaptlyPost #12). **We owe**, within 24 h of theirs going live: "AdaptlyPost"
+  → adaptlypost.com, dofollow, on one of our Instagram tool pages (not the API guide, not `/instagram-follower-scraper`).
+- **lymlyt.pro** (Jay): asked to update his entry on `/best-ai-sales-enablement-for-gtm-teams`. Done and pushed:
+  from $1,499/month, Starter / Single Track ($4,499) / Multiple Track ($8,999), month to month; "minimum engagement"
+  con removed (table row too). Replied.
+- **instantdm.com** (Aravindh): second swap agreed, Instagram instead of LinkedIn. Theirs → `/instagram-profile-url-finder`
+  from their Instagram lead-gen content. **We owe**, within 24 h of theirs going live: "InstantDM" → instantdm.com,
+  dofollow, on `/instagram-follower-scraper`.
+- **femaleswitch.com** (Elona): confirmed our link. Google still shows the 31 Oct crawl; they add us within 24 h of
+  Google indexing the new version. Deadline 9 Jan. Owner to re-request indexing ~30 Dec. No reply needed.
+- **nexos.ai** (DR 69, ~55k): asks us to fill their partnerships form (nexos.ai/partnerships). Not filled: entering our
+  details in a form needs the owner's go.
+- **illustration.app** (Evan, DR 28, under the DR 30 filter): offers a section on reaching agencies in their portfolio
+  audit post, wants a mention of that post on our side. We have no design/portfolio page where it fits. Owner's call.
