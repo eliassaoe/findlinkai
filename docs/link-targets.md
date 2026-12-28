@@ -892,3 +892,9 @@ Still a lever, not touched: the second inbox, eliasse@linkfinderaihq.com, has be
 
 - Owner rule (28 Dec): when a partner's niche doesn't fit our LinkedIn pages, ask for a homepage link rather than an
   off-target tool page (e.g. an Instagram page).
+- 28 Dec ~18:25: **cybernaira.com** (Shamsudeen) asked for a return link from "another website" (3-way swap). Replied:
+  linkfinderai.com is our only site (unlimited-leads.online has ~0 search traffic, not offered); their link may come
+  from a second site of theirs if they prefer. Still asking for their highest-traffic outreach/contacts page.
+- 28 Dec: **illustration.app** wrote their sentence ("find the art director on LinkedIn and use LinkFinder to look up
+  their work email", "LinkFinder" → `/linkedin-email-finder`, in their portfolio-audit guide) and asks for our return
+  page + wording. Waiting for the owner (DR 28, under the DR 30 filter; no design page on our side).
