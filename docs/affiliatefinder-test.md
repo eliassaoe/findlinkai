@@ -420,3 +420,6 @@ customer's first 12 months** (instead of 25%), tracked link, we write the copy; 
 How to pay 40%: `referral_commissions` stores a rate per sale and payouts are manual, so top the commission up to 40%
 for these partners at payout time (no code change). No discount code: that needs a coupon created in Dodo (owner).
 Not renewing AffiliateFinder ($99) for now; re-check when newsletter search ships (Feb 2027).
+
+### 28 Dec 2026 — research doc
+Creator & influencer marketing research + 90-day plan (Claude Doc): https://claude.ai/artifact/MPPWx1Eem6Pvw7JQxLkjfP — PostHog benchmark ($80/signup, ~$170K ARR/yr), market CPMs (~$53/1k views for software channels), tracking setup (link + code + signup question), gates 10 Feb and 31 Mar.
