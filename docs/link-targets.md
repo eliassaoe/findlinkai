@@ -880,8 +880,8 @@ Still a lever, not touched: the second inbox, eliasse@linkfinderaihq.com, has be
 - **lymlyt.pro** (Jay): asked to update his entry on `/best-ai-sales-enablement-for-gtm-teams`. Done and pushed:
   from $1,499/month, Starter / Single Track ($4,499) / Multiple Track ($8,999), month to month; "minimum engagement"
   con removed (table row too). Replied.
-- **instantdm.com** (Aravindh): second swap agreed, Instagram instead of LinkedIn. Theirs → `/instagram-profile-url-finder`
-  from their Instagram lead-gen content. **We owe**, within 24 h of theirs going live: "InstantDM" → instantdm.com,
+- **instantdm.com** (Aravindh): second swap agreed, Instagram instead of LinkedIn. Theirs: owner prefers our **homepage** (anchor "LinkFinder AI")
+  over an Instagram tool page; asked Aravindh 28 Dec 10:25 to switch from `/instagram-profile-url-finder`. **We owe**, within 24 h of theirs going live: "InstantDM" → instantdm.com,
   dofollow, on `/instagram-follower-scraper`.
 - **femaleswitch.com** (Elona): confirmed our link. Google still shows the 31 Oct crawl; they add us within 24 h of
   Google indexing the new version. Deadline 9 Jan. Owner to re-request indexing ~30 Dec. No reply needed.
@@ -889,3 +889,6 @@ Still a lever, not touched: the second inbox, eliasse@linkfinderaihq.com, has be
   details in a form needs the owner's go.
 - **illustration.app** (Evan, DR 28, under the DR 30 filter): offers a section on reaching agencies in their portfolio
   audit post, wants a mention of that post on our side. We have no design/portfolio page where it fits. Owner's call.
+
+- Owner rule (28 Dec): when a partner's niche doesn't fit our LinkedIn pages, ask for a homepage link rather than an
+  off-target tool page (e.g. an Instagram page).
