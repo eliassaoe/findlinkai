@@ -39,3 +39,16 @@ create table if not exists public.insta_contact_cache (
     fetched_at timestamptz not null default now()
 );
 alter table public.insta_contact_cache enable row level security;
+
+-- History rows written as a JSON string are turned into an object, like the
+-- rows n8n writes, so History shows the result instead of raw JSON.
+create or replace function public.insta_history_result_object() returns trigger language plpgsql as $$
+begin
+  if new.type ilike '%instagram%' and new.result is not null and jsonb_typeof(new.result) = 'string' then
+    begin new.result := (new.result #>> '{}')::jsonb; exception when others then null; end;
+  end if;
+  return new;
+end $$;
+drop trigger if exists insta_history_result_object on public.enrichment_history;
+create trigger insta_history_result_object before insert on public.enrichment_history
+for each row execute function public.insta_history_result_object();

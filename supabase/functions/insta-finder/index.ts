@@ -136,7 +136,7 @@ async function patchRun(id: string, patch: Record<string, unknown>, where = '') 
 }
 async function history(token: string, type: string, input: string, result: string, credits: number) {
     try {
-        await db('enrichment_history', { method: 'POST', body: JSON.stringify({ user_id: token, type, source: 'app', input: input.slice(0, 1000), result: JSON.stringify({ result, status: 'success' }), credits_used: credits }) });
+        await db('enrichment_history', { method: 'POST', body: JSON.stringify({ user_id: token, type, source: 'app', input: input.slice(0, 1000), result: { result, status: 'success' }, credits_used: credits }) });
     } catch { /* best effort */ }
 }
 function pub(r: any) {
