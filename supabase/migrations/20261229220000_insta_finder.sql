@@ -30,3 +30,12 @@ create table if not exists public.insta_finder_config (
     value text not null
 );
 alter table public.insta_finder_config enable row level security;
+
+-- Contact lookups (email / phone) are cached per username so the same account
+-- is never paid for twice at the provider (owner rule, 4 Dec 2026). 30 days.
+create table if not exists public.insta_contact_cache (
+    username text primary key,
+    data jsonb not null,
+    fetched_at timestamptz not null default now()
+);
+alter table public.insta_contact_cache enable row level security;

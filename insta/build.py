@@ -1,0 +1,189 @@
+#!/usr/bin/env python3
+"""insta/build.py - build Insta Finder AI from the LinkFinder AI pages.
+
+Owner, 29 Dec 2026: "Insta Finder AI is its own duplicate tool ... a complete
+duplicate from LinkFinder AI. Duplicate the page code and replace some stuff."
+
+So the Instagram product is generated, never hand-edited:
+
+    app.html      -> insta-finder.html   (the app: cards, I have, single / CSV, results)
+    history.html  -> insta-history.html  (only Instagram lookups)
+    account.html  -> insta-account.html  (same account, Insta branding and links)
+
+plus insta-exports.html (hand-written: followers, following, likers, commenters,
+hashtag, keyword exports) and insta/adapter.js (answers the app's lookups with
+Instagram data; see its header). Re-run this script after changing app.html,
+history.html or account.html so Insta Finder keeps every improvement.
+
+Every replacement is asserted: if LinkFinder's markup moves, the build stops
+instead of shipping a half-branded page.
+
+Usage: python3 insta/build.py
+"""
+import os
+import re
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BUILT = '<!-- built by insta/build.py from {src}; do not edit by hand -->\n'
+
+# LinkedIn blue -> Instagram purple (same lightness steps).
+COLORS = [
+    ('#2563eb', '#8134af'), ('#1d4ed8', '#6d28a0'), ('#1e40af', '#5b2183'), ('#1e3a8a', '#4c1d70'),
+    ('#3b82f6', '#a855f7'), ('#60a5fa', '#c084fc'), ('#93c5fd', '#d8b4fe'), ('#bfdbfe', '#e9d5ff'),
+    ('#dbeafe', '#f3e8ff'), ('#eff6ff', '#faf5ff'), ('#0077b5', '#dd2a7b'), ('#0a66c2', '#dd2a7b'),
+    ('rgba(37,99,235', 'rgba(129,52,175'), ('rgba(37, 99, 235', 'rgba(129, 52, 175'),
+]
+LOGO_CSS = ('.logo-icon{width:32px;height:32px;background:linear-gradient(135deg,#f58529 0%,#dd2a7b 45%,#8134af 75%,#515bd4 100%) !important;}')
+
+
+def read(name):
+    return open(os.path.join(ROOT, name), encoding='utf-8').read()
+
+
+def sub(s, old, new, count=1, label=None):
+    if old not in s:
+        raise SystemExit(f'insta/build.py: not found ({label or old[:60]!r})')
+    return s.replace(old, new, count) if count else s.replace(old, new)
+
+
+def rsub(s, pattern, new, label, flags=0, min_count=1):
+    out, n = re.subn(pattern, new, s, flags=flags)
+    if n < min_count:
+        raise SystemExit(f'insta/build.py: pattern not found ({label})')
+    return out
+
+
+def brand(s):
+    for a, b in COLORS:
+        s = s.replace(a, b).replace(a.upper(), b)
+    s = s.replace('LinkFinder AI', 'Insta Finder AI')
+    s = re.sub(r'\bLinkedIn\b', 'Instagram', s)
+    s = s.replace('fab fa-linkedin', 'fab fa-instagram')
+    s = s.replace('<div class="logo-icon"><i class="fas fa-search"></i></div>', '<div class="logo-icon"><i class="fab fa-instagram"></i></div>')
+    s = s.replace('</head>', f'<style>{LOGO_CSS}</style>\n</head>', 1)
+    return s
+
+
+def common_links(s):
+    # Pages of the Insta family instead of LinkFinder's.
+    s = s.replace("https://linkfinderai.com/app?token=", "https://linkfinderai.com/insta-finder?token=")
+    s = s.replace("https://linkfinderai.com/account?token=", "https://linkfinderai.com/insta-account?token=")
+    s = s.replace("https://linkfinderai.com/history?token=", "https://linkfinderai.com/insta-history?token=")
+    return s
+
+
+# ---------------------------------------------------------------- the app
+DATA_CONFIG = '''const dataConfigurations = {
+    // Insta Finder AI (insta/build.py): the LinkedIn pair keys are kept so the forms,
+    // CSV mapping and result tables work unchanged; insta/adapter.js answers them.
+    lead_full_name: { label:"Enter Full Name + Company or City", placeholder:"e.g., Gary Vaynerchuk VaynerMedia, Melanie Perkins Canva", outputs:{linkedin_url:"Instagram Profile URL"} },
+    linkedin_profile: { label:"Enter Instagram username or profile URL", placeholder:"e.g., glossier or instagram.com/glossier", outputs:{email:"Email Address",phone:"Phone Number",linkedin_info:"Instagram Profile Data"} },
+};
+'''
+
+SEARCH_GOALS = '''const SEARCH_GOALS = [
+    { id: 'linkedin', title: 'Instagram account', icon: 'fab fa-instagram', sub: 'From a name + company or city', haves: [
+        { label: 'Name + company', pair: ['lead_full_name', 'linkedin_url'], example: ['Gary Vaynerchuk', 'VaynerMedia'] },
+    ]},
+    { id: 'email', title: 'Email address', icon: 'fas fa-envelope', sub: 'From an Instagram username: contact button, bio, Linktree, website', haves: [
+        { label: 'Instagram username', pair: ['linkedin_profile', 'email'], example: ['https://www.instagram.com/glossier/'] },
+    ]},
+    { id: 'phone', title: 'Phone number', icon: 'fas fa-phone', sub: 'From an Instagram username: contact button, website', haves: [
+        { label: 'Instagram username', pair: ['linkedin_profile', 'phone'], example: ['https://www.instagram.com/playstudio_miami/'] },
+    ]},
+    { id: 'scrape', title: 'Scrape Instagram profile', bar: 'Scrape Instagram profile', sub: 'Bio, followers, ID, website, engagement rate', icon: 'fas fa-id-card', haves: [
+        { label: 'Instagram username', pair: ['linkedin_profile', 'linkedin_info'], example: ['https://www.instagram.com/garyvee/'] },
+    ]},
+];
+'''
+
+CREDIT_COSTS = ("const creditCosts={'lead_full_name_to_linkedin_url':1,'linkedin_profile_to_email':3,"
+                "'linkedin_profile_to_phone':3,'linkedin_profile_to_linkedin_info':1,};")
+
+EXPORTS_LINE = ('\'<div class="sp-more-wrap"><a class="sp-more-toggle" href="/insta-exports" style="text-decoration:none" '
+                'onclick="try{posthog.capture(\\\'insta_exports_link_clicked\\\')}catch(e){}"><span class="sp-more-plus">+</span> '
+                '<span><strong>Export lists</strong> <span class="sp-more-hint">· followers, following, post likers, commenters, hashtags…</span></span></a>\'')
+
+
+def build_app():
+    s = read('app.html')
+    s = sub(s, '<title>LinkFinder AI - Data Sync</title>', '<title>Insta Finder AI - Instagram Data Enrichment</title>')
+    # The adapter must wrap fetch before any app code runs.
+    s = sub(s, '<head>', '<head>\n<script src="/insta/adapter.js"></script>')
+    s = rsub(s, r'const dataConfigurations = \{.*?\n\};\n', DATA_CONFIG.replace('\\', '\\\\'), 'dataConfigurations', re.S)
+    s = rsub(s, r'const SEARCH_GOALS = \[.*?\n\];\n', SEARCH_GOALS.replace('\\', '\\\\'), 'SEARCH_GOALS', re.S)
+    s = rsub(s, r"const creditCosts=\{[^}]*\};", CREDIT_COSTS, 'creditCosts')
+    # Instagram input: no linkedin.com/in/ check, no person/company auto-switch.
+    s = rsub(s, r"    if \(currentInputType==='linkedin_profile' && !inputValue\.toLowerCase\(\)\.includes\('linkedin\.com/in/'\)\)[^\n]*\n", '', 'linkedin url check')
+    s = sub(s, "    if (!el || currentOutputType !== 'linkedin_info') return false;", "    if (true) return false; // Insta Finder: one kind of profile")
+    # Card labels.
+    s = sub(s, "label:'Connections'", "label:'Following'")
+    # A signup from an Instagram page lands here already; never bounce to itself.
+    s = rsub(s, r"            if \(intent === 'insta'\)[^\n]*\n", '', 'insta intent redirect')
+    # "More searches" (LinkedIn groups) -> the list exports page.
+    s = rsub(s, r"'<div class=\"sp-more-wrap\"><button type=\"button\" class=\"sp-more-toggle\" onclick=\"toggleMoreSearches\(\)\">.*?</button>'",
+             EXPORTS_LINE.replace('\\', '\\\\'), 'more searches', re.S)
+    # Nav: Data Enrichment, Exports, History, Account, LinkFinder AI.
+    s = rsub(s, r'\s*<a href="#" class="nav-tab" data-page="api">.*?</a>', '', 'nav api', re.S)
+    s = rsub(s, r'\s*<a href="#" class="nav-tab" data-page="crmSync">.*?</a>', '', 'nav crm', re.S)
+    s = rsub(s, r'\s*<a href="#" class="nav-tab" data-page="integrations">.*?</a>',
+             '\n            <a href="/insta-exports" class="nav-tab" data-page="exports"><i class="fas fa-users"></i> Exports</a>', 'nav integrations', re.S)
+    s = sub(s, '<a href="#" class="nav-tab" data-page="account"><i class="fas fa-user"></i> Account</a>',
+            '<a href="#" class="nav-tab" data-page="account"><i class="fas fa-user"></i> Account</a>\n'
+            '            <a href="/app" class="nav-tab" data-page="linkfinder"><i class="fab fa-linkedin"></i> LinkFinder AI</a>')
+    s = sub(s, "        case 'account':", "        case 'exports': window.location.href='/insta-exports'; break;\n        case 'linkfinder': window.location.href='/app'; break;\n        case 'account':")
+    s = brand(s)
+    s = common_links(s)
+    # brand() turned the LinkFinder nav link into "Insta Finder AI"; put it back.
+    s = s.replace('<i class="fab fa-instagram"></i> Insta Finder AI</a>', '<i class="fab fa-linkedin"></i> LinkFinder AI</a>')
+    s = s.replace("<link rel=\"canonical\" href=\"https://linkfinderai.com/app\"", "<link rel=\"canonical\" href=\"https://linkfinderai.com/insta-finder\"")
+    return s.replace('\n', '\n' + BUILT.format(src='app.html'), 1)
+
+
+def build_history():
+    s = read('history.html')
+    s = sub(s, "const m = { enrichment: 'app', api: 'api-access', account: 'account', crmSync: 'crm-sync', integrations: 'app-integrations' };",
+            "const m = { enrichment: 'insta-finder', exports: 'insta-exports', account: 'insta-account', linkfinder: 'app' };")
+    s = sub(s, '<button class="nav-tab" onclick="nav(\'api\')"><i class="fas fa-code"></i> API & MCP</button>', '<button class="nav-tab" onclick="nav(\'exports\')"><i class="fas fa-users"></i> Exports</button>')
+    s = rsub(s, r'\s*<button class="nav-tab" onclick="nav\(\'crmSync\'\)">.*?</button>', '', 'history nav crm', re.S)
+    s = rsub(s, r'\s*<button class="nav-tab" onclick="nav\(\'integrations\'\)">.*?</button>', '', 'history nav integrations', re.S)
+    s = sub(s, '<button class="nav-tab" onclick="nav(\'account\')"><i class="fas fa-user"></i> Account</button>',
+            '<button class="nav-tab" onclick="nav(\'account\')"><i class="fas fa-user"></i> Account</button>\n            <button class="nav-tab" onclick="nav(\'linkfinder\')"><i class="fab fa-linkedin"></i> LinkFinder AI</button>')
+    # Only Instagram lookups in this history.
+    s = sub(s, "/rest/v1/enrichment_history?user_id=eq.${encodeURIComponent(userToken)}&order=timestamp.desc&limit=1000",
+            "/rest/v1/enrichment_history?user_id=eq.${encodeURIComponent(userToken)}&or=(type.ilike.*instagram*,type.eq.linkedin_profile_to_email_ig)&order=timestamp.desc&limit=1000")
+    s = brand(s)
+    s = common_links(s)
+    s = s.replace('<i class="fab fa-instagram"></i> Insta Finder AI</button>', '<i class="fab fa-linkedin"></i> LinkFinder AI</button>')
+    s = s.replace('href="https://linkfinderai.com/history"', 'href="https://linkfinderai.com/insta-history"')
+    return s.replace('\n', '\n' + BUILT.format(src='history.html'), 1)
+
+
+def build_account():
+    s = read('account.html')
+    s = sub(s, "const map = { finder:'app', api:'api-access', history:\"history\", referral:'referral-program', crmSync:'crm-sync', integrations:'app-integrations'",
+            "const map = { finder:'insta-finder', exports:'insta-exports', history:'insta-history', linkfinder:'app', referral:'referral-program', crmSync:'crm-sync', integrations:'app-integrations'")
+    s = sub(s, '<button class="nav-tab" onclick="navigateToPage(\'api\')"><i class="fas fa-code"></i> API & MCP</button>',
+            '<button class="nav-tab" onclick="navigateToPage(\'exports\')"><i class="fas fa-users"></i> Exports</button>')
+    s = rsub(s, r'\s*<button class="nav-tab" onclick="navigateToPage\(\'crmSync\'\)">.*?</button>', '', 'account nav crm', re.S)
+    s = rsub(s, r'\s*<button class="nav-tab" onclick="navigateToPage\(\'integrations\'\)">.*?</button>', '', 'account nav integrations', re.S)
+    s = sub(s, '<button class="nav-tab" onclick="navigateToPage(\'history\')"><i class="fas fa-history"></i> History</button>',
+            '<button class="nav-tab" onclick="navigateToPage(\'history\')"><i class="fas fa-history"></i> History</button>\n      <button class="nav-tab" onclick="navigateToPage(\'linkfinder\')"><i class="fab fa-linkedin"></i> LinkFinder AI</button>')
+    s = brand(s)
+    s = common_links(s)
+    s = s.replace('<i class="fab fa-instagram"></i> Insta Finder AI</button>', '<i class="fab fa-linkedin"></i> LinkFinder AI</button>')
+    s = s.replace('href="https://linkfinderai.com/account"', 'href="https://linkfinderai.com/insta-account"')
+    return s.replace('\n', '\n' + BUILT.format(src='account.html'), 1)
+
+
+def main():
+    out = {'insta-finder.html': build_app(), 'insta-history.html': build_history(), 'insta-account.html': build_account()}
+    for name, html in out.items():
+        # Generated pages are app pages: keep them out of search like their sources.
+        open(os.path.join(ROOT, name), 'w', encoding='utf-8').write(html)
+        print('wrote', name, len(html))
+
+
+if __name__ == '__main__':
+    sys.exit(main())

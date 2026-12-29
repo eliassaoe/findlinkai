@@ -16,6 +16,7 @@
 //   status {token, id}                -> {status, items?, credits_charged?}
 //   list   {token}                    -> {runs, credits}
 //   name   {token, first_name, last_name, company?, location?} -> {instagram_url|null, credits_left}
+//   contact {token, username, want: 'email'|'phone'} -> {email, emails, phone, ...} (3 credits when found)
 
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!;
 const SERVICE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
@@ -50,6 +51,11 @@ export const KINDS: Record<string, { actor: string; per: number; min: number; ma
     search: { actor: 'apify~instagram-search-scraper', per: 1, min: 5, max: 250, label: 'Accounts matching ' },
 };
 const NAME_COST = 1;
+// Email or phone of an account: contact button, bio, Linktree-style pages and the
+// linked website (memo23~instagram-email-phone-scraper, ~$0.002 per profile +
+// $0.005 per contact). Charged only when the asked-for contact is found.
+const CONTACT_COST = 3;
+const CONTACT_ACTOR = 'memo23~instagram-email-phone-scraper';
 
 function handleOf(v: string) {
     v = String(v || '').trim();
@@ -251,6 +257,39 @@ async function nameLookup(token: string, b: any) {
     return json({ instagram_url: `https://www.instagram.com/${h}/`, credits_left: left });
 }
 
+async function contactOf(h: string) {
+    const cached = (await (await db(`insta_contact_cache?username=eq.${encodeURIComponent(h)}&fetched_at=gte.${new Date(Date.now() - 30 * 864e5).toISOString()}&select=data`)).json())[0];
+    if (cached) return cached.data;
+    const r = await apify(`/acts/${CONTACT_ACTOR}/run-sync-get-dataset-items?timeout=100&maxTotalChargeUsd=0.08`, {
+        method: 'POST', body: JSON.stringify({ usernames: [h], scrapeLinkInBio: true, maxChildLinks: 3, includeThirdPartyContacts: false }) });
+    if (!r.ok) throw new Error('contact provider ' + r.status);
+    const it = ((await r.json()) || [])[0] || {};
+    const emails = [...new Set([].concat(it.igPublicEmail || [], it.email || [], it.emails || []).filter(Boolean).map((e: string) => String(e).toLowerCase()))];
+    const phones = [...new Set([].concat(it.igPublicPhone || [], it.phone || [], it.phones || []).filter(Boolean).map(String))];
+    const data = { username: h, found: !!it.username, emails, email: emails[0] || null, email_source: it.emailSource || (it.igPublicEmail ? 'contact_button' : emails.length ? 'bio_or_website' : null),
+        phones, phone: phones[0] || null, full_name: it.displayName || null, followers: it.followersCount ?? null, category: it.category || null, city: it.city || null,
+        website: it.externalUrl || null, is_business: it.isBusiness ?? null };
+    await db('insta_contact_cache', { method: 'POST', headers: { Prefer: 'resolution=merge-duplicates' }, body: JSON.stringify({ username: h, data, fetched_at: new Date().toISOString() }) });
+    return data;
+}
+
+async function contact(token: string, b: any) {
+    const user = await getUser(token);
+    if (!user) return json({ error: 'Sign in again: your session was not recognised.' }, 401);
+    const h = handleOf(String(b.username || ''));
+    if (!h) return json({ error: 'Enter an Instagram username or profile URL.' }, 400);
+    const want = b.want === 'phone' ? 'phone' : 'email';
+    if ((Number(user.credits) || 0) < CONTACT_COST) return json({ error: 'insufficient_credits', credits: Number(user.credits) || 0, needed: CONTACT_COST }, 402);
+    const d = await contactOf(h);
+    const hit = want === 'phone' ? !!d.phone : !!d.email;
+    let left = Number(user.credits) || 0;
+    if (hit) {
+        left = (await addCredits(token, -CONTACT_COST)) ?? left;
+        await history(token, 'instagram_profile_to_' + want, '@' + h, String(want === 'phone' ? d.phone : d.email), CONTACT_COST);
+    }
+    return json({ ...d, charged: hit ? CONTACT_COST : 0, credits_left: left });
+}
+
 Deno.serve(async (req) => {
     if (req.method === 'OPTIONS') return new Response('ok', { headers: CORS });
     if (req.method !== 'POST') return json({ error: 'POST only' }, 405);
@@ -262,6 +301,7 @@ Deno.serve(async (req) => {
         if (body.action === 'status') return await status(token, String(body.id || ''));
         if (body.action === 'list') return await list(token);
         if (body.action === 'name') return await nameLookup(token, body);
+        if (body.action === 'contact') return await contact(token, body);
         return json({ error: 'unknown action' }, 400);
     } catch (e) {
         return json({ error: 'Something went wrong. Try again in a minute.', detail: String(e).slice(0, 200) }, 500);
