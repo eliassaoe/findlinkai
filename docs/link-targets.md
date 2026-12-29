@@ -913,3 +913,23 @@ already gets search traffic, dofollow → then they get #2 on our list. Check th
 - 29 Dec ~11:10: **lymlyt.pro (Jay)** confirmed the entry update and offered help with "content, SEO or AI visibility".
   Owner: curious because they worked for Scrap.io (close to us). Sent an honest ask: no budget for their services now;
   what did they do for Scrap.io, and the first 2–3 things they'd change on linkfinderai.com. Free advice only.
+
+## List placements as a sales program (owner, 29 Dec 2026)
+
+Owner wants paid list placements to be a real revenue line: $2,000–5,000. Prices unchanged: #1 never sold,
+#2 $500, #3 $400, #4 and lower $300, one-time, the buyer keeps the link.
+
+- Tracker (Claude Sheet, private to the owner): https://claude.ai/artifact/T1p57MtNS72jBVg8QjwSaR
+  - Pages: 64 list pages ranked by GSC impressions (30 Sep – 28 Dec 2026), with sold count and revenue.
+  - Placements: 571 rows, one per page × position, with status, price, link state and buyer columns.
+  - Prospects: 150 vendors. 78 are warm (already listed, mostly with no link); 72 are cold (same category, not listed).
+  - Rules & copy: rules plus the warm, cold and follow-up emails.
+- Inventory facts: 509 third-party entries. 458 have no link, 27 dofollow, 23 nofollow.
+  Some dofollow ones (e.g. KocerRoxy, Floppydata on `/best-proxy-providers`) are not in this log. Ask the owner whether they were paid.
+- `/best-linkedin-scraping-api` #2 is Proxycurl, reportedly shut down in 2025. Check, and sell or remove the spot.
+- Open owner decisions:
+  - rel="sponsored" vs dofollow on paid links (Google link-scheme risk);
+  - whether placements count toward the 3–4 paid placements/month cap above;
+  - which inbox sends.
+- Nothing is sent without the owner's go.
+- After a sale, change the page's generator too if it is generated.
