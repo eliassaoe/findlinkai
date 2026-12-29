@@ -904,3 +904,9 @@ Not listed there yet (already free on 6 other lists: #2 best-scraping-api and be
 #5 instagram scrapers, #7 linkedin scrapers, #10 company data API). Offered: #2 $500 / #3 $400 / #4+ $300, or a swap.
 Owner rule: with a high-authority partner, a swap beats cash **if** they place us in the top 3 of a list article that
 already gets search traffic, dofollow → then they get #2 on our list. Check the page's traffic and dofollow before adding them.
+- 29 Dec ~11:10: **adaptlypost.com swap 2 done.** Theirs live (checked): "LinkedIn profile finder" → `/linkedin-url-finder`
+  in Step 2 of adaptlypost.com/blog/how-to-find-hire-social-media-manager. Ours live (checked): "AdaptlyPost" →
+  adaptlypost.com in a new FAQ entry of `/best-instagram-scrapers` ("What should I do with the list once I have it?").
+  Note: `/instagram-scraper-api` is only a redirect stub to `/instagram-profile-url-finder`, never place a link there.
+- 29 Dec: InstantDM shows "Link placed" in MentionAgent but has not replied (our homepage request of 28 Dec is the last
+  message). Femaleswitch: Google still on the 31 Oct crawl of the deliverability page; owner to re-request indexing.
