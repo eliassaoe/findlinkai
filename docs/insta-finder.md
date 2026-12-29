@@ -122,3 +122,37 @@ plantyou through the duplicated app's single lookup; account and history pages
 stay on Insta. Known gap: a list handed over to the background runner
 (`csv-batch-runner`) when the tab closes would call n8n with the LinkedIn keys,
 so Instagram lists must finish with the tab open.
+
+## Own Dodo products (created 29 Dec 2026, live mode, brand Linkfinder AI, metadata `product=insta_finder`)
+
+Owner: "different products, so we know when someone subscribes for Insta AI". Same prices as LinkFinder AI for now.
+
+| Product | Dodo id | Price | Credits |
+| --- | --- | --- | --- |
+| Insta Finder AI — Starter | `pdt_0NvADdKVg1xMaDDdugju4` | $49 / month | 5,000 / month |
+| Insta Finder AI — Professional | `pdt_0NvADnhBSVFBogAHlGItS` | $99 / month | 20,000 / month |
+| Insta Finder AI — Scale | `pdt_0NvADu07yvxGk1kW12DkN` | $249 / month | 70,000 / month |
+| Insta Finder AI — Credit Pack Essential | `pdt_0NvAE1M8kblYLNHJYW9kk` | $50 once | 2,000 |
+| Insta Finder AI — Credit Pack Business | `pdt_0NvAE7SSaqe8PTRDbWyQC` | $100 once | 5,000 |
+| Insta Finder AI — Credit Pack Volume | `pdt_0NvAECL5SQoa03IOT4jRV` | $250 once | 15,000 |
+
+**Not wired yet, on purpose.** Credits are granted by the n8n workflow "upgrade dodo" from the
+product id. Until the owner adds these six ids there (n8n needs his sign-in), a payment on them
+would grant nothing, so `/insta-finder` still checks out on LinkFinder AI's products. Order:
+1. owner adds the six ids to "upgrade dodo" (same credits as the table);
+2. then switch `DODO_DIRECT_PRODUCTS` / plan keys in `insta/build.py` and the `dodo-checkout`
+   worker mapping to these ids (and add annual products if wanted).
+
+## Home page and links (29 Dec 2026)
+
+- `/insta-finder-ai` (`insta-finder-ai.html`, hand-written): the Insta home: live lookup widget,
+  one card per tool with its real credit cost, the export → email workflow, plans, FAQ, a block
+  linking to LinkFinder AI. Every CTA is `sign-up?intent=insta`.
+- LinkFinder's homepage (`index.html`) links to it from the hero ("New: Insta Finder AI").
+- `insta/promote_pages.py` puts an Insta Finder AI strip on the 11 hand-made Instagram pages and
+  turns their sign-up links into `intent=insta`. Re-run it after editing one of those pages.
+- The generated cluster (`seo_2026_11/pages_e_instagram.py`) now states the real costs (email
+  3 credits per email found, followers 0.5 per account) and sends exports to `/insta-exports`.
+- Logo on every Insta page: LinkFinder's search icon in purple (#8134af), "by LinkFinder AI" under
+  the name (owner, 29 Dec).
+- Tabs on every Insta app page: Data Enrichment, Exports, API & MCP, History, Account.
