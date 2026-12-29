@@ -910,3 +910,6 @@ already gets search traffic, dofollow → then they get #2 on our list. Check th
   Note: `/instagram-scraper-api` is only a redirect stub to `/instagram-profile-url-finder`, never place a link there.
 - 29 Dec: InstantDM shows "Link placed" in MentionAgent but has not replied (our homepage request of 28 Dec is the last
   message). Femaleswitch: Google still on the 31 Oct crawl of the deliverability page; owner to re-request indexing.
+- 29 Dec ~11:10: **lymlyt.pro (Jay)** confirmed the entry update and offered help with "content, SEO or AI visibility".
+  Owner: curious because they worked for Scrap.io (close to us). Sent an honest ask: no budget for their services now;
+  what did they do for Scrap.io, and the first 2–3 things they'd change on linkfinderai.com. Free advice only.
