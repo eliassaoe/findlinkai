@@ -191,7 +191,7 @@ function pick(gid,hi,m){
   have=goal.haves[hi||0];
   $('startCard').hidden=true;$('pickedCard').hidden=false;$('formCard').hidden=false;
   $('pTitle').textContent='Find '+(goal.id==='email'?'an email':goal.id==='account'?'an Instagram account':goal.title.toLowerCase());$('pCost').textContent=goal.cost;
-  $('pHaves').innerHTML='<span>I have:</span>'+goal.haves.map(function(h,i){return '<button class="chip'+(h===have?' on':'')+'" data-h="'+i+'">'+esc(h.label)+'</button>';}).join('');
+  $('pHaves').innerHTML='<span>'+(have.exp?'Export:':'I have:')+'</span>'+goal.haves.map(function(h,i){return '<button class="chip'+(h===have?' on':'')+'" data-h="'+i+'">'+esc(h.label)+'</button>';}).join('');
   Array.prototype.forEach.call($('pHaves').querySelectorAll('.chip'),function(c){c.onclick=function(){pick(goal.id,+c.getAttribute('data-h'),mode);};});
   $('modes').hidden=!have.bulk;
   $('pExample').hidden=!have.example;
