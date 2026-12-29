@@ -149,8 +149,51 @@ EXPORTS_LINE = ('\'<div class="sp-more-wrap"><a class="sp-more-toggle" href="/in
                 '<span><strong>Export lists</strong> <span class="sp-more-hint">· followers, following, post likers, commenters, hashtags…</span></span></a>\'')
 
 
+# Insta Finder AI's own Dodo products (docs/insta-finder.md). Plan keys are the app's.
+INSTA_PRODUCTS = {
+    'starter_monthly': 'pdt_0NvADdKVg1xMaDDdugju4', 'starter_annual': 'pdt_0NvAHRT7WuEHNYPX2xi4V',
+    'pro_monthly': 'pdt_0NvADnhBSVFBogAHlGItS', 'pro_annual': 'pdt_0NvAHa2L33tT608xWDVOX',
+    'enterprise_monthly': 'pdt_0NvADu07yvxGk1kW12DkN', 'enterprise_annual': 'pdt_0NvAHrQ9S7uTQvIZsGBMq',
+    'payg_small': 'pdt_0NvAE1M8kblYLNHJYW9kk', 'payg_medium': 'pdt_0NvAE7SSaqe8PTRDbWyQC', 'payg_large': 'pdt_0NvAECL5SQoa03IOT4jRV',
+}
+# True only once n8n "upgrade dodo" grants credits for every id above: before that,
+# a payment on an Insta product would grant nothing, so checkout stays on LinkFinder's.
+INSTA_OWN_CHECKOUT = False
+INSTA_CHECKOUT_JS = '''
+// Insta Finder AI checkout (insta/build.py): every plan and pack opens Dodo's page for
+// the Insta product, never a LinkFinder one; a key with no Insta product is refused.
+const INSTA_OWN_CHECKOUT = %s;
+const INSTA_PRODUCTS = %s;
+function instaPaymentLink(planKey, email, attemptId) {
+    const id = INSTA_PRODUCTS[planKey];
+    if (!id || !userToken || String(userToken).length < 8) return null;
+    const u = new URL('https://checkout.dodopayments.com/buy/' + id);
+    u.searchParams.set('quantity', '1');
+    u.searchParams.set('redirect_url', DODO_DIRECT_RETURN_URL.replace('/app', '/insta-finder'));
+    if (email && /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(String(email).trim())) u.searchParams.set('email', String(email).trim().toLowerCase());
+    u.searchParams.set('metadata_user_token', userToken);
+    if (attemptId) u.searchParams.set('metadata_attempt_id', String(attemptId));
+    u.searchParams.set('metadata_source', 'insta_direct_link');
+    u.searchParams.set('metadata_product', 'insta_finder');
+    return u.toString();
+}
+'''
+
+
 def build_app():
     s = read('app.html')
+    import json as _json
+    s = sub(s, 'function buildDirectPaymentLink(planKey, email, attemptId) {\n',
+            INSTA_CHECKOUT_JS % ('true' if INSTA_OWN_CHECKOUT else 'false', _json.dumps(INSTA_PRODUCTS))
+            + 'function buildDirectPaymentLink(planKey, email, attemptId) {\n    if (INSTA_OWN_CHECKOUT) return instaPaymentLink(planKey, email, attemptId);\n')
+    s = sub(s, "    checkoutInFlight = true;\n    lastCheckoutAttemptId = genCheckoutId();\n",
+            "    checkoutInFlight = true;\n    lastCheckoutAttemptId = genCheckoutId();\n"
+            "    if (INSTA_OWN_CHECKOUT) {\n"
+            "        const link = instaPaymentLink(planKey, (typeof userEmail !== 'undefined' && userEmail) || null, lastCheckoutAttemptId);\n"
+            "        try { posthog.capture('checkout_redirect', { plan: analyticsPlanName, plan_key: planKey, product: 'insta_finder', via: 'insta_direct_link', ok: !!link, attempt_id: lastCheckoutAttemptId }); } catch (e) {}\n"
+            "        checkoutInFlight = false;\n"
+            "        if (!link) { showAlert('This plan is not available for Insta Finder AI. Contact support@linkfinderai.com.', 'error'); return; }\n"
+            "        window.location.href = link;\n        return;\n    }\n")
     s = sub(s, '<title>LinkFinder AI - Data Sync</title>', '<title>Insta Finder AI - Instagram Data Enrichment</title>')
     # The adapter must wrap fetch before any app code runs.
     s = sub(s, '<head>', '<head>\n<script src="/insta/adapter.js"></script>')

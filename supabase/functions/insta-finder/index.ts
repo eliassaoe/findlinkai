@@ -118,6 +118,167 @@ export function mapRow(kind: string, it: any) {
     return { username: username.toLowerCase(), ...Object.fromEntries(Object.entries(row).filter(([, v]) => v != null)) };
 }
 
+
+// ---- Quality layer (29 Dec 2026, same ideas as LinkFinder's: a backup when the
+// first source finds nothing, never charge for a doubtful result). docs/insta-finder.md.
+
+const JUNK_EMAIL = /\.(png|jpe?g|gif|webp|svg|css|js)$|@(example|domain|email|yourdomain|yoursite|sentry|wixpress|sentry-next)\.|^(noreply|no-reply|donotreply|do-not-reply)@|@.*\.(png|jpg)$/i;
+const EMAIL_RE = /[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,24}/gi;
+
+// "name [at] gmail [dot] com", "name (at) gmail.com", "name at gmail dot com".
+export function deobfuscate(t: string) {
+    return String(t || '')
+        .replace(/\s*[\[(\{]\s*(at|@)\s*[\])\}]\s*/gi, '@')
+        .replace(/\s*[\[(\{]\s*(dot|\.)\s*[\])\}]\s*/gi, '.')
+        .replace(/([a-z0-9._%+-])\s+at\s+([a-z0-9-]+)\s*(\.|\s+dot\s+)\s*([a-z]{2,24})\b/gi, '$1@$2.$4');
+}
+export function emailsIn(text: string): string[] {
+    const out: string[] = [];
+    for (const m of deobfuscate(text).match(EMAIL_RE) || []) {
+        const e = m.toLowerCase().replace(/^[._-]+|[._-]+$/g, '');
+        if (!JUNK_EMAIL.test(e) && !out.includes(e)) out.push(e);
+    }
+    return out;
+}
+export function cleanEmails(list: unknown[]): string[] {
+    const out: string[] = [];
+    for (const x of list) for (const e of emailsIn(String(x || ''))) if (!out.includes(e)) out.push(e);
+    return out;
+}
+export function cleanPhone(p: unknown): string | null {
+    const raw = String(p || '').trim();
+    const digits = raw.replace(/[^0-9]/g, '');
+    if (digits.length < 7 || digits.length > 15 || /^(\d)\1+$/.test(digits)) return null;
+    return (raw.startsWith('+') ? '+' : '') + digits;
+}
+
+const mxSeen = new Map<string, boolean>();
+// A domain with no mail server cannot receive email: such an address is never charged.
+async function hasMx(email: string): Promise<boolean> {
+    const d = email.split('@')[1];
+    if (!d) return false;
+    if (mxSeen.has(d)) return mxSeen.get(d)!;
+    let ok = true; // DNS down: do not throw a real address away
+    try {
+        const r = await fetch(`https://dns.google/resolve?name=${encodeURIComponent(d)}&type=MX`, { signal: AbortSignal.timeout(4000) });
+        const j = await r.json();
+        // NXDOMAIN (3) or no MX answer: no mail server. Other DNS errors: keep the address.
+        if (j.Status === 3) ok = false;
+        else if (j.Status === 0) ok = Array.isArray(j.Answer) && j.Answer.some((a: any) => a.type === 15);
+    } catch { /* keep ok */ }
+    mxSeen.set(d, ok);
+    return ok;
+}
+
+async function getText(url: string): Promise<string> {
+    try {
+        const r = await fetch(url, { redirect: 'follow', signal: AbortSignal.timeout(7000),
+            headers: { 'User-Agent': 'Mozilla/5.0 (compatible; InstaFinderAI/1.0; +https://linkfinderai.com/insta-finder-ai)', Accept: 'text/html' } });
+        if (!r.ok) return '';
+        const t = await r.text();
+        return t.slice(0, 600000);
+    } catch { return ''; }
+}
+
+// Second pass when the contact provider has no email: the bio, then the website
+// (home page, then /contact). Emails on the website's own domain come first.
+export async function emailsFromBioAndSite(bio: string, website: string | null): Promise<{ emails: string[]; source: string | null }> {
+    const fromBio = emailsIn(bio);
+    if (fromBio.length) return { emails: fromBio, source: 'bio' };
+    if (!website || !/^https?:\/\//i.test(website)) return { emails: [], source: null };
+    let host = '';
+    try { host = new URL(website).hostname.replace(/^www\./, ''); } catch { return { emails: [], source: null }; }
+    if (/instagram\.com|facebook\.com|tiktok\.com|youtube\.com|twitter\.com|x\.com|wa\.me|whatsapp/i.test(host)) return { emails: [], source: null };
+    const pages = [website];
+    if (!/linktr\.ee|beacons\.ai|bio\.link|lnk\.bio|linkin\.bio|taplink|campsite\.bio|later\.com|stan\.store/i.test(host)) {
+        const base = new URL(website).origin;
+        pages.push(base + '/contact', base + '/contact-us', base + '/pages/contact');
+    }
+    for (const u of pages) {
+        const html = await getText(u);
+        if (!html) continue;
+        const mailto = [...html.matchAll(/mailto:([^"'?>\s]+)/gi)].map((m) => decodeURIComponent(m[1]));
+        const found = cleanEmails([...mailto, html.replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<[^>]+>/g, ' ')]);
+        if (found.length) {
+            found.sort((a, b) => Number(b.endsWith('@' + host) || b.endsWith('.' + host)) - Number(a.endsWith('@' + host) || a.endsWith('.' + host)));
+            return { emails: found.slice(0, 5), source: u === website ? 'website' : 'website_contact_page' };
+        }
+    }
+    return { emails: [], source: null };
+}
+
+const norm = (t: string) => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
+
+// A name word is in the display name as a word, or (4+ letters) inside it once spaces and
+// hyphens are gone ("Gary Vay-Ner-Chuk" has "vaynerchuk"), or inside the username.
+export function nameHas(name: string, uname: string, w: string) {
+    if (!w) return true;
+    const sq = w.replace(/ /g, '');
+    return name.split(' ').includes(w) || (sq.length >= 4 && name.replace(/ /g, '').includes(sq)) || uname.includes(sq);
+}
+
+// Pick the account that is really this person from a user search. Both first and
+// last name must be in the display name (or the username); the company, when
+// given, breaks ties. Nothing is better than a wrong person.
+export function pickPerson(rows: any[], first: string, last: string, company: string) {
+    const f = norm(first), l = norm(last), c = norm(company).split(' ').filter((w) => w.length > 2 && !['inc', 'ltd', 'llc', 'the', 'and', 'company', 'group', 'sas', 'gmbh'].includes(w));
+    const scored: { h: string; score: number; followers: number; companyHit: boolean }[] = [];
+    for (const it of rows || []) {
+        const h = String(it.username || '').toLowerCase();
+        if (!h) continue;
+        const name = norm(it.fullName || it.full_name || '');
+        const uname = h.replace(/[._0-9]+/g, '');
+        const has = (w: string) => nameHas(name, uname, w);
+        if (!(has(f) && has(l))) continue;
+        const hay = norm([it.fullName, it.biography, it.username, it.externalUrl, it.businessCategoryName].join(' '));
+        const companyHit = c.length > 0 && c.some((w) => hay.includes(w));
+        let score = 2 + (companyHit ? 3 : 0) + (it.verified ? 1 : 0) + (name === norm(`${first} ${last}`) ? 1 : 0);
+        scored.push({ h, score, followers: Number(it.followersCount) || 0, companyHit });
+    }
+    if (!scored.length) return null;
+    scored.sort((a, b) => b.score - a.score || b.followers - a.followers);
+    // A company was given but none of the matches mention it: only accept a single, unambiguous match.
+    if (c.length && !scored[0].companyHit && scored.length > 1) return null;
+    return scored[0].h;
+}
+
+
+// Does this profile belong to the person? Both names in the display name or username,
+// or both in the bio, or the company in the name/username plus one of the names.
+export function matchesPerson(p: any, first: string, last: string, company: string) {
+    if (!p || !p.username) return false;
+    const f = norm(first), l = norm(last);
+    const name = norm(p.fullName || p.full_name || ''), bio = norm(p.biography || p.bio || '');
+    const uname = String(p.username).toLowerCase().replace(/[._0-9]+/g, '');
+    const inName = (w: string) => nameHas(name, uname, w);
+    const inBio = (w: string) => !w || (' ' + bio + ' ').includes(' ' + w + ' ');
+    if (inName(f) && inName(l)) return true;
+    if (f && l && inBio(f) && inBio(l)) return true;
+    const c = norm(company).split(' ').filter((w) => w.length > 2 && !['inc', 'ltd', 'llc', 'the', 'and', 'company', 'group'].includes(w));
+    const cHit = c.length > 0 && c.every((w) => uname.includes(w) || name.split(' ').includes(w));
+    return cHit && ((!!f && (inName(f) || inBio(f))) || (!!l && (inName(l) || inBio(l))));
+}
+
+async function profileOf(h: string): Promise<any | null> {
+    try {
+        const r = await apify(`/acts/apify~instagram-profile-scraper/run-sync-get-dataset-items?timeout=60&maxTotalChargeUsd=0.02`, {
+            method: 'POST', body: JSON.stringify({ usernames: [h] }) });
+        const p = r.ok ? ((await r.json()) || [])[0] : null;
+        return p && p.username ? p : null;
+    } catch { return null; }
+}
+
+async function nameRescue(first: string, last: string, company: string): Promise<string | null> {
+    const q = `${first} ${last}`.trim();
+    if (!first || !last) return null;
+    try {
+        const r = await apify(`/acts/apify~instagram-search-scraper/run-sync-get-dataset-items?timeout=60&maxTotalChargeUsd=0.05`, {
+            method: 'POST', body: JSON.stringify({ search: q, searchType: 'user', searchLimit: 10 }) });
+        if (!r.ok) return null;
+        return pickPerson(await r.json(), first, last, company);
+    } catch { return null; }
+}
+
 async function addCredits(token: string, amount: number): Promise<number | null> {
     if (!amount) return null;
     const r = await db('rpc/increment_user_credits', { method: 'POST', body: JSON.stringify({ p_token: token, p_amount: amount }) });
@@ -246,29 +407,60 @@ async function nameLookup(token: string, b: any) {
     if ((Number(user.credits) || 0) < NAME_COST) return json({ error: 'insufficient_credits', credits: Number(user.credits) || 0, needed: NAME_COST }, 402);
     const cfg = Object.fromEntries(((await (await db('insta_finder_config?select=key,value')).json()) || []).map((x: any) => [x.key, x.value]));
     if (!cfg.name_webhook_url) return json({ error: 'Not configured.' }, 500);
-    const r = await fetch(cfg.name_webhook_url, { method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ type: 'instagram_profile_finder', first_name: first, last_name: last, company: String(b.company || '').slice(0, 100), location: String(b.location || '').slice(0, 100), title: '' }) });
-    let d: any = null; try { d = await r.json(); } catch { /* empty */ }
+    const company = String(b.company || '').slice(0, 100);
+    let d: any = null;
+    try {
+        const r = await fetch(cfg.name_webhook_url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(45000),
+            body: JSON.stringify({ type: 'instagram_profile_finder', first_name: first, last_name: last, company, location: String(b.location || '').slice(0, 100), title: '' }) });
+        d = await r.json();
+    } catch { /* fall through to the backup */ }
     const url = d && (d.instagram_url || d.url || d.instagramProfileUrl);
-    const h = handleOf(url || '');
+    let h = handleOf(url || '');
+    let method = 'search';
+    // The first search can return a look-alike: check the account is this person before charging.
+    if (h) { const p = await profileOf(h); if (!matchesPerson(p, first, last, company)) h = ''; }
+    // Backup only when the first search finds nothing (same rule as LinkFinder's LinkedIn rescue).
+    if (!h) { h = (await nameRescue(first, last, company)) || ''; method = 'backup_search'; }
     if (!h) return json({ instagram_url: null, credits_left: Number(user.credits) || 0 });
     const left = await addCredits(token, -NAME_COST);
     await history(token, 'lead_full_name_to_instagram_url', `${first} ${last} ${b.company || ''}`.trim(), `https://www.instagram.com/${h}/`, NAME_COST);
-    return json({ instagram_url: `https://www.instagram.com/${h}/`, credits_left: left });
+    return json({ instagram_url: `https://www.instagram.com/${h}/`, method, credits_left: left });
 }
 
 async function contactOf(h: string) {
-    const cached = (await (await db(`insta_contact_cache?username=eq.${encodeURIComponent(h)}&fetched_at=gte.${new Date(Date.now() - 30 * 864e5).toISOString()}&select=data`)).json())[0];
-    if (cached) return cached.data;
-    const r = await apify(`/acts/${CONTACT_ACTOR}/run-sync-get-dataset-items?timeout=100&maxTotalChargeUsd=0.08`, {
-        method: 'POST', body: JSON.stringify({ usernames: [h], scrapeLinkInBio: true, maxChildLinks: 3, includeThirdPartyContacts: false }) });
-    if (!r.ok) throw new Error('contact provider ' + r.status);
-    const it = ((await r.json()) || [])[0] || {};
-    const emails = [...new Set([].concat(it.igPublicEmail || [], it.email || [], it.emails || []).filter(Boolean).map((e: string) => String(e).toLowerCase()))];
-    const phones = [...new Set([].concat(it.igPublicPhone || [], it.phone || [], it.phones || []).filter(Boolean).map(String))];
-    const data = { username: h, found: !!it.username, emails, email: emails[0] || null, email_source: it.emailSource || (it.igPublicEmail ? 'contact_button' : emails.length ? 'bio_or_website' : null),
-        phones, phone: phones[0] || null, full_name: it.displayName || null, followers: it.followersCount ?? null, category: it.category || null, city: it.city || null,
-        website: it.externalUrl || null, is_business: it.isBusiness ?? null };
+    // Hits are kept 30 days, misses 7: a creator may add an email to the bio next week.
+    const cached = (await (await db(`insta_contact_cache?username=eq.${encodeURIComponent(h)}&fetched_at=gte.${new Date(Date.now() - 30 * 864e5).toISOString()}&select=data,fetched_at`)).json())[0];
+    if (cached && cached.data && cached.data.v === 2 && (cached.data.email || cached.data.phone || Date.parse(cached.fetched_at) > Date.now() - 7 * 864e5)) return cached.data;
+    let it: any = {};
+    try {
+        const r = await apify(`/acts/${CONTACT_ACTOR}/run-sync-get-dataset-items?timeout=100&maxTotalChargeUsd=0.08`, {
+            method: 'POST', body: JSON.stringify({ usernames: [h], scrapeLinkInBio: true, maxChildLinks: 3, includeThirdPartyContacts: false }) });
+        if (r.ok) it = ((await r.json()) || [])[0] || {};
+    } catch { /* second pass below */ }
+    let emails = cleanEmails([].concat(it.igPublicEmail || [], it.email || [], it.emails || []));
+    let source: string | null = emails.length ? (it.emailSource || (it.igPublicEmail ? 'contact_button' : 'bio_or_website')) : null;
+    const bio = String(it.biography || it.bio || '');
+    let website: string | null = it.externalUrl || it.website || null;
+    if (!emails.length) {
+        if (!it.username) {
+            // The contact provider missed the account entirely: read the public profile ourselves.
+            try {
+                const r = await apify(`/acts/apify~instagram-profile-scraper/run-sync-get-dataset-items?timeout=60&maxTotalChargeUsd=0.02`, {
+                    method: 'POST', body: JSON.stringify({ usernames: [h] }) });
+                const p = r.ok ? ((await r.json()) || [])[0] || {} : {};
+                if (p.username) { it = { ...p, displayName: p.fullName, followersCount: p.followersCount, isBusiness: p.isBusinessAccount, category: p.businessCategoryName, username: p.username, biography: p.biography }; website = p.externalUrl || website; }
+            } catch { /* nothing */ }
+        }
+        const second = await emailsFromBioAndSite(String(it.biography || bio), website);
+        emails = second.emails; source = second.source;
+    }
+    // Never hand over (or charge for) an address whose domain cannot receive mail.
+    const checked: string[] = [];
+    for (const e of emails.slice(0, 5)) if (await hasMx(e)) checked.push(e);
+    const phones = [...new Set([].concat(it.igPublicPhone || [], it.phone || [], it.phones || []).map(cleanPhone).filter(Boolean) as string[])];
+    const data = { v: 2, username: h, found: !!it.username, emails: checked, email: checked[0] || null, email_source: checked.length ? source : null,
+        phones, phone: phones[0] || null, full_name: it.displayName || it.fullName || null, followers: it.followersCount ?? null, category: it.category || null, city: it.city || null,
+        website, is_business: it.isBusiness ?? null };
     await db('insta_contact_cache', { method: 'POST', headers: { Prefer: 'resolution=merge-duplicates' }, body: JSON.stringify({ username: h, data, fetched_at: new Date().toISOString() }) });
     return data;
 }

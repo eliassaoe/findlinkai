@@ -2309,7 +2309,26 @@ const DODO_DIRECT_PRODUCTS = {
 };
 const DODO_DIRECT_RETURN_URL = 'https://linkfinderai.com/app';
 
+
+// Insta Finder AI checkout (insta/build.py): every plan and pack opens Dodo's page for
+// the Insta product, never a LinkFinder one; a key with no Insta product is refused.
+const INSTA_OWN_CHECKOUT = false;
+const INSTA_PRODUCTS = {"starter_monthly": "pdt_0NvADdKVg1xMaDDdugju4", "starter_annual": "pdt_0NvAHRT7WuEHNYPX2xi4V", "pro_monthly": "pdt_0NvADnhBSVFBogAHlGItS", "pro_annual": "pdt_0NvAHa2L33tT608xWDVOX", "enterprise_monthly": "pdt_0NvADu07yvxGk1kW12DkN", "enterprise_annual": "pdt_0NvAHrQ9S7uTQvIZsGBMq", "payg_small": "pdt_0NvAE1M8kblYLNHJYW9kk", "payg_medium": "pdt_0NvAE7SSaqe8PTRDbWyQC", "payg_large": "pdt_0NvAECL5SQoa03IOT4jRV"};
+function instaPaymentLink(planKey, email, attemptId) {
+    const id = INSTA_PRODUCTS[planKey];
+    if (!id || !userToken || String(userToken).length < 8) return null;
+    const u = new URL('https://checkout.dodopayments.com/buy/' + id);
+    u.searchParams.set('quantity', '1');
+    u.searchParams.set('redirect_url', DODO_DIRECT_RETURN_URL.replace('/app', '/insta-finder'));
+    if (email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(email).trim())) u.searchParams.set('email', String(email).trim().toLowerCase());
+    u.searchParams.set('metadata_user_token', userToken);
+    if (attemptId) u.searchParams.set('metadata_attempt_id', String(attemptId));
+    u.searchParams.set('metadata_source', 'insta_direct_link');
+    u.searchParams.set('metadata_product', 'insta_finder');
+    return u.toString();
+}
 function buildDirectPaymentLink(planKey, email, attemptId) {
+    if (INSTA_OWN_CHECKOUT) return instaPaymentLink(planKey, email, attemptId);
     const productId = DODO_DIRECT_PRODUCTS[planKey];
     if (!productId || !userToken || typeof userToken !== 'string' || userToken.length < 8) return null;
     try {
@@ -2729,6 +2748,14 @@ async function launchCheckout({ planKey, analyticsPlanName, value, billingLabel,
 
     checkoutInFlight = true;
     lastCheckoutAttemptId = genCheckoutId();
+    if (INSTA_OWN_CHECKOUT) {
+        const link = instaPaymentLink(planKey, (typeof userEmail !== 'undefined' && userEmail) || null, lastCheckoutAttemptId);
+        try { posthog.capture('checkout_redirect', { plan: analyticsPlanName, plan_key: planKey, product: 'insta_finder', via: 'insta_direct_link', ok: !!link, attempt_id: lastCheckoutAttemptId }); } catch (e) {}
+        checkoutInFlight = false;
+        if (!link) { showAlert('This plan is not available for Insta Finder AI. Contact support@linkfinderai.com.', 'error'); return; }
+        window.location.href = link;
+        return;
+    }
 
     // Last-resort watchdog. Every *known* failure path resets checkoutInFlight, but
     // "known" is doing a lot of work: if the worker call never settles, the flag

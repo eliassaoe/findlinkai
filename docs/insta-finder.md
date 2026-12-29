@@ -135,13 +135,19 @@ Owner: "different products, so we know when someone subscribes for Insta AI". Sa
 | Insta Finder AI — Credit Pack Essential | `pdt_0NvAE1M8kblYLNHJYW9kk` | $50 once | 2,000 |
 | Insta Finder AI — Credit Pack Business | `pdt_0NvAE7SSaqe8PTRDbWyQC` | $100 once | 5,000 |
 | Insta Finder AI — Credit Pack Volume | `pdt_0NvAECL5SQoa03IOT4jRV` | $250 once | 15,000 |
+| Insta Finder AI — Starter Annual | `pdt_0NvAHRT7WuEHNYPX2xi4V` | $348 / year | 5,000 / month |
+| Insta Finder AI — Professional Annual | `pdt_0NvAHa2L33tT608xWDVOX` | $708 / year | 20,000 / month |
+| Insta Finder AI — Scale Annual | `pdt_0NvAHrQ9S7uTQvIZsGBMq` | $1,788 / year | 70,000 / month |
 
-**Not wired yet, on purpose.** Credits are granted by the n8n workflow "upgrade dodo" from the
-product id. Until the owner adds these six ids there (n8n needs his sign-in), a payment on them
-would grant nothing, so `/insta-finder` still checks out on LinkFinder AI's products. Order:
-1. owner adds the six ids to "upgrade dodo" (same credits as the table);
-2. then switch `DODO_DIRECT_PRODUCTS` / plan keys in `insta/build.py` and the `dodo-checkout`
-   worker mapping to these ids (and add annual products if wanted).
+**Checkout code is ready, switched off.** `insta/build.py` has `INSTA_PRODUCTS` (plan key → id
+above) and `INSTA_OWN_CHECKOUT`. When true, every plan and pack button in `/insta-finder` opens
+Dodo's payment page for the Insta product (static link with `metadata_user_token`,
+`metadata_product=insta_finder`, `metadata_source=insta_direct_link`), never a LinkFinder product,
+and never goes through the `dodo-checkout` worker (it only knows LinkFinder's ids and cannot be
+deployed from here). It stays false until n8n "upgrade dodo" (`Azd5dYtQWHKqWcUm`, scalelinkfinderai
+instance) grants credits for all nine ids, the same credits as the LinkFinder plan of the same
+tier (annual: same as LinkFinder's annual products). Then: set it to true, `python3 insta/build.py`,
+push, and make one real purchase test.
 
 ## Home page and links (29 Dec 2026)
 
@@ -156,3 +162,43 @@ would grant nothing, so `/insta-finder` still checks out on LinkFinder AI's prod
 - Logo on every Insta page: LinkFinder's search icon in purple (#8134af), "by LinkFinder AI" under
   the name (owner, 29 Dec).
 - Tabs on every Insta app page: Data Enrichment, Exports, API & MCP, History, Account.
+
+## Quality layer (29 Dec 2026, `supabase/functions/insta-finder` v3)
+
+The same rules as LinkFinder's: a backup source only when the first finds nothing, and never charge
+for a doubtful result. `tests/insta-quality.test.mjs` pins the pure parts.
+
+- **Email / phone**: contact provider first (contact button, bio, link-in-bio). If it has no email:
+  read the profile ourselves when the provider missed it, then the bio (also "name [at] gmail [dot]
+  com"), then the website home page and its /contact pages; emails on the website's own domain
+  first. Junk is dropped (image file names, example/sentry/wix addresses, noreply). Every address
+  must have a mail server (MX, via dns.google) before it is shown or charged. Phones are normalised
+  and fake ones (repeated digits, too short) refused.
+- **Cache**: hits kept 30 days, misses 7 days (a creator may add an email later). Entries from before
+  v3 are recomputed.
+- **Name → Instagram**: the n8n search first; if it finds nothing or fails, a backup Instagram user
+  search where both first and last name must match the display name or username, and the company
+  breaks ties. With a company given and several matches that don't mention it, nothing is returned:
+  no account is better than the wrong person. `method` in the answer says which source found it.
+- **The first search is checked too** (v4–v5): the n8n name search returned @nobody.zxcz for a
+  made-up "Zzqq Nobodyxx" and charged for it. Its answer is now checked against the real profile
+  (`matchesPerson`) before any charge. Names match ignoring spaces and hyphens (@garyvee is
+  "Gary Vay-Ner-Chuk").
+
+### Reference set (run after every change to the function; 29 Dec 2026, v5)
+
+| Lookup | Expected | Result |
+| --- | --- | --- |
+| email @glossier | gteam@glossier.com (contact button) | ✔ |
+| email @plantyou | carleigh@plantyou.com | ✔ |
+| email @pinchofyum | hello@pinchofyum.com | ✔ |
+| email @halfbakedharvest | inquiries@halfbakedharvest.com (website) | ✔ |
+| email @gymshark | support@gymshark.com | ✔ |
+| email @zzqq_nobody_8812 | nothing, 0 credits | ✔ |
+| name Gary Vaynerchuk | @garyvee | ✔ (v4 gave @garyvaynerchuk: fixed) |
+| name Lindsey Bomgren + Nourish Move Love | @nourishmovelove | ✔ |
+| name Carleigh Bodrug + PlantYou | @plantyou | ✔ |
+| name Zzqq Nobodyxx | nothing, 0 credits | ✔ (v3 gave a wrong account: fixed) |
+
+9 found out of 9 that exist, 0 wrong, 0 charged on the 2 that don't. Test credits refunded.
+A miss on a name can take ~70 s (first search + check + backup).
