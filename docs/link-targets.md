@@ -898,3 +898,9 @@ Still a lever, not touched: the second inbox, eliasse@linkfinderaihq.com, has be
 - 28 Dec: **illustration.app** wrote their sentence ("find the art director on LinkedIn and use LinkFinder to look up
   their work email", "LinkFinder" → `/linkedin-email-finder`, in their portfolio-audit guide) and asks for our return
   page + wording. Waiting for the owner (DR 28, under the DR 30 filter; no design page on our side).
+
+## 29 Dec 2026 — Bright Data (Evelyn, owner's pro inbox) wants into `/best-data-enrichment-api`
+Not listed there yet (already free on 6 other lists: #2 best-scraping-api and best-price-scraping-tools, #4 proxies,
+#5 instagram scrapers, #7 linkedin scrapers, #10 company data API). Offered: #2 $500 / #3 $400 / #4+ $300, or a swap.
+Owner rule: with a high-authority partner, a swap beats cash **if** they place us in the top 3 of a list article that
+already gets search traffic, dofollow → then they get #2 on our list. Check the page's traffic and dofollow before adding them.
