@@ -973,3 +973,12 @@ Owner wants paid list placements to be a real revenue line: $2,000–5,000. Pric
   - Copy is in the tracker's Rules & copy tab.
   - Proof to quote, from Semrush AI Visibility (Dec): our site was cited 38 times in AI answers (+31%) across 28 pages, mostly Google AI Overviews.
 - anyleads.com check (Semrush via RankerFox): declined. Their lead-gen pages get about 11 visits a month, LLM prompts are 0, US traffic is down 56%, and the site sells paid lists on random topics.
+- 29 Dec 19:30: building the Instantly campaign for list placements (owner go), outcome-first copy.
+  - The draft exists, named "Untitled Campaign": app.instantly.ai/app/campaign/c2bad3e5-90bd-451f-97fd-c94fec0f9357.
+  - Leads: 96 vendor contact emails found with LinkFinder's company-email lookup.
+    - Generic inboxes only (info@ / contact@ / sales@ / hello@).
+    - support@, help@, admin@ and wrong-domain results were dropped: 41 vendors left out.
+    - Custom variables: category, listTitle, pageUrl, aiProof.
+  - The CSV was being mapped in the upload dialog when the Chrome extension disconnected, so it is not imported yet.
+  - Still to do: import, sequence (email 1 + day-4 bump), senders, schedule from 4 Jan, rename.
+  - The Instantly API answers 402 (no paid plan), so all of this goes through the UI.
