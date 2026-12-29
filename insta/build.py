@@ -34,7 +34,12 @@ COLORS = [
     ('#dbeafe', '#f3e8ff'), ('#eff6ff', '#faf5ff'), ('#0077b5', '#dd2a7b'), ('#0a66c2', '#dd2a7b'),
     ('rgba(37,99,235', 'rgba(129,52,175'), ('rgba(37, 99, 235', 'rgba(129, 52, 175'),
 ]
-LOGO_CSS = ('.logo-icon{width:32px;height:32px;background:linear-gradient(135deg,#f58529 0%,#dd2a7b 45%,#8134af 75%,#515bd4 100%) !important;}')
+# Owner, 29 Dec 2026: same search icon as LinkFinder AI, purple instead of blue,
+# and "by LinkFinder AI" right under the name.
+LOGO_CSS = ('.logo-icon{background:#8134af !important;}'
+            '.logo-text{display:flex;flex-direction:column;line-height:1.1;}'
+            '.logo-by{font-size:.68rem;font-weight:500;color:#6b7280;letter-spacing:.01em;margin-top:2px;}')
+LOGO_TEXT = '<span class="logo-text">Insta Finder AI<span class="logo-by">by LinkFinder AI</span></span>'
 
 
 def read(name):
@@ -57,10 +62,11 @@ def rsub(s, pattern, new, label, flags=0, min_count=1):
 def brand(s):
     for a, b in COLORS:
         s = s.replace(a, b).replace(a.upper(), b)
+    s = s.replace('<span class="logo-text">LinkFinder AI</span>', '@@LOGO@@')
     s = s.replace('LinkFinder AI', 'Insta Finder AI')
+    s = s.replace('@@LOGO@@', LOGO_TEXT)
     s = re.sub(r'\bLinkedIn\b', 'Instagram', s)
     s = s.replace('fab fa-linkedin', 'fab fa-instagram')
-    s = s.replace('<div class="logo-icon"><i class="fas fa-search"></i></div>', '<div class="logo-icon"><i class="fab fa-instagram"></i></div>')
     s = s.replace('</head>', f'<style>{LOGO_CSS}</style>\n</head>', 1)
     return s
 
