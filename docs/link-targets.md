@@ -933,3 +933,16 @@ Owner wants paid list placements to be a real revenue line: $2,000–5,000. Pric
   - which inbox sends.
 - Nothing is sent without the owner's go.
 - After a sale, change the page's generator too if it is generated.
+
+- 29 Dec 12:40, owner answers:
+  - Paid list placements get a normal dofollow link.
+  - No monthly cap for list placements. The 3–4/month cap is for guest posts and insertions.
+  - Cold vendor emails go from support@linkfinderai.com.
+  - A live dofollow link on a third-party entry means that spot is sold.
+  - Marked Sold in the tracker: KocerRoxy (#2) and Floppydata (#3) on `/best-proxy-providers`, Floppydata #2 on `/best-tool-to-scrape-website`, IPFoxy (#5, `?r=linkfinder`), SignalHire (#2 `/best-social-media-finder`). Amounts unknown.
+  - Live links but unconfirmed: Dievio (`/best-lead-generation-api` #11), Findymail (`/best-intent-data-providers` #3, `/best-b2b-data-providers` #2).
+- MentionAgent as a channel for the offer (owner idea).
+  - Stats on 29 Dec: 5,998 contacted, 613 replied, 152 interested, 41 links placed.
+  - Plan: offer a list spot as a reply in the existing threads of the interested publishers and closed partners. Only vendors whose product fits one of our lists.
+  - Each batch needs the owner's go.
+  - MentionAgent sends from eliasse@linkfinderaiapp.com, not support@.
