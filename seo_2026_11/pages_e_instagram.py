@@ -1,0 +1,274 @@
+"""Insta Finder AI page cluster (29 Dec 2026, owner: "rework the Instagram pages,
+make a cluster, link them all to an Instagram product inside linkfinderai.com").
+
+Volumes are Semrush US, checked 29 Dec 2026 (volume / KD):
+  instagram username search 2,400 / 9      instagram follower export 1,300 / 24
+  instagram profile analyzer 390 / 6       instagram id lookup 260 / 23
+  instagram id finder 260 / 33             instagram user id finder 170 / 19
+  how to find someone's email on instagram 170 / 16
+  instagram followers export 140 / 2       instagram lead generation 110 / 15
+
+Every page carries a working widget (js/lf-ig-widget.js) backed by the same
+instagram_profile_to_instagram_info branch the app and API use. Facts used here,
+all checked 29 Dec 2026: a profile lookup costs 1 credit (charged server-side),
+it returns name, bio, followers, following, posts, Instagram ID, website,
+business/verified/private flags and the latest 12 posts with likes and comments.
+Follower export is early access: run on request, cost quoted before charging.
+Never claim more than that.
+"""
+S = "https://linkfinderai.com"
+APP = f"{S}/insta-finder"
+
+WIDGET_JS = '<script src="/js/lf-tools-key.js"></script>\n<script src="/js/lf-ig-widget.js"></script>'
+
+
+def widget(mode):
+    return f'  <div class="container">\n    <div data-lf-ig data-mode="{mode}"></div>\n  </div>\n'
+
+
+IG_RELATED = [
+    ("insta-finder", "Insta Finder AI", "All Instagram lookups, single or bulk"),
+    ("instagram-profile-url-finder", "Instagram profile finder", "Find an account from a name"),
+    ("instagram-email-finder", "Instagram email finder", "The email behind an account"),
+    ("instagram-username-search", "Instagram username search", "Look up any username"),
+    ("instagram-id-finder", "Instagram ID finder", "The numeric ID of an account"),
+    ("instagram-profile-analyzer", "Instagram profile analyzer", "Engagement rate and posting rhythm"),
+    ("export-instagram-followers", "Export Instagram followers", "Followers of any public account, as CSV"),
+    ("instagram-lead-generation", "Instagram lead generation", "From accounts to contacts"),
+]
+
+
+def related(*skip):
+    return [r for r in IG_RELATED if r[0] not in skip][:6]
+
+
+PAGES = [
+    dict(
+        slug="instagram-username-search",
+        title="Instagram Username Search: Look Up Any Account (Free)",
+        description="Search an Instagram username and see the account behind it: name, bio, followers, posts, website, Instagram ID and whether it is a business. Free, no login.",
+        h1="Instagram Username Search",
+        crumb="Instagram Username Search",
+        subtitle="Type a username and see the public account behind it: name, bio, followers, posts, website, Instagram ID, and whether it is verified or a business. No Instagram login needed.",
+        tool_html=widget("details"),
+        script=WIDGET_JS,
+        sections=[
+            ("What a username search shows", """
+      <p>Every Instagram account has a unique username, the part after <code>instagram.com/</code>. Searching it returns what the account shows publicly:</p>
+      <ul class="plain">
+        <li>Display name, bio and the link in the bio</li>
+        <li>Followers, following and number of posts</li>
+        <li>The numeric Instagram ID, which never changes even when the username does</li>
+        <li>Verified, business and private flags, and the business category when there is one</li>
+      </ul>
+      <p>Private accounts show their header (name, counts, bio) but not their posts.</p>"""),
+            ("Searching for a person instead of a username", """
+      <p>If you know someone's name but not their username, the <a href="https://linkfinderai.com/instagram-profile-url-finder">Instagram profile finder</a> searches by first name, last name and optionally company or city, and returns their profile URL.</p>
+      <p>For a list of usernames, <a href="https://linkfinderai.com/insta-finder">Insta Finder AI</a> runs up to 200 at a time and gives you one CSV, at 1 credit per account.</p>"""),
+            ("Why the search box in the Instagram app is not enough", """
+      <p>The app's search mixes usernames, display names and suggestions, needs a login, and shows one account at a time. A username search here returns the exact account, works without an account, and gives the data in a form you can copy or export.</p>"""),
+        ],
+        faq=[
+            ("Is the Instagram username search free?", "Your first lookup is free with no account. After that, a free Insta Finder AI account comes with credits, and each lookup costs 1 credit."),
+            ("Does the account owner know I searched them?", "No. The lookup reads the public profile; Instagram does not notify anyone."),
+            ("Can I search a private account?", "You get its public header: name, bio, follower and post counts. Posts of private accounts stay private."),
+            ("Can I check if a username is taken?", "Yes. If no account comes back, the username is not in use by a public account right now."),
+        ],
+        related=related("instagram-username-search"),
+        cta=("Look up a whole list of usernames", "Paste up to 200 usernames into Insta Finder AI and download one CSV. Free account, no card."),
+    ),
+    dict(
+        slug="instagram-id-finder",
+        title="Instagram ID Finder: Get the User ID of Any Account",
+        description="Find the numeric Instagram user ID of any account from its username or profile URL. Free lookup, no login, with followers, bio and website.",
+        h1="Instagram ID Finder",
+        crumb="Instagram ID Finder",
+        subtitle="Paste a username or profile URL to get the account's numeric Instagram user ID, with its name, followers and bio.",
+        tool_html=widget("id"),
+        script=WIDGET_JS,
+        sections=[
+            ("What the Instagram ID is", """
+      <p>Behind every username, Instagram stores a numeric user ID. The username can change; the ID does not. That makes the ID the reliable key when you:</p>
+      <ul class="plain">
+        <li>Track an account over time, even after it renames itself</li>
+        <li>Connect to the Instagram Graph API or an automation tool that asks for a user ID</li>
+        <li>De-duplicate a list of creators collected from different places</li>
+      </ul>"""),
+            ("How to find it", """
+      <ol>
+        <li>Copy the username, or the full profile URL, of the account.</li>
+        <li>Paste it in the box above and click <strong>Find Instagram ID</strong>.</li>
+        <li>The ID shows with the account's name and counts, so you can check it is the right one.</li>
+      </ol>
+      <p>For many accounts at once, paste the list into <a href="https://linkfinderai.com/insta-finder">Insta Finder AI</a>; the CSV has an ID column.</p>"""),
+        ],
+        faq=[
+            ("Does an Instagram ID change when the username changes?", "No. The numeric ID stays the same for the life of the account."),
+            ("Can I find a username from an ID?", "Not with this tool yet. It goes from username or URL to ID."),
+            ("Is it free?", "The first lookup is free without an account; after that it costs 1 credit per account on a free Insta Finder AI account."),
+        ],
+        related=related("instagram-id-finder"),
+    ),
+    dict(
+        slug="instagram-profile-analyzer",
+        title="Instagram Profile Analyzer: Engagement Rate & Stats (Free)",
+        description="Analyze any public Instagram account: engagement rate over its latest posts, average likes and comments, posting rhythm, followers and bio. Free first check.",
+        h1="Instagram Profile Analyzer",
+        crumb="Instagram Profile Analyzer",
+        subtitle="Check whether an account's audience is real before you pay it: engagement rate over its latest posts, average likes and comments, and how often it posts.",
+        tool_html=widget("analyzer"),
+        script=WIDGET_JS,
+        sections=[
+            ("How the engagement rate is calculated", """
+      <p>We take the account's latest posts (usually the last 12), add the likes and comments on each, average them, and divide by the follower count:</p>
+      <p><code>engagement rate = (average likes + average comments) / followers × 100</code></p>
+      <p>Accounts that hide like counts are averaged on what Instagram shows, so their rate reads lower.</p>"""),
+            ("What a good engagement rate looks like", """
+      <p>As a rough guide, small accounts (under 10,000 followers) often sit between 2% and 6%, and very large accounts under 1%. What matters more is comparison: check a creator against others of the same size in the same niche. A large account with a rate far below its peers, or a sudden follower jump with flat likes, is worth a closer look before a paid partnership.</p>"""),
+            ("Checking a shortlist of creators", """
+      <p>Vetting influencers one by one is slow. In <a href="https://linkfinderai.com/insta-finder">Insta Finder AI</a>, paste the usernames of your shortlist, run them together and download one CSV with followers, bio, website and email for each, at 1 credit per account.</p>"""),
+        ],
+        faq=[
+            ("Is this Instagram analyzer free?", "The first analysis is free with no account. After that, each account costs 1 credit on a free Insta Finder AI account."),
+            ("Do I need to log in to Instagram?", "No. It reads the public profile only."),
+            ("Can it analyze a private account?", "Only the header (followers, bio). Posts of private accounts are not visible, so there is no engagement rate."),
+        ],
+        related=related("instagram-profile-analyzer"),
+    ),
+    dict(
+        slug="how-to-find-someones-email-on-instagram",
+        title="How to Find Someone's Email on Instagram (3 Ways)",
+        description="Where Instagram accounts publish an email (bio, contact button, linked website), how to check each one, and a free tool that reads them for you.",
+        h1="How to Find Someone's Email on Instagram",
+        crumb="Find an Email on Instagram",
+        subtitle="Instagram has no public email directory, but many accounts publish one. Here are the three places to look, and a tool that checks two of them for you.",
+        tool_html=widget("email"),
+        script=WIDGET_JS,
+        sections=[
+            ("1. The bio", """
+      <p>Creators and small brands often write their email straight into the bio, sometimes spelled out ("name at gmail dot com") to avoid spam bots. The tool above reads the bio and pulls out any address written in it.</p>"""),
+            ("2. The Email button (business and creator accounts)", """
+      <p>Business and creator accounts can add a contact button under the bio. On the Instagram mobile app, open the profile and tap <strong>Email</strong> or <strong>Contact</strong>. This button is only visible inside the app, so no outside tool can read it reliably; check it by hand for the accounts that matter most.</p>"""),
+            ("3. The website in the bio", """
+      <p>When the bio links to the account's own website (not a link-in-bio page), the contact page usually lists an email. The tool above opens that website and returns the contact email it publishes.</p>
+      <div class="note">Every email shown comes from the account's bio or website. Nothing is guessed or bought from a database.</div>"""),
+            ("When there is no email", """
+      <p>Personal accounts rarely publish one. If the person works at a company, their work email is usually easier to find from their name: the <a href="https://linkfinderai.com/find-email-by-name">email finder by name</a> works from a name and the company's domain, and the <a href="https://linkfinderai.com/instagram-profile-url-finder">Instagram profile finder</a> works the other way, from a name to their Instagram.</p>"""),
+        ],
+        faq=[
+            ("Can you see the email of any Instagram account?", "No. You can only see an email the account chose to publish, in its bio, on its contact button or on its website."),
+            ("Is it legal to email someone I found on Instagram?", "Reading a published email is fine. Sending to it is governed by anti-spam and privacy laws where the person lives (CAN-SPAM, GDPR), so keep it relevant and easy to opt out of."),
+            ("How do I find the emails of many accounts?", "Paste the usernames into Insta Finder AI; it checks the bio and website of each and returns one CSV, at 1 credit per account."),
+        ],
+        related=related("instagram-email-finder"),
+    ),
+    dict(
+        slug="export-instagram-followers",
+        title="Export Instagram Followers to CSV (Any Public Account)",
+        description="How to export Instagram followers: your own with Instagram's download tool, any public account's with Insta Finder AI, as a CSV with bio, follower counts and emails.",
+        h1="Export Instagram Followers to CSV",
+        crumb="Export Instagram Followers",
+        subtitle="Download your own followers from Instagram, or get the follower list of any public account as a CSV, with each follower's name, bio, follower count and public email when there is one.",
+        checks=[
+            "Your own followers: Instagram's free data download, step by step",
+            "Any public account's followers: exported for you as a CSV",
+            "Each follower's profile and public email added on request",
+        ],
+        actions=[("Request a follower export", f"{APP}?tool=followers"), ("Look up one account first", f"{S}/instagram-username-search")],
+        card_note="Follower exports are in early access: you name the account, we quote the credit cost first, then send the CSV. Nothing is charged before you agree.",
+        sections=[
+            ("Export your own followers (free, from Instagram)", """
+      <ol>
+        <li>In the Instagram app, open <strong>Settings &gt; Accounts Center &gt; Your information and permissions &gt; Download your information</strong>.</li>
+        <li>Choose <strong>Some of your information</strong>, then <strong>Followers and following</strong>.</li>
+        <li>Pick the format (HTML or JSON) and submit. Instagram emails you a download link, usually within a few hours.</li>
+      </ol>
+      <p>The file lists usernames and the date each person followed you. It does not include their bio, follower counts or contact details; <a href="https://linkfinderai.com/insta-finder">Insta Finder AI</a> can add those for the whole list.</p>"""),
+            ("Export another account's followers", """
+      <p>Instagram does not offer this, so it is done by reading the public follower list of the account. That is what our follower export does, for public accounts only:</p>
+      <ul class="plain">
+        <li>Request the account in <a href="https://linkfinderai.com/insta-finder?tool=followers">Insta Finder AI</a> and say roughly how many followers you need.</li>
+        <li>We reply with the credit cost before running anything.</li>
+        <li>You get a CSV: username, name, and, if you want, each follower's bio, follower count, website and public email.</li>
+      </ul>
+      <p>Typical uses: finding micro-influencers who already follow a competitor, building an audience list for a launch, or checking who follows a brand before a partnership.</p>"""),
+            ("Do not use your own account for scraping", """
+      <p>Browser extensions that scroll a follower list while logged in to your Instagram account get that account rate-limited or blocked. Our export does not use your Instagram account at all.</p>"""),
+        ],
+        faq=[
+            ("Can I export the followers of any Instagram account?", "Of any public account, yes, through an export request. Private accounts' follower lists are not visible, so they cannot be exported."),
+            ("How much does a follower export cost?", "It depends on the number of followers and whether you want each follower's profile and email. We quote the credits before running and charge nothing until you agree."),
+            ("Does Instagram let me download my own followers?", "Yes, from Download your information in Accounts Center. It gives usernames and follow dates."),
+        ],
+        related=related("export-instagram-followers"),
+        cta=("Get a follower list you can use", "Request an export in Insta Finder AI. Free account, cost quoted before anything is charged."),
+    ),
+    dict(
+        slug="instagram-lead-generation",
+        title="Instagram Lead Generation: From Accounts to Contacts",
+        description="A practical Instagram lead generation workflow: find the accounts, check they are worth it, get their public emails, and export the list to your CRM.",
+        h1="Instagram Lead Generation",
+        crumb="Instagram Lead Generation",
+        subtitle="Instagram is full of shops, creators and local businesses that never show up in B2B databases. Here is how to turn the right accounts into a contact list.",
+        checks=[
+            "Find accounts: competitors' followers, hashtags, a list of names",
+            "Qualify them: followers, engagement rate, business category",
+            "Get the public email and website for each, as one CSV",
+        ],
+        actions=[("Open Insta Finder AI", APP), ("Try a free lookup", f"{S}/instagram-username-search")],
+        sections=[
+            ("Step 1: build the list of accounts", """
+      <ul class="plain">
+        <li><strong>Followers of a competitor or a niche leader.</strong> The people who follow them are already interested. <a href="https://linkfinderai.com/export-instagram-followers">Export the followers</a> of a public account.</li>
+        <li><strong>A list of names you already have.</strong> Turn names into accounts with the <a href="https://linkfinderai.com/instagram-profile-url-finder">Instagram profile finder</a>.</li>
+        <li><strong>Hashtags and tagged posts.</strong> Note the accounts posting under the hashtags your buyers use.</li>
+      </ul>"""),
+            ("Step 2: keep only the accounts worth contacting", """
+      <p>Run the usernames through <a href="https://linkfinderai.com/insta-finder">Insta Finder AI</a>. For each account you get followers, business flag and category, bio and website, so you can filter in a spreadsheet: business accounts only, a follower range, a category. For creators, the <a href="https://linkfinderai.com/instagram-profile-analyzer">profile analyzer</a> shows engagement rate.</p>"""),
+            ("Step 3: get a way to reach them", """
+      <p>The same run reads each account's bio and website for a published email. For brands with a team behind them, find the right person on LinkedIn with <a href="https://linkfinderai.com/linkedin-url-finder">LinkFinder AI</a> and get their work email; both products share one credit balance.</p>
+      <div class="note">Contact people about something relevant to them, say who you are, and make it easy to opt out. That keeps you within anti-spam rules and gets more replies.</div>"""),
+        ],
+        faq=[
+            ("Is Instagram good for B2B lead generation?", "For businesses that sell to shops, creators, restaurants, salons, coaches or DTC brands, yes: many of them are easier to find on Instagram than in B2B databases."),
+            ("How many accounts can I process at once?", "Up to 200 per run in Insta Finder AI, at 1 credit per account."),
+        ],
+        related=related("instagram-lead-generation"),
+    ),
+    dict(
+        slug="instagram-follower-scraper",
+        overwrite=True,
+        title="Instagram Follower Scraper: Export Followers Safely",
+        description="How Instagram follower scrapers work, the risk to your account, and a safer way to get the followers of a public account as a CSV with profiles and emails.",
+        h1="Instagram Follower Scraper",
+        crumb="Instagram Follower Scraper",
+        subtitle="What follower scrapers do, why the logged-in kind gets accounts blocked, and how to get a public account's follower list as a CSV without using your own Instagram account.",
+        checks=[
+            "How follower scrapers work, and what Instagram blocks",
+            "Follower lists of public accounts, exported without your login",
+            "Each follower's profile and public email, on request",
+        ],
+        actions=[("Request a follower export", f"{APP}?tool=followers"), ("How to export followers", f"{S}/export-instagram-followers")],
+        card_note="Follower exports are in early access: we quote the credit cost first and charge nothing before you agree.",
+        sections=[
+            ("How follower scrapers work", """
+      <p>A follower list is visible on any public account. Scrapers read it page by page and save each follower. The difference between tools is how they read it:</p>
+      <ul class="plain">
+        <li><strong>Browser extensions and desktop bots</strong> scroll the list while logged in to your Instagram account. Instagram limits how fast an account can do this, and accounts that push past it get blocked.</li>
+        <li><strong>Hosted exports</strong> read the public list without your account, so the risk does not land on you.</li>
+      </ul>"""),
+            ("What you get from our export", """
+      <p>For a public account you name, a CSV with each follower's username and name. On request we add each follower's bio, follower count, website and public email, from the same profile lookup <a href="https://linkfinderai.com/insta-finder">Insta Finder AI</a> runs, so you can filter for business accounts or a follower range.</p>
+      <div class="note">Private accounts' follower lists are not visible, so they cannot be exported by anyone.</div>"""),
+            ("Your own followers", """
+      <p>For your own account, Instagram's free data download includes your followers. The steps are on <a href="https://linkfinderai.com/export-instagram-followers">how to export Instagram followers</a>.</p>"""),
+        ],
+        faq=[
+            ("Is scraping Instagram followers allowed?", "Reading public data is generally lawful, but Instagram's terms restrict automated access, and logged-in scraping puts your account at risk. Whatever you collect, contacting people is governed by privacy and anti-spam rules."),
+            ("Can I scrape followers without logging in?", "Yes, for public accounts, through a hosted export like ours."),
+            ("How long does an export take?", "Usually within a day for lists up to tens of thousands of followers; we confirm the timing with the quote."),
+        ],
+        related=related("export-instagram-followers"),
+        cta=("Get the followers of a public account", "Request an export in Insta Finder AI. Free account, cost quoted first."),
+    ),
+]

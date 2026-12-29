@@ -23,6 +23,7 @@ window.__lfSanitize=function(p){['$current_url','$referrer','$initial_current_ur
 </script>
 <script src="/js/lf-attribution.js"></script>
 <script src="/js/lf-gate.js"></script>
+<script>try{localStorage.setItem('lf_intent','insta');}catch(e){}</script>
 <script>window.LF_WIDGET_SELF_TRACKED = true;</script>
     <script>
         (function(w,d,t,r,u)
@@ -52,8 +53,8 @@ window.__lfSanitize=function(p){['$current_url','$referrer','$initial_current_ur
 </script>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Instagram Profile Finder - Find Anyone&#39;s Instagram URL</title>
-  <meta name="description" content="Find someone&#39;s Instagram profile from their name, plus company, location or job title. One lookup or a whole CSV. Free to try, no credit card."/>
+  <title>Instagram Profile Finder: Find Any Account by Name, Username or URL</title>
+  <meta name="description" content="Free Instagram profile finder: find someone&#39;s Instagram from their name, or paste a username or URL to get the account&#39;s details (followers, bio, ID, website). One lookup or a whole CSV."/>
   <meta name="keywords" content="instagram profile finder, find instagram url, instagram profile url finder, instagram profile search, instagram profile lookup"/>
   
   <!-- Favicon -->
@@ -1035,8 +1036,8 @@ src="https://www.facebook.com/tr?id=2717863625238535&ev=PageView&noscript=1"
 
   <div class="container">
     <div class="hero">
-      <h1>Instagram Profile URL Finder</h1>
-      <p>Find Instagram profile URLs instantly with our AI-powered Instagram profile finder. Perfect for influencer research, social media marketing, and networking.</p>
+      <h1>Instagram Profile Finder</h1>
+      <p>Find someone's Instagram account from their name, or paste a username or profile URL to see the account's details: followers, bio, Instagram ID, website and business category. Part of <a href="/insta-finder" style="color:#dd2a7b;font-weight:600">Insta Finder AI</a>.</p>
     </div>
 
     <!-- LF-VARIANTS:START -->
@@ -1062,7 +1063,10 @@ src="https://www.facebook.com/tr?id=2717863625238535&ev=PageView&noscript=1"
       <div class="mode-toggle">
         <div class="mode-switch">
           <button class="mode-option active" onclick="switchMode('single')" id="singleMode">
-            Single Search
+            By name
+          </button>
+          <button class="mode-option" onclick="switchMode('account')" id="accountMode">
+            By username or URL
           </button>
           <button class="mode-option" onclick="switchMode('bulk')" id="bulkMode">
             Bulk Upload
@@ -1097,6 +1101,21 @@ src="https://www.facebook.com/tr?id=2717863625238535&ev=PageView&noscript=1"
           <i class="fas fa-magic"></i>
           Try Example
         </button>
+      </div>
+
+      <!-- Account lookup: username / URL -> profile details (29 Dec 2026). Most searches that
+           land here ("instagram id finder", "account details by url") want this, not name -> URL. -->
+      <div id="accountForm" class="form-section hidden">
+        <div class="form-grid">
+          <div class="input-group single-input">
+            <input type="text" id="igHandle" placeholder="Instagram username or profile URL, e.g. garyvee">
+          </div>
+        </div>
+        <button class="btn btn-full" onclick="lookupAccount()">
+          <i class="fab fa-instagram"></i>
+          Get account details
+        </button>
+        <p style="font-size:.85rem;color:#6b7280;margin-top:.6rem">Name, bio, followers, following, posts, website, Instagram ID, business category and verified status, from the public profile.</p>
       </div>
 
       <!-- Bulk Upload Form -->
@@ -1467,7 +1486,9 @@ src="https://www.facebook.com/tr?id=2717863625238535&ev=PageView&noscript=1"
       
       // Update mode buttons
       document.getElementById('singleMode').classList.toggle('active', mode === 'single');
+      document.getElementById('accountMode').classList.toggle('active', mode === 'account');
       document.getElementById('bulkMode').classList.toggle('active', mode === 'bulk');
+      document.getElementById('accountForm').classList.toggle('hidden', mode !== 'account');
       
       // Show/hide forms
       document.getElementById('singleSearchForm').classList.toggle('hidden', mode !== 'single');
@@ -1554,7 +1575,7 @@ src="https://www.facebook.com/tr?id=2717863625238535&ev=PageView&noscript=1"
         return false;
       }
       
-      if (currentMode === 'single' && searchCount >= (window.LF_FREE_LOOKUPS || 1)) {
+      if (currentMode !== 'bulk' && searchCount >= (window.LF_FREE_LOOKUPS || 1)) {
         return false;
       }
       
@@ -1574,6 +1595,57 @@ src="https://www.facebook.com/tr?id=2717863625238535&ev=PageView&noscript=1"
       // successful lookup, so opening it here means the first result and the
       // paywall arrive together. The gate belongs on the *second* attempt,
       // which the checkSearchLimit() guard at the start of each search handles.
+    }
+
+    // Username / URL -> public profile details (free-tools worker, same 1 free lookup as the name search).
+    function igHandleOf(v) {
+      v = String(v || '').trim();
+      const m = v.match(/instagram\.com\/(?!p\/|reel\/|stories\/|explore\/)([A-Za-z0-9._]{1,30})/i);
+      if (m) return m[1].toLowerCase();
+      v = v.replace(/^@/, '');
+      return /^[A-Za-z0-9._]{1,30}$/.test(v) ? v.toLowerCase() : '';
+    }
+    function igEsc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+    async function lookupAccount() {
+      const handle = igHandleOf(document.getElementById('igHandle').value);
+      if (!handle) { alert('Enter an Instagram username like garyvee, or a profile URL.'); return; }
+      if (!checkSearchLimit()) { const m = document.getElementById('limitModal'); if (m) m.style.display = 'flex'; return; }
+      try { posthog.capture('widget_cta_clicked', {tool: 'instagram_account_lookup'}); } catch(e) {}
+      const resultText = document.getElementById('resultText');
+      const resultLink = document.getElementById('resultLink');
+      document.getElementById('resultsSection').classList.remove('hidden');
+      document.getElementById('postResultCta').style.display = 'none';
+      resultText.value = 'Reading @' + handle + '...';
+      resultLink.innerHTML = '';
+      try {
+        const response = await fetch(INSTAGRAM_WORKER_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'X-API-Secret': window.LF_API_KEY },
+          body: JSON.stringify({ type: 'instagram_profile_to_instagram_info', input_data: 'https://www.instagram.com/' + handle + '/' })
+        });
+        if (response.status === 429) { resultText.value = 'Too many searches in a row. Wait a minute and try again.'; return; }
+        let data = await response.json();
+        let p = Array.isArray(data) ? data[0] : data;
+        if (p && p.data && !p.username) p = p.data;
+        if (!p || !p.username) { resultText.value = 'No public Instagram account found for @' + handle + '. Check the spelling.'; return; }
+        const n = v => (v == null ? '-' : Number(v).toLocaleString('en-US'));
+        resultText.value = [
+          'Account: @' + p.username + (p.fullName ? ' (' + p.fullName + ')' : ''),
+          'Followers: ' + n(p.followersCount) + '  |  Following: ' + n(p.followsCount) + '  |  Posts: ' + n(p.postsCount),
+          'Instagram ID: ' + (p.id || '-'),
+          'Verified: ' + (p.verified ? 'yes' : 'no') + '  |  Business account: ' + (p.isBusinessAccount ? 'yes' : 'no') + (p.private ? '  |  Private' : ''),
+          p.businessCategoryName ? 'Category: ' + p.businessCategoryName : '',
+          p.externalUrl ? 'Website: ' + p.externalUrl : '',
+          p.biography ? '\nBio:\n' + p.biography : ''
+        ].filter(Boolean).join('\n');
+        resultLink.innerHTML = '<a href="https://www.instagram.com/' + igEsc(p.username) + '/" target="_blank" rel="noopener noreferrer" class="instagram-link"><i class="fab fa-instagram"></i> Visit Instagram</a>' +
+          ' <a href="/insta-finder?tool=email&q=' + encodeURIComponent(p.username) + '" class="instagram-link" onclick="try{posthog.capture(\'insta_finder_cta_clicked\',{from:\'account_result\'})}catch(e){}"><i class="fas fa-envelope"></i> Find their email in Insta Finder AI</a>';
+        updateSearchCount();
+        document.getElementById('postResultCta').style.display = '';
+        try { posthog.capture('widget_result_shown', {tool: 'instagram_account_lookup'}); } catch(e) {}
+      } catch (e) {
+        resultText.value = 'Something went wrong. Try again in a moment.';
+      }
     }
 
     // Find single profile

@@ -209,38 +209,7 @@ PAGES = [
         ],
         cta=("Turn post engagement into leads", "Export the people who react to your posts and get their work emails. Free credits, no card."),
     ),
-    dict(
-        slug="instagram-follower-scraper",
-        title="Instagram Follower Scraper: Options, Limits and Risks",
-        description="How Instagram follower scrapers work, what Instagram allows, the risks to your account, and how to find the Instagram profiles of a list of people or brands.",
-        h1="Instagram Follower Scrapers: What They Do and What to Use",
-        crumb="Instagram Follower Scraper",
-        subtitle="What exporting Instagram followers involves, what Instagram allows, and what LinkFinder AI does instead: find the Instagram profiles behind a list of names or brands.",
-        checks=[
-            "What Instagram lets you download about followers",
-            "How follower scrapers work and the risk they carry",
-            "Find Instagram profile URLs for a list of people or brands",
-        ],
-        actions=[("Find Instagram profiles", f"{S}/instagram-profile-url-finder")],
-        sections=[
-            ("Can you export Instagram followers?", """
-      <p>Instagram lets you download your own account's data, including the list of accounts that follow you, from <em>Accounts Center &gt; Your information and permissions &gt; Download your information</em>. It does not let you download the followers of another account.</p>
-      <p>Tools sold as "Instagram follower scrapers" fill that gap by browsing Instagram, usually logged in to an account you provide, and recording each follower they see. Instagram rate-limits and blocks this kind of automated access, and the account used is the one that pays for it.</p>
-      <div class="note">LinkFinder AI does not scrape follower lists.</div>"""),
-            ("What LinkFinder AI does with Instagram", """
-      <p>If you have a list of people or brands and need their Instagram accounts, the <a href="https://linkfinderai.com/instagram-profile-url-finder">Instagram profile finder</a> returns the profile URL for each one, one at a time or from a CSV. It is useful for influencer outreach, partner research and enriching a CRM with social profiles.</p>
-      <p>For the email behind a business or creator account, see the <a href="https://linkfinderai.com/instagram-email-finder">Instagram email finder</a> guide.</p>"""),
-        ],
-        faq=[
-            ("Can I download the followers of another Instagram account?", "Not through Instagram. Its data download covers your own account only. Third-party scrapers do it by automated browsing, which Instagram restricts."),
-            ("Does LinkFinder AI scrape Instagram followers?", "No. It finds Instagram profile URLs for names or brands you provide."),
-        ],
-        related=[
-            ("instagram-profile-url-finder", "Instagram profile finder", "Name in, profile URL out"),
-            ("instagram-email-finder", "Instagram email finder", "Contact for business accounts"),
-            ("best-social-media-finder", "Social media finder", "All of a person's profiles"),
-        ],
-    ),
+    # instagram-follower-scraper moved to pages_e_instagram.py (29 Dec 2026, Insta Finder AI cluster).
     dict(
         slug="youtube-email-finder",
         title="How to Find a YouTuber's Email Address (Business Contact)",

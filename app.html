@@ -6733,6 +6733,9 @@ function maybeShowRouteChooser() {
             localStorage.removeItem('lf_intent');
             // Signed up from /lifetime-deal: send them straight back to buy.
             if (intent === 'ltd') { window.location.href = '/lifetime-deal'; return; }
+            // 29 Dec 2026 (owner): signed up from an Instagram page -> Insta Finder AI, the
+            // Instagram product on this domain (insta-finder.html). Same account, same credits.
+            if (intent === 'insta') { try { posthog.capture('onboarding_route_picked', { route: 'insta', source: 'intent' }); } catch (e) {} window.location.href = '/insta-finder'; return; }
             // 9 Dec 2026 (docs/growth-sprint-2026-12.md): the homepage sells bulk LinkedIn profile finding.
             // ?intent=linkedin opens bulk mode with name + company -> LinkedIn URL already picked.
             if (intent === 'email_linkedin') {
