@@ -950,3 +950,11 @@ Owner wants paid list placements to be a real revenue line: $2,000–5,000. Pric
   - IPFoxy (`/best-proxy-providers` #5) is a link exchange, not a sale.
   - SignalHire is sold.
   - The other live-link entries are sold too: Dievio, and Findymail (2 spots).
+- 29 Dec 13:00, owner: offer list spots to MentionAgent contacts.
+  - Don't offer to partners whose swap already gave them a list entry.
+  - Link-insertion partners and other contacts are fine.
+  - Use a limited-time partner price. Proposed: #2 $349, #3 $279, #4+ $199, until 15 Jan 2027.
+  - 76 vendors were added to the Prospects tab as "MentionAgent thread". They come from the 609 archived threads and the closed deals.
+  - The copy is in the Rules & copy tab.
+  - AI referrals to our list pages are tiny: 6 in 90 days (PostHog: chatgpt 2, claude 2, gemini 2), plus 4 from bing. Pitch with GSC AI-search impressions, not visits.
+  - Next: a campaign to the ~6,000 sites MentionAgent contacted, using MentionAgent or Instantly.
