@@ -89,3 +89,36 @@ from `insta_finder_runs` + lookups kept in this browser, `lf_insta_history`).
 Brand: Instagram gradient / purple (#8134af), kept by the owner.
 Deep links: `/insta-finder?tool=email|profile|name|followers&q=<handle>`.
 Credits and plans are LinkFinder AI's (one wallet); "Buy credits" goes to `/app#pricing`.
+
+## Insta Finder AI is a generated duplicate of LinkFinder AI (owner, 29 Dec 2026, 22:36)
+
+"It should be a complete duplicate from LinkFinder AI: duplicate the page code and
+replace some stuff." So:
+
+| Insta page | Built from | How |
+| --- | --- | --- |
+| `/insta-finder` | `app.html` | `insta/build.py` |
+| `/insta-history` | `history.html` | `insta/build.py` (only `instagram` lookups and lists labelled `Instagram · …`) |
+| `/insta-account` | `account.html` | `insta/build.py` |
+| `/insta-exports` | hand-written | followers, following, likers, commenters, hashtag, keyword exports |
+
+**Never edit the three generated pages.** Change LinkFinder's page, then run
+`python3 insta/build.py`; every replacement is asserted, so a markup change in
+LinkFinder stops the build instead of shipping a half-branded page.
+
+`insta/adapter.js` loads first and wraps `fetch`: the app still posts LinkedIn pair
+keys to the linkfinderapp worker and the adapter answers them with Instagram data
+(keys kept on purpose, so forms, CSV mapping and result tables work unchanged):
+
+| App pair (label in Insta) | Answered by | Credits |
+| --- | --- | --- |
+| `lead_full_name_to_linkedin_url` (Instagram Profile URL) | edge fn `insta-finder` `name` | 1 if found |
+| `linkedin_profile_to_email` (Email Address) | edge fn `contact` → `memo23~instagram-email-phone-scraper` (contact button, bio, Linktree, website), cached 30 days in `insta_contact_cache` | 3 if found |
+| `linkedin_profile_to_phone` (Phone Number) | same | 3 if found |
+| `linkedin_profile_to_linkedin_info` (Instagram Profile Data) | n8n `instagram_profile_to_instagram_info`, mapped to the profile card | 1 |
+
+Live checks 29 Dec: glossier and plantyou emails from the contact button (4-5 s);
+plantyou through the duplicated app's single lookup; account and history pages
+stay on Insta. Known gap: a list handed over to the background runner
+(`csv-batch-runner`) when the tab closes would call n8n with the LinkedIn keys,
+so Instagram lists must finish with the tab open.

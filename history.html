@@ -985,7 +985,7 @@ async function backgroundCsvBatch(id, btn) {
 async function loadCsvBatches() {
     try {
         const res = await fetch(
-            `${SUPABASE_URL}/rest/v1/csv_enrichment_batches?user_id=eq.${encodeURIComponent(userToken)}` +
+            `${SUPABASE_URL}/rest/v1/csv_enrichment_batches?user_id=eq.${encodeURIComponent(userToken)}&or=(label.is.null,label.not.like.Instagram*)` +
             `&select=${CSV_BATCH_FIELDS}&order=started_at.desc&limit=200`,
             { headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` } }
         );
@@ -1258,7 +1258,7 @@ async function loadHistory() {
     // Load history from Supabase
     try {
         const res = await fetch(
-            `${SUPABASE_URL}/rest/v1/enrichment_history?user_id=eq.${encodeURIComponent(userToken)}&order=timestamp.desc&limit=1000`,
+            `${SUPABASE_URL}/rest/v1/enrichment_history?user_id=eq.${encodeURIComponent(userToken)}&type=not.ilike.*instagram*&order=timestamp.desc&limit=1000`,
             {
                 headers: {
                     apikey: SUPABASE_ANON_KEY,

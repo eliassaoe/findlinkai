@@ -119,6 +119,8 @@ def build_app():
     s = sub(s, "    if (!el || currentOutputType !== 'linkedin_info') return false;", "    if (true) return false; // Insta Finder: one kind of profile")
     # Card labels.
     s = sub(s, "label:'Connections'", "label:'Following'")
+    # CSV lists are marked so each History page shows only its own product's lists.
+    s = sub(s, "                label: csvBatchLabel(),", "                label: 'Instagram · ' + csvBatchLabel(),")
     # A signup from an Instagram page lands here already; never bounce to itself.
     s = rsub(s, r"            if \(intent === 'insta'\)[^\n]*\n", '', 'insta intent redirect')
     # "More searches" (LinkedIn groups) -> the list exports page.
@@ -151,8 +153,10 @@ def build_history():
     s = sub(s, '<button class="nav-tab" onclick="nav(\'account\')"><i class="fas fa-user"></i> Account</button>',
             '<button class="nav-tab" onclick="nav(\'account\')"><i class="fas fa-user"></i> Account</button>\n            <button class="nav-tab" onclick="nav(\'linkfinder\')"><i class="fab fa-linkedin"></i> LinkFinder AI</button>')
     # Only Instagram lookups in this history.
-    s = sub(s, "/rest/v1/enrichment_history?user_id=eq.${encodeURIComponent(userToken)}&order=timestamp.desc&limit=1000",
-            "/rest/v1/enrichment_history?user_id=eq.${encodeURIComponent(userToken)}&or=(type.ilike.*instagram*,type.eq.linkedin_profile_to_email_ig)&order=timestamp.desc&limit=1000")
+    s = sub(s, "/rest/v1/enrichment_history?user_id=eq.${encodeURIComponent(userToken)}&type=not.ilike.*instagram*&order=timestamp.desc&limit=1000",
+            "/rest/v1/enrichment_history?user_id=eq.${encodeURIComponent(userToken)}&type=ilike.*instagram*&order=timestamp.desc&limit=1000")
+    s = sub(s, "csv_enrichment_batches?user_id=eq.${encodeURIComponent(userToken)}&or=(label.is.null,label.not.like.Instagram*)` +",
+            "csv_enrichment_batches?user_id=eq.${encodeURIComponent(userToken)}&label=like.Instagram*` +")
     s = brand(s)
     s = common_links(s)
     s = s.replace('<i class="fab fa-instagram"></i> Insta Finder AI</button>', '<i class="fab fa-linkedin"></i> LinkFinder AI</button>')
