@@ -958,3 +958,13 @@ Owner wants paid list placements to be a real revenue line: $2,000–5,000. Pric
   - The copy is in the Rules & copy tab.
   - AI referrals to our list pages are tiny: 6 in 90 days (PostHog: chatgpt 2, claude 2, gemini 2), plus 4 from bing. Pitch with GSC AI-search impressions, not visits.
   - Next: a campaign to the ~6,000 sites MentionAgent contacted, using MentionAgent or Instantly.
+- 29 Dec, 13:00–14:30: partner offer sent inside MentionAgent threads (owner go: "send as many").
+  - Sent 38 offers: #2 $349, #3 $279, #4+ $199, until 15 Jan.
+  - Skipped 32 threads that were support desks (support@, no-reply@, AI help bots). Those vendors need a person found and a cold email instead.
+  - Skipped 6 vendors who had asked to unsubscribe (marked Lost).
+  - Replies within 1 h:
+    - Recruitly: their AI assistant "Simi" accepted #2 at $349. We asked a human to confirm and give the invoice email.
+    - DataFlirt: no.
+    - WebScraping.cc: wants us to pay them $80. No.
+  - Instantly API answers 402 "no active paid plan" on both connectors, so no Instantly campaign can run until the plan is active again.
+  - Name glitches in 3 greetings (from the email's local part): "Enquiries", "Rkadu", "Andreisaioc".
