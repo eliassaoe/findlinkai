@@ -73,6 +73,29 @@ def common_links(s):
     return s
 
 
+# The list exports (insta-exports.html, edge fn insta-finder) shown at the top of the
+# one History page, so there is a single History for everything.
+EXPORTS_HISTORY = '''<div class="card" id="igExportsCard" style="display:none;margin-bottom:1.25rem;background:#fff;border:1px solid var(--gray-200);border-radius:12px;padding:1.25rem 1.5rem;">
+  <h3 style="font-size:1rem;margin:0 0 .6rem;display:flex;align-items:center;gap:.5rem;"><i class="fas fa-users" style="color:var(--primary)"></i> List exports</h3>
+  <div id="igExportsList"></div>
+</div>
+<script>
+(function(){
+  var KN={followers:'Followers of @',following:'Accounts followed by @',likers:'Likers of ',commenters:'Commenters on ',hashtag:'Accounts posting #',search:'Accounts matching '};
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  var tok=null;try{tok=new URLSearchParams(location.search).get('token')||localStorage.getItem('linkFinderToken');}catch(e){}
+  if(!tok)return;
+  fetch('https://snxhsboboatjywgwdeds.supabase.co/functions/v1/insta-finder',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'list',token:tok})})
+    .then(function(r){return r.json();}).then(function(d){
+      var runs=(d&&d.runs)||[];if(!runs.length)return;
+      document.getElementById('igExportsCard').style.display='';
+      document.getElementById('igExportsList').innerHTML='<table style="width:100%;border-collapse:collapse;font-size:.85rem"><thead><tr style="text-align:left;color:var(--gray-500)"><th style="padding:.4rem">Export</th><th>Date</th><th>Status</th><th>Accounts</th><th>Credits</th><th></th></tr></thead><tbody>'+runs.map(function(r){
+        return '<tr style="border-top:1px solid var(--gray-200)"><td style="padding:.5rem .4rem">'+esc((KN[r.kind]||r.kind)+(r.target||''))+'</td><td>'+esc(String(r.created_at||'').slice(0,10))+'</td><td>'+esc(r.status)+'</td><td>'+(r.items_count==null?'–':r.items_count)+'</td><td>'+(r.credits_charged==null?esc(r.credits_reserved)+' set aside':esc(r.credits_charged))+'</td><td>'+(r.status==='done'&&r.items_count?'<a href="/insta-exports?run='+encodeURIComponent(r.id)+'">Open</a>':'')+'</td></tr>';}).join('')+'</tbody></table>';
+    }).catch(function(){});
+})();
+</script>
+'''
+
 # ---------------------------------------------------------------- the app
 DATA_CONFIG = '''const dataConfigurations = {
     // Insta Finder AI (insta/build.py): the LinkedIn pair keys are kept so the forms,
@@ -127,18 +150,14 @@ def build_app():
     s = rsub(s, r"'<div class=\"sp-more-wrap\"><button type=\"button\" class=\"sp-more-toggle\" onclick=\"toggleMoreSearches\(\)\">.*?</button>'",
              EXPORTS_LINE.replace('\\', '\\\\'), 'more searches', re.S)
     # Nav: Data Enrichment, Exports, History, Account, LinkFinder AI.
-    s = rsub(s, r'\s*<a href="#" class="nav-tab" data-page="api">.*?</a>', '', 'nav api', re.S)
     s = rsub(s, r'\s*<a href="#" class="nav-tab" data-page="crmSync">.*?</a>', '', 'nav crm', re.S)
     s = rsub(s, r'\s*<a href="#" class="nav-tab" data-page="integrations">.*?</a>',
              '\n            <a href="/insta-exports" class="nav-tab" data-page="exports"><i class="fas fa-users"></i> Exports</a>', 'nav integrations', re.S)
-    s = sub(s, '<a href="#" class="nav-tab" data-page="account"><i class="fas fa-user"></i> Account</a>',
-            '<a href="#" class="nav-tab" data-page="account"><i class="fas fa-user"></i> Account</a>\n'
-            '            <a href="/app" class="nav-tab" data-page="linkfinder"><i class="fab fa-linkedin"></i> LinkFinder AI</a>')
-    s = sub(s, "        case 'account':", "        case 'exports': window.location.href='/insta-exports'; break;\n        case 'linkfinder': window.location.href='/app'; break;\n        case 'account':")
+    s = sub(s, "        case 'account':", "        case 'exports': window.location.href='/insta-exports'; break;\n        case 'account':")
+    s = sub(s, "        case 'api': window.location.href=addGclid(`https://linkfinderai.com/api-access?token=${userToken}`); break;",
+            "        case 'api': window.location.href=addGclid(`https://linkfinderai.com/insta-api?token=${userToken}`); break;")
     s = brand(s)
     s = common_links(s)
-    # brand() turned the LinkFinder nav link into "Insta Finder AI"; put it back.
-    s = s.replace('<i class="fab fa-instagram"></i> Insta Finder AI</a>', '<i class="fab fa-linkedin"></i> LinkFinder AI</a>')
     s = s.replace("<link rel=\"canonical\" href=\"https://linkfinderai.com/app\"", "<link rel=\"canonical\" href=\"https://linkfinderai.com/insta-finder\"")
     return s.replace('\n', '\n' + BUILT.format(src='app.html'), 1)
 
@@ -146,12 +165,12 @@ def build_app():
 def build_history():
     s = read('history.html')
     s = sub(s, "const m = { enrichment: 'app', api: 'api-access', account: 'account', crmSync: 'crm-sync', integrations: 'app-integrations' };",
-            "const m = { enrichment: 'insta-finder', exports: 'insta-exports', account: 'insta-account', linkfinder: 'app' };")
-    s = sub(s, '<button class="nav-tab" onclick="nav(\'api\')"><i class="fas fa-code"></i> API & MCP</button>', '<button class="nav-tab" onclick="nav(\'exports\')"><i class="fas fa-users"></i> Exports</button>')
+            "const m = { enrichment: 'insta-finder', api: 'insta-api', exports: 'insta-exports', account: 'insta-account' };")
     s = rsub(s, r'\s*<button class="nav-tab" onclick="nav\(\'crmSync\'\)">.*?</button>', '', 'history nav crm', re.S)
-    s = rsub(s, r'\s*<button class="nav-tab" onclick="nav\(\'integrations\'\)">.*?</button>', '', 'history nav integrations', re.S)
-    s = sub(s, '<button class="nav-tab" onclick="nav(\'account\')"><i class="fas fa-user"></i> Account</button>',
-            '<button class="nav-tab" onclick="nav(\'account\')"><i class="fas fa-user"></i> Account</button>\n            <button class="nav-tab" onclick="nav(\'linkfinder\')"><i class="fab fa-linkedin"></i> LinkFinder AI</button>')
+    s = rsub(s, r'\s*<button class="nav-tab" onclick="nav\(\'integrations\'\)">.*?</button>',
+             '\n            <button class="nav-tab" onclick="nav(\'exports\')"><i class="fas fa-users"></i> Exports</button>', 'history nav integrations', re.S)
+    # One History for everything: the list exports show at the top of this page.
+    s = sub(s, '    <div class="main">', '    <div class="main">\n' + EXPORTS_HISTORY)
     # Only Instagram lookups in this history.
     s = sub(s, "/rest/v1/enrichment_history?user_id=eq.${encodeURIComponent(userToken)}&type=not.ilike.*instagram*&order=timestamp.desc&limit=1000",
             "/rest/v1/enrichment_history?user_id=eq.${encodeURIComponent(userToken)}&type=ilike.*instagram*&order=timestamp.desc&limit=1000")
@@ -159,7 +178,6 @@ def build_history():
             "csv_enrichment_batches?user_id=eq.${encodeURIComponent(userToken)}&label=like.Instagram*` +")
     s = brand(s)
     s = common_links(s)
-    s = s.replace('<i class="fab fa-instagram"></i> Insta Finder AI</button>', '<i class="fab fa-linkedin"></i> LinkFinder AI</button>')
     s = s.replace('href="https://linkfinderai.com/history"', 'href="https://linkfinderai.com/insta-history"')
     return s.replace('\n', '\n' + BUILT.format(src='history.html'), 1)
 
@@ -167,22 +185,35 @@ def build_history():
 def build_account():
     s = read('account.html')
     s = sub(s, "const map = { finder:'app', api:'api-access', history:\"history\", referral:'referral-program', crmSync:'crm-sync', integrations:'app-integrations'",
-            "const map = { finder:'insta-finder', exports:'insta-exports', history:'insta-history', linkfinder:'app', referral:'referral-program', crmSync:'crm-sync', integrations:'app-integrations'")
-    s = sub(s, '<button class="nav-tab" onclick="navigateToPage(\'api\')"><i class="fas fa-code"></i> API & MCP</button>',
-            '<button class="nav-tab" onclick="navigateToPage(\'exports\')"><i class="fas fa-users"></i> Exports</button>')
+            "const map = { finder:'insta-finder', api:'insta-api', exports:'insta-exports', history:'insta-history', referral:'referral-program', crmSync:'crm-sync', integrations:'app-integrations'")
     s = rsub(s, r'\s*<button class="nav-tab" onclick="navigateToPage\(\'crmSync\'\)">.*?</button>', '', 'account nav crm', re.S)
-    s = rsub(s, r'\s*<button class="nav-tab" onclick="navigateToPage\(\'integrations\'\)">.*?</button>', '', 'account nav integrations', re.S)
-    s = sub(s, '<button class="nav-tab" onclick="navigateToPage(\'history\')"><i class="fas fa-history"></i> History</button>',
-            '<button class="nav-tab" onclick="navigateToPage(\'history\')"><i class="fas fa-history"></i> History</button>\n      <button class="nav-tab" onclick="navigateToPage(\'linkfinder\')"><i class="fab fa-linkedin"></i> LinkFinder AI</button>')
+    s = rsub(s, r'\s*<button class="nav-tab" onclick="navigateToPage\(\'integrations\'\)">.*?</button>',
+             '\n      <button class="nav-tab" onclick="navigateToPage(\'exports\')"><i class="fas fa-users"></i> Exports</button>', 'account nav integrations', re.S)
     s = brand(s)
     s = common_links(s)
-    s = s.replace('<i class="fab fa-instagram"></i> Insta Finder AI</button>', '<i class="fab fa-linkedin"></i> LinkFinder AI</button>')
     s = s.replace('href="https://linkfinderai.com/account"', 'href="https://linkfinderai.com/insta-account"')
     return s.replace('\n', '\n' + BUILT.format(src='account.html'), 1)
 
 
+def build_api():
+    s = read('api-access.html')
+    s = rsub(s, r"case 'finder':window\.location\.href=addGclid\('https://LinkFinderai\.com/app\?token='\+userToken\);break;",
+             "case 'finder':window.location.href=addGclid('https://linkfinderai.com/insta-finder?token='+userToken);break;\n            case 'exports':window.location.href='/insta-exports';break;", 'api nav finder', re.I)
+    s = rsub(s, r"case 'account':window\.location\.href=addGclid\('https://LinkFinderai\.com/account\?token='\+userToken\);break;",
+             "case 'account':window.location.href=addGclid('https://linkfinderai.com/insta-account?token='+userToken);break;", 'api nav account', re.I)
+    s = sub(s, "case 'history':window.location.href=addGclid('https://linkfinderai.com/history?token='+userToken);break;",
+            "case 'history':window.location.href=addGclid('https://linkfinderai.com/insta-history?token='+userToken);break;")
+    s = rsub(s, r'\s*<a href="#" class="nav-tab" data-page="crmSync">.*?</a>', '', 'api nav crm', re.S)
+    s = rsub(s, r'\s*<a href="#" class="nav-tab" data-page="integrations">.*?</a>',
+             '\n            <a href="#" class="nav-tab" data-page="exports"><i class="fas fa-users"></i> Exports</a>', 'api nav integrations', re.S)
+    s = s.replace('<title>API & MCP - LinkFinder AI</title>', '<title>API & MCP - Insta Finder AI</title>')
+    s = brand(s)
+    s = common_links(s)
+    return s.replace('\n', '\n' + BUILT.format(src='api-access.html'), 1)
+
+
 def main():
-    out = {'insta-finder.html': build_app(), 'insta-history.html': build_history(), 'insta-account.html': build_account()}
+    out = {'insta-finder.html': build_app(), 'insta-history.html': build_history(), 'insta-account.html': build_account(), 'insta-api.html': build_api()}
     for name, html in out.items():
         # Generated pages are app pages: keep them out of search like their sources.
         open(os.path.join(ROOT, name), 'w', encoding='utf-8').write(html)

@@ -319,16 +319,36 @@ body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:
     <div class="container">
         <div class="nav-tabs">
             <button class="nav-tab" onclick="nav('enrichment')"><i class="fas fa-search"></i> Data Enrichment</button>
+            <button class="nav-tab" onclick="nav('api')"><i class="fas fa-code"></i> API & MCP</button>
             <button class="nav-tab" onclick="nav('exports')"><i class="fas fa-users"></i> Exports</button>
             <button class="nav-tab active"><i class="fas fa-history"></i> History</button>
             <button class="nav-tab" onclick="nav('account')"><i class="fas fa-user"></i> Account</button>
-            <button class="nav-tab" onclick="nav('linkfinder')"><i class="fab fa-linkedin"></i> LinkFinder AI</button>
 </div>
     </div>
 </nav>
 
 <div class="container">
     <div class="main">
+<div class="card" id="igExportsCard" style="display:none;margin-bottom:1.25rem;background:#fff;border:1px solid var(--gray-200);border-radius:12px;padding:1.25rem 1.5rem;">
+  <h3 style="font-size:1rem;margin:0 0 .6rem;display:flex;align-items:center;gap:.5rem;"><i class="fas fa-users" style="color:var(--primary)"></i> List exports</h3>
+  <div id="igExportsList"></div>
+</div>
+<script>
+(function(){
+  var KN={followers:'Followers of @',following:'Accounts followed by @',likers:'Likers of ',commenters:'Commenters on ',hashtag:'Accounts posting #',search:'Accounts matching '};
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  var tok=null;try{tok=new URLSearchParams(location.search).get('token')||localStorage.getItem('linkFinderToken');}catch(e){}
+  if(!tok)return;
+  fetch('https://snxhsboboatjywgwdeds.supabase.co/functions/v1/insta-finder',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'list',token:tok})})
+    .then(function(r){return r.json();}).then(function(d){
+      var runs=(d&&d.runs)||[];if(!runs.length)return;
+      document.getElementById('igExportsCard').style.display='';
+      document.getElementById('igExportsList').innerHTML='<table style="width:100%;border-collapse:collapse;font-size:.85rem"><thead><tr style="text-align:left;color:var(--gray-500)"><th style="padding:.4rem">Export</th><th>Date</th><th>Status</th><th>Accounts</th><th>Credits</th><th></th></tr></thead><tbody>'+runs.map(function(r){
+        return '<tr style="border-top:1px solid var(--gray-200)"><td style="padding:.5rem .4rem">'+esc((KN[r.kind]||r.kind)+(r.target||''))+'</td><td>'+esc(String(r.created_at||'').slice(0,10))+'</td><td>'+esc(r.status)+'</td><td>'+(r.items_count==null?'–':r.items_count)+'</td><td>'+(r.credits_charged==null?esc(r.credits_reserved)+' set aside':esc(r.credits_charged))+'</td><td>'+(r.status==='done'&&r.items_count?'<a href="/insta-exports?run='+encodeURIComponent(r.id)+'">Open</a>':'')+'</td></tr>';}).join('')+'</tbody></table>';
+    }).catch(function(){});
+})();
+</script>
+
 
         <!-- Loading -->
         <div id="loadingState" class="loading-state">
@@ -480,7 +500,7 @@ const gclid = urlParams.get('gclid');
 function addGclid(url) { if (!gclid) return url; return url + (url.includes('?') ? '&' : '?') + 'gclid=' + gclid; }
 function logout() { localStorage.removeItem('linkFinderToken'); window.location.href = 'https://linkfinderai.com/'; }
 function nav(page) {
-    const m = { enrichment: 'insta-finder', exports: 'insta-exports', account: 'insta-account', linkfinder: 'app' };
+    const m = { enrichment: 'insta-finder', api: 'insta-api', exports: 'insta-exports', account: 'insta-account' };
     window.location.href = addGclid('https://linkfinderai.com/' + m[page] + '?token=' + userToken);
 }
 

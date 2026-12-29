@@ -1148,10 +1148,10 @@ body.sp-has-pick #creditCost{display:none !important;}
             <a href="#" class="nav-tab active" data-page="enrichment"><i class="fas fa-search"></i> Data Enrichment</a>
             <!-- 8 Dec 2026 (owner): Outreach and Affiliates left the menu; the affiliate offer is a one-time card
                  (lfAffiliateCard). The other tabs keep their look, by owner decision. -->
+            <a href="#" class="nav-tab" data-page="api"><i class="fas fa-code"></i> API & MCP</a>
             <a href="/insta-exports" class="nav-tab" data-page="exports"><i class="fas fa-users"></i> Exports</a>
             <a href="#" class="nav-tab" data-page="history"><i class="fas fa-history"></i> History</a>
             <a href="#" class="nav-tab" data-page="account"><i class="fas fa-user"></i> Account</a>
-            <a href="/app" class="nav-tab" data-page="linkfinder"><i class="fab fa-linkedin"></i> LinkFinder AI</a>
         </div>
     </div>
 </nav>
@@ -6068,9 +6068,8 @@ function navigateToPage(page){
     document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
     document.querySelector(`[data-page="${page}"]`).classList.add('active');
     switch(page){
-        case 'api': window.location.href=addGclid(`https://linkfinderai.com/api-access?token=${userToken}`); break;
+        case 'api': window.location.href=addGclid(`https://linkfinderai.com/insta-api?token=${userToken}`); break;
         case 'exports': window.location.href='/insta-exports'; break;
-        case 'linkfinder': window.location.href='/app'; break;
         case 'account': window.location.href=addGclid(`https://linkfinderai.com/insta-account?token=${userToken}`); break;
         case 'history': window.location.href=addGclid(`https://linkfinderai.com/insta-history?token=${userToken}`); break;
         case 'crmSync': window.location.href=addGclid(`https://linkfinderai.com/crm-sync?token=${userToken}`); break;

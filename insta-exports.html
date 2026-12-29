@@ -97,11 +97,10 @@ table{width:100%;border-collapse:collapse;font-size:.83rem;margin-top:1rem}th,td
 </div></header>
 <nav class="nav" id="nav" hidden><div class="nav__in">
   <a href="/insta-finder"><i class="fas fa-search"></i> Data Enrichment</a>
+  <a href="/insta-api"><i class="fas fa-code"></i> API &amp; MCP</a>
   <button class="on" data-view="enrich"><i class="fas fa-users"></i> Exports</button>
-  <button data-view="history"><i class="fas fa-history"></i> Export history</button>
   <a href="/insta-history"><i class="fas fa-history"></i> History</a>
   <a href="/insta-account"><i class="fas fa-user"></i> Account</a>
-  <a href="/app"><i class="fab fa-linkedin"></i> LinkFinder AI</a>
 </div></nav>
 
 <main class="wrap">
@@ -241,6 +240,8 @@ function boot(){
   renderGoals();refreshCredits();lfTrack('insta_finder_opened');
   // Deep links from the Instagram pages: ?tool=email|profile|name|followers&q=handle
   var tool=p.get('tool'),q=p.get('q');
+  var run=p.get('run');
+  if(run&&/^[0-9a-f-]{36}$/.test(run)){fn({action:'status',id:run}).then(function(y){var d=y.data||{};if(!d.kind)return;var g=d.kind==='likers'||d.kind==='commenters'?'engagers':d.kind==='hashtag'||d.kind==='search'?'discover':'followers';var gg=GOALS.filter(function(z){return z.id===g;})[0];pick(g,Math.max(0,gg.haves.findIndex(function(h){return h.run===d.kind;})));showRows(d.items||[],(KIND_NAME[d.kind]||'')+' '+(d.target||''),d.credits_charged,d.kind);});return;}
   var map={email:'email',profile:'profile',name:'account',followers:'followers',export:'followers'};
   if(tool&&map[tool]){pick(map[tool]);if(q&&$('fIn'))$('fIn').value=q;}
 }
