@@ -77,3 +77,15 @@ Live checks 29 Dec: name (Gary Vaynerchuk → @garyvee, 1 credit), followers of
 @hubspot (25 rows, 13 credits), likers / commenters / hashtag / keyword search
 (10 rows each, mapping checked on the raw datasets). An account with no
 public followers (@linkfinderai) returned 0 and was fully refunded.
+
+## Layout (owner, 29 Dec 2026, 22:30): the same app as LinkFinder AI
+
+`insta-finder.html` is laid out like `/app`: header with credits + Buy credits,
+nav (Data Enrichment, History, Account, LinkFinder AI), "What do you want to
+find?" cards (Instagram account, Email, Profile data, Followers, Post engagers,
+Find accounts), the "I have:" / "Export:" chips, Single lookup / Upload CSV
+(bulk, up to 500 rows, column picker via `js/lf-csv.js`), and History (exports
+from `insta_finder_runs` + lookups kept in this browser, `lf_insta_history`).
+Brand: Instagram gradient / purple (#8134af), kept by the owner.
+Deep links: `/insta-finder?tool=email|profile|name|followers&q=<handle>`.
+Credits and plans are LinkFinder AI's (one wallet); "Buy credits" goes to `/app#pricing`.
