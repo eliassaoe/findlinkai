@@ -946,3 +946,7 @@ Owner wants paid list placements to be a real revenue line: $2,000–5,000. Pric
   - Plan: offer a list spot as a reply in the existing threads of the interested publishers and closed partners. Only vendors whose product fits one of our lists.
   - Each batch needs the owner's go.
   - MentionAgent sends from eliasse@linkfinderaiapp.com, not support@.
+- 29 Dec 12:45, owner corrections:
+  - IPFoxy (`/best-proxy-providers` #5) is a link exchange, not a sale.
+  - SignalHire is sold.
+  - The other live-link entries are sold too: Dievio, and Findymail (2 spots).
