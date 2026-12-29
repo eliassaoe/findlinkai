@@ -15,6 +15,14 @@ Creators already contacted through AffiliateFinder are in `docs/affiliatefinder-
 
 | Date | Partner | Type | Audience / subscribers | Countries | Ask | Price quoted | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-29 | Account Minded (accountminded.me, The KAM Coach on Passionfroot) | Newsletter (weekly) + YouTube + podcast | key account managers, CS, BD leaders; "8.4K" subs, 35.9% open, 3% CTR (self-reported on Passionfroot) | podcast: US 24%, UK 17%, AU 7% | affiliate + rates; counter $49 | £125 per sponsored ad, 3-issue pack £300 (listed) | sourced — email pending (no Gmail this run); contact via Passionfroot form. At 3% CTR ≈ 250 clicks → ~$0.60/click at list price, but £125 ≈ $157 is just over the $150 cap → counter $49 |
+| 2026-12-29 | Pulse RevOps (pulserevops.com) | Site (RevOps "Top 10" rankings + library) | RevOps buyers; traffic unknown | not shown | listing on an enrichment/data-tools page | $49 per sponsored page (listed, labelled "Sponsored") | sourced — Similarweb not readable from the cloud; don't pay until traffic is known; contact form |
+| 2026-12-29 | RevOps Co-op (revopscoop.substack.com) | Newsletter (Substack, weekly) + community | RevOps pros; "7,000+" subs (Substack badge), 19k community members (CRO Club) | not shown | affiliate + rates | — | sourced — email pending; Sheets/CRM enrichment fit |
+| 2026-12-29 | The SDR Newsletter (thesdrnewsletter.com) | Newsletter (weekly) | SDRs and salespeople; subs not public | US | affiliate + rates | sells ads to companies selling to salespeople, price not public | sourced — email pending; contact address to read on own site |
+| 2026-12-29 | THE SDR INSIDER (elishalevy.substack.com) | Newsletter (Substack) + SDR job board | SDRs; "1,000+" subs (Substack badge) | not shown | affiliate first | — | sourced — email pending; small, affiliate angle |
+| 2026-12-29 | The GTM Engineer Pulse (gtmengineerschool.substack.com) | Newsletter (Substack, weekly) | GTM engineers / operators (training + job board publisher); subs not public | mostly US (job listings) | affiliate + rates | — | sourced — email pending; confirm issues after Dec 2025 before sending |
+| 2026-12-29 | RolePulse (rolepulse.substack.com) | Newsletter (Substack, partly paid) | SDR cold-email frameworks; subs not public | not shown | affiliate first | — | sourced — email pending; last seen issue Feb 2026 |
+| 2026-12-29 | Jen Bergren's Weekly Newsletter (jenbergren.substack.com) | Newsletter (Substack) | RevOps, enablement, ops; subs not public | not shown | affiliate + rates | has a "sponsor this newsletter" page, price not read | sourced — email pending; last seen issue May 2025, confirm alive first |
 | 2026-12-22 | GTM Vault (gtmvault.co, also "GTMgrub") | Newsletter (Substack) + podcast + tool index | revenue architecture for AI-native GTM, operators; 231 issues, last ~17 Dec; subs locked on Reletter/InboxReads | not shown | affiliate + rates | has a sponsorship page (Notion), price not readable from the cloud | sourced — email pending (no Gmail this run); best fit of this batch (stack/tools angle) |
 | 2026-12-22 | The Daily Sales | Newsletter (daily) | sales reps; "30,000" (CRO Club, self-reported) | not shown | affiliate + rates | — | sourced — email pending; contact address not yet checked |
 | 2026-12-22 | CRM Buyer (Paved listing) | Newsletter | CRM and sales-software buyers; "10,000" (Paved) | not shown | rates (sponsor route = Paved) | price on Paved, not public | sourced — email pending; Sheets/CRM enrichment fit |
@@ -56,7 +64,15 @@ publication, sponsorship likely far above our $150 cap — revisit only through 
 Skipped 22 Dec: The GTM Engineer (published by Clay's team, vendor-owned), AI Automation Blueprints (outbound agency
 selling an Apollo-based service, last issue Sep 2025), SalesFolk (cold-email agency), Inside.com (general business, not sales).
 
+Skipped 29 Dec: Outbound Forge (last issue a year ago), Cold Email Hustle (3 years idle), Outbound Operator
+(template site, placeholder content, claims not credible), Cold Email Leverage and The Revenue Lever / RevOps Letter
+(vendor-owned), StackOptimise (agency + Clay affiliate), MarketingShot (Dupple's own), Claymation's Substack (already logged).
+
 ## Run notes
+- **29 Dec 2026:** fourth cloud run with no Claude in Chrome / Gmail → no replies read, no email sent. 8 new partners
+  sourced (queue now 36, all "email pending"). Sources: Reletter, Passionfroot, CRO Club RevOps list, Dupple. Only
+  priced offers: Account Minded £125/ad (8.4K, self-reported 3% CTR) and Pulse RevOps $49/page (traffic unknown) —
+  neither cleared for payment. Fix unchanged: "Require this computer" on the task, or one Chrome session to send the queue.
 - **22 Dec 2026:** third cloud run with no Claude in Chrome / Gmail → no replies read, no email sent. Queue is now
   28 partners, all "email pending". Sources: InboxReads sales listings, Paved, Dupple, Reletter. Same fix as before:
   "Require this computer" on the scheduled task, or one manual session with Chrome to send the queue.
