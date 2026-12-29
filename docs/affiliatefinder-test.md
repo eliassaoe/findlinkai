@@ -423,3 +423,8 @@ Not renewing AffiliateFinder ($99) for now; re-check when newsletter search ship
 
 ### 28 Dec 2026 — research doc
 Creator & influencer marketing research + 90-day plan (Claude Doc): https://claude.ai/artifact/MPPWx1Eem6Pvw7JQxLkjfP — PostHog benchmark ($80/signup, ~$170K ARR/yr), market CPMs (~$53/1k views for software channels), tracking setup (link + code + signup question), gates 10 Feb and 31 Mar.
+
+- 29 Dec 19:05: Michele (Ash) asked for our "maximum fixed budget" for January slots. Their rate stays $9,000 per integration.
+  - Replied (owner go) from howard@: max $300 for a first dedicated tutorial, plus 25% recurring.
+  - Also offered a smaller test: our tracking link plus a one-line mention in the description and pinned comment of an existing n8n video. Asked their price.
+  - The Instantly unibox UI still sends, even though the API answers 402 (no paid plan).
