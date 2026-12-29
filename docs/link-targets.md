@@ -968,3 +968,4 @@ Owner wants paid list placements to be a real revenue line: $2,000–5,000. Pric
     - WebScraping.cc: wants us to pay them $80. No.
   - Instantly API answers 402 "no active paid plan" on both connectors, so no Instantly campaign can run until the plan is active again.
   - Name glitches in 3 greetings (from the email's local part): "Enquiries", "Rkadu", "Andreisaioc".
+- 29 Dec 18:55: HireBasis (Hasan, founder) asked for a link exchange instead of paying. Offered their own entry on `/best-recruitment-software-tools` in return for a dofollow link to `/linkedin-url-finder` from their top-traffic recruiting article. Waiting on their URL. Anyleads counter-sold: $50 list spot / $100 first place on their site; not answered.
