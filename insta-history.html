@@ -319,8 +319,8 @@ body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:
     <div class="container">
         <div class="nav-tabs">
             <button class="nav-tab" onclick="nav('enrichment')"><i class="fas fa-search"></i> Data Enrichment</button>
-            <button class="nav-tab" onclick="nav('api')"><i class="fas fa-code"></i> API & MCP</button>
             <button class="nav-tab" onclick="nav('exports')"><i class="fas fa-users"></i> Exports</button>
+            <button class="nav-tab" onclick="nav('api')"><i class="fas fa-code"></i> API & MCP</button>
             <button class="nav-tab active"><i class="fas fa-history"></i> History</button>
             <button class="nav-tab" onclick="nav('account')"><i class="fas fa-user"></i> Account</button>
 </div>
@@ -527,6 +527,7 @@ function countResultEntries(result) {
 }
 
 function calcCredits(item) {
+    if (item && item.credits_used != null && !isNaN(Number(item.credits_used))) return Number(item.credits_used);
     const rule = CREDIT_RULES[item.type];
     if (!rule) return DEFAULT_CREDIT_COST;
     if (rule.perEmployee) {
@@ -548,6 +549,18 @@ function unwrapResult(r) {
     return r;
 }
 
+const IG_TYPES = {
+    'instagram_profile_to_email':        { label: 'Email Found', icon: 'fas fa-envelope', cls: 'email', badge: 'badge-email' },
+    'instagram_profile_to_phone':        { label: 'Phone Found', icon: 'fas fa-phone', cls: 'linkedin', badge: 'badge-linkedin' },
+    'instagram_profile_to_instagram_info': { label: 'Profile Data', icon: 'fab fa-instagram', cls: 'linkedin', badge: 'badge-linkedin' },
+    'lead_full_name_to_instagram_url':   { label: 'Instagram URL', icon: 'fab fa-instagram', cls: 'linkedin', badge: 'badge-linkedin' },
+    'instagram_followers_export':        { label: 'Followers export', icon: 'fas fa-users', cls: 'company', badge: 'badge-company' },
+    'instagram_following_export':        { label: 'Following export', icon: 'fas fa-users', cls: 'company', badge: 'badge-company' },
+    'instagram_likers_export':           { label: 'Post likers', icon: 'fas fa-heart', cls: 'reactions', badge: 'badge-reactions' },
+    'instagram_commenters_export':       { label: 'Post commenters', icon: 'fas fa-comment', cls: 'reactions', badge: 'badge-reactions' },
+    'instagram_hashtag_export':          { label: 'Hashtag export', icon: 'fas fa-hashtag', cls: 'company', badge: 'badge-company' },
+    'instagram_search_export':           { label: 'Keyword export', icon: 'fas fa-search', cls: 'company', badge: 'badge-company' },
+};
 function getTypeInfo(type) {
     const map = {
         'linkedin_profile_to_linkedin_info': { label: 'Profile Data', icon: 'fab fa-instagram-in', cls: 'linkedin', badge: 'badge-linkedin' },
@@ -565,6 +578,7 @@ function getTypeInfo(type) {
         'email_to_linkedin_url':             { label: 'Instagram URL', icon: 'fab fa-instagram-in', cls: 'linkedin', badge: 'badge-linkedin' },
         'linkedin_post_to_reactions':        { label: 'Post Reactions', icon: 'fas fa-heart', cls: 'reactions', badge: 'badge-reactions' },
     };
+    Object.assign(map, IG_TYPES);
     return map[type] || { label: 'Enrichment', icon: 'fas fa-magic', cls: 'default', badge: 'badge-default' };
 }
 

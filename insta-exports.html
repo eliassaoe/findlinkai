@@ -85,22 +85,41 @@ table{width:100%;border-collapse:collapse;font-size:.83rem;margin-top:1rem}th,td
 .gate{text-align:center;padding:3rem 1rem}
 .foot{max-width:860px;margin:0 auto;padding:1rem 1.2rem 3rem;color:var(--muted);font-size:.82rem;display:flex;flex-wrap:wrap;gap:.9rem;justify-content:center}.foot a{color:var(--muted)}
 @media(max-width:700px){.goals{grid-template-columns:1fr 1fr}.card{padding:1.2rem}.row{grid-template-columns:1fr}.kv{grid-template-columns:1fr}.top__in{flex-wrap:wrap}}
+
+/* Header and tabs copied from /app (app.html .header / .nav-menu) so every Insta page looks the same. */
+.lfh{padding:1rem 0;border-bottom:1px solid #e5e7eb;background:#fff;position:sticky;top:0;z-index:100}
+.lfh__in{max-width:680px;margin:0 auto;padding:0 1rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.lfh__logo{display:flex;align-items:center;gap:.5rem;color:#111827;text-decoration:none}
+.lfh__icon{width:32px;height:32px;background:var(--ig);border-radius:6px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1rem}
+.lfh__name{font-size:1.25rem;font-weight:600;color:#111827}
+.lfh__user{display:flex;align-items:center;gap:.75rem;font-size:.875rem}
+.lfh__credits{display:flex;align-items:center;gap:.5rem;background:#f3f4f6;padding:.5rem .75rem;border-radius:1rem;font-weight:500;color:#374151;font-size:.875rem}
+.lfh__credits i{color:#f59e0b}.lfh__div{color:#d1d5db}
+.lfh__buy{background:linear-gradient(135deg,#fb923c,#f97316);color:#fff!important;font-weight:700;font-size:.7rem;padding:.25rem .5rem;border-radius:4px;text-transform:uppercase;letter-spacing:.03em;text-decoration:none;box-shadow:0 1px 4px rgba(249,115,22,.4)}
+.lfh__out{background:transparent;color:#8134af;border:1px solid #d1d5db;border-radius:6px;padding:.5rem 1rem;font:500 .875rem Inter,sans-serif;cursor:pointer;text-decoration:none}
+.lfn{background:#fff;border-bottom:1px solid #e5e7eb;padding:.75rem 0}
+.lfn__tabs{max-width:1100px;margin:0 auto;padding:0 1rem;display:flex;gap:.4rem;flex-wrap:wrap;align-items:center;justify-content:center;row-gap:.5rem}
+.lfn__tab{display:flex;align-items:center;gap:.5rem;padding:.6rem .8rem;border-radius:8px;border:1px solid #e5e7eb;color:#4b5563;text-decoration:none;font-weight:500;font-size:.875rem;white-space:nowrap}
+.lfn__tab:hover{background:#f9fafb;border-color:#8134af;color:#1f2937}
+.lfn__tab.active{background:#8134af;border-color:#8134af;color:#fff}
+@media(max-width:640px){.lfn__tab{padding:.5rem .65rem;font-size:.78rem}}
 </style>
 </head>
 <body>
-<header class="top"><div class="top__in">
-  <a class="brand" href="/insta-finder"><span class="brand__logo"><i class="fab fa-instagram"></i></span>Insta Finder AI</a>
-  <span class="sp"></span>
-  <span class="pill" id="creditsPill" hidden><span>🪙</span><b id="credits">…</b> credits <a class="buy" href="/app#pricing" onclick="lfTrack('insta_buy_clicked')">Buy credits</a></span>
-  <button class="btn-out" id="logoutBtn" hidden>Logout</button>
-  <a class="btn-out" id="loginBtn" href="/log-in?intent=insta" hidden>Log in</a>
+<header class="lfh"><div class="lfh__in">
+  <a class="lfh__logo" href="/insta-finder"><span class="lfh__icon"><i class="fab fa-instagram"></i></span><span class="lfh__name">Insta Finder AI</span></a>
+  <div class="lfh__user">
+    <div class="lfh__credits" id="creditsPill" hidden><i class="fas fa-coins"></i> <span id="credits">--</span> credits <span class="lfh__div">|</span><a class="lfh__buy" href="/insta-finder?action=upgrade" onclick="lfTrack('insta_buy_clicked')">Buy credits</a></div>
+    <button class="lfh__out" id="logoutBtn" hidden>Logout</button>
+    <a class="lfh__out" id="loginBtn" href="/log-in?intent=insta" hidden>Log in</a>
+  </div>
 </div></header>
-<nav class="nav" id="nav" hidden><div class="nav__in">
-  <a href="/insta-finder"><i class="fas fa-search"></i> Data Enrichment</a>
-  <a href="/insta-api"><i class="fas fa-code"></i> API &amp; MCP</a>
-  <button class="on" data-view="enrich"><i class="fas fa-users"></i> Exports</button>
-  <a href="/insta-history"><i class="fas fa-history"></i> History</a>
-  <a href="/insta-account"><i class="fas fa-user"></i> Account</a>
+<nav class="lfn" id="nav" hidden><div class="lfn__tabs">
+  <a class="lfn__tab" href="/insta-finder"><i class="fas fa-search"></i> Data Enrichment</a>
+  <a class="lfn__tab active" href="/insta-exports"><i class="fas fa-users"></i> Exports</a>
+  <a class="lfn__tab" href="/insta-api"><i class="fas fa-code"></i> API &amp; MCP</a>
+  <a class="lfn__tab" href="/insta-history"><i class="fas fa-history"></i> History</a>
+  <a class="lfn__tab" href="/insta-account"><i class="fas fa-user"></i> Account</a>
 </div></nav>
 
 <main class="wrap">
@@ -459,12 +478,11 @@ function renderHistory(){
   $('histLocal').innerHTML='<h3 style="font-size:1rem;margin:1.4rem 0 .3rem">Lookups in this browser</h3>'+(loc.length?'<table><thead><tr><th>Search</th><th>Input</th><th>Result</th><th>Date</th></tr></thead><tbody>'+loc.map(function(x){return '<tr><td>'+esc(x.what)+'</td><td>'+esc(x.input)+'</td><td>'+esc(x.result)+'</td><td>'+esc(String(x.at).slice(0,10))+'</td></tr>';}).join('')+'</tbody></table>':'<p class="hint" style="margin:0">No lookups yet.</p>');
 }
 function show(v){
-  Array.prototype.forEach.call($('nav').querySelectorAll('button'),function(b){b.classList.toggle('on',b.getAttribute('data-view')===v);});
   $('viewEnrich').hidden=v!=='enrich';$('viewHistory').hidden=v!=='history';
   if(v==='history')renderHistory();
 }
 
-Array.prototype.forEach.call($('nav').querySelectorAll('button'),function(b){b.onclick=function(){show(b.getAttribute('data-view'));};});
+
 Array.prototype.forEach.call($('modes').querySelectorAll('button'),function(b){b.onclick=function(){setMode(b.getAttribute('data-mode'));};});
 $('pChange').onclick=function(){$('startCard').hidden=false;$('pickedCard').hidden=true;$('formCard').hidden=true;$('modes').hidden=true;};
 $('pExample').onclick=example;
