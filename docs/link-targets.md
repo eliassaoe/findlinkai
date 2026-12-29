@@ -969,3 +969,7 @@ Owner wants paid list placements to be a real revenue line: $2,000–5,000. Pric
   - Instantly API answers 402 "no active paid plan" on both connectors, so no Instantly campaign can run until the plan is active again.
   - Name glitches in 3 greetings (from the email's local part): "Enquiries", "Rkadu", "Andreisaioc".
 - 29 Dec 18:55: HireBasis (Hasan, founder) asked for a link exchange instead of paying. Offered their own entry on `/best-recruitment-software-tools` in return for a dofollow link to `/linkedin-url-finder` from their top-traffic recruiting article. Waiting on their URL. Anyleads counter-sold: $50 list spot / $100 first place on their site; not answered.
+- 29 Dec 19:05, owner: cold vendor emails lead with the outcome (being cited by AI through our niche list). No price in the first email; the price comes only after they reply.
+  - Copy is in the tracker's Rules & copy tab.
+  - Proof to quote, from Semrush AI Visibility (Dec): our site was cited 38 times in AI answers (+31%) across 28 pages, mostly Google AI Overviews.
+- anyleads.com check (Semrush via RankerFox): declined. Their lead-gen pages get about 11 visits a month, LLM prompts are 0, US traffic is down 56%, and the site sells paid lists on random topics.
