@@ -3,11 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Insta Finder AI: Instagram Profile, Email &amp; Follower Lookup | LinkFinder AI</title>
-<meta name="description" content="Insta Finder AI by LinkFinder AI: scrape Instagram profiles and emails, find accounts from a name, and export followers, following, post likers, commenters and hashtag posters.">
+<title>Insta Finder AI: Instagram Data Enrichment | LinkFinder AI</title>
+<meta name="description" content="Insta Finder AI by LinkFinder AI: scrape Instagram profiles and emails, find accounts from a name, and export followers, following, post likers, commenters and hashtag posters. Single lookups or a whole CSV.">
 <link rel="canonical" href="https://linkfinderai.com/insta-finder">
 <meta name="robots" content="index, follow">
 <script src="/js/lf-tools-key.js"></script>
+<script src="/js/lf-csv.js"></script>
 <script>
 !function(t,e){var o,n,p,r;e.__SV||(window.posthog&&window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],o="init capture register identify reset get_distinct_id".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
 window.__lfScrubUrl=function(v){return typeof v==='string'?v.replace(/([?&#])(token|api_key|apikey|password|secret)=[^&#]*/gi,'$1$2=[redacted]'):v;};
@@ -19,148 +20,129 @@ posthog.init('phc_HqgzMyWAMtzH7K5j9CLw0dijB0I9W1VjPkkyzg9KOFG',{api_host:'https:
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <style>
-:root{--ig:linear-gradient(135deg,#f58529 0%,#dd2a7b 45%,#8134af 75%,#515bd4 100%);--ink:#111827;--muted:#6b7280;--line:#e5e7eb;--bg:#fafafa;--pink:#dd2a7b;}
-*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;font-family:Inter,-apple-system,BlinkMacSystemFont,sans-serif;color:var(--ink);background:var(--bg)}
-a{color:inherit}
-.top{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
-.top__in{max-width:1100px;margin:0 auto;padding:.8rem 1.2rem;display:flex;align-items:center;gap:1rem}
-.brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;font-weight:800;font-size:1.1rem}
-.brand__logo{width:34px;height:34px;border-radius:10px;background:var(--ig);display:grid;place-items:center;color:#fff;font-size:1.1rem}
-.brand small{display:block;font-weight:500;font-size:.7rem;color:var(--muted)}
-.top__sp{flex:1}
-.credits{font-size:.9rem;color:var(--muted)}.credits b{color:var(--ink)}
-.btn{display:inline-flex;align-items:center;gap:.45rem;border:0;border-radius:10px;padding:.7rem 1.1rem;font:600 .95rem Inter,sans-serif;cursor:pointer;text-decoration:none}
-.btn--ig{background:var(--ig);color:#fff}.btn--ghost{background:#fff;border:1px solid var(--line);color:var(--ink)}
-.btn:disabled{opacity:.6;cursor:wait}
-.wrap{max-width:1100px;margin:0 auto;padding:2rem 1.2rem 4rem}
-h1{font-size:2rem;margin:0 0 .4rem;letter-spacing:-.02em}
-.lead{color:var(--muted);margin:0 0 1.6rem;max-width:720px;line-height:1.5}
-.tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.2rem}
-.tab{border:1px solid var(--line);background:#fff;border-radius:999px;padding:.55rem 1rem;font:600 .9rem Inter,sans-serif;cursor:pointer;color:#374151}
-.tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.tab .cost{font-weight:500;opacity:.7;margin-left:.35rem;font-size:.8rem}
-.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:1.4rem;box-shadow:0 1px 2px rgba(0,0,0,.03)}
-.panel{display:none}.panel.on{display:block}
-label{display:block;font-weight:600;font-size:.88rem;margin:0 0 .35rem}
-.hint{color:var(--muted);font-size:.82rem;margin:.35rem 0 0}
-input,textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:.75rem .9rem;font:400 .95rem Inter,sans-serif;background:#fff}
-input:focus,textarea:focus{outline:2px solid #f9a8d4;border-color:var(--pink)}
-textarea{min-height:150px;resize:vertical}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-bottom:.8rem}
-.go{display:flex;gap:.8rem;align-items:flex-end}.go>div{flex:1}
-.res{margin-top:1.2rem}
-.prof{display:grid;grid-template-columns:84px 1fr;gap:1rem;align-items:start;border:1px solid var(--line);border-radius:14px;padding:1rem}
-.prof img{width:84px;height:84px;border-radius:50%;object-fit:cover;background:#f3f4f6}
-.prof h3{margin:0;font-size:1.1rem}.prof .handle{color:var(--muted);font-size:.9rem}
-.stats{display:flex;gap:1.4rem;margin:.6rem 0;font-size:.92rem}.stats b{font-size:1rem}
-.bio{white-space:pre-wrap;font-size:.92rem;line-height:1.45;margin:.4rem 0}
-.kv{display:grid;grid-template-columns:150px 1fr;gap:.35rem .8rem;font-size:.9rem;margin-top:.6rem}.kv dt{color:var(--muted)}.kv dd{margin:0;word-break:break-all}
-.pill{display:inline-block;font-size:.75rem;font-weight:600;border-radius:999px;padding:.15rem .55rem;background:#fdf2f8;color:#9d174d;margin-right:.3rem}
-.msg{padding:.8rem 1rem;border-radius:10px;font-size:.92rem;margin-top:1rem}
-.msg--err{background:#fef2f2;color:#991b1b}.msg--ok{background:#f0fdf4;color:#166534}.msg--info{background:#eff6ff;color:#1e40af}
-table{width:100%;border-collapse:collapse;font-size:.85rem;margin-top:1rem}th,td{border-bottom:1px solid var(--line);padding:.5rem;text-align:left;vertical-align:top}th{background:#f9fafb;font-weight:600}
-.progress{height:8px;background:#f3f4f6;border-radius:99px;overflow:hidden;margin-top:1rem}.progress>i{display:block;height:100%;width:0;background:var(--ig);transition:width .3s}
-.side{display:grid;grid-template-columns:1fr 320px;gap:1.4rem}
-.aside h4{margin:0 0 .6rem}.aside ul{margin:0;padding-left:1.1rem;color:#374151;font-size:.9rem;line-height:1.6}
-.gate{max-width:560px;margin:3rem auto;text-align:center}
-.foot{max-width:1100px;margin:0 auto;padding:1.5rem 1.2rem 3rem;color:var(--muted);font-size:.85rem;display:flex;flex-wrap:wrap;gap:1rem}
-.foot a{color:var(--muted)}
-@media(max-width:860px){.side{grid-template-columns:1fr}.row{grid-template-columns:1fr}.go{flex-direction:column;align-items:stretch}.kv{grid-template-columns:1fr}}
+/* Same layout as /app (LinkFinder AI), Instagram purple instead of LinkedIn blue. */
+:root{--p:#8134af;--pl:#faf5ff;--pb:#e9d5ff;--ig:linear-gradient(135deg,#f58529 0%,#dd2a7b 45%,#8134af 75%,#515bd4 100%);--ink:#111827;--muted:#6b7280;--line:#e5e7eb;--bg:#f9fafb}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font-family:Inter,-apple-system,BlinkMacSystemFont,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--p)}
+.top{background:#fff;border-bottom:1px solid var(--line)}
+.top__in{max-width:760px;margin:0 auto;padding:.9rem 1.2rem;display:flex;align-items:center;gap:1rem}
+.brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--ink);font-weight:700;font-size:1.25rem}
+.brand__logo{width:32px;height:32px;border-radius:8px;background:var(--ig);display:grid;place-items:center;color:#fff;font-size:1.05rem}
+.sp{flex:1}
+.pill{display:flex;align-items:center;gap:.5rem;background:#f9fafb;border:1px solid var(--line);border-radius:12px;padding:.45rem .6rem .45rem .8rem;font-size:.95rem}
+.pill b{font-weight:600}
+.buy{background:#f97316;color:#fff!important;border:0;border-radius:6px;font:700 .72rem Inter,sans-serif;letter-spacing:.03em;padding:.3rem .55rem;text-decoration:none;text-transform:uppercase}
+.btn-out{border:1px solid var(--line);background:#fff;border-radius:8px;padding:.55rem 1rem;font:500 .95rem Inter,sans-serif;color:var(--p);cursor:pointer;text-decoration:none}
+.nav{background:#fff;border-bottom:1px solid var(--line)}
+.nav__in{max-width:860px;margin:0 auto;padding:.75rem 1rem;display:flex;gap:.45rem;justify-content:center;flex-wrap:wrap}
+.nav a,.nav button{display:inline-flex;align-items:center;gap:.45rem;border:1px solid var(--line);background:#fff;border-radius:8px;padding:.6rem 1rem;font:500 .95rem Inter,sans-serif;color:#374151;cursor:pointer;text-decoration:none}
+.nav .on{background:var(--ig);color:#fff;border-color:transparent}
+.wrap{max-width:660px;margin:0 auto;padding:2.2rem 1rem 4rem}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:1.6rem 2rem;margin-bottom:2rem}
+h2{font-size:1.2rem;margin:0 0 1.1rem}
+.goals{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}
+.goal{border:1px solid var(--line);border-radius:10px;padding:1rem 1.1rem;background:#fff;text-align:left;cursor:pointer;font-family:inherit;display:flex;flex-direction:column;min-height:170px}
+.goal:hover{border-color:var(--p);box-shadow:0 4px 12px rgba(129,52,175,.12)}
+.goal i{color:var(--p);font-size:1.15rem;margin-bottom:.7rem}
+.goal b{font-size:1.05rem;font-weight:600;margin-bottom:.45rem;color:var(--ink)}
+.goal span{color:#4b5563;font-size:.85rem;line-height:1.45}
+.goal small{margin-top:auto;padding-top:.8rem;color:var(--muted);font-size:.78rem}
+.listline{margin-top:1rem;border:1px solid #ddd6fe;background:var(--pl);border-radius:10px;padding:1rem 1.2rem;display:flex;gap:1rem;align-items:center}
+.listline b{display:block}.listline span{font-size:.85rem;color:#4b5563}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border:0;border-radius:8px;padding:.8rem 1.2rem;font:600 1rem Inter,sans-serif;color:#fff;background:var(--ig);cursor:pointer;text-decoration:none}
+.btn:disabled{opacity:.55;cursor:not-allowed}.btn--full{width:100%}.btn--ghost{background:#fff;color:var(--p);border:1px solid var(--pb)}
+.picked{border:2px solid var(--p);background:var(--pl);border-radius:10px;padding:1rem 1.1rem}
+.picked__top{display:flex;align-items:baseline;gap:.7rem;flex-wrap:wrap}
+.picked__top b{font-size:1.1rem}.picked__top .c{color:var(--muted);font-size:.9rem}
+.picked__top a{font-size:.95rem;font-weight:500;cursor:pointer;text-decoration:underline}
+.haves{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-top:.8rem}
+.haves>span{font-weight:600;font-size:.95rem;margin-right:.2rem}
+.chip{border:1px solid #d1d5db;background:#fff;border-radius:999px;padding:.5rem .95rem;font:500 .92rem Inter,sans-serif;cursor:pointer;color:#374151}
+.chip.on{background:var(--p);color:#fff;border-color:var(--p)}
+.modes{display:flex;background:#f3f4f6;border-radius:10px;padding:4px;margin-bottom:2rem}
+.modes button{flex:1;border:0;background:none;border-radius:8px;padding:.75rem;font:500 .95rem Inter,sans-serif;cursor:pointer;color:#374151}
+.modes button.on{background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+label{display:block;font-weight:500;font-size:.95rem;margin:0 0 .45rem}
+input[type=text],input[type=number],textarea,select{width:100%;border:1px solid #d1d5db;border-radius:8px;padding:.8rem .9rem;font:400 1rem Inter,sans-serif;background:#fff;margin-bottom:1rem}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--p);box-shadow:0 0 0 3px rgba(129,52,175,.12)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.hint{color:var(--muted);font-size:.85rem;margin:-.5rem 0 1rem}
+.drop{border:2px dashed #d8b4fe;border-radius:10px;padding:1.6rem;text-align:center;background:var(--pl);margin-bottom:1rem}
+.drop i{font-size:1.6rem;color:var(--p)}
+.msg{padding:.85rem 1rem;border-radius:8px;font-size:.93rem;margin-top:1rem;line-height:1.45}
+.msg--err{background:#fef2f2;color:#991b1b}.msg--ok{background:#f0fdf4;color:#166534}.msg--info{background:#f5f3ff;color:#5b21b6}
+.prof{display:grid;grid-template-columns:72px 1fr;gap:1rem;border:1px solid var(--line);border-radius:10px;padding:1rem;margin-top:1rem}
+.prof img{width:72px;height:72px;border-radius:50%;object-fit:cover;background:#f3f4f6}
+.prof h3{margin:0;font-size:1.05rem}.handle{color:var(--muted);font-size:.9rem}
+.stats{display:flex;gap:1.1rem;margin:.5rem 0;font-size:.9rem;flex-wrap:wrap}
+.bio{white-space:pre-wrap;font-size:.9rem;line-height:1.45}
+.tag{display:inline-block;font-size:.72rem;font-weight:600;border-radius:999px;padding:.12rem .5rem;background:#f3e8ff;color:#6b21a8;margin-left:.3rem;vertical-align:middle}
+.kv{display:grid;grid-template-columns:130px 1fr;gap:.3rem .8rem;font-size:.88rem;margin-top:.6rem}.kv dt{color:var(--muted)}.kv dd{margin:0;word-break:break-word}
+table{width:100%;border-collapse:collapse;font-size:.83rem;margin-top:1rem}th,td{border-bottom:1px solid var(--line);padding:.45rem;text-align:left;vertical-align:top}th{background:#f9fafb;font-weight:600}
+.prog{height:8px;background:#f3f4f6;border-radius:99px;overflow:hidden;margin-top:1rem}.prog>i{display:block;height:100%;width:0;background:var(--ig);transition:width .3s}
+.actions{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+.gate{text-align:center;padding:3rem 1rem}
+.foot{max-width:860px;margin:0 auto;padding:1rem 1.2rem 3rem;color:var(--muted);font-size:.82rem;display:flex;flex-wrap:wrap;gap:.9rem;justify-content:center}.foot a{color:var(--muted)}
+@media(max-width:700px){.goals{grid-template-columns:1fr 1fr}.card{padding:1.2rem}.row{grid-template-columns:1fr}.kv{grid-template-columns:1fr}.top__in{flex-wrap:wrap}}
 </style>
 </head>
 <body>
 <header class="top"><div class="top__in">
-  <a class="brand" href="/insta-finder"><span class="brand__logo"><i class="fab fa-instagram"></i></span><span>Insta Finder AI<small>by LinkFinder AI</small></span></a>
-  <span class="top__sp"></span>
-  <span class="credits" id="creditsBox" hidden>Credits: <b id="credits">…</b></span>
-  <a class="btn btn--ghost" href="/app" id="lfLink" hidden><i class="fab fa-linkedin"></i> LinkedIn tools</a>
-  <a class="btn btn--ig" href="/pricing" id="buyLink" hidden>Get credits</a>
-  <a class="btn btn--ig" href="/sign-up?intent=insta" id="signupTop" hidden>Start free</a>
+  <a class="brand" href="/insta-finder"><span class="brand__logo"><i class="fab fa-instagram"></i></span>Insta Finder AI</a>
+  <span class="sp"></span>
+  <span class="pill" id="creditsPill" hidden><span>🪙</span><b id="credits">…</b> credits <a class="buy" href="/app#pricing" onclick="lfTrack('insta_buy_clicked')">Buy credits</a></span>
+  <button class="btn-out" id="logoutBtn" hidden>Logout</button>
+  <a class="btn-out" id="loginBtn" href="/log-in?intent=insta" hidden>Log in</a>
 </div></header>
+<nav class="nav" id="nav" hidden><div class="nav__in">
+  <button class="on" data-view="enrich"><i class="fas fa-search"></i> Data Enrichment</button>
+  <button data-view="history"><i class="fas fa-history"></i> History</button>
+  <a href="/account"><i class="fas fa-user"></i> Account</a>
+  <a href="/app"><i class="fab fa-linkedin"></i> LinkFinder AI</a>
+</div></nav>
 
 <main class="wrap">
-  <section id="gate" class="gate" hidden>
+  <section id="gate" class="card gate" hidden>
     <span class="brand__logo" style="width:56px;height:56px;margin:0 auto 1rem;font-size:1.6rem"><i class="fab fa-instagram"></i></span>
-    <h1>Insta Finder AI</h1>
-    <p class="lead" style="margin:0 auto 1.4rem">Look up any public Instagram account, find the email behind it, and find someone's Instagram from their name. Create a free account to start, no card needed.</p>
-    <a class="btn btn--ig" href="/sign-up?intent=insta" onclick="lfTrack('insta_gate_signup_clicked')">Create a free account</a>
-    <p class="hint" style="margin-top:1rem">Already have a LinkFinder AI account? <a href="/log-in?intent=insta">Log in</a>, it works here too.</p>
+    <h2 style="font-size:1.6rem">Insta Finder AI</h2>
+    <p style="color:#4b5563;line-height:1.55">Scrape Instagram profiles and emails, find anyone's account from their name, and export followers, likers, commenters and hashtag posters. Create a free account to start, no card needed.</p>
+    <a class="btn" href="/sign-up?intent=insta" onclick="lfTrack('insta_gate_signup_clicked')">Create a free account</a>
+    <p style="font-size:.88rem;color:var(--muted);margin-top:1rem">Already on LinkFinder AI? <a href="/log-in?intent=insta">Log in</a>: same account, same credits.</p>
   </section>
 
-  <section id="appView" hidden>
-    <h1>Instagram data, one account or a whole list</h1>
-    <p class="lead">Public Instagram data only: profile details, follower counts, bio, website, and the contact email the account shows or its website lists.</p>
-
-    <div class="tabs" role="tablist">
-      <button class="tab on" data-p="profile">Profile scraper<span class="cost">1 credit</span></button>
-      <button class="tab" data-p="email">Email finder<span class="cost">1 credit</span></button>
-      <button class="tab" data-p="name">Profile URL finder<span class="cost">1 credit if found</span></button>
-      <button class="tab" data-p="export">Followers, likers &amp; more<span class="cost">from 0.5 / person</span></button>
-      <button class="tab" data-p="bulk">Bulk list<span class="cost">1 credit / account</span></button>
+  <section id="viewEnrich" hidden>
+    <div class="card" id="startCard">
+      <h2>What do you want to find?</h2>
+      <div class="goals" id="goals"></div>
+      <div class="listline"><div style="flex:1"><b>Got a list of Instagram accounts? Enrich every row at once.</b><span>Upload a CSV of usernames or names and download it with profiles and emails.</span></div><button class="btn" id="listBtn">Upload a list</button></div>
     </div>
-
-    <div class="side">
-      <div class="card">
-        <!-- Profile lookup -->
-        <div class="panel on" id="p-profile">
-          <div class="go"><div><label for="profIn">Instagram username or profile URL</label><input id="profIn" placeholder="garyvee or https://www.instagram.com/garyvee/" autocomplete="off"></div>
-          <button class="btn btn--ig" id="profBtn"><i class="fas fa-search"></i> Look up</button></div>
-          <div class="res" id="profRes"></div>
-        </div>
-        <!-- Email finder -->
-        <div class="panel" id="p-email">
-          <div class="go"><div><label for="mailIn">Instagram username or profile URL</label><input id="mailIn" placeholder="hubspot" autocomplete="off"></div>
-          <button class="btn btn--ig" id="mailBtn"><i class="fas fa-envelope"></i> Find email</button></div>
-          <p class="hint">We read the profile's bio for a contact email, then check the website in the bio link. No email is guessed.</p>
-          <div class="res" id="mailRes"></div>
-        </div>
-        <!-- Name -> Instagram -->
-        <div class="panel" id="p-name">
-          <div class="row"><div><label for="nFirst">First name</label><input id="nFirst" placeholder="Gary"></div><div><label for="nLast">Last name</label><input id="nLast" placeholder="Vaynerchuk"></div></div>
-          <div class="row"><div><label for="nCo">Company (optional)</label><input id="nCo" placeholder="VaynerMedia"></div><div><label for="nLoc">Location (optional)</label><input id="nLoc" placeholder="New York"></div></div>
-          <button class="btn btn--ig" id="nameBtn"><i class="fas fa-user"></i> Find their Instagram</button>
-          <div class="res" id="nameRes"></div>
-        </div>
-        <!-- Bulk -->
-        <div class="panel" id="p-bulk">
-          <label for="bulkIn">One Instagram username or URL per line (up to 200)</label>
-          <textarea id="bulkIn" placeholder="garyvee&#10;hubspot&#10;https://www.instagram.com/nike/"></textarea>
-          <label style="margin-top:.8rem;display:flex;gap:.5rem;align-items:center;font-weight:500"><input type="checkbox" id="bulkMail" checked style="width:auto"> Also look for each account's email (no extra credit)</label>
-          <div style="display:flex;gap:.6rem;margin-top:.8rem"><button class="btn btn--ig" id="bulkBtn"><i class="fas fa-play"></i> Run the list</button><button class="btn btn--ghost" id="bulkCsv" hidden><i class="fas fa-download"></i> Download CSV</button></div>
-          <div class="progress" id="bulkProg" hidden><i></i></div>
-          <div class="res" id="bulkRes"></div>
-        </div>
-        <!-- Exports: followers, following, likers, commenters, hashtag, keyword search (edge function insta-finder) -->
-        <div class="panel" id="p-export">
-          <div class="row">
-            <div><label for="exKind">What do you want to export?</label>
-              <select id="exKind" style="width:100%;border:1px solid var(--line);border-radius:10px;padding:.75rem .9rem;font:400 .95rem Inter,sans-serif;background:#fff">
-                <option value="followers">Followers of an account (0.5 credit each)</option>
-                <option value="following">Accounts an account follows (0.5 credit each)</option>
-                <option value="likers">People who liked a post (1 credit each)</option>
-                <option value="commenters">People who commented on a post (1 credit each)</option>
-                <option value="hashtag">Accounts posting with a hashtag (1 credit each)</option>
-                <option value="search">Accounts matching a keyword (1 credit each)</option>
-              </select></div>
-            <div><label for="exMax">How many at most?</label><input id="exMax" type="number" min="10" step="25" value="100"></div>
-          </div>
-          <label for="exIn" id="exLabel">Instagram username</label><input id="exIn" placeholder="nike" autocomplete="off">
-          <p class="hint" id="exCost"></p>
-          <button class="btn btn--ig" id="exBtn" style="margin-top:.6rem"><i class="fas fa-download"></i> Start the export</button>
-          <div class="res" id="exRes"></div>
-          <div class="res" id="exList"></div>
-        </div>
+    <div class="card" id="pickedCard" hidden><div class="picked">
+      <div class="picked__top"><b id="pTitle"></b><span class="c" id="pCost"></span><span class="sp"></span><a id="pExample">Try an example</a><a id="pChange">Change</a></div>
+      <div class="haves" id="pHaves"></div>
+    </div></div>
+    <div class="modes" id="modes" hidden><button class="on" data-mode="single">Single lookup</button><button data-mode="bulk">📤 Upload CSV (bulk)</button></div>
+    <div class="card" id="formCard" hidden>
+      <div id="singleForm"></div>
+      <div id="bulkForm" hidden>
+        <div class="drop"><i class="fas fa-file-csv"></i><p style="margin:.5rem 0">Drop a CSV here, or choose a file</p><input type="file" id="csvFile" accept=".csv,text/csv" style="display:none"><button class="btn btn--ghost" id="csvPick" type="button">Choose a CSV</button><p class="hint" style="margin:.7rem 0 0" id="csvHint"></p></div>
+        <div id="colPick"></div>
+        <label for="pasteIn">Or paste one per line (up to 500)</label>
+        <textarea id="pasteIn" rows="5"></textarea>
+        <button class="btn btn--full" id="bulkRun"><i class="fas fa-play"></i> Enrich the list</button>
       </div>
-      <aside class="card aside">
-        <h4>Who uses this</h4>
-        <ul><li>Brands and agencies vetting influencers</li><li>Sales teams reaching shops and creators</li><li>Recruiters and researchers checking who is behind an account</li></ul>
-        <h4 style="margin-top:1.2rem">Good to know</h4>
-        <ul><li>Private accounts only show their public header.</li><li>A miss on the name search costs nothing, and exports only charge for the people they return.</li><li>Your credits are shared with LinkFinder AI, so the same balance finds LinkedIn profiles, work emails and phones.</li></ul>
-      </aside>
+      <div id="out"></div>
     </div>
+  </section>
+
+  <section id="viewHistory" class="card" hidden>
+    <h2>History</h2>
+    <p class="hint" style="margin:0 0 1rem">Your exports (followers, likers, commenters…) and the lookups run in this browser. Credits are shared with LinkFinder AI.</p>
+    <div id="histExports"></div>
+    <div id="histLocal"></div>
   </section>
 </main>
-<footer class="foot"><span>Insta Finder AI is part of <a href="/">LinkFinder AI</a>. Not affiliated with Instagram or Meta.</span><a href="/instagram-profile-url-finder">Instagram profile finder</a><a href="/instagram-email-finder">Instagram email finder</a><a href="/instagram-username-search">Username search</a><a href="/instagram-id-finder">Instagram ID finder</a><a href="/instagram-profile-analyzer">Profile analyzer</a><a href="/export-instagram-followers">Export followers</a><a href="/instagram-lead-generation">Instagram lead generation</a><a href="/privacy-policy">Privacy</a><a href="/terms-of-service">Terms</a></footer>
+<footer class="foot"><span>Insta Finder AI is part of <a href="/">LinkFinder AI</a>. Public data only; not affiliated with Instagram or Meta.</span><a href="/instagram-username-search">Username search</a><a href="/instagram-email-finder">Email finder</a><a href="/export-instagram-followers">Export followers</a><a href="/instagram-profile-analyzer">Profile analyzer</a><a href="/privacy-policy">Privacy</a><a href="/terms-of-service">Terms</a></footer>
 
 <script>
 (function(){
@@ -168,242 +150,324 @@ table{width:100%;border-collapse:collapse;font-size:.85rem;margin-top:1rem}th,td
 var APP='https://linkfinderapp.hamoureliasse.workers.dev/';
 var FREE='https://linkfinder-free-tools.hamoureliasse.workers.dev/';
 var CREDITS='https://linkfinderaicredits.hamoureliasse.workers.dev/';
-var FEAT='https://linkfinder-request-feature.hamoureliasse.workers.dev/';
-var token=null, credits=null, bulkRows=[];
+var FN='https://snxhsboboatjywgwdeds.supabase.co/functions/v1/insta-finder';
+var token=null,credits=null,goal=null,have=null,mode='single',lastRows=[],csvData=null;
 function $(id){return document.getElementById(id);}
 window.lfTrack=function(e,p){try{posthog.capture(e,Object.assign({product:'insta_finder'},p||{}));}catch(x){}};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function fmt(n){if(n==null||n==='')return '–';n=Number(n);if(isNaN(n))return '–';if(n>=1e6)return (n/1e6).toFixed(1).replace(/\.0$/,'')+'M';if(n>=1e4)return Math.round(n/1e3)+'K';return n.toLocaleString('en-US');}
-function msg(el,kind,text){el.innerHTML='<div class="msg msg--'+kind+'">'+text+'</div>';}
+function msg(kind,html){$('out').innerHTML='<div class="msg msg--'+kind+'">'+html+'</div>';}
 
-// Instagram handle from whatever was pasted: @name, name, or any instagram.com URL.
-function handleOf(v){
-  v=String(v||'').trim(); if(!v) return '';
-  var m=v.match(/instagram\.com\/(?!p\/|reel\/|stories\/|explore\/)([A-Za-z0-9._]{1,30})/i);
-  if(m) return m[1].toLowerCase();
-  v=v.replace(/^@/,'');
-  return /^[A-Za-z0-9._]{1,30}$/.test(v)?v.toLowerCase():'';
+// What you can find: same model as SEARCH_GOALS in app.html.
+// run 'profile' / 'email' = app v4 lookup (1 credit); 'name' and exports = edge function insta-finder.
+var GOALS=[
+  {id:'account',title:'Instagram account',sub:'From a name + company or city',icon:'fab fa-instagram',cost:'1 credit if found',haves:[
+    {label:'Name + company',run:'name',bulk:true,example:{first:'Gary',last:'Vaynerchuk',company:'VaynerMedia'}}]},
+  {id:'email',title:'Email',sub:'From an Instagram username or URL',icon:'fas fa-envelope',cost:'1 credit',haves:[
+    {label:'Username or URL',run:'email',bulk:true,example:'hubspot'}]},
+  {id:'profile',title:'Profile data',sub:'Bio, followers, ID, website, engagement rate',icon:'fas fa-id-card',cost:'1 credit',haves:[
+    {label:'Username or URL',run:'profile',bulk:true,example:'garyvee'}]},
+  {id:'followers',title:'Followers',sub:'Followers or following of any public account',icon:'fas fa-users',cost:'0.5 credit per person',haves:[
+    {label:'Followers of',run:'followers',exp:true,example:'hubspot'},
+    {label:'Accounts they follow',run:'following',exp:true,example:'hubspot'}]},
+  {id:'engagers',title:'Post engagers',sub:'People who liked or commented on a post',icon:'fas fa-heart',cost:'1 credit per person',haves:[
+    {label:'Post likers',run:'likers',exp:true,example:''},
+    {label:'Post commenters',run:'commenters',exp:true,example:''}]},
+  {id:'discover',title:'Find accounts',sub:'By hashtag or by keyword',icon:'fas fa-hashtag',cost:'1 credit per account',haves:[
+    {label:'Hashtag',run:'hashtag',exp:true,example:'veganrecipes'},
+    {label:'Keyword',run:'search',exp:true,example:'yoga studio miami'}]}
+];
+var EX={followers:{per:.5,min:25,max:5000,label:'Instagram username',ph:'e.g., nike'},following:{per:.5,min:25,max:5000,label:'Instagram username',ph:'e.g., nike'},
+  likers:{per:1,min:10,max:1000,label:'Instagram post or reel URL',ph:'e.g., instagram.com/p/ABC123/'},commenters:{per:1,min:10,max:2000,label:'Instagram post or reel URL',ph:'e.g., instagram.com/p/ABC123/'},
+  hashtag:{per:1,min:10,max:1000,label:'Hashtag',ph:'e.g., veganrecipes'},search:{per:1,min:5,max:250,label:'Keyword',ph:'e.g., yoga studio miami'}};
+var KIND_NAME={followers:'Followers of',following:'Followed by',likers:'Likers of',commenters:'Commenters on',hashtag:'Posting #',search:'Matching'};
+
+function renderGoals(){
+  $('goals').innerHTML=GOALS.map(function(g){return '<button class="goal" data-g="'+g.id+'"><i class="'+g.icon+'"></i><b>'+esc(g.title)+'</b><span>'+esc(g.sub)+'</span><small>'+esc(g.cost)+'</small></button>';}).join('');
+  Array.prototype.forEach.call(document.querySelectorAll('.goal'),function(b){b.onclick=function(){pick(b.getAttribute('data-g'));};});
 }
-var EMAIL_RE=/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g;
-function emailsIn(text){var out=[];(String(text||'').match(EMAIL_RE)||[]).forEach(function(e){e=e.replace(/\.$/,'').toLowerCase();if(out.indexOf(e)<0&&!/\.(png|jpg|jpeg|gif|webp)$/.test(e))out.push(e);});return out;}
+function pick(gid,hi,m){
+  goal=GOALS.filter(function(g){return g.id===gid;})[0]; if(!goal)return;
+  have=goal.haves[hi||0];
+  $('startCard').hidden=true;$('pickedCard').hidden=false;$('formCard').hidden=false;
+  $('pTitle').textContent='Find '+(goal.id==='email'?'an email':goal.id==='account'?'an Instagram account':goal.title.toLowerCase());$('pCost').textContent=goal.cost;
+  $('pHaves').innerHTML='<span>I have:</span>'+goal.haves.map(function(h,i){return '<button class="chip'+(h===have?' on':'')+'" data-h="'+i+'">'+esc(h.label)+'</button>';}).join('');
+  Array.prototype.forEach.call($('pHaves').querySelectorAll('.chip'),function(c){c.onclick=function(){pick(goal.id,+c.getAttribute('data-h'),mode);};});
+  $('modes').hidden=!have.bulk;
+  $('pExample').hidden=!have.example;
+  setMode(have.bulk?(m||'single'):'single');
+  lfTrack('insta_search_picked',{goal:goal.id,run:have.run});
+}
+function setMode(m){
+  mode=m;Array.prototype.forEach.call($('modes').querySelectorAll('button'),function(b){b.classList.toggle('on',b.getAttribute('data-mode')===m);});
+  $('singleForm').hidden=m!=='single';$('bulkForm').hidden=m!=='bulk';$('out').innerHTML='';
+  if(m==='single')renderSingle();else renderBulk();
+}
+function renderSingle(){
+  var r=have.run,h='';
+  if(r==='name'){
+    h='<div class="row"><div><label for="fFirst">First name</label><input type="text" id="fFirst" placeholder="e.g., Gary"></div><div><label for="fLast">Last name</label><input type="text" id="fLast" placeholder="e.g., Vaynerchuk"></div></div>'+
+      '<div class="row"><div><label for="fCo">Company (optional)</label><input type="text" id="fCo" placeholder="e.g., VaynerMedia"></div><div><label for="fLoc">City (optional)</label><input type="text" id="fLoc" placeholder="e.g., New York"></div></div>';
+  }else if(have.exp){
+    var k=EX[r];
+    h='<label for="fIn">'+esc(k.label)+'</label><input type="text" id="fIn" placeholder="'+esc(k.ph)+'" autocomplete="off">'+
+      '<label for="fMax">How many at most?</label><input type="number" id="fMax" min="'+k.min+'" max="'+k.max+'" step="25" value="'+Math.max(k.min,100)+'"><p class="hint" id="fCost"></p>';
+  }else{
+    h='<label for="fIn">Enter Instagram username or profile URL</label><input type="text" id="fIn" placeholder="e.g., instagram.com/garyvee" autocomplete="off">';
+  }
+  h+='<button class="btn btn--full" id="runBtn"><i class="fas fa-magic"></i> Enrich Data</button>';
+  $('singleForm').innerHTML=h;
+  $('runBtn').onclick=runSingle;
+  Array.prototype.forEach.call($('singleForm').querySelectorAll('input[type=text]'),function(i){i.onkeydown=function(e){if(e.key==='Enter')runSingle();};});
+  if($('fMax')){var sync=function(){var k=EX[r],n=clampN(k);$('fCost').textContent='Up to '+Math.ceil(n*k.per).toLocaleString('en-US')+' credits are set aside. You pay '+k.per+' per person actually returned; the rest comes straight back. '+k.min+' to '+k.max.toLocaleString('en-US')+' per export.';};$('fMax').oninput=sync;sync();}
+}
+function clampN(k){return Math.max(k.min,Math.min(k.max,parseInt(($('fMax')||{}).value,10)||k.min));}
+function example(){
+  if(mode!=='single')setMode('single');
+  var e=have.example;if(!e)return;
+  if(have.run==='name'){$('fFirst').value=e.first;$('fLast').value=e.last;$('fCo').value=e.company;}else{$('fIn').value=e;}
+  lfTrack('insta_example_clicked',{run:have.run});
+}
 
-// ---- auth ----
+// Auth and credits: the LinkFinder AI token and balance.
 function boot(){
   var p=new URLSearchParams(location.search);
-  var t=p.get('token'); if(t){try{localStorage.setItem('linkFinderToken',t);}catch(e){} history.replaceState(null,'',location.pathname);}
+  var t=p.get('token'); if(t){try{localStorage.setItem('linkFinderToken',t);}catch(e){} p.delete('token');history.replaceState(null,'',location.pathname+(p.toString()?'?'+p.toString():''));}
   try{token=t||localStorage.getItem('linkFinderToken')||localStorage.getItem('lf_token_backup');}catch(e){}
-  if(!token){$('gate').hidden=false;$('signupTop').hidden=false;try{localStorage.setItem('lf_intent','insta');}catch(e){} lfTrack('insta_finder_gate_viewed');return;}
-  $('appView').hidden=false;$('creditsBox').hidden=false;$('lfLink').hidden=false;$('buyLink').hidden=false;
-  lfTrack('insta_finder_opened');
-  refreshCredits();
-  var tab=p.get('tool'); if(tab==='followers'){tab='export';} if(tab) showTab(tab);
-  exList();
-  var q=p.get('q'); if(q){ if(tab==='email'){$('mailIn').value=q;} else {$('profIn').value=q;} }
+  if(!token){$('gate').hidden=false;$('loginBtn').hidden=false;try{localStorage.setItem('lf_intent','insta');}catch(e){} lfTrack('insta_finder_gate_viewed');return;}
+  $('nav').hidden=false;$('viewEnrich').hidden=false;$('creditsPill').hidden=false;$('logoutBtn').hidden=false;
+  renderGoals();refreshCredits();lfTrack('insta_finder_opened');
+  // Deep links from the Instagram pages: ?tool=email|profile|name|followers&q=handle
+  var tool=p.get('tool'),q=p.get('q');
+  var map={email:'email',profile:'profile',name:'account',followers:'followers',export:'followers'};
+  if(tool&&map[tool]){pick(map[tool]);if(q&&$('fIn'))$('fIn').value=q;}
 }
 function refreshCredits(){
   return fetch(CREDITS,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:token})})
-    .then(function(r){return r.ok?r.json():null;}).then(function(d){if(d){credits=Math.max(0,d.credits||0);$('credits').textContent=Math.round(credits*10)/10;}else{$('credits').textContent='?';}})
+    .then(function(r){return r.ok?r.json():null;}).then(function(d){if(d){credits=Math.max(0,d.credits||0);$('credits').textContent=Math.round(credits*10)/10;}else $('credits').textContent='?';})
     .catch(function(){$('credits').textContent='?';});
 }
-function noCredits(el){msg(el,'err','You are out of credits. <a href="/pricing"><b>Get more credits</b></a> to keep going.');lfTrack('insta_credits_exhausted');}
+function noCredits(){msg('err','You are out of credits. <a href="/app#pricing"><b>Buy credits</b></a> to keep going: they work in LinkFinder AI too.');lfTrack('insta_credits_exhausted');}
 
-// ---- backend calls ----
-function appCall(body){
-  return fetch(APP,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({token:token,is_bulk:false},body))})
-    .then(function(r){return r.text().then(function(t){var d=null;try{d=JSON.parse(t);}catch(e){} return {status:r.status,data:d};});});
-}
-function freeCall(body){
-  return fetch(FREE,{method:'POST',headers:{'Content-Type':'application/json','X-API-Secret':window.LF_API_KEY},body:JSON.stringify(body)})
-    .then(function(r){return r.text().then(function(t){var d=null;try{d=JSON.parse(t);}catch(e){} return {status:r.status,data:d};});});
-}
-function lookup(handle,isBulk){
-  return appCall({type:'instagram_profile_to_instagram_info',input_data:'https://www.instagram.com/'+handle+'/',output_type:'instagram_info',is_bulk:!!isBulk}).then(function(r){
-    if(r.status===403) return {err:'credits'};
-    var o=Array.isArray(r.data)?r.data[0]:r.data;
-    if(o&&o.data&&!o.username) o=o.data;
-    if(!o||!o.username) return {err:'notfound'};
-    return {p:o};
+// Backends.
+function handleOf(v){v=String(v||'').trim();var m=v.match(/instagram\.com\/(?!p\/|reel\/|stories\/|explore\/)([A-Za-z0-9._]{1,30})/i);if(m)return m[1].toLowerCase();v=v.replace(/^@/,'');return /^[A-Za-z0-9._]{1,30}$/.test(v)?v.toLowerCase():'';}
+function emailsIn(t){var o=[];(String(t||'').match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g)||[]).forEach(function(e){e=e.replace(/\.$/,'').toLowerCase();if(o.indexOf(e)<0&&!/\.(png|jpe?g|gif|webp)$/.test(e))o.push(e);});return o;}
+function post(url,body,extra){return fetch(url,{method:'POST',headers:Object.assign({'Content-Type':'application/json'},extra||{}),body:JSON.stringify(body)}).then(function(r){return r.text().then(function(t){var d=null;try{d=JSON.parse(t);}catch(e){}return {status:r.status,data:d};});});}
+function fn(body){return post(FN,Object.assign({token:token},body));}
+function lookup(h,bulk){
+  return post(APP,{type:'instagram_profile_to_instagram_info',input_data:'https://www.instagram.com/'+h+'/',output_type:'instagram_info',token:token,is_bulk:!!bulk}).then(function(r){
+    if(r.status===403)return {err:'credits'};
+    var o=Array.isArray(r.data)?r.data[0]:r.data; if(o&&o.data&&!o.username)o=o.data;
+    return o&&o.username?{p:o}:{err:'notfound'};
   });
 }
+var SOCIAL=/linktr\.ee|instagram\.com|facebook\.com|tiktok\.com|youtube\.com|beacons\.ai|bio\.link|lnk\.bio|linkin\.bio|taplink/i;
 function findEmails(p){
   var found=emailsIn(p.biography).map(function(e){return {email:e,source:'Bio'};});
-  if(p.businessEmail||p.public_email) found.unshift({email:String(p.businessEmail||p.public_email).toLowerCase(),source:'Business contact'});
-  var site=p.externalUrl||(p.externalUrls&&p.externalUrls[0]&&p.externalUrls[0].url)||'';
-  if(found.length||!site||/linktr\.ee|instagram\.com|facebook\.com|tiktok\.com|youtube\.com|beacons\.ai|bio\.link|lnk\.bio/i.test(site)) return Promise.resolve({emails:found,site:site});
-  return freeCall({type:'website_email_extractor',website_url:site}).then(function(r){
-    var d=r.data||{}; var list=[].concat(d.email||[],d.emails||[]).filter(Boolean);
-    list.forEach(function(e){e=String(e).toLowerCase();if(!found.some(function(f){return f.email===e;}))found.push({email:e,source:'Website'});});
-    return {emails:found,site:site};
-  }).catch(function(){return {emails:found,site:site};});
-}
-function engagement(p){
-  var posts=(p.latestPosts||[]).filter(function(x){return x&&x.likesCount!=null&&x.likesCount>=0;});
-  if(!posts.length||!p.followersCount) return null;
-  var l=0,c=0;posts.forEach(function(x){l+=x.likesCount||0;c+=x.commentsCount||0;});
-  return {posts:posts.length,avgLikes:l/posts.length,avgComments:c/posts.length,rate:(l+c)/posts.length/p.followersCount*100};
-}
-function profileHTML(p,mail){
-  var eg=engagement(p);
   var site=p.externalUrl||'';
-  var h='<div class="prof">'+(p.profilePicUrl?'<img alt="" referrerpolicy="no-referrer" src="'+esc(p.profilePicUrl)+'">':'<img alt="">')+'<div>'+
-    '<h3>'+esc(p.fullName||p.username)+' '+(p.verified?'<span class="pill">Verified</span>':'')+(p.isBusinessAccount?'<span class="pill">Business</span>':'')+(p.private?'<span class="pill">Private</span>':'')+'</h3>'+
-    '<div class="handle">@'+esc(p.username)+'</div>'+
-    '<div class="stats"><span><b>'+fmt(p.followersCount)+'</b> followers</span><span><b>'+fmt(p.followsCount)+'</b> following</span><span><b>'+fmt(p.postsCount)+'</b> posts</span></div>'+
+  if(found.length||!site||SOCIAL.test(site))return Promise.resolve(found);
+  return post(FREE,{type:'website_email_extractor',website_url:site},{'X-API-Secret':window.LF_API_KEY}).then(function(r){var d=r.data||{};[].concat(d.email||[],d.emails||[]).filter(Boolean).forEach(function(e){e=String(e).toLowerCase();if(!found.some(function(f){return f.email===e;}))found.push({email:e,source:'Website'});});return found;}).catch(function(){return found;});
+}
+function engagement(p){var ps=(p.latestPosts||[]).filter(function(x){return x&&x.likesCount!=null&&x.likesCount>=0;});if(!ps.length||!p.followersCount)return null;var l=0,c=0;ps.forEach(function(x){l+=x.likesCount||0;c+=x.commentsCount||0;});return {n:ps.length,l:l/ps.length,c:c/ps.length,rate:(l+c)/ps.length/p.followersCount*100};}
+function flat(p,mails){var eg=engagement(p);return {username:p.username,full_name:p.fullName||'',instagram_id:p.id||'',followers:p.followersCount,following:p.followsCount,posts:p.postsCount,engagement_rate:eg?eg.rate.toFixed(2)+'%':'',verified:!!p.verified,business:!!p.isBusinessAccount,category:p.businessCategoryName||'',website:p.externalUrl||'',email:mails&&mails[0]?mails[0].email:'',email_source:mails&&mails[0]?mails[0].source:'',bio:p.biography||''};}
+function profileHTML(p,mails){
+  var eg=engagement(p);
+  return '<div class="prof">'+(p.profilePicUrl?'<img alt="" referrerpolicy="no-referrer" src="'+esc(p.profilePicUrl)+'">':'<img alt="">')+'<div>'+
+    '<h3>'+esc(p.fullName||p.username)+(p.verified?'<span class="tag">Verified</span>':'')+(p.isBusinessAccount?'<span class="tag">Business</span>':'')+(p.private?'<span class="tag">Private</span>':'')+'</h3>'+
+    '<div class="handle">@'+esc(p.username)+'</div><div class="stats"><span><b>'+fmt(p.followersCount)+'</b> followers</span><span><b>'+fmt(p.followsCount)+'</b> following</span><span><b>'+fmt(p.postsCount)+'</b> posts</span></div>'+
     (p.biography?'<div class="bio">'+esc(p.biography)+'</div>':'')+
     '<dl class="kv"><dt>Profile</dt><dd><a href="https://www.instagram.com/'+esc(p.username)+'/" target="_blank" rel="noopener">instagram.com/'+esc(p.username)+'</a></dd>'+
-    (site?'<dt>Website</dt><dd><a href="'+esc(site)+'" target="_blank" rel="noopener nofollow">'+esc(site)+'</a></dd>':'')+
-    (p.businessCategoryName?'<dt>Category</dt><dd>'+esc(p.businessCategoryName)+'</dd>':'')+
+    (p.externalUrl?'<dt>Website</dt><dd>'+esc(p.externalUrl)+'</dd>':'')+(p.businessCategoryName?'<dt>Category</dt><dd>'+esc(p.businessCategoryName)+'</dd>':'')+
     (p.id?'<dt>Instagram ID</dt><dd>'+esc(p.id)+'</dd>':'')+
-    (eg?'<dt>Engagement rate</dt><dd><b>'+eg.rate.toFixed(2)+'%</b> over the last '+eg.posts+' posts ('+fmt(Math.round(eg.avgLikes))+' likes, '+fmt(Math.round(eg.avgComments))+' comments on average)</dd>':'');
-  if(mail){h+='<dt>Email</dt><dd>'+(mail.emails.length?mail.emails.map(function(m){return '<b>'+esc(m.email)+'</b> <span class="pill">'+esc(m.source)+'</span>';}).join('<br>'):'None public')+'</dd>';}
-  return h+'</dl></div></div>';
+    (eg?'<dt>Engagement rate</dt><dd><b>'+eg.rate.toFixed(2)+'%</b> over the last '+eg.n+' posts ('+fmt(Math.round(eg.l))+' likes, '+fmt(Math.round(eg.c))+' comments on average)</dd>':'')+
+    (mails?'<dt>Email</dt><dd>'+(mails.length?mails.map(function(m){return '<b>'+esc(m.email)+'</b> <span class="tag">'+esc(m.source)+'</span>';}).join('<br>'):'No public email')+'</dd>':'')+
+    '</dl></div></div>';
 }
-function busy(btn,on,label){btn.disabled=on;if(on){btn.dataset.l=btn.innerHTML;btn.innerHTML='<i class="fas fa-spinner fa-spin"></i> '+label;}else if(btn.dataset.l){btn.innerHTML=btn.dataset.l;}}
+function busy(on,label){var b=$('runBtn');if(!b)return;b.disabled=on;if(on){b.dataset.l=b.innerHTML;b.innerHTML='<i class="fas fa-spinner fa-spin"></i> '+(label||'Working…');}else if(b.dataset.l)b.innerHTML=b.dataset.l;}
+function saveLocal(entry){try{var a=JSON.parse(localStorage.getItem('lf_insta_history')||'[]');a.unshift(Object.assign({at:new Date().toISOString()},entry));localStorage.setItem('lf_insta_history',JSON.stringify(a.slice(0,50)));localStorage.setItem('lf_enrich_count',String((parseInt(localStorage.getItem('lf_enrich_count')||'0',10)||0)+1));}catch(e){}}
 
-// ---- single profile / email ----
-function runSingle(withMail){
-  var inp=withMail?$('mailIn'):$('profIn'), out=withMail?$('mailRes'):$('profRes'), btn=withMail?$('mailBtn'):$('profBtn');
-  var h=handleOf(inp.value); if(!h){msg(out,'err','Enter an Instagram username like <b>garyvee</b> or a profile URL.');return;}
-  if(credits!==null&&credits<1){noCredits(out);return;}
-  busy(btn,true,'Looking up…');msg(out,'info','Reading @'+esc(h)+'…');
-  lfTrack(withMail?'insta_email_search':'insta_profile_search');
-  lookup(h).then(function(r){
-    if(r.err==='credits'){noCredits(out);return;}
-    if(r.err){msg(out,'err','No public Instagram account found for @'+esc(h)+'. Check the spelling.');lfTrack('insta_not_found',{tool:withMail?'email':'profile'});return;}
-    var go=withMail?findEmails(r.p):Promise.resolve(null);
-    return go.then(function(mail){
-      out.innerHTML=profileHTML(r.p,mail)+(withMail?'':'<p class="hint"><a href="#" id="toMail">Find this account\'s email →</a></p>');
-      var tm=$('toMail'); if(tm) tm.onclick=function(e){e.preventDefault();$('mailIn').value=h;showTab('email');runSingle(true);};
-      lfTrack(withMail?'insta_email_result':'insta_profile_result',{found_email:!!(mail&&mail.emails.length)});
-      try{localStorage.setItem('lf_enrich_count',String((parseInt(localStorage.getItem('lf_enrich_count')||'0',10)||0)+1));}catch(e){}
-      refreshCredits();
+// Single lookup.
+function runSingle(){
+  var r=have.run;
+  if(r==='name')return runName();
+  if(have.exp)return runExport();
+  var h=handleOf($('fIn').value); if(!h){msg('err','Enter an Instagram username like <b>garyvee</b> or a profile URL.');return;}
+  if(credits!==null&&credits<1){noCredits();return;}
+  busy(true,'Looking up…');msg('info','Reading @'+esc(h)+'…');lfTrack('insta_lookup',{run:r});
+  lookup(h).then(function(x){
+    if(x.err==='credits'){noCredits();return;}
+    if(x.err){msg('err','No public Instagram account found for @'+esc(h)+'. Check the spelling.');return;}
+    return (r==='email'?findEmails(x.p):Promise.resolve(null)).then(function(m){
+      $('out').innerHTML=profileHTML(x.p,m)+(r==='profile'?'<div class="actions"><button class="btn btn--ghost" id="toEmail"><i class="fas fa-envelope"></i> Find their email</button></div>':'');
+      if($('toEmail'))$('toEmail').onclick=function(){pick('email');$('fIn').value=h;runSingle();};
+      saveLocal({what:r==='email'?'Email':'Profile data',input:'@'+h,result:r==='email'?(m&&m[0]?m[0].email:'no public email'):fmt(x.p.followersCount)+' followers'});
+      lfTrack('insta_lookup_result',{run:r,email_found:!!(m&&m.length)});refreshCredits();
     });
-  }).catch(function(){msg(out,'err','Something went wrong. Try again in a moment.');}).then(function(){busy(btn,false);});
+  }).catch(function(){msg('err','Something went wrong. Try again in a moment.');}).then(function(){busy(false);});
 }
-
-// ---- name -> instagram (edge function, 1 credit when found) ----
-var FN='https://snxhsboboatjywgwdeds.supabase.co/functions/v1/insta-finder';
-function fnCall(body){return fetch(FN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({token:token},body))}).then(function(r){return r.json().catch(function(){return {};}).then(function(d){return {status:r.status,data:d};});});}
 function runName(){
-  var out=$('nameRes'),btn=$('nameBtn');
-  var f=$('nFirst').value.trim(),l=$('nLast').value.trim();
-  if(!f&&!l){msg(out,'err','Enter at least a first or last name.');return;}
-  busy(btn,true,'Searching…');lfTrack('insta_name_search');
-  fnCall({action:'name',first_name:f,last_name:l,company:$('nCo').value.trim(),location:$('nLoc').value.trim()}).then(function(r){
-    if(r.status===402){noCredits(out);return;}
-    if(r.status!==200){msg(out,'err',esc((r.data&&r.data.error)||'Something went wrong. Try again in a moment.'));return;}
-    var h=handleOf(r.data.instagram_url);
-    if(!h){msg(out,'err','No Instagram account found for that name, and no credit was used. Adding the company or city helps.');lfTrack('insta_name_not_found');return;}
-    out.innerHTML='<div class="msg msg--ok">Found: <a href="https://www.instagram.com/'+esc(h)+'/" target="_blank" rel="noopener"><b>@'+esc(h)+'</b></a> (1 credit)</div><p><button class="btn btn--ghost" id="nameMore">Get the full profile and email (1 credit)</button></p>';
-    $('nameMore').onclick=function(){$('mailIn').value=h;showTab('email');runSingle(true);};
-    lfTrack('insta_name_result');refreshCredits();
-  }).catch(function(){msg(out,'err','Something went wrong. Try again in a moment.');}).then(function(){busy(btn,false);});
+  var f=$('fFirst').value.trim(),l=$('fLast').value.trim();
+  if(!f&&!l){msg('err','Enter at least a first or last name.');return;}
+  busy(true,'Searching…');lfTrack('insta_name_search');
+  fn({action:'name',first_name:f,last_name:l,company:$('fCo').value.trim(),location:$('fLoc').value.trim()}).then(function(x){
+    if(x.status===402){noCredits();return;}
+    if(x.status!==200){msg('err',esc((x.data&&x.data.error)||'Something went wrong.'));return;}
+    var h=handleOf(x.data.instagram_url);
+    if(!h){msg('err','No Instagram account found for that name, and no credit was used. Adding the company or city helps.');saveLocal({what:'Instagram account',input:f+' '+l,result:'not found'});return;}
+    $('out').innerHTML='<div class="msg msg--ok">Found: <a href="https://www.instagram.com/'+esc(h)+'/" target="_blank" rel="noopener"><b>@'+esc(h)+'</b></a> · 1 credit</div><div class="actions"><button class="btn btn--ghost" id="toEmail"><i class="fas fa-envelope"></i> Get their profile and email (1 credit)</button></div>';
+    $('toEmail').onclick=function(){pick('email');$('fIn').value=h;runSingle();};
+    saveLocal({what:'Instagram account',input:f+' '+l,result:'@'+h});refreshCredits();
+  }).catch(function(){msg('err','Something went wrong. Try again in a moment.');}).then(function(){busy(false);});
 }
 
-// ---- exports ----
-var EX={followers:{per:.5,min:25,max:5000,label:'Instagram username',ph:'nike'},following:{per:.5,min:25,max:5000,label:'Instagram username',ph:'nike'},
-  likers:{per:1,min:10,max:1000,label:'Post or reel link',ph:'https://www.instagram.com/p/ABC123/'},commenters:{per:1,min:10,max:2000,label:'Post or reel link',ph:'https://www.instagram.com/p/ABC123/'},
-  hashtag:{per:1,min:10,max:1000,label:'Hashtag',ph:'veganrecipes'},search:{per:1,min:5,max:250,label:'Keyword',ph:'yoga studio miami'}};
-var KIND_NAME={followers:'Followers of',following:'Followed by',likers:'Likers of',commenters:'Commenters on',hashtag:'Posting #',search:'Matching'};
-function exSync(){
-  var k=EX[$('exKind').value];$('exLabel').textContent=k.label;$('exIn').placeholder=k.ph;
-  var n=Math.max(k.min,Math.min(k.max,parseInt($('exMax').value,10)||k.min));
-  $('exCost').textContent='Up to '+Math.ceil(n*k.per).toLocaleString('en-US')+' credits are set aside; you pay only for the people actually returned ('+k.per+' each), the rest comes straight back. Between '+k.min+' and '+k.max.toLocaleString('en-US')+' per export.';
-}
-var exRows=[];
-function rowsTable(rows){
-  var cols=['username','full_name','followers','email','website','comment','post_url','is_verified','is_private'].filter(function(c){return rows.some(function(r){return r[c]!=null&&r[c]!=='';});});
-  return '<table><thead><tr>'+cols.map(function(c){return '<th>'+esc(c.replace(/_/g,' '))+'</th>';}).join('')+'</tr></thead><tbody>'+rows.slice(0,200).map(function(r){return '<tr>'+cols.map(function(c){var v=r[c];if(c==='username')return '<td><a href="https://www.instagram.com/'+esc(v)+'/" target="_blank" rel="noopener">@'+esc(v)+'</a></td>';return '<td>'+esc(v==null?'':String(v).slice(0,140))+'</td>';}).join('')+'</tr>';}).join('')+'</tbody></table>'+(rows.length>200?'<p class="hint">Showing 200 of '+rows.length+'. The CSV has all of them.</p>':'');
-}
-function exShowDone(d){
-  exRows=d.items||[];
-  var out=$('exRes');
-  if(!exRows.length){msg(out,'info','No accounts came back'+(d.error?' ('+esc(d.error)+')':'')+'. Nothing was charged: your credits are back.');return;}
-  out.innerHTML='<div class="msg msg--ok"><b>'+exRows.length.toLocaleString('en-US')+'</b> accounts, '+d.credits_charged+' credits.</div>'+
-    '<div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.7rem"><button class="btn btn--ig" id="exCsv"><i class="fas fa-download"></i> Download CSV</button><button class="btn btn--ghost" id="exEnrich"><i class="fas fa-envelope"></i> Get their profiles and emails (Bulk, 1 credit each)</button></div>'+rowsTable(exRows);
-  $('exCsv').onclick=function(){csvDownload(exRows,'instagram-'+(d.kind||'export'));};
-  $('exEnrich').onclick=function(){$('bulkIn').value=exRows.slice(0,200).map(function(r){return r.username;}).join('\n');showTab('bulk');lfTrack('insta_export_to_bulk',{rows:Math.min(200,exRows.length)});};
-  lfTrack('insta_export_done',{kind:d.kind,rows:exRows.length});
-}
-function exPoll(id,tries){
-  fnCall({action:'status',id:id}).then(function(r){
-    var d=r.data||{};
-    if(d.status==='running'){msg($('exRes'),'info','<i class="fas fa-spinner fa-spin"></i> Exporting… this usually takes 20 seconds to a few minutes. You can leave this page: the export finishes on its own and shows under "Your exports".');if(tries<200)setTimeout(function(){exPoll(id,tries+1);},6000);return;}
-    busy($('exBtn'),false);refreshCredits();exList();
-    if(d.status==='done')exShowDone(d);else msg($('exRes'),'err','The export failed'+(d.error?' ('+esc(d.error)+')':'')+'. Your credits are back.');
-  }).catch(function(){setTimeout(function(){exPoll(id,tries+1);},8000);});
-}
+// Exports (edge function insta-finder).
 function runExport(){
-  var kind=$('exKind').value,k=EX[kind],out=$('exRes'),btn=$('exBtn');
-  var target=$('exIn').value.trim(); if(!target){msg(out,'err','Fill in the '+k.label.toLowerCase()+'.');return;}
-  var n=Math.max(k.min,Math.min(k.max,parseInt($('exMax').value,10)||k.min));
-  busy(btn,true,'Starting…');
-  fnCall({action:'start',kind:kind,target:target,max:n}).then(function(r){
-    var d=r.data||{};
-    if(r.status===402){busy(btn,false);msg(out,'err','This export sets aside '+d.needed+' credits and you have '+Math.floor(d.credits||0)+'. Lower the number (you can afford about '+(d.max_affordable||0)+') or <a href="/pricing"><b>get more credits</b></a>.');return;}
-    if(r.status!==200||!d.id){busy(btn,false);msg(out,'err',esc(d.error||'The export could not start. No credits were used.'));return;}
-    lfTrack('insta_export_started',{kind:kind,max:n});refreshCredits();exPoll(d.id,0);
-  }).catch(function(){busy(btn,false);msg(out,'err','Something went wrong. Try again in a moment.');});
+  var r=have.run,k=EX[r],target=$('fIn').value.trim();
+  if(!target){msg('err','Fill in the '+k.label.toLowerCase()+'.');return;}
+  var n=clampN(k);busy(true,'Starting…');
+  fn({action:'start',kind:r,target:target,max:n}).then(function(x){
+    var d=x.data||{};
+    if(x.status===402){busy(false);msg('err','This export sets aside '+d.needed+' credits and you have '+Math.floor(d.credits||0)+'. Ask for fewer (about '+(d.max_affordable||0)+' fit) or <a href="/app#pricing"><b>buy credits</b></a>.');return;}
+    if(x.status!==200||!d.id){busy(false);msg('err',esc(d.error||'The export could not start. No credits were used.'));return;}
+    lfTrack('insta_export_started',{kind:r,max:n});refreshCredits();poll(d.id,0);
+  }).catch(function(){busy(false);msg('err','Something went wrong. Try again in a moment.');});
 }
-function exList(){
-  fnCall({action:'list'}).then(function(r){
-    var runs=(r.data&&r.data.runs)||[]; if(!runs.length){$('exList').innerHTML='';return;}
-    $('exList').innerHTML='<h4 style="margin:1.2rem 0 .3rem">Your exports</h4><table><thead><tr><th>Export</th><th>Status</th><th>Accounts</th><th>Credits</th><th></th></tr></thead><tbody>'+runs.map(function(x){
-      return '<tr><td>'+esc(KIND_NAME[x.kind]||x.kind)+' '+esc(x.target||'')+'</td><td>'+esc(x.status)+'</td><td>'+(x.items_count==null?'–':x.items_count)+'</td><td>'+(x.credits_charged==null?(x.credits_reserved+' set aside'):x.credits_charged)+'</td><td>'+(x.status==='done'&&x.items_count?'<a href="#" data-run="'+esc(x.id)+'">Open</a>':'')+'</td></tr>';}).join('')+'</tbody></table>';
-    Array.prototype.forEach.call($('exList').querySelectorAll('[data-run]'),function(a){a.onclick=function(e){e.preventDefault();fnCall({action:'status',id:a.getAttribute('data-run')}).then(function(r){exShowDone(r.data||{});});};});
-  }).catch(function(){});
-}
-function csvDownload(rows,name){
-  var cols=[];rows.forEach(function(r){Object.keys(r).forEach(function(c){if(cols.indexOf(c)<0)cols.push(c);});});
-  var csv=cols.join(',')+'\n'+rows.map(function(r){return cols.map(function(c){var v=r[c]==null?'':String(r[c]);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}).join(',');}).join('\n');
-  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download=name+'-'+new Date().toISOString().slice(0,10)+'.csv';a.click();
+function poll(id,tries){
+  fn({action:'status',id:id}).then(function(x){
+    var d=x.data||{};
+    if(d.status==='running'){msg('info','<i class="fas fa-spinner fa-spin"></i> Exporting… usually 20 seconds to a few minutes. You can leave: it finishes on its own and waits for you in History.');if(tries<300)setTimeout(function(){poll(id,tries+1);},6000);return;}
+    busy(false);refreshCredits();
+    if(d.status==='done')showRows(d.items||[],(KIND_NAME[d.kind]||'')+' '+(d.target||''),d.credits_charged,d.kind);
+    else msg('err','The export failed'+(d.error?' ('+esc(d.error)+')':'')+'. Your credits are back.');
+  }).catch(function(){setTimeout(function(){poll(id,tries+1);},8000);});
 }
 
-// ---- bulk ----
-function runBulk(){
-  var out=$('bulkRes'),btn=$('bulkBtn'),prog=$('bulkProg');
-  var seen={},list=$('bulkIn').value.split(/\n|,/).map(handleOf).filter(function(h){if(!h||seen[h])return false;seen[h]=1;return true;}).slice(0,200);
-  if(!list.length){msg(out,'err','Paste at least one Instagram username or URL.');return;}
-  if(credits!==null&&credits<list.length){msg(out,'err','This list needs '+list.length+' credits and you have '+Math.floor(credits)+'. <a href="/pricing"><b>Get more credits</b></a> or shorten the list.');return;}
-  var withMail=$('bulkMail').checked; bulkRows=[]; $('bulkCsv').hidden=true;
-  busy(btn,true,'Running…');prog.hidden=false;prog.firstChild.style.width='0';
-  out.innerHTML='<table><thead><tr><th>Username</th><th>Name</th><th>Followers</th><th>Website</th>'+(withMail?'<th>Email</th>':'')+'<th>Status</th></tr></thead><tbody id="bulkBody"></tbody></table>';
-  lfTrack('insta_bulk_started',{rows:list.length,with_email:withMail});
-  var i=0,stop=false;
-  function next(){
-    if(stop||i>=list.length){done();return;}
-    var h=list[i++];
-    lookup(h,true).then(function(r){
-      if(r.err==='credits'){stop=true;add({username:h,status:'Out of credits'});return;}
-      if(r.err){add({username:h,status:'Not found'});return;}
-      var p=r.p;
-      return (withMail?findEmails(p):Promise.resolve(null)).then(function(m){
-        var eg=engagement(p);
-        add({username:p.username,instagram_id:p.id||'',engagement_rate:eg?eg.rate.toFixed(2)+'%':'',full_name:p.fullName||'',followers:p.followersCount,following:p.followsCount,posts:p.postsCount,verified:!!p.verified,business:!!p.isBusinessAccount,category:p.businessCategoryName||'',website:p.externalUrl||'',email:m&&m.emails.length?m.emails[0].email:'',email_source:m&&m.emails.length?m.emails[0].source:'',bio:p.biography||'',status:'Found'});
-      });
-    }).catch(function(){add({username:h,status:'Error'});}).then(function(){prog.firstChild.style.width=Math.round(i/list.length*100)+'%';setTimeout(next,250);});
+// Results table (exports and lists).
+function table(rows){
+  var cols=['username','first_name','last_name','full_name','followers','engagement_rate','email','website','category','comment','post_url','status'].filter(function(c){return rows.some(function(r){return r[c]!=null&&r[c]!=='';});});
+  return '<table><thead><tr>'+cols.map(function(c){return '<th>'+esc(c.replace(/_/g,' '))+'</th>';}).join('')+'</tr></thead><tbody>'+rows.slice(0,200).map(function(r){return '<tr>'+cols.map(function(c){var v=r[c];if(c==='username'&&v)return '<td><a href="https://www.instagram.com/'+esc(v)+'/" target="_blank" rel="noopener">@'+esc(v)+'</a></td>';return '<td>'+esc(v==null?'':(c==='followers'?fmt(v):String(v).slice(0,140)))+'</td>';}).join('')+'</tr>';}).join('')+'</tbody></table>'+(rows.length>200?'<p class="hint" style="margin-top:.5rem">Showing 200 of '+rows.length.toLocaleString('en-US')+'. The CSV has all of them.</p>':'');
+}
+function showRows(rows,title,charged,kind){
+  lastRows=rows;
+  if(!rows.length){msg('info','No accounts came back. Nothing was charged.');return;}
+  $('out').innerHTML='<div class="msg msg--ok"><b>'+rows.length.toLocaleString('en-US')+'</b> accounts · '+esc(title)+(charged!=null?' · '+charged+' credits':'')+'</div>'+
+    '<div class="actions"><button class="btn" id="csvBtn"><i class="fas fa-download"></i> Export CSV</button>'+(kind?'<button class="btn btn--ghost" id="enrichBtn"><i class="fas fa-envelope"></i> Get their profiles and emails (1 credit each)</button>':'')+'</div>'+table(rows);
+  $('csvBtn').onclick=function(){csv(lastRows,'insta-finder-'+(kind||'list'));};
+  if($('enrichBtn'))$('enrichBtn').onclick=function(){var list=lastRows.slice(0,500).map(function(r){return r.username;}).join('\n');pick('email',0,'bulk');$('pasteIn').value=list;lfTrack('insta_export_to_bulk',{rows:Math.min(500,lastRows.length)});window.scrollTo(0,0);};
+  if(kind)lfTrack('insta_export_done',{kind:kind,rows:rows.length});
+}
+function csv(rows,name){
+  var cols=[];rows.forEach(function(r){Object.keys(r).forEach(function(c){if(cols.indexOf(c)<0)cols.push(c);});});
+  var t=cols.join(',')+'\n'+rows.map(function(r){return cols.map(function(c){var v=r[c]==null?'':String(r[c]);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}).join(',');}).join('\n');
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv'}));a.download=name+'-'+new Date().toISOString().slice(0,10)+'.csv';a.click();
+  lfTrack('insta_csv_downloaded',{rows:rows.length});
+}
+
+// Bulk: CSV or paste, like the app's Upload CSV.
+function renderBulk(){
+  var isName=have.run==='name';
+  $('csvHint').textContent=isName?'Columns: first name, last name, and optionally company and city.':'One column of Instagram usernames or profile URLs.';
+  $('pasteIn').placeholder=isName?'Gary Vaynerchuk, VaynerMedia\nMelanie Perkins, Canva':'garyvee\nhubspot\nhttps://www.instagram.com/nike/';
+  $('pasteIn').value='';$('colPick').innerHTML='';csvData=null;$('csvFile').value='';
+}
+function onCsv(file){
+  var rd=new FileReader();rd.onload=function(){
+    var parsed=lfCsvRows(String(rd.result||''));
+    var hs=parsed.headers||[],rows=parsed.rows||[];
+    if(hs.length===1&&handleOf(hs[0])&&!/^(username|user|instagram|handle|account|profile|url|ig)s?$/i.test(hs[0].trim())){rows.unshift([hs[0]]);hs=['instagram'];}
+    csvData={headers:hs,rows:rows};
+    var opt=function(sel){return hs.map(function(h,i){return '<option value="'+i+'"'+(i===sel?' selected':'')+'>'+esc(h||('Column '+(i+1)))+'</option>';}).join('');};
+    if(have.run==='name'){
+      var fi=lfFindColumn(hs,'first_name'),li=lfFindColumn(hs,'last_name'),ni=fi>=0?-1:lfFindColumn(hs,'full_name'),ci=lfFindColumn(hs,'company'),lo=lfFindColumn(hs,'location');
+      $('colPick').innerHTML='<div class="row"><div><label>Full name column</label><select id="cName"><option value="-1">(use first + last)</option>'+opt(ni)+'</select></div><div><label>Company column</label><select id="cCo"><option value="-1">(none)</option>'+opt(ci)+'</select></div></div>'+
+        '<div class="row"><div><label>First name</label><select id="cFirst"><option value="-1">(none)</option>'+opt(fi)+'</select></div><div><label>Last name</label><select id="cLast"><option value="-1">(none)</option>'+opt(li)+'</select></div></div><input type="hidden" id="cLoc" value="'+lo+'">';
+    }else{
+      var ui=-1;hs.forEach(function(h,i){if(ui<0&&/insta|user|handle|\big\b|account|profile|url/i.test(h))ui=i;});if(ui<0)ui=0;
+      $('colPick').innerHTML='<label>Instagram username or URL column</label><select id="cUser">'+opt(ui)+'</select>';
+    }
+    $('csvHint').textContent=file.name+': '+rows.length.toLocaleString('en-US')+' rows';
+    lfTrack('insta_csv_uploaded',{rows:rows.length});try{localStorage.setItem('lf_csv_uploaded_ever','1');}catch(e){}
+  };rd.readAsText(file);
+}
+function bulkItems(){
+  var isName=have.run==='name',items=[];
+  if(csvData){
+    csvData.rows.forEach(function(r){
+      if(isName){var ni=+$('cName').value,fi=+$('cFirst').value,li=+$('cLast').value,ci=+$('cCo').value,lo=+$('cLoc').value,first,last;
+        if(ni>=0){var parts=lfCsvNormalizeName(r[ni]||'').trim().split(/\s+/);first=parts.shift()||'';last=parts.join(' ');}else{first=fi>=0?(r[fi]||''):'';last=li>=0?(r[li]||''):'';}
+        if(first||last)items.push({first:first,last:last,company:ci>=0?(r[ci]||''):'',location:lo>=0?(r[lo]||''):''});}
+      else{var h=handleOf(r[+$('cUser').value]);if(h)items.push({h:h});}
+    });
+  }else{
+    $('pasteIn').value.split(/\n/).forEach(function(line){line=line.trim();if(!line)return;
+      if(isName){var bits=line.split(',');var parts=bits[0].trim().split(/\s+/);items.push({first:parts.shift()||'',last:parts.join(' '),company:(bits[1]||'').trim(),location:(bits[2]||'').trim()});}
+      else{var h=handleOf(line);if(h)items.push({h:h});}});
   }
-  function add(row){bulkRows.push(row);var tr=document.createElement('tr');tr.innerHTML='<td>@'+esc(row.username)+'</td><td>'+esc(row.full_name||'')+'</td><td>'+fmt(row.followers)+'</td><td>'+esc(row.website||'')+'</td>'+(withMail?'<td>'+esc(row.email||'')+'</td>':'')+'<td>'+esc(row.status)+'</td>';$('bulkBody').appendChild(tr);}
-  function done(){busy(btn,false);$('bulkCsv').hidden=!bulkRows.length;var f=bulkRows.filter(function(r){return r.status==='Found';}).length;lfTrack('insta_bulk_done',{rows:list.length,found:f});refreshCredits();try{localStorage.setItem('lf_csv_uploaded_ever','1');}catch(e){}}
+  var seen={};items=items.filter(function(x){var k=x.h||(x.first+'|'+x.last+'|'+x.company).toLowerCase();if(seen[k])return false;seen[k]=1;return true;});
+  return items.slice(0,500);
+}
+function runBulk(){
+  var items=bulkItems(),r=have.run;
+  if(!items.length){msg('err','Add at least one row: upload a CSV or paste one per line.');return;}
+  if(credits!==null&&credits<Math.min(items.length,r==='name'?1:items.length)){msg('err','This list needs up to '+items.length+' credits and you have '+Math.floor(credits)+'. <a href="/app#pricing"><b>Buy credits</b></a> or shorten the list.');return;}
+  var btn=$('bulkRun');btn.disabled=true;var rows=[],i=0,stop=false;
+  $('out').innerHTML='<div class="prog"><i id="pg"></i></div><p class="hint" style="margin:.5rem 0 0" id="pgt"></p><div id="live"></div>';
+  lfTrack('insta_bulk_started',{run:r,rows:items.length});
+  function next(){
+    if(stop||i>=items.length)return done();
+    var it=items[i++],p;
+    if(r==='name'){
+      p=fn({action:'name',first_name:it.first,last_name:it.last,company:it.company,location:it.location}).then(function(x){
+        if(x.status===402){stop=true;rows.push({first_name:it.first,last_name:it.last,company:it.company,status:'Out of credits'});return;}
+        var h=handleOf(x.data&&x.data.instagram_url);rows.push({first_name:it.first,last_name:it.last,company:it.company,username:h,instagram_url:h?'https://www.instagram.com/'+h+'/':'',status:h?'Found':'Not found'});});
+    }else{
+      p=lookup(it.h,true).then(function(x){
+        if(x.err==='credits'){stop=true;rows.push({username:it.h,status:'Out of credits'});return;}
+        if(x.err){rows.push({username:it.h,status:'Not found'});return;}
+        return (r==='email'?findEmails(x.p):Promise.resolve(null)).then(function(m){rows.push(Object.assign(flat(x.p,m),{status:'Found'}));});});
+    }
+    p.catch(function(){rows.push({username:it.h||'',first_name:it.first||'',status:'Error'});}).then(function(){
+      $('pg').style.width=Math.round(i/items.length*100)+'%';$('pgt').textContent=i+' of '+items.length+' done';
+      if(i%10===0||i===items.length)$('live').innerHTML=table(rows);
+      setTimeout(next,200);});
+  }
+  function done(){
+    btn.disabled=false;refreshCredits();var f=rows.filter(function(x){return x.status==='Found';}).length;
+    showRows(rows,f+' found of '+items.length,null,null);
+    saveLocal({what:'List: '+goal.title,input:items.length+' rows',result:f+' found'});
+    lfTrack('insta_bulk_done',{run:r,rows:items.length,found:f});
+  }
   next();
 }
-function downloadCsv(){
-  var cols=['username','instagram_id','full_name','followers','following','posts','engagement_rate','verified','business','category','website','email','email_source','bio','status'];
-  var csv=cols.join(',')+'\n'+bulkRows.map(function(r){return cols.map(function(c){var v=r[c]==null?'':String(r[c]);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}).join(',');}).join('\n');
-  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='insta-finder-'+new Date().toISOString().slice(0,10)+'.csv';a.click();
-  lfTrack('insta_bulk_csv_downloaded',{rows:bulkRows.length});
+
+// History.
+function renderHistory(){
+  $('histExports').innerHTML='<p class="hint" style="margin:0">Loading exports…</p>';
+  fn({action:'list'}).then(function(x){
+    var runs=(x.data&&x.data.runs)||[];
+    $('histExports').innerHTML='<h3 style="font-size:1rem;margin:0 0 .3rem">Exports</h3>'+(runs.length?'<table><thead><tr><th>Export</th><th>Date</th><th>Status</th><th>Accounts</th><th>Credits</th><th></th></tr></thead><tbody>'+runs.map(function(r){
+      return '<tr><td>'+esc(KIND_NAME[r.kind]||r.kind)+' '+esc(r.target||'')+'</td><td>'+esc(String(r.created_at||'').slice(0,10))+'</td><td>'+esc(r.status)+'</td><td>'+(r.items_count==null?'–':r.items_count)+'</td><td>'+(r.credits_charged==null?r.credits_reserved+' set aside':r.credits_charged)+'</td><td>'+(r.status==='done'&&r.items_count?'<a href="#" data-run="'+esc(r.id)+'">Open</a>':'')+'</td></tr>';}).join('')+'</tbody></table>':'<p class="hint" style="margin:0">No exports yet.</p>');
+    Array.prototype.forEach.call($('histExports').querySelectorAll('[data-run]'),function(a){a.onclick=function(e){e.preventDefault();fn({action:'status',id:a.getAttribute('data-run')}).then(function(y){var d=y.data||{};show('enrich');var g=d.kind==='likers'||d.kind==='commenters'?'engagers':d.kind==='hashtag'||d.kind==='search'?'discover':'followers';var gg=GOALS.filter(function(z){return z.id===g;})[0];pick(g,Math.max(0,gg.haves.findIndex(function(h){return h.run===d.kind;})));showRows(d.items||[],(KIND_NAME[d.kind]||'')+' '+(d.target||''),d.credits_charged,d.kind);});};});
+  }).catch(function(){$('histExports').innerHTML='';});
+  var loc=[];try{loc=JSON.parse(localStorage.getItem('lf_insta_history')||'[]');}catch(e){}
+  $('histLocal').innerHTML='<h3 style="font-size:1rem;margin:1.4rem 0 .3rem">Lookups in this browser</h3>'+(loc.length?'<table><thead><tr><th>Search</th><th>Input</th><th>Result</th><th>Date</th></tr></thead><tbody>'+loc.map(function(x){return '<tr><td>'+esc(x.what)+'</td><td>'+esc(x.input)+'</td><td>'+esc(x.result)+'</td><td>'+esc(String(x.at).slice(0,10))+'</td></tr>';}).join('')+'</tbody></table>':'<p class="hint" style="margin:0">No lookups yet.</p>');
+}
+function show(v){
+  Array.prototype.forEach.call($('nav').querySelectorAll('button'),function(b){b.classList.toggle('on',b.getAttribute('data-view')===v);});
+  $('viewEnrich').hidden=v!=='enrich';$('viewHistory').hidden=v!=='history';
+  if(v==='history')renderHistory();
 }
 
-function showTab(id){
-  if(!$('p-'+id)) return;
-  Array.prototype.forEach.call(document.querySelectorAll('.tab'),function(t){t.classList.toggle('on',t.dataset.p===id);});
-  Array.prototype.forEach.call(document.querySelectorAll('.panel'),function(p){p.classList.toggle('on',p.id==='p-'+id);});
-  lfTrack('insta_tab_opened',{tab:id});
-}
-document.querySelectorAll('.tab').forEach(function(t){t.addEventListener('click',function(){showTab(t.dataset.p);});});
-$('profBtn').onclick=function(){runSingle(false);};$('mailBtn').onclick=function(){runSingle(true);};
-$('profIn').onkeydown=function(e){if(e.key==='Enter')runSingle(false);};$('mailIn').onkeydown=function(e){if(e.key==='Enter')runSingle(true);};
-$('nameBtn').onclick=runName;$('bulkBtn').onclick=runBulk;$('bulkCsv').onclick=downloadCsv;$('exBtn').onclick=runExport;$('exKind').onchange=exSync;$('exMax').oninput=exSync;exSync();
+Array.prototype.forEach.call($('nav').querySelectorAll('button'),function(b){b.onclick=function(){show(b.getAttribute('data-view'));};});
+Array.prototype.forEach.call($('modes').querySelectorAll('button'),function(b){b.onclick=function(){setMode(b.getAttribute('data-mode'));};});
+$('pChange').onclick=function(){$('startCard').hidden=false;$('pickedCard').hidden=true;$('formCard').hidden=true;$('modes').hidden=true;};
+$('pExample').onclick=example;
+$('listBtn').onclick=function(){pick('email',0,'bulk');};
+$('csvPick').onclick=function(){$('csvFile').click();};
+$('csvFile').onchange=function(){if(this.files[0])onCsv(this.files[0]);};
+var drop=document.querySelector('.drop');drop.ondragover=function(e){e.preventDefault();};drop.ondrop=function(e){e.preventDefault();if(e.dataTransfer.files[0])onCsv(e.dataTransfer.files[0]);};
+$('bulkRun').onclick=runBulk;
+$('logoutBtn').onclick=function(){try{localStorage.removeItem('linkFinderToken');localStorage.removeItem('lf_token_backup');}catch(e){} location.href='/';};
 boot();
 })();
 </script>
