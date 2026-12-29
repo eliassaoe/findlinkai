@@ -31,7 +31,7 @@ authority). Same account, same credits.
 | Name (+ company, city) → Instagram URL | type `instagram_profile_finder`, free-tools worker only | free (not charged; rate limit 5/min, 20/h per IP). The app path returns "Workflow execution failed" for it |
 | Email | bio regex, then `website_email_extractor` on the bio website (skips link-in-bio sites) | no extra cost |
 | Engagement rate | computed in the browser from the latest posts: (avg likes + avg comments) / followers | no extra cost |
-| Follower export | **not automated**. Requests are logged through `linkfinder-request-feature` (type `instagram_follower_export`); fulfil by hand with Apify (`scraping_solutions/instagram-scraper-followers-following-no-cookies`, $0.85/1k; profile + email for each follower adds ~$0.0026/profile), quote credits first | quoted per request |
+| Follower export (old) | replaced 29 Dec 22:30 by the exports below. Was: Requests are logged through `linkfinder-request-feature` (type `instagram_follower_export`); fulfil by hand with Apify (`scraping_solutions/instagram-scraper-followers-following-no-cookies`, $0.85/1k; profile + email for each follower adds ~$0.0026/profile), quote credits first | quoted per request |
 
 ## Files
 
@@ -47,3 +47,33 @@ authority). Same account, same credits.
 1. n8n (draft, owner publishes): an automated `instagram_profile_to_followers` branch so follower export stops being manual, and a charged `lead_full_name_to_instagram_url` on the app path.
 2. Backlinks to the cluster (InstantDM via MentionAgent first).
 3. Re-check GSC positions for the broad queries ~4 weeks after 29 Dec.
+
+## Exports and charged name search (29 Dec 2026, 22:30)
+
+Owner: name → Instagram must cost credits, and Insta Finder AI must match
+PhantomBuster's Instagram Phantoms. Done in the Supabase edge function
+`insta-finder` (`supabase/functions/insta-finder/`, migration
+`20261229220000_insta_finder.sql`), not n8n: the n8n session had expired and the
+owner's password is never typed. Apify is called with the `APIFY_TOKEN` secret.
+
+| PhantomBuster Phantom | Insta Finder | Apify actor | Credits |
+| --- | --- | --- | --- |
+| Instagram Profile Scraper | Profile scraper | app v4 `instagram_profile_to_instagram_info` | 1 |
+| Instagram Profile URL Finder | Profile URL finder (`action: name`) | n8n free-tools branch `instagram_profile_finder`, called server-side; URL in `insta_finder_config.name_webhook_url` | 1 when found, 0 on a miss |
+| Instagram Follower Collector | Followers | `scraping_solutions~instagram-scraper-followers-following-no-cookies` | 0.5 per follower |
+| Instagram Following Collector | Following | same actor, `Followings` | 0.5 per account |
+| Instagram Photo Likers | Post likers | `datadoping~instagram-likes-scraper` (max ~1,000 per post) | 1 per liker |
+| Instagram Post Commenters Export | Post commenters | `apify~instagram-comment-scraper` | 1 per commenter |
+| Instagram Hashtag Search Export | Hashtag | `apify~instagram-hashtag-scraper` (unique post owners) | 1 per account |
+| (none) | Keyword account search | `apify~instagram-search-scraper`, `searchType: user` | 1 per account |
+| Instagram Story Viewers Export | not built: needs the user's own Instagram login | — | — |
+
+Credits: the maximum is set aside at start, the run is billed per unique account
+returned, the rest is refunded; a failed start refunds everything. Runs live in
+`insta_finder_runs`. "Get their profiles and emails" sends up to 200 exported
+usernames to the Bulk tab (1 credit each).
+
+Live checks 29 Dec: name (Gary Vaynerchuk → @garyvee, 1 credit), followers of
+@hubspot (25 rows, 13 credits), likers / commenters / hashtag / keyword search
+(10 rows each, mapping checked on the raw datasets). An account with no
+public followers (@linkfinderai) returned 0 and was fully refunded.
