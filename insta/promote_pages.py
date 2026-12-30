@@ -45,6 +45,10 @@ LINKS = [
     ("best-instagram-email-finders", "Best Instagram email finders"), ("best-instagram-follower-export-tools", "Best follower export tools"),
     ("best-instagram-scrapers", "Best Instagram scrapers"), ("phantombuster-instagram-alternative", "PhantomBuster Instagram alternative"),
     ("instagram-scraper-api", "Instagram scraper API"),
+    ("bulk-instagram-email-finder", "Bulk Instagram email finder"), ("bulk-instagram-phone-number-finder", "Bulk Instagram phone finder"),
+    ("bulk-instagram-profile-scraper", "Bulk Instagram profile scraper"), ("igleads-alternative", "IGLeads alternative"),
+    ("inflact-alternative", "Inflact alternative"), ("apify-instagram-scraper-alternative", "Apify Instagram scraper alternative"),
+    ("mailerfind-alternative", "MailerFind alternative"),
 ]
 
 

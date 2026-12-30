@@ -50,6 +50,14 @@ IG_RELATED = [
     ("best-instagram-email-finders", "Best Instagram email finders", "Tools compared"),
     ("best-instagram-follower-export-tools", "Best follower export tools", "Tools compared"),
     ("phantombuster-instagram-alternative", "PhantomBuster Instagram alternative", "Pay per result, no cookies"),
+    # 30 Dec 2026 (pages_g_instagram.py): the LinkFinder families, Instagram side
+    ("igleads-alternative", "IGLeads alternative", "Pay per email found"),
+    ("inflact-alternative", "Inflact alternative", "Lead lists, not growth tools"),
+    ("apify-instagram-scraper-alternative", "Apify Instagram scraper alternative", "No setup, emails included"),
+    ("mailerfind-alternative", "MailerFind alternative", "Pay only when found"),
+    ("bulk-instagram-email-finder", "Bulk Instagram email finder", "Emails for a CSV of usernames"),
+    ("bulk-instagram-phone-number-finder", "Bulk Instagram phone finder", "Phones for a list of businesses"),
+    ("bulk-instagram-profile-scraper", "Bulk Instagram profile scraper", "Data for a list of accounts"),
 ]
 
 
