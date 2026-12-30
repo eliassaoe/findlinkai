@@ -98,8 +98,16 @@ credits → /affiliate link.
 Rule: the first video is a paid **test**, at the lowest price we can get. Tracked link + code, measure signups and
 paying customers, then book several videos upfront if it converts. The 25% commission stays on top of the fee.
 Threads are in the Instantly Unibox (Affiliates campaign); no contact details here, the repo is public.
-- Julian Goldie (agency): asked $150 upfront, no commission-only. 30 Dec: countered $80 for the first mention.
-- Build With Hassan (TikTok @buildwithhassan6 + WhatsApp Channel, no YouTube): fixed fee only, quoted $50.
+- Julian Goldie (agency): asked $150 upfront, no commission-only. 30 Dec: countered $80 for the first mention;
+  **accepted 30 Dec 22:39** (pay his Stripe link, then send link + code + brief, he confirms the date).
+  vidIQ 30 Dec: 454k subs, ~770 long videos/30 days, ~8.4k views per video ($80 ≈ $9.5 per 1k views). His winners
+  are AI-tool news / agent tutorials ("NEW Grok Bot Update is INSANE!" 49.8k); his lead-gen videos flop ("How to
+  Automate Lead Generation with Hermes" 2.4k). Brief angle: an AI agent that finds leads with emails (Export Leads
+  box + LinkFinder MCP). Titles scored on his channel: "NEW AI Lead Finder Agent is INSANE! (Finds Emails For You)" 92,
+  "This AI Agent Finds 100 Leads With Emails in 2 Minutes!" 91. Keywords: ai lead generation (219k/mo, US 20%),
+  ai lead generation tutorial (+114%), ai lead generation agency (US 27%). Risk: lead-gen searches are IN/PK heavy.
+- Build With Hassan (TikTok @buildwithhassan6 + WhatsApp Channel, no YouTube): fixed fee only, quoted $50 (+$30 bio link).
+  30 Dec: audience mostly Pakistan, Instagram reels 1–5k views, WhatsApp 5.4k followers with few reactions → advised to pass.
   TokPortal (scraped 30 Oct 2026): 9,037 followers, 160 videos, avg 121k views over the last 10 (likely skewed by one
   or two viral videos). Audience country unknown: our signup refuses IN, PK, BD, PH, EG, ID…
   (`docs/growth-diagnosis-2026-11.md`), so check his top countries before paying.
