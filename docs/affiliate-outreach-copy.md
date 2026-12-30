@@ -110,6 +110,12 @@ Threads are in the Instantly Unibox (Affiliates campaign); no contact details he
   "NEW AI Agent Turns LinkedIn Profiles Into Emails & Phone Numbers!" 94, "This NEW AI Tool Finds Anyone's Email From
   LinkedIn (INSANE!)" 93. Demo path: Export Leads (AI card) → "Enrich this list" → phones / full profiles, or a list of
   LinkedIn URLs straight into Enrich Data.
+  31 Dec, full channel check (vidIQ): all 8 of his 2026 lead-gen videos did 0.9k–2.8k (all built on Hunter); his
+  >10k videos are big-brand AI news and agent tutorials (Claude, Hermes, Gemini, ChatGPT; 40k–150k), Obsidian/MCP
+  connector videos 10k–26k. Decision: the $80 mention goes **inside his next Claude or Hermes video**, shown as the
+  LinkFinder MCP connector (Claude Settings > Connectors / Hermes), then a list in Enrich Data. Audience to convert:
+  agency owners and consultants who run outreach. He signs up himself; we add 1,000 test credits and make his
+  `?ref=` partner link (no account created on his behalf). Brief kept in `work/` (git-ignored), sent once paid.
 - Build With Hassan (TikTok @buildwithhassan6 + WhatsApp Channel, no YouTube): fixed fee only, quoted $50 (+$30 bio link).
   30 Dec: audience mostly Pakistan, Instagram reels 1–5k views, WhatsApp 5.4k followers with few reactions → advised to pass.
   TokPortal (scraped 30 Oct 2026): 9,037 followers, 160 videos, avg 121k views over the last 10 (likely skewed by one
