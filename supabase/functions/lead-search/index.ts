@@ -17,11 +17,14 @@
 //   status {token, id}             -> {status, leads?, charged?, refunded?}
 //   list   {token}                 -> {runs: [...]}
 //   start {kind:'urls'}            -> app input: profiles without email, 6 credits each
-//   start {kind:'salesnav', criteria:{url, maxItems}} -> Sales Navigator search -> leads, 10 credits each
+//   start {kind:'salesnav', criteria:{url, maxItems}} -> Sales Navigator search -> leads with emails
+//                                  (two Apify runs: the list, then the emails), 20 with email / 17 without
+//   start {kind:'auto', input, maxItems} -> the Export Leads box: a Sales Navigator link, a LinkedIn
+//                                  search link, or plain words read by an AI into search filters
 //   preview {criteria}             -> /liste-gratuite, no account: free, capped per IP and per day
 //   preview_status {id}            -> poll an anonymous preview
 
-import { buildInput, mapLead, hasEmail, maxUsdFor, KINDS, chargeFor, SALESNAV_ACTOR, buildSalesNav, mapSalesNav, maxUsdSalesNav } from './map.js';
+import { buildInput, mapLead, hasEmail, maxUsdFor, KINDS, chargeFor, SALESNAV_ACTOR, buildSalesNav, mapSalesNav, maxUsdSalesNav, EMAIL_ACTOR, buildEmailInput, maxUsdEmails, mergeEmails, classifyInput, AI_SYSTEM, criteriaFromAi } from './map.js';
 
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!;
 const SERVICE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
@@ -82,6 +85,31 @@ async function proxy(body: Record<string, unknown>) {
 const apify = (path: string, init: RequestInit = {}) =>
     fetch('https://api.apify.com/v2' + path, { ...init, headers: { Authorization: `Bearer ${Deno.env.get('APIFY_TOKEN')}`, 'Content-Type': 'application/json', ...(init.headers ?? {}) } });
 const isDirect = (row: any) => !!(row && row.criteria && row.criteria._kind === 'salesnav');
+
+// Plain words -> search filters (OPENROUTER_API_KEY secret, as campaign-clone; < $0.001 a search).
+async function aiCriteria(prompt: string) {
+    const r = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+        method: 'POST',
+        headers: { Authorization: 'Bearer ' + (Deno.env.get('OPENROUTER_API_KEY') ?? ''), 'Content-Type': 'application/json' },
+        body: JSON.stringify({ model: 'openai/gpt-4.1-mini', temperature: 0, max_tokens: 400, response_format: { type: 'json_object' },
+            messages: [{ role: 'system', content: AI_SYSTEM }, { role: 'user', content: prompt }] }),
+    });
+    const t = await r.json();
+    if (!r.ok) throw new Error('ai ' + r.status);
+    return criteriaFromAi(JSON.parse(String(t.choices?.[0]?.message?.content ?? '{}')));
+}
+
+async function startAuto(token: string, body: any) {
+    const c = classifyInput(body.input);
+    if ('error' in c) return json({ error: c.error }, 400);
+    const maxItems = body.maxItems;
+    if (c.kind === 'salesnav') return await start(token, { url: c.url, maxItems, source: 'salesnav_url' }, 'salesnav');
+    if (c.kind === 'leads') return await start(token, { ...c.criteria, maxItems, source: 'linkedin_url', input: String(body.input).slice(0, 1000) }, 'leads');
+    let crit: any;
+    try { crit = await aiCriteria(c.prompt); } catch { return json({ error: 'The AI could not read that. Try again in a minute.' }, 502); }
+    if (!crit.query && !crit.titles.length) return json({ error: 'Say which job or role you are looking for, for example: Heads of Sales in France.' }, 400);
+    return await start(token, { ...crit, maxItems, source: 'ai', prompt: c.prompt }, 'leads');
+}
 
 async function getUser(token: string) {
     if (!/^[A-Za-z0-9_-]{8,128}$/.test(token || '')) return null;
@@ -178,42 +206,86 @@ async function start(token: string, criteria: any, kind = 'leads') {
         await patchRun(row.id, { status: 'failed', error: String(e).slice(0, 300), credits_charged: 0 });
         return json({ error: 'The search could not start. No credits were used.', id: row.id }, 502);
     }
-    return json({ id: row.id, max_items: n, reserved: reserve, credits_left: left });
+    return json({ id: row.id, max_items: n, reserved: reserve, credits_left: left, criteria: { ...criteria, _kind: kind } });
+}
+
+function dedupe(arr: any[], max: number, map: (it: any) => any) {
+    const leads: any[] = [];
+    const seen = new Set<string>();
+    for (const it of Array.isArray(arr) ? arr : []) {
+        const m = map(it);
+        if (!m) continue;
+        const key = m.linkedin_url || m.full_name;
+        if (seen.has(key)) continue;
+        seen.add(key);
+        leads.push(m);
+        if (leads.length >= max) break;
+    }
+    return leads;
+}
+
+async function fail(row: any, e: unknown) {
+    await addCredits(row.user_token, Number(row.credits_reserved));
+    await patchRun(row.id, { status: 'failed', error: String(e).slice(0, 300), credits_charged: 0 });
+    return { status: 'failed' };
+}
+
+// Sales Navigator, step 1 done: keep the leads and start the email step.
+async function toEmailStage(row: any, runStatus: string) {
+    const claimed = await patchRun(row.id, { status: 'finalizing' }, '&status=eq.running');
+    if (!claimed.length) return null;
+    let leads: any[];
+    try {
+        const arr = await (await apify(`/datasets/${row.dataset_id}/items?clean=true&limit=${row.max_items + 10}`)).json();
+        leads = dedupe(arr, row.max_items, mapSalesNav);
+    } catch (e) { return await fail(row, e); }
+    if (!leads.length) return await settle(row, leads, runStatus, {});
+    try {
+        const urls = leads.map((l) => l.linkedin_url).filter(Boolean);
+        const r = await apify(`/acts/${EMAIL_ACTOR}/runs?maxTotalChargeUsd=${maxUsdEmails(urls.length)}`,
+            { method: 'POST', body: JSON.stringify(buildEmailInput(urls)) });
+        const d = (await r.json()).data;
+        if (!r.ok || !d || !d.id) throw new Error('email step start ' + r.status);
+        await patchRun(row.id, { status: 'running', leads, leads_count: leads.length,
+            criteria: { ...row.criteria, _email_run: d.id, _email_ds: d.defaultDatasetId } });
+        return { status: 'running' };
+    } catch (e) {
+        return await settle(row, leads, runStatus, { noEmail: true });
+    }
 }
 
 async function finalize(row: any, runStatus: string) {
     // Claim the run so two polls never bill it twice.
     const claimed = await patchRun(row.id, { status: 'finalizing' }, '&status=eq.running');
     if (!claimed.length) return null;
-    let leads: any[] = [];
-    try {
-        const arr = isDirect(row)
-            ? await (await apify(`/datasets/${row.dataset_id}/items?clean=true&limit=${row.max_items + 10}`)).json()
-            : await proxy({ op: 'items', datasetId: row.dataset_id, limit: row.max_items + 10 });
-        const seen = new Set<string>();
-        for (const it of Array.isArray(arr) ? arr : []) {
-            const m = isDirect(row) ? mapSalesNav(it) : mapLead(it);
-            if (!m) continue;
-            const key = m.linkedin_url || m.full_name;
-            if (seen.has(key)) continue;
-            seen.add(key);
-            leads.push(m);
-            if (leads.length >= row.max_items) break;
+    if (isDirect(row)) {
+        // Sales Navigator, step 2 done: add the emails to the leads kept in step 1.
+        const leads = Array.isArray(row.leads) ? row.leads : [];
+        try {
+            const items = await (await apify(`/datasets/${row.criteria._email_ds}/items?clean=true&limit=${leads.length + 10}`)).json();
+            return await settle(row, mergeEmails(leads, items), 'SUCCEEDED', {});
+        } catch {
+            return await settle(row, leads, 'SUCCEEDED', { noEmail: true });
         }
-    } catch (e) {
-        await addCredits(row.user_token, Number(row.credits_reserved));
-        await patchRun(row.id, { status: 'failed', error: String(e).slice(0, 300), credits_charged: 0 });
-        return { status: 'failed' };
     }
+    let leads: any[];
+    try {
+        const arr = await proxy({ op: 'items', datasetId: row.dataset_id, limit: row.max_items + 10 });
+        leads = dedupe(arr, row.max_items, mapLead);
+    } catch (e) { return await fail(row, e); }
+    return await settle(row, leads, runStatus, {});
+}
+
+async function settle(row: any, leads: any[], runStatus: string, opts: { noEmail?: boolean }) {
     const kind = (row.criteria && row.criteria._kind) || 'leads';
-    const charged = Math.min(chargeFor(kind, leads), Number(row.credits_reserved));
+    const charged = Math.min(chargeFor(kind, leads, opts), Number(row.credits_reserved));
     const refund = Number(row.credits_reserved) - charged;
     if (refund > 0) await addCredits(row.user_token, refund);
     const emails = leads.filter(hasEmail).length;
     await patchRun(row.id, {
         status: leads.length || runStatus === 'SUCCEEDED' ? 'done' : 'failed',
         leads, leads_count: leads.length, emails_count: emails, credits_charged: charged,
-        error: runStatus === 'SUCCEEDED' ? null : `provider run ${runStatus}`,
+        error: runStatus === 'SUCCEEDED' ? (opts.noEmail ? 'email step unavailable' : null) : `provider run ${runStatus}`,
     });
     if (String(row.user_token).startsWith('anon:')) return { status: 'done' };
     try {
@@ -237,12 +309,14 @@ async function status(token: string, id: string) {
     if (!row) return json({ error: 'not found' }, 404);
     if (row.status === 'running') {
         try {
+            const emailRun = isDirect(row) && row.criteria._email_run;
             const d = isDirect(row)
-                ? (await (await apify(`/actor-runs/${row.apify_run_id}`)).json()).data
+                ? (await (await apify(`/actor-runs/${emailRun || row.apify_run_id}`)).json()).data
                 : ((await proxy({ op: 'run', runId: row.apify_run_id }))[0] || {}).data;
             const st = d && d.status;
             if (st && !['READY', 'RUNNING', 'TIMING-OUT', 'ABORTING'].includes(st)) {
-                await finalize(row, st);
+                if (isDirect(row) && !emailRun) await toEmailStage(row, st);
+                else await finalize(row, st);
                 row = (await (await db(`lead_finder_runs?id=eq.${id}&select=*`)).json())[0];
             } else {
                 return json({ ...publicRun(row), status: 'running', started: d && d.startedAt });
@@ -273,6 +347,7 @@ Deno.serve(async (req) => {
     try { body = await req.json(); } catch { return json({ error: 'bad json' }, 400); }
     const token = String(body.token || '');
     try {
+        if (body.action === 'start' && body.kind === 'auto') return await startAuto(token, body);
         if (body.action === 'start') return await start(token, body.criteria || {}, body.kind === 'urls' ? 'urls' : body.kind === 'salesnav' ? 'salesnav' : 'leads');
         if (body.action === 'preview') return await start(await ipKey(req), body.criteria || {}, 'preview');
         if (body.action === 'preview_status') {

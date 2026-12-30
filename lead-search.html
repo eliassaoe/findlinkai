@@ -1,191 +1,188 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TL7WVD2N');</script>
+<script>
+    !function(t,e){var o,n,p,r;e.__SV||(window.posthog&&window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture identify reset get_distinct_id".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+window.__lfScrubUrl=function(v){return typeof v==='string'?v.replace(/([?&#])(access_token|refresh_token|provider_token|provider_refresh_token|id_token|token|api_key|apikey|password|secret)=[^&#]*/gi,'$1$2=[redacted]'):v;};
+window.__lfSanitize=function(p){['$current_url','$referrer','$initial_current_url','$initial_referrer','$session_entry_url','$pathname'].forEach(function(k){if(p[k])p[k]=window.__lfScrubUrl(p[k]);});return p;};
+    posthog.init('phc_HqgzMyWAMtzH7K5j9CLw0dijB0I9W1VjPkkyzg9KOFG',{api_host:'https://us.i.posthog.com',defaults:'2025-11-30',person_profiles:'identified_only',sanitize_properties:window.__lfSanitize})
+</script>
+<script src="/js/lf-attribution.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Export Leads - LinkFinder AI</title>
 <meta name="robots" content="noindex,nofollow">
-<title>Export Leads · LinkFinder AI</title>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="icon" href="https://i.ibb.co/jPjX9SSp/Screen-Shot-2025-03-28-at-8-16-15-PM.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
 <style>
-/* Export Leads (the app's second tab since 30 Dec 2026; was "Lead search"). Same blue and type as the app.
-   Backend: supabase/functions/lead-search (docs/lead-search.md). */
-:root{--primary:#2563eb;--primary-hover:#1d4ed8;--bg:#f8fafc;--surface:#fff;--line:#e2e8f0;--fg:#0f172a;--muted:#64748b;
-  --ok:#15803d;--ok-soft:#dcfce7;--warn:#a16207;--warn-soft:#fef9c3;--err:#b91c1c;--err-soft:#fee2e2;--chip:#eff6ff}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
-  padding:0 max(16px,env(safe-area-inset-right)) 64px max(16px,env(safe-area-inset-left))}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 0;max-width:1180px;margin:0 auto;flex-wrap:wrap}
-.top a{color:var(--muted);text-decoration:none;font-size:14px}.top a:hover{color:var(--primary)}
-.credits{font-size:14px;color:var(--muted)}.credits b{color:var(--fg)}
-.wrap{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
-h1{font-size:28px;margin:4px 0 4px;letter-spacing:-.02em}
-.sub{color:var(--muted);margin:0;max-width:70ch}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-@media (max-width:820px){.grid{grid-template-columns:1fr}}
-label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#334155;min-width:0}
-label small{font-weight:400;color:var(--muted)}
-input[type=text]{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:8px;width:100%;min-width:0;background:#fff;color:var(--fg)}
-input[type=text]:focus{outline:2px solid var(--primary);outline-offset:0;border-color:transparent}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{font:inherit;font-size:13px;border:1px solid var(--line);background:#fff;color:#334155;border-radius:999px;padding:5px 11px;cursor:pointer}
-.chip[aria-pressed="true"]{background:var(--chip);border-color:var(--primary);color:var(--primary);font-weight:600}
-.row{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;justify-content:space-between;margin-top:16px}
-.cost{font-size:14px;color:var(--muted);max-width:60ch}.cost b{color:var(--fg)}
-button.go{font:inherit;font-weight:600;background:var(--primary);color:#fff;border:0;border-radius:8px;padding:11px 22px;cursor:pointer}
-button.go:hover{background:var(--primary-hover)}button.go:disabled{opacity:.55;cursor:default}
-button.sec{font:inherit;font-size:14px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 14px;cursor:pointer;color:var(--fg)}
-button.sec:hover{border-color:var(--primary);color:var(--primary)}
-.msg{border-radius:8px;padding:10px 14px;font-size:14px}
-.msg.err{background:var(--err-soft);color:var(--err)}.msg.warn{background:var(--warn-soft);color:var(--warn)}.msg.ok{background:var(--ok-soft);color:var(--ok)}
-.msg a{color:inherit;font-weight:600}
-.progress{display:flex;gap:14px;align-items:center}
-.spin{width:20px;height:20px;border:3px solid var(--chip);border-top-color:var(--primary);border-radius:50%;animation:s 1s linear infinite;flex:none}
-@keyframes s{to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){.spin{animation:none}}
-.res-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
-.res-head h2{font-size:18px;margin:0}
-.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
-table{width:100%;border-collapse:collapse;min-width:900px;font-size:14px}
-th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
-th{background:#f1f5f9;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);position:sticky;top:0}
-td a{color:var(--primary);text-decoration:none}td a:hover{text-decoration:underline}
-td .t{color:var(--muted);font-size:13px}
-.st{font-size:11px;font-weight:600;border-radius:999px;padding:1px 7px;margin-left:6px}
-.st.valid{background:var(--ok-soft);color:var(--ok)}.st.risky{background:var(--warn-soft);color:var(--warn)}
-.none{color:#cbd5e1}
-.hist{display:flex;flex-direction:column;gap:6px}
-.hist button{font:inherit;text-align:left;border:1px solid var(--line);background:#fff;border-radius:8px;padding:9px 12px;cursor:pointer;display:flex;justify-content:space-between;gap:10px;color:var(--fg)}
-.hist button:hover{border-color:var(--primary)}
-.hist .m{color:var(--muted);font-size:13px;white-space:nowrap}
-.empty{color:var(--muted);font-size:14px}
-/* App header and five-tab menu, same as history.html (owner, 30 Dec 2026). */
-.header{padding:14px 0;border-bottom:1px solid var(--line);background:#fff;margin:0 calc(-1 * max(16px,env(safe-area-inset-left)))}
-.header-content,.nav-tabs{max-width:1180px;margin:0 auto;padding:0 16px}
-.header-content{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
-.logo{display:flex;align-items:center;gap:8px;color:var(--fg);text-decoration:none}
-.logo-icon{width:32px;height:32px;background:var(--primary);border-radius:6px;display:flex;align-items:center;justify-content:center;color:#fff}
-.logo-text{font-size:20px;font-weight:600}
-.user-info{display:flex;align-items:center;gap:12px}
-.out{font:inherit;font-size:13px;background:transparent;color:var(--primary);border:1px solid #cbd5e1;border-radius:6px;padding:6px 12px;cursor:pointer}
-.nav-menu{background:#fff;border-bottom:1px solid var(--line);padding:12px 0;margin:0 calc(-1 * max(16px,env(safe-area-inset-left))) 20px}
-.nav-tabs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
-.nav-tab{display:flex;align-items:center;gap:8px;padding:9px 13px;border-radius:8px;background:transparent;border:1px solid var(--line);color:var(--muted);font:inherit;font-size:14px;font-weight:500;cursor:pointer;white-space:nowrap}
-.nav-tab:hover{border-color:var(--primary);color:var(--fg)}
-.nav-tab.active{background:var(--primary);border-color:var(--primary);color:#fff}
-.modes{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
-.modes .chip{font-size:14px;padding:7px 14px}
+:root {
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --gray-50: #f9fafb;
+    --gray-100: #f3f4f6;
+    --gray-200: #e5e7eb;
+    --gray-300: #d1d5db;
+    --gray-400: #9ca3af;
+    --gray-500: #6b7280;
+    --gray-600: #4b5563;
+    --gray-700: #374151;
+    --gray-800: #1f2937;
+    --gray-900: #111827;
+    --success: #10b981;
+    --error: #ef4444;
+    --warning: #f59e0b;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:var(--gray-50);color:var(--gray-800);line-height:1.6;font-size:16px;}
+.container{max-width:680px;margin:0 auto;padding:0 1rem;}
+.header{padding:1rem 0;border-bottom:1px solid var(--gray-200);background:white;position:sticky;top:0;z-index:100;}
+.header-content{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;}
+.logo{display:flex;align-items:center;gap:.5rem;color:var(--gray-900);text-decoration:none;}
+.logo-icon{width:32px;height:32px;background:var(--primary);border-radius:6px;display:flex;align-items:center;justify-content:center;color:white;font-size:1rem;}
+.logo-text{font-size:1.25rem;font-weight:600;}
+.user-info{display:flex;align-items:center;gap:.75rem;}
+.credits{display:flex;align-items:center;gap:.5rem;background:var(--gray-100);padding:.5rem .75rem;border-radius:1rem;font-weight:500;color:var(--gray-700);font-size:.875rem;}
+.credits i{color:var(--warning);}
+.btn{background:var(--primary);color:white;border:none;padding:.5rem 1rem;border-radius:6px;font-weight:500;cursor:pointer;font-size:.875rem;transition:all .2s;font-family:inherit;}
+.btn:hover{background:var(--primary-hover);}
+.btn-outline{background:transparent;color:var(--primary);border:1px solid var(--gray-300);}
+.btn-outline:hover{background:var(--gray-50);border-color:var(--primary);}
+.btn-sm{padding:.375rem .75rem;font-size:.8rem;}
+.nav-menu{background:white;border-bottom:1px solid var(--gray-200);padding:.75rem 0;}
+.nav-tabs{display:flex;gap:.4rem;flex-wrap:wrap;align-items:center;justify-content:center;row-gap:.5rem;}
+/* The nav is the one thing on these pages that should not be 680px wide.
+   Content stays narrow because a single column is easier to read; the tab bar
+   has six items and no reason to be constrained to the same measure. Widening
+   only the nav's container fits them on one row without touching any layout. */
+.nav-menu .container{max-width:1100px;}
+@media(max-width:1140px){ .nav-menu .container{max-width:100%;} }
+
+.nav-tab{display:flex;align-items:center;gap:.5rem;padding:.6rem .8rem;border-radius:8px;background:transparent;border:1px solid var(--gray-200);color:var(--gray-600);text-decoration:none;font-weight:500;font-size:.875rem;transition:all .2s;white-space:nowrap;cursor:pointer;font-family:inherit;}
+.nav-tab:hover{background:var(--gray-50);border-color:var(--primary);color:var(--gray-800);}
+.nav-tab.active{background:var(--primary);border-color:var(--primary);color:white;}
+.nav-tab i{font-size:.875rem;}
+.main{padding:1.5rem 0;}
+/* Export Leads (owner, 30 Dec 2026): same chrome and 680px column as History;
+   one box: a Sales Navigator / LinkedIn search link, or plain words an AI reads
+   into search filters. Backend: supabase/functions/lead-search (docs/lead-search.md). */
+.page-title{font-size:1.25rem;font-weight:700;color:var(--gray-900);display:flex;align-items:center;gap:.5rem;margin-bottom:.25rem;}
+.page-title i{color:var(--primary);}
+.page-sub{color:var(--gray-500);font-size:.9rem;margin-bottom:1.25rem;}
+.card{background:white;border:1px solid var(--gray-200);border-radius:12px;padding:1.1rem;margin-bottom:1rem;}
+.ask{width:100%;font:inherit;font-size:.95rem;border:1px solid var(--gray-300);border-radius:10px;padding:.75rem .85rem;resize:vertical;min-height:84px;color:var(--gray-800);}
+.ask:focus{outline:2px solid var(--primary);outline-offset:0;border-color:transparent;}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap;margin-top:.75rem;}
+.seg{display:flex;gap:.25rem;background:var(--gray-100);padding:.2rem;border-radius:8px;}
+.seg button{font:inherit;font-size:.8rem;border:0;background:transparent;color:var(--gray-600);padding:.3rem .65rem;border-radius:6px;cursor:pointer;}
+.seg button[aria-pressed="true"]{background:white;color:var(--gray-900);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.08);}
+.cost{font-size:.8rem;color:var(--gray-500);margin-top:.6rem;}
+.cost b{color:var(--gray-700);}
+.msg{border-radius:8px;padding:.6rem .8rem;font-size:.85rem;margin-top:.75rem;}
+.msg.err{background:#fef2f2;color:#b91c1c;}.msg.ok{background:#ecfdf5;color:#047857;}
+.msg a{color:inherit;font-weight:600;}
+.hidden{display:none !important;}
+.prog{display:flex;gap:.75rem;align-items:flex-start;}
+.prog .fa-spinner{color:var(--primary);margin-top:.2rem;}
+.prog b{font-size:.9rem;color:var(--gray-900);}
+.prog p{font-size:.8rem;color:var(--gray-500);}
+.tags{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.4rem;}
+.tag{font-size:.72rem;background:#eff6ff;color:var(--primary);border-radius:999px;padding:.1rem .5rem;}
+.res-head{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-bottom:.5rem;}
+.res-head h2{font-size:1rem;color:var(--gray-900);}
+.lead{display:flex;justify-content:space-between;gap:.75rem;padding:.6rem 0;border-top:1px solid var(--gray-100);font-size:.85rem;}
+.lead:first-of-type{border-top:0;}
+.lead a{color:var(--gray-900);font-weight:600;text-decoration:none;}.lead a:hover{color:var(--primary);}
+.lead .t{color:var(--gray-500);font-size:.78rem;}
+.lead .e{text-align:right;white-space:nowrap;}
+.lead .none{color:var(--gray-300);}
+.st{font-size:.65rem;font-weight:600;border-radius:999px;padding:0 .4rem;margin-left:.3rem;}
+.st.valid{background:#dcfce7;color:#15803d;}.st.risky{background:#fef9c3;color:#a16207;}
+.more{font-size:.8rem;color:var(--gray-500);text-align:center;padding-top:.5rem;}
+.hist button{width:100%;font:inherit;font-size:.85rem;text-align:left;background:transparent;border:0;border-top:1px solid var(--gray-100);padding:.6rem 0;cursor:pointer;display:flex;justify-content:space-between;gap:.75rem;color:var(--gray-800);}
+.hist button:first-child{border-top:0;}
+.hist button:hover span:first-child{color:var(--primary);}
+.hist .m{color:var(--gray-500);font-size:.78rem;white-space:nowrap;}
+.empty{color:var(--gray-500);font-size:.85rem;}
+@media(max-width:640px){.nav-tab{padding:.5rem .65rem;font-size:.78rem;}.lead{flex-direction:column;gap:.15rem;}.lead .e{text-align:left;}}
 </style>
 </head>
 <body>
-<header class="header"><div class="header-content">
-  <a href="/app" class="logo"><div class="logo-icon"><i class="fas fa-search"></i></div><span class="logo-text">LinkFinder AI</span></a>
-  <div class="user-info"><span class="credits" id="credits">&nbsp;</span><button class="out" type="button" id="logout">Logout</button></div>
-</div></header>
-<nav class="nav-menu"><div class="nav-tabs">
-  <button class="nav-tab" type="button" data-go="app"><i class="fas fa-search"></i> Enrich Data</button>
-  <button class="nav-tab active" type="button"><i class="fas fa-file-export"></i> Export Leads</button>
-  <button class="nav-tab" type="button" data-go="api-access"><i class="fas fa-code"></i> API &amp; MCP</button>
-  <button class="nav-tab" type="button" data-go="history"><i class="fas fa-history"></i> History</button>
-  <button class="nav-tab" type="button" data-go="account"><i class="fas fa-user"></i> Account</button>
-</div></nav>
-<div class="wrap">
-  <div>
-    <h1>Export Leads</h1>
-    <p class="sub">Describe who you are looking for, or paste a Sales Navigator search link. We export the people for you, with no LinkedIn account or cookies needed.</p>
-  </div>
 
-  <form class="card" id="form" autocomplete="off">
-    <div class="modes chips" id="mode">
-      <button type="button" class="chip" data-v="leads" aria-pressed="true">LinkedIn search</button>
-      <button type="button" class="chip" data-v="salesnav" aria-pressed="false">Sales Navigator link</button>
+<header class="header">
+    <div class="container">
+        <div class="header-content">
+            <a href="#" class="logo">
+                <div class="logo-icon"><i class="fas fa-search"></i></div>
+                <span class="logo-text">LinkFinder AI</span>
+            </a>
+            <div class="user-info">
+                <div class="credits">
+                    <i class="fas fa-coins"></i>
+                    <span id="creditsCount">--</span> credits
+                </div>
+                <button class="btn btn-outline btn-sm" onclick="logout()">Logout</button>
+            </div>
+        </div>
     </div>
-    <div id="snBox" hidden>
-      <label>Sales Navigator people search link <small>Run your search in Sales Navigator, then copy the address bar. It starts with https://www.linkedin.com/sales/search/people</small>
-        <input type="text" id="snUrl" placeholder="https://www.linkedin.com/sales/search/people?query=..." maxlength="4000"></label>
-      <label style="margin-top:16px">Number of leads
-        <div class="chips" id="snCount">
-          <button type="button" class="chip" data-v="100" aria-pressed="true">100</button>
-          <button type="button" class="chip" data-v="250" aria-pressed="false">250</button>
-          <button type="button" class="chip" data-v="500" aria-pressed="false">500</button>
-          <button type="button" class="chip" data-v="1000" aria-pressed="false">1,000</button>
-        </div></label>
+</header>
+
+<nav class="nav-menu">
+    <div class="container">
+        <div class="nav-tabs">
+            <button class="nav-tab" onclick="nav('enrichment')"><i class="fas fa-search"></i> Enrich Data</button>
+            <button class="nav-tab active"><i class="fas fa-file-export"></i> Export Leads</button>
+            <button class="nav-tab" onclick="nav('api')"><i class="fas fa-code"></i> API & MCP</button>
+            <button class="nav-tab" onclick="nav('history')"><i class="fas fa-history"></i> History</button>
+            <button class="nav-tab" onclick="nav('account')"><i class="fas fa-user"></i> Account</button>
+</div>
     </div>
-    <div id="liBox">
-    <div class="grid">
-      <label>Search words <small>Skills, role or anything on their profile</small>
-        <input type="text" id="query" placeholder="java developer" maxlength="200"></label>
-      <label>Job titles <small>Current title, separate with commas</small>
-        <input type="text" id="titles" placeholder="Head of Sales, Sales Director"></label>
-      <label>Locations <small>City or country, in English, separate with commas</small>
-        <input type="text" id="locations" placeholder="Paris, Lyon"></label>
-    </div>
-    <div class="grid" style="margin-top:16px">
-      <label>Seniority <small>Optional</small>
-        <div class="chips" id="seniority">
-          <button type="button" class="chip" data-v="110" aria-pressed="false">Entry</button>
-          <button type="button" class="chip" data-v="120" aria-pressed="false">Senior</button>
-          <button type="button" class="chip" data-v="210" aria-pressed="false">Manager</button>
-          <button type="button" class="chip" data-v="220" aria-pressed="false">Director</button>
-          <button type="button" class="chip" data-v="300" aria-pressed="false">VP</button>
-          <button type="button" class="chip" data-v="310" aria-pressed="false">C-level</button>
-          <button type="button" class="chip" data-v="320" aria-pressed="false">Owner / Partner</button>
-        </div></label>
-      <label>Company size <small>Optional, employees</small>
-        <div class="chips" id="headcount">
-          <button type="button" class="chip" data-v="B" aria-pressed="false">1–10</button>
-          <button type="button" class="chip" data-v="C" aria-pressed="false">11–50</button>
-          <button type="button" class="chip" data-v="D" aria-pressed="false">51–200</button>
-          <button type="button" class="chip" data-v="E" aria-pressed="false">201–500</button>
-          <button type="button" class="chip" data-v="F" aria-pressed="false">501–1,000</button>
-          <button type="button" class="chip" data-v="G" aria-pressed="false">1,001–5,000</button>
-          <button type="button" class="chip" data-v="H" aria-pressed="false">5,000+</button>
-        </div></label>
-      <label>Number of leads
-        <div class="chips" id="count">
-          <button type="button" class="chip" data-v="10" aria-pressed="false">10</button>
-          <button type="button" class="chip" data-v="25" aria-pressed="true">25</button>
-          <button type="button" class="chip" data-v="50" aria-pressed="false">50</button>
-          <button type="button" class="chip" data-v="100" aria-pressed="false">100</button>
-        </div></label>
-    </div>
-    </div>
-    <div class="row">
+</nav>
+
+<div class="container">
+  <div class="main">
+    <h1 class="page-title"><i class="fas fa-file-export"></i> Export Leads</h1>
+    <p class="page-sub">Paste a Sales Navigator or LinkedIn search link, or say who you want. You get each person with their email.</p>
+
+    <form class="card" id="form" autocomplete="off">
+      <textarea class="ask" id="ask" maxlength="4000" placeholder="Heads of Sales at SaaS companies in France, 50 to 200 employees&#10;&#10;or paste https://www.linkedin.com/sales/search/people?query=…"></textarea>
+      <div class="bar">
+        <div class="seg" id="count" role="group" aria-label="Number of leads">
+          <button type="button" data-v="25" aria-pressed="true">25</button>
+          <button type="button" data-v="100" aria-pressed="false">100</button>
+          <button type="button" data-v="500" aria-pressed="false">500</button>
+        </div>
+        <button class="btn" id="go" type="submit"><i class="fas fa-file-export"></i> Export leads</button>
+      </div>
       <p class="cost" id="cost"></p>
-      <button class="go" id="go" type="submit">Find leads</button>
-    </div>
-    <div id="formMsg" class="msg err" hidden style="margin-top:12px"></div>
-  </form>
+      <div id="formMsg" class="msg err hidden"></div>
+    </form>
 
-  <section class="card" id="progress" hidden>
-    <div class="progress"><div class="spin" aria-hidden="true"></div>
-      <div><b id="progTitle">Searching LinkedIn…</b><div class="empty" id="progText">About 2 minutes for 25 leads. You can leave this page: the search keeps running and appears below when it is done.</div></div></div>
-  </section>
+    <section class="card hidden" id="progress">
+      <div class="prog"><i class="fas fa-spinner fa-spin"></i>
+        <div><b id="progTitle">Exporting…</b><p id="progText"></p><div class="tags" id="progTags"></div></div></div>
+    </section>
 
-  <section class="card" id="results" hidden>
-    <div class="res-head">
-      <h2 id="resTitle">Results</h2>
-      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="sec" id="csv" type="button">Download CSV</button></div>
-    </div>
-    <div id="resMsg" class="msg ok" hidden style="margin-bottom:12px"></div>
-    <div class="tablewrap"><table>
-      <thead><tr><th>Name</th><th>Title · Company</th><th>Location</th><th>Work email</th><th>Personal email</th><th>Experience</th></tr></thead>
-      <tbody id="rows"></tbody></table></div>
-  </section>
+    <section class="card hidden" id="results">
+      <div class="res-head"><h2 id="resTitle">Results</h2><button class="btn btn-outline btn-sm" id="csv" type="button"><i class="fas fa-download"></i> CSV</button></div>
+      <div id="resMsg" class="msg ok" style="margin:0 0 .5rem"></div>
+      <div id="rows"></div>
+    </section>
 
-  <section class="card">
-    <div class="res-head"><h2>Your searches</h2></div>
-    <div class="hist" id="hist"><span class="empty">Loading…</span></div>
-  </section>
+    <section class="card">
+      <div class="res-head"><h2>Your exports</h2></div>
+      <div class="hist" id="hist"><span class="empty">Loading…</span></div>
+    </section>
+  </div>
 </div>
 
 <script>
 (() => {
   const API = 'https://snxhsboboatjywgwdeds.supabase.co/functions/v1/lead-search';
-  const PER_EMAIL = 15, PER_PROFILE = 10, PER_SALESNAV = 10;
+  // Credits per lead (map.js is the authority): search 15 with an email / 10 without,
+  // Sales Navigator 20 with an email / 17 without.
+  const PER_EMAIL = 15, PER_PROFILE = 10, SN_EMAIL = 20, SN_NO_EMAIL = 17;
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const fmt = (n) => new Intl.NumberFormat('en-US').format(n);
@@ -193,9 +190,12 @@ td .t{color:var(--muted);font-size:13px}
   try { token = new URLSearchParams(location.search).get('token') || localStorage.getItem('linkFinderToken'); } catch (e) {}
   if (!token) { location.href = '/app'; return; }
   try { if (new URLSearchParams(location.search).has('token')) history.replaceState(null, '', location.pathname); } catch (e) {}
-  let current = null, pollTimer = null, startedAt = 0, credits = null, mode = 'leads';
-  document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => { location.href = '/' + b.dataset.go + '?token=' + encodeURIComponent(token); }));
-  $('logout').addEventListener('click', () => { try { localStorage.removeItem('linkFinderToken'); } catch (e) {} location.href = 'https://linkfinderai.com/'; });
+  window.nav = (page) => {
+    const m = { enrichment: 'app', api: 'api-access', history: 'history', account: 'account' };
+    location.href = 'https://linkfinderai.com/' + m[page] + '?token=' + encodeURIComponent(token);
+  };
+  window.logout = () => { try { localStorage.removeItem('linkFinderToken'); } catch (e) {} location.href = 'https://linkfinderai.com/'; };
+  let current = null, pollTimer = null, startedAt = 0, credits = null;
   const track = (ev, props) => { try { window.posthog && posthog.capture(ev, props || {}); } catch (e) {} };
 
   async function call(action, extra) {
@@ -204,131 +204,108 @@ td .t{color:var(--muted);font-size:13px}
     return { ok: r.ok, status: r.status, d };
   }
 
-  const pressed = (id) => [...$(id).querySelectorAll('.chip[aria-pressed="true"]')].map(b => b.dataset.v);
-  document.querySelectorAll('.chips').forEach(g => g.addEventListener('click', (e) => {
-    const b = e.target.closest('.chip'); if (!b) return;
-    if (g.id === 'count' || g.id === 'snCount' || g.id === 'mode') g.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', 'false'));
-    const single = g.id === 'count' || g.id === 'snCount' || g.id === 'mode';
-    b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' && !single ? 'false' : 'true');
-    if (g.id === 'mode') { mode = b.dataset.v; $('snBox').hidden = mode !== 'salesnav'; $('liBox').hidden = mode === 'salesnav';
-      $('go').textContent = mode === 'salesnav' ? 'Export leads' : 'Find leads'; }
+  const isSalesNav = (t) => /^https?:\/\/(www\.)?linkedin\.com\/sales\/search\/people/i.test(t.trim());
+  const count = () => Number(($('count').querySelector('[aria-pressed="true"]') || {}).dataset?.v || 25);
+  $('count').addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    $('count').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
     showCost();
-  }));
-  const count = () => mode === 'salesnav' ? Number(pressed('snCount')[0] || 100) : Number(pressed('count')[0] || 25);
+  });
+  $('ask').addEventListener('input', showCost);
   function showCost() {
-    const n = count();
-    if (mode === 'salesnav') {
-      $('cost').innerHTML = `Up to <b>${fmt(n * PER_SALESNAV)} credits</b>: ${PER_SALESNAV} per lead exported (name, title, company, location, LinkedIn). Credits you don't use come back when the export ends.`
-        + (credits != null && credits < n * PER_SALESNAV ? ` <br><span style="color:var(--err)">You have ${fmt(credits)} credits.</span>` : '');
-      return;
-    }
-    $('cost').innerHTML = `Up to <b>${fmt(n * PER_EMAIL)} credits</b>: ${PER_EMAIL} per lead with an email, ${PER_PROFILE} per lead without one. Credits you don't use come back when the search ends.`
-      + (credits != null && credits < n * PER_EMAIL ? ` <br><span style="color:var(--err)">You have ${fmt(credits)} credits.</span>` : '');
+    const n = count(), sn = isSalesNav($('ask').value);
+    const hi = sn ? SN_EMAIL : PER_EMAIL, lo = sn ? SN_NO_EMAIL : PER_PROFILE;
+    $('cost').innerHTML = `Up to <b>${fmt(n * hi)} credits</b> · ${hi} per lead with an email, ${lo} without. Unused credits come back.`
+      + (credits != null && credits < n * hi ? ` <span style="color:#b91c1c">You have ${fmt(Math.floor(credits))}.</span>` : '');
   }
   showCost();
-
-  function setCredits(c) { if (c == null) return; credits = c; $('credits').innerHTML = `<b>${fmt(Math.floor(c))}</b> credits`; showCost(); }
+  function setCredits(c) { if (c == null) return; credits = c; $('creditsCount').textContent = fmt(Math.floor(c)); showCost(); }
+  function showErr(html) { $('formMsg').innerHTML = html; $('formMsg').classList.remove('hidden'); }
 
   $('form').addEventListener('submit', async (e) => {
     e.preventDefault();
-    $('formMsg').hidden = true;
-    const sn = mode === 'salesnav';
-    const criteria = sn ? { url: $('snUrl').value.trim(), maxItems: count() }
-      : { query: $('query').value.trim(), titles: $('titles').value, locations: $('locations').value,
-      seniority: pressed('seniority'), headcount: pressed('headcount'), maxItems: count() };
-    if (sn && !/^https?:\/\/(www\.)?linkedin\.com\/sales\/search\/people/i.test(criteria.url)) { showErr('Paste a Sales Navigator people search link. It starts with https://www.linkedin.com/sales/search/people'); $('snUrl').focus(); return; }
-    if (!sn && !criteria.query && !criteria.titles.trim()) { showErr('Enter search words or at least one job title.'); $('query').focus(); return; }
+    $('formMsg').classList.add('hidden');
+    const input = $('ask').value.trim();
+    if (!input) { showErr('Paste a link or say who you want.'); $('ask').focus(); return; }
     $('go').disabled = true;
-    const { ok, status, d } = await call('start', { criteria, kind: sn ? 'salesnav' : 'leads' });
+    $('go').innerHTML = '<i class="fas fa-spinner fa-spin"></i> Starting…';
+    const { ok, status, d } = await call('start', { kind: 'auto', input, maxItems: count() });
     $('go').disabled = false;
+    $('go').innerHTML = '<i class="fas fa-file-export"></i> Export leads';
     if (!ok) {
       if (status === 402) {
-        showErr(`This search needs up to ${fmt(d.needed)} credits and you have ${fmt(Math.floor(d.credits || 0))}. `
-          + (d.max_affordable > 0 ? `Pick ${d.max_affordable < 10 ? 'fewer leads' : 'a smaller number of leads'}, or ` : '')
-          + `<a href="/app?action=upgrade">get more credits</a>.`);
+        showErr(`This export needs up to ${fmt(d.needed)} credits and you have ${fmt(Math.floor(d.credits || 0))}. `
+          + (d.max_affordable > 0 ? 'Pick fewer leads, or ' : '') + `<a href="/app?action=upgrade">get more credits</a>.`);
         track('lead_search_blocked_credits', { needed: d.needed });
-      } else showErr(esc(d.error || 'The search could not start. Try again in a minute.'));
+      } else showErr(esc(d.error || 'The export could not start. Try again in a minute.'));
       return;
     }
-    track('lead_search_started', { max_items: d.max_items, kind: sn ? 'salesnav' : 'leads' });
-    if (sn) criteria._kind = 'salesnav';
+    track('lead_search_started', { max_items: d.max_items, kind: d.criteria && d.criteria._kind, source: d.criteria && d.criteria.source });
     if (d.credits_left != null) setCredits(d.credits_left);
-    watch(d.id, criteria);
+    watch(d.id, d.criteria);
     loadHistory();
   });
-  function showErr(html) { $('formMsg').innerHTML = html; $('formMsg').hidden = false; }
+
+  function tagsOf(c) {
+    if (!c) return [];
+    if (c._kind === 'salesnav') return ['Sales Navigator link'];
+    const list = (v) => Array.isArray(v) ? v : String(v || '').split(',').map(x => x.trim()).filter(Boolean);
+    const SEN = { '110': 'Entry', '120': 'Senior', '210': 'Manager', '220': 'Director', '300': 'VP', '310': 'C-level', '320': 'Owner' };
+    const HC = { B: '1–10', C: '11–50', D: '51–200', E: '201–500', F: '501–1,000', G: '1,001–5,000', H: '5,001–10,000', I: '10,000+' };
+    return [...list(c.titles), ...list(c.locations), ...(c.query ? [c.query] : []),
+      ...list(c.seniority).map(x => SEN[x] || x), ...list(c.headcount).map(x => (HC[x] || x) + ' employees')];
+  }
+  function labelOf(c) {
+    if (!c) return 'Export';
+    if (c._kind === 'salesnav') return 'Sales Navigator link';
+    return c.prompt || c.summary || [c.query, typeof c.titles === 'string' ? c.titles : (c.titles || []).join(', '),
+      typeof c.locations === 'string' ? c.locations : (c.locations || []).join(', ')].filter(Boolean).join(' · ') || 'Search';
+  }
 
   function watch(id, criteria) {
     current = id; startedAt = Date.now();
-    $('results').hidden = true; $('progress').hidden = false;
-    $('progTitle').textContent = 'Searching LinkedIn…';
-    const n = criteria && criteria.maxItems || 25;
-    const snRun = criteria && criteria._kind === 'salesnav';
-    $('progTitle').textContent = snRun ? 'Exporting from Sales Navigator…' : 'Searching LinkedIn…';
-    $('progText').textContent = `About ${Math.max(1, Math.round(n / (snRun ? 100 : 25) * 2))} minutes for ${n} leads. You can leave this page: the search keeps running and appears under "Your searches" when it is done.`;
+    $('results').classList.add('hidden'); $('progress').classList.remove('hidden');
+    const n = (criteria && criteria.maxItems) || 25;
+    $('progTitle').textContent = criteria && criteria.summary ? criteria.summary : 'Exporting and finding emails…';
+    $('progText').textContent = `About ${Math.max(2, Math.round(n / 25 * 2))} minutes for ${n} leads. You can leave: it keeps running and appears under "Your exports".`;
+    $('progTags').innerHTML = tagsOf(criteria).map(t => `<span class="tag">${esc(t)}</span>`).join('');
     clearTimeout(pollTimer); poll();
   }
   async function poll() {
     const id = current; if (!id) return;
     const { ok, d } = await call('status', { id });
     if (id !== current) return;
-    if (ok && d.status === 'running') {
-      const s = Math.round((Date.now() - startedAt) / 1000);
-      $('progTitle').textContent = `Searching LinkedIn… ${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
-      pollTimer = setTimeout(poll, 6000); return;
-    }
-    $('progress').hidden = true;
+    if (ok && d.status === 'running') { pollTimer = setTimeout(poll, 6000); return; }
+    $('progress').classList.add('hidden');
     if (ok && d.status === 'done') { show(d); track('lead_search_done', { leads: d.leads_count, emails: d.emails_count }); loadHistory(); }
-    else if (ok && d.status === 'failed') { showErr('The search failed on our side. Your credits were given back.'); loadHistory(); }
+    else if (ok && d.status === 'failed') { showErr('The export failed on our side. Your credits were given back.'); loadHistory(); }
     else pollTimer = setTimeout(poll, 10000);
   }
 
-  let shown = [], shownSn = false;
-  const TH_LI = '<tr><th>Name</th><th>Title · Company</th><th>Location</th><th>Work email</th><th>Personal email</th><th>Experience</th></tr>';
-  const TH_SN = '<tr><th>Name</th><th>Title · Company</th><th>Location</th><th>Time in role</th><th>Industry</th><th>Open profile</th></tr>';
+  let shown = [];
+  const SHOW_MAX = 50;
   function show(d) {
     shown = d.leads || [];
-    $('results').hidden = false;
-    const c = d.criteria || {};
-    shownSn = c._kind === 'salesnav';
-    document.querySelector('#results thead').innerHTML = shownSn ? TH_SN : TH_LI;
-    if (shownSn) {
-      $('resTitle').textContent = `${shown.length} lead${shown.length === 1 ? '' : 's'} · Sales Navigator`;
-      const back = Number(d.credits_reserved || 0) - Number(d.credits_charged || 0);
-      $('resMsg').hidden = false;
-      $('resMsg').textContent = `${fmt(d.credits_charged || 0)} credits used` + (back > 0 ? `, ${fmt(back)} given back.` : '.') + ' To add emails, download the CSV and run it in Enrich Data.';
-      $('rows').innerHTML = shown.length ? shown.map(r => `<tr>
-        <td>${r.linkedin_url ? `<a href="${esc(r.linkedin_url)}" target="_blank" rel="noopener">${esc(r.full_name || 'Profile')}</a>` : esc(r.full_name)}</td>
-        <td>${esc(r.job_title)}<div class="t">${esc(r.company)}</div></td>
-        <td>${esc(r.location)}</td><td class="t">${esc(r.time_in_role)}</td><td class="t">${esc(r.company_industry)}</td>
-        <td>${r.open_profile ? '<span class="st valid">open</span>' : '<span class="none">—</span>'}</td></tr>`).join('')
-        : '<tr><td colspan="6" class="empty">Nobody came back. Check the link opens a people search with results. No credits were used.</td></tr>';
-      $('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
-      return;
-    }
-    $('resTitle').textContent = `${shown.length} lead${shown.length === 1 ? '' : 's'}` + (c.query ? ` · ${c.query}` : '') + (c.locations ? ` · ${typeof c.locations === 'string' ? c.locations : c.locations.join(', ')}` : '');
+    $('results').classList.remove('hidden');
+    $('resTitle').textContent = `${shown.length} lead${shown.length === 1 ? '' : 's'} · ${labelOf(d.criteria)}`.slice(0, 90);
     const back = Number(d.credits_reserved || 0) - Number(d.credits_charged || 0);
-    $('resMsg').hidden = false;
-    $('resMsg').textContent = `${d.emails_count || 0} of ${shown.length} with an email. ${fmt(d.credits_charged || 0)} credits used` + (back > 0 ? `, ${fmt(back)} given back.` : '.');
-    $('rows').innerHTML = shown.length ? shown.map(r => `<tr>
-      <td>${r.linkedin_url ? `<a href="${esc(r.linkedin_url)}" target="_blank" rel="noopener">${esc(r.full_name || 'Profile')}</a>` : esc(r.full_name)}${r.open_to_work ? ' <span class="st valid">open to work</span>' : ''}</td>
-      <td>${esc(r.job_title || r.headline)}<div class="t">${esc(r.company)}</div></td>
-      <td>${esc(r.location)}</td>
-      <td>${r.email ? esc(r.email) + `<span class="st ${r.email_status === 'valid' ? 'valid' : 'risky'}">${r.email_status === 'valid' ? 'valid' : 'risky'}</span>` : '<span class="none">—</span>'}</td>
-      <td>${r.personal_email ? esc(r.personal_email) : '<span class="none">—</span>'}</td>
-      <td class="t">${esc(r.experience)}</td></tr>`).join('')
-      : '<tr><td colspan="6" class="empty">Nobody matched. Try fewer filters or broader words.</td></tr>';
+    $('resMsg').textContent = `${d.emails_count || 0} of ${shown.length} with an email · ${fmt(d.credits_charged || 0)} credits used` + (back > 0 ? `, ${fmt(back)} given back` : '');
+    $('rows').innerHTML = shown.length ? shown.slice(0, SHOW_MAX).map(r => `<div class="lead">
+        <div>${r.linkedin_url ? `<a href="${esc(r.linkedin_url)}" target="_blank" rel="noopener">${esc(r.full_name || 'Profile')}</a>` : `<b>${esc(r.full_name)}</b>`}
+          <div class="t">${esc([r.job_title || r.headline, r.company].filter(Boolean).join(' · '))}</div><div class="t">${esc(r.location)}</div></div>
+        <div class="e">${r.email ? esc(r.email) + `<span class="st ${r.email_status === 'valid' ? 'valid' : 'risky'}">${r.email_status === 'valid' ? 'valid' : 'risky'}</span>`
+          : r.personal_email ? esc(r.personal_email) : '<span class="none">no email</span>'}</div></div>`).join('')
+        + (shown.length > SHOW_MAX ? `<p class="more">${fmt(shown.length - SHOW_MAX)} more in the CSV</p>` : '')
+      : '<p class="empty">Nobody matched. Try broader words, or check the link opens a search with results. No credits were used.</p>';
     $('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
-  const COLS = ['full_name','first_name','last_name','job_title','company','company_website','company_linkedin','location','email','email_status','personal_email','linkedin_url','headline','experience','education','skills','open_to_work'];
-  const COLS_SN = ['full_name','first_name','last_name','job_title','company','company_industry','company_location','location','time_in_role','linkedin_url','open_profile','headline'];
+  const COLS = ['full_name','first_name','last_name','job_title','company','company_website','location','email','email_status','personal_email','linkedin_url','headline','experience','education','skills','company_industry','time_in_role'];
   $('csv').addEventListener('click', () => {
     const q = (v) => { const s = String(v ?? ''); return /[",\n;]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
-    const cols = shownSn ? COLS_SN : COLS;
-    const csv = [cols.join(',')].concat(shown.map(r => cols.map(k => q(r[k])).join(','))).join('\n');
+    const csv = [COLS.join(',')].concat(shown.map(r => COLS.map(k => q(r[k])).join(','))).join('\n');
     const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8' }));
+    a.href = URL.createObjectURL(new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' }));
     a.download = 'linkfinder-leads-' + new Date().toISOString().slice(0, 10) + '.csv'; a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
     track('lead_search_csv', { leads: shown.length });
@@ -336,16 +313,14 @@ td .t{color:var(--muted);font-size:13px}
 
   async function loadHistory() {
     const { ok, d } = await call('list', {});
-    if (!ok) { $('hist').innerHTML = '<span class="empty">Could not load your searches.</span>'; return; }
+    if (!ok) { $('hist').innerHTML = '<span class="empty">Could not load your exports.</span>'; return; }
     setCredits(d.credits);
     const runs = d.runs || [];
     $('hist').innerHTML = runs.length ? runs.map(r => {
-      const c = r.criteria || {};
-      const label = c._kind === 'salesnav' ? 'Sales Navigator export' : [c.query, c.titles, typeof c.locations === 'string' ? c.locations : (c.locations || []).join(', ')].filter(Boolean).join(' · ') || 'Search';
       const when = new Date(r.created_at).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
       const st = r.status === 'done' ? `${r.leads_count} leads, ${r.emails_count} emails` : r.status === 'failed' ? 'failed, credits given back' : 'running…';
-      return `<button type="button" data-id="${r.id}" data-st="${r.status}"><span>${esc(label)}</span><span class="m">${esc(st)} · ${esc(when)}</span></button>`;
-    }).join('') : '<span class="empty">No searches yet. Your first one will appear here.</span>';
+      return `<button type="button" data-id="${r.id}" data-st="${r.status}"><span>${esc(labelOf(r.criteria))}</span><span class="m">${esc(st)} · ${esc(when)}</span></button>`;
+    }).join('') : '<span class="empty">No exports yet. Your first one will appear here.</span>';
     const running = runs.find(r => r.status === 'running' || r.status === 'starting' || r.status === 'finalizing');
     if (running && !current) watch(running.id, running.criteria);
   }

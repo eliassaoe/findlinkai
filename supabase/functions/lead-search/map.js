@@ -5,7 +5,7 @@ export const CREDITS_WITH_EMAIL = 15;   // same as linkedin_profile_to_profile_e
 // 30 Dec 2026 (owner rule: >= 70% margin on a Professional credit, docs/insta-pricing.md): a lead costs ~$0.014
 // whether or not the email search finds one, so a lead without email is 10, not 5.
 export const CREDITS_PROFILE_ONLY = 10; // a lead whose email we did not find
-export const MAX_ITEMS = 100;
+export const MAX_ITEMS = 500; // was 100; Export Leads offers 25 / 100 / 500 (30 Dec 2026)
 
 const s = (v) => (v == null ? '' : String(v).trim());
 
@@ -111,24 +111,28 @@ export function buildInput(c, withEmails = true, max = MAX_ITEMS) {
 //             6 credits per profile found; the app then runs its usual lookup
 //   preview - /liste-gratuite "pas de liste ?": anonymous, free, max 50,
 //             full profile, no email (the page finds the emails itself)
+export const SN_WITH_EMAIL = 20, SN_NO_EMAIL = 17, SN_PROFILE_ONLY = 10;
 export const KINDS = {
     leads: { withEmails: true, reservePer: CREDITS_WITH_EMAIL, max: MAX_ITEMS },
     urls: { withEmails: false, reservePer: 6, max: 200 },   // Full profile ~$0.008: 6 credits = 73% margin on Pro
-    // Sales Navigator search URL -> leads (30 Dec 2026, docs/linkedin-search-export-proposal.md).
-    // pratikdani's no-cookie scraper, $0.015 a lead: 10 credits = 70% on Pro, 85% on Starter.
-    salesnav: { withEmails: false, reservePer: 10, max: 1000, direct: true },
+    // Sales Navigator search URL -> leads WITH emails (owner, 30 Dec 2026: "emails found directly").
+    // Step 1 pratikdani (~$0.013) + step 2 harvestapi profile + email ($0.01) = ~$0.023 a lead:
+    // 20 credits with an email / 17 without = 75% / 73% margin on Pro, 87% / 86% on Starter.
+    // If the email step cannot run, leads are billed 10 (step 1 only, 70% on Pro).
+    salesnav: { withEmails: true, reservePer: SN_WITH_EMAIL, max: 1000, direct: true },
     preview: { withEmails: false, reservePer: 0, max: 50 },
 };
-export function chargeFor(kind, rows) {
+export function chargeFor(kind, rows, opts = {}) {
     if (kind === 'urls') return rows.length * KINDS.urls.reservePer;
-    if (kind === 'salesnav') return rows.length * KINDS.salesnav.reservePer;
+    if (kind === 'salesnav') return opts.noEmail ? rows.length * SN_PROFILE_ONLY
+        : rows.reduce((a, r) => a + (hasEmail(r) ? SN_WITH_EMAIL : SN_NO_EMAIL), 0);
     if (kind === 'preview') return 0;
     return priceFor(rows);
 }
 
 // What Apify may bill for one run, used as its spending cap.
 export function maxUsdFor(n) {
-    return Math.min(3, Math.round((0.1 * Math.ceil(n / 25) + 0.011 * n + 0.1) * 100) / 100);
+    return Math.min(10, Math.round((0.1 * Math.ceil(n / 25) + 0.011 * n + 0.1) * 100) / 100);
 }
 
 
@@ -170,4 +174,84 @@ export function mapSalesNav(it) {
 
 export function maxUsdSalesNav(n) {
     return Math.min(20, Math.round((0.02 * n + 0.05) * 100) / 100);
+}
+
+// Step 2 of a Sales Navigator export: the same email engine as the LinkedIn search mode
+// (81% of 104 search leads had an email, 30 Dec 2026). It also turns the Sales Navigator
+// ID link (/in/ACwAA…) into the clean profile link.
+export const EMAIL_ACTOR = 'harvestapi~linkedin-profile-scraper';
+export function buildEmailInput(urls) {
+    return { profileScraperMode: 'Profile details + email search ($10 per 1k)', urls: urls.slice(0, 1000) };
+}
+export function maxUsdEmails(n) {
+    return Math.min(15, Math.round((0.012 * n + 0.05) * 100) / 100);
+}
+export function mergeEmails(leads, items) {
+    const by = new Map();
+    for (const it of Array.isArray(items) ? items : []) {
+        const q = it && it.originalQuery && it.originalQuery.url;
+        if (q) by.set(s(q), it);
+    }
+    return leads.map((l) => {
+        const it = by.get(l.linkedin_url);
+        if (!it) return l;
+        const e = pickEmails(it.emails);
+        const site = Array.isArray(it.companyWebsites) && it.companyWebsites[0]
+            ? s(it.companyWebsites[0].domain || it.companyWebsites[0].url) : '';
+        return {
+            ...l,
+            linkedin_id_url: l.linkedin_url,
+            linkedin_url: s(it.linkedinUrl) || l.linkedin_url,
+            headline: s(it.headline).replace(/\s+/g, ' ') || l.headline,
+            company_website: site || l.company_website || '',
+            email: e.email, email_status: e.email_status, personal_email: e.personal_email,
+        };
+    });
+}
+
+// ---- One box (owner, 30 Dec 2026): a link or plain words ----
+// A regular LinkedIn people search link -> the words and title it carries.
+export function parseLinkedInSearchUrl(raw) {
+    let u;
+    try { u = new URL(s(raw)); } catch { return null; }
+    if (!/(^|\.)linkedin\.com$/i.test(u.hostname) || !/^\/search\/results\/people/i.test(u.pathname)) return null;
+    const q = (k) => s(u.searchParams.get(k)).replace(/^"|"$/g, '');
+    const c = { query: q('keywords'), titles: q('titleFreeText') };
+    if (!c.query && !c.titles) return null;
+    return c;
+}
+
+export function classifyInput(text) {
+    const t = s(text);
+    if (/^https?:\/\/(www\.)?linkedin\.com\/sales\/search\/people/i.test(t)) return { kind: 'salesnav', url: t };
+    if (/^https?:\/\//i.test(t)) {
+        const c = parseLinkedInSearchUrl(t);
+        return c ? { kind: 'leads', criteria: c } : { error: 'Paste a Sales Navigator or LinkedIn people search link, or describe the people you want in words.' };
+    }
+    if (t.length < 3) return { error: 'Describe the people you want, for example: Heads of Sales at SaaS companies in France.' };
+    return { kind: 'ai', prompt: t.slice(0, 500) };
+}
+
+export const AI_SYSTEM = `You turn a request for B2B leads into LinkedIn people-search filters. Answer JSON only:
+{"query": string, "titles": string[], "locations": string[], "seniority": string[], "headcount": string[], "summary": string}
+- titles: current job titles in English, the usual LinkedIn wording and close variants (max 6).
+- locations: cities, regions or countries in English as LinkedIn writes them (max 5). Empty if none given.
+- query: every word in it must appear on the profile, so it narrows a lot. Use at most ONE short word for an industry,
+  skill or tool the request insists on (e.g. "SaaS", "Salesforce"); never generic words like startup, company, B2B. "" if unsure.
+- seniority ids: 110 Entry, 120 Senior, 210 Manager, 220 Director, 300 VP, 310 CXO, 320 Owner/Partner. Only when the request
+  names a level and NO job title (e.g. "directors in fintech"); empty whenever titles are given.
+- Fewer filters find more people: prefer titles + location, add the rest only when the request is explicit.
+- headcount letters: B 1-10, C 11-50, D 51-200, E 201-500, F 501-1000, G 1001-5000, H 5001-10000, I 10000+. Only if asked.
+- summary: one short line in the request's language saying who you will search for.`;
+
+export function criteriaFromAi(o) {
+    const arr = (v, max) => (Array.isArray(v) ? v : []).map((x) => s(x)).filter(Boolean).slice(0, max);
+    return {
+        query: s(o && o.query).slice(0, 200),
+        titles: arr(o && o.titles, 6),
+        locations: arr(o && o.locations, 5),
+        seniority: arr(o && o.seniority, 7).filter((x) => SENIORITY.has(x)),
+        headcount: arr(o && o.headcount, 9).filter((x) => HEADCOUNT.has(x)),
+        summary: s(o && o.summary).slice(0, 200),
+    };
 }

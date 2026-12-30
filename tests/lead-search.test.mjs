@@ -54,10 +54,10 @@ test('billing: 15 per lead with an email, 10 without (70% margin rule)', () => {
     assert.equal(CREDITS_PROFILE_ONLY, 10);
 });
 
-test('criteria: needs words or a title, caps the count at 100, drops unknown filters', () => {
+test('criteria: needs words or a title, caps the count at 500, drops unknown filters', () => {
     assert.ok(buildInput({}).error);
-    const { input, n } = buildInput({ query: 'java', locations: 'Paris, Lyon', maxItems: 500, seniority: ['120', 'x'], headcount: ['C', 'Z'] });
-    assert.equal(n, 100);
+    const { input, n } = buildInput({ query: 'java', locations: 'Paris, Lyon', maxItems: 5000, seniority: ['120', 'x'], headcount: ['C', 'Z'] });
+    assert.equal(n, 500);
     assert.deepEqual(input.locations, ['Paris', 'Lyon']);
     assert.deepEqual(input.seniorityLevelIds, ['120']);
     assert.deepEqual(input.companyHeadcount, ['C']);
@@ -107,20 +107,61 @@ test('app: LinkedIn search fills the list for LinkedIn profile lookups', () => {
     assert.match(app, /parseCSV\(csv\)/);
 });
 
-test('Sales Navigator export: link check, mapping, 10 credits a lead', async () => {
-    const { KINDS, chargeFor, buildSalesNav, mapSalesNav, maxUsdSalesNav } = await import('../supabase/functions/lead-search/map.js');
+test('Sales Navigator export: link check, mapping, emails found in the same export', async () => {
+    const { KINDS, chargeFor, buildSalesNav, mapSalesNav, mergeEmails, buildEmailInput, maxUsdSalesNav } = await import('../supabase/functions/lead-search/map.js');
     assert.ok(buildSalesNav({ url: 'https://www.linkedin.com/search/results/people/?keywords=cto' }).error);
     const b = buildSalesNav({ url: 'https://www.linkedin.com/sales/search/people?query=(x)', maxItems: 5000 });
     assert.equal(b.n, 1000);
     assert.deepEqual(b.input.searchUrls, ['https://www.linkedin.com/sales/search/people?query=(x)']);
-    const row = mapSalesNav({ first_name: 'Ada', last_name: 'Doe', full_name: 'Ada Doe', navigation_url: 'https://www.linkedin.com/in/ACwAAA1',
+    const id = 'https://www.linkedin.com/in/ACwAAA1';
+    const row = mapSalesNav({ first_name: 'Ada', last_name: 'Doe', full_name: 'Ada Doe', navigation_url: id,
         geo_region: 'Paris', current_position: { title: 'CTO', company_name: 'Acme', tenure_at_position: { num_years: 2 } } });
     assert.equal(row.job_title, 'CTO');
-    assert.equal(row.company, 'Acme');
     assert.equal(row.time_in_role, '2 yr');
-    assert.equal(chargeFor('salesnav', [row, row]), 20);
-    assert.equal(KINDS.salesnav.reservePer, 10);
-    // 10 credits at Professional ($0.00495) must leave >= 70% over the provider's $0.015.
-    assert.ok(1 - 0.015 / (10 * 99 / 20000) >= 0.69);
+    // Step 2: the email engine answers with the ID link as originalQuery and the clean link.
+    assert.equal(buildEmailInput([id]).profileScraperMode, 'Profile details + email search ($10 per 1k)');
+    const [m] = mergeEmails([row], [{ originalQuery: { url: id }, linkedinUrl: 'https://www.linkedin.com/in/ada-doe',
+        emails: [{ email: 'ada@acme.example', status: 'valid', free: false }], companyWebsites: [{ domain: 'acme.example' }] }]);
+    assert.equal(m.email, 'ada@acme.example');
+    assert.equal(m.linkedin_url, 'https://www.linkedin.com/in/ada-doe');
+    assert.equal(m.linkedin_id_url, id);
+    assert.equal(m.company_website, 'acme.example');
+    // 20 with an email, 17 without, 10 when the email step could not run.
+    assert.equal(chargeFor('salesnav', [m, row]), 37);
+    assert.equal(chargeFor('salesnav', [m, row], { noEmail: true }), 20);
+    assert.equal(KINDS.salesnav.reservePer, 20);
+    // Margin rule: ~$0.023 a lead vs 17 credits at Professional ($0.00495) >= 70%.
+    assert.ok(1 - 0.023 / (17 * 99 / 20000) >= 0.7);
     assert.ok(maxUsdSalesNav(100) <= 2.05);
+    const page = readFileSync(new URL('../lead-search.html', import.meta.url), 'utf8');
+    assert.match(page, /SN_EMAIL = 20, SN_NO_EMAIL = 17/);
+});
+
+test('Export Leads one box: Sales Navigator link, LinkedIn search link, or words for the AI', async () => {
+    const { classifyInput, parseLinkedInSearchUrl, criteriaFromAi, buildInput: bi } = await import('../supabase/functions/lead-search/map.js');
+    assert.equal(classifyInput('https://www.linkedin.com/sales/search/people?query=(x)').kind, 'salesnav');
+    const li = classifyInput('https://www.linkedin.com/search/results/people/?keywords=%22head%20of%20sales%22&titleFreeText=VP%20Sales');
+    assert.equal(li.kind, 'leads');
+    assert.equal(li.criteria.query, 'head of sales');
+    assert.equal(li.criteria.titles, 'VP Sales');
+    assert.ok(classifyInput('https://example.com/x').error);
+    assert.equal(parseLinkedInSearchUrl('https://www.linkedin.com/feed/'), null);
+    assert.equal(classifyInput('Heads of Sales at SaaS companies in France').kind, 'ai');
+    // The AI's answer is cleaned before it reaches the scraper: unknown ids dropped.
+    const c = criteriaFromAi({ titles: ['Head of Sales'], locations: ['France'], seniority: ['220', 'boss'], headcount: ['D', 'Q'], summary: 'Heads of Sales in France' });
+    assert.deepEqual(c.seniority, ['220']);
+    assert.deepEqual(c.headcount, ['D']);
+    const { input } = bi({ ...c, maxItems: 25 });
+    assert.deepEqual(input.currentJobTitles, ['Head of Sales']);
+    assert.deepEqual(input.locations, ['France']);
+});
+
+test('Export Leads page: the app chrome, the 680px column, one box, no filter grid', () => {
+    const page = readFileSync(new URL('../lead-search.html', import.meta.url), 'utf8');
+    assert.match(page, /\.container\{max-width:680px/);
+    assert.match(page, /nav-tab active"><i class="fas fa-file-export"><\/i> Export Leads/);
+    assert.match(page, /id="creditsCount"/);
+    assert.match(page, /<textarea class="ask" id="ask"/);
+    assert.match(page, /kind: 'auto'/);
+    assert.doesNotMatch(page, /id="seniority"|id="headcount"|id="titles"/);
 });

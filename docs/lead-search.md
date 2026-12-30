@@ -116,3 +116,24 @@ basile.cc/blog/phone-finder, coldiq.com/benchmarks/fullenrich-vs-linkup.
     LinkedIn URL; it billed exactly 250 credits.
   - The URLs are ID-style (`/in/ACwAA…`), and the normal email lookup works on them:
     3/3 found, each on the right company domain.
+
+## 30 Dec 2026 (afternoon): one box, AI search, emails in every export (owner)
+
+- The page is rebuilt on the app chrome and the 680px column, like History. It has one box,
+  a 25 / 100 / 500 choice and one button. No filter grid.
+- The box takes three things. Edge function `start {kind:'auto', input}`, `classifyInput()` in map.js:
+  - **Sales Navigator link**: step 1 pratikdani lists the leads. Step 2 `harvestapi/linkedin-profile-scraper`
+    "Profile details + email search" finds the emails and swaps the `/in/ACwAA…` ID link for the clean
+    one. Billed 20 per lead with an email, 17 without, and 10 if step 2 can't run.
+  - **LinkedIn people search link**: its `keywords` and `titleFreeText` become a normal search
+    (15 per lead with an email / 10 without).
+  - **Plain words**: gpt-4.1-mini (OpenRouter, `OPENROUTER_API_KEY`, under $0.001) fills the filters
+    (`AI_SYSTEM`, cleaned by `criteriaFromAi`), then a normal search runs.
+- The AI must stay light on filters. A first prompt added "SaaS startup" as required words plus a seniority
+  filter on top of the titles, and found 6 of 25. The rule now is: one short word at most in `query`, and no
+  seniority when titles are given.
+- Live tests, function v12, owner account (topped up, then put back to 80.05):
+  - French request "Responsables marketing dans des startups SaaS à Paris, 11–200 salariés":
+    25/25 in Paris, 24 marketing titles, 20 emails, 350 credits.
+  - Sales Navigator "Head of Sales, France": 25 leads, 21 emails (84%), clean links, 488 credits.
+- `MAX_ITEMS` for a search is raised to 500; the Apify cap is $10 per run.
