@@ -1155,12 +1155,13 @@ body.sp-has-pick #creditCost{display:none !important;}
 <nav class="nav-menu">
     <div class="container">
         <div class="nav-tabs">
-            <a href="#" class="nav-tab active" data-page="enrichment"><i class="fas fa-search"></i> Data Enrichment</a>
+            <a href="#" class="nav-tab active" data-page="enrichment"><i class="fas fa-search"></i> Enrich Data</a>
+            <!-- 30 Dec 2026 (owner): Enrich Data, Export Leads, API & MCP, History, Account. CRM Sync and Integrations
+                 left the menu; their pages stay reachable from API & MCP and the result screens. -->
+            <a href="#" class="nav-tab" data-page="exportLeads"><i class="fas fa-file-export"></i> Export Leads</a>
             <!-- 8 Dec 2026 (owner): Outreach and Affiliates left the menu; the affiliate offer is a one-time card
                  (lfAffiliateCard). The other tabs keep their look, by owner decision. -->
             <a href="#" class="nav-tab" data-page="api"><i class="fas fa-code"></i> API & MCP</a>
-            <a href="#" class="nav-tab" data-page="crmSync"><i class="fab fa-hubspot"></i> CRM Sync</a>
-            <a href="#" class="nav-tab" data-page="integrations"><i class="fas fa-puzzle-piece"></i> Integrations</a>
             <a href="#" class="nav-tab" data-page="history"><i class="fas fa-history"></i> History</a>
             <a href="#" class="nav-tab" data-page="account"><i class="fas fa-user"></i> Account</a>
         </div>
@@ -1396,7 +1397,7 @@ body.sp-has-pick #creditCost{display:none !important;}
             </div>
             <!-- No URLs? A LinkedIn search fills the list (10 Nov 2026,
                  docs/lead-search.md "App input"). Shown only when the input is
-                 a LinkedIn profile; 1 credit per profile found, then the usual
+                 a LinkedIn profile; 6 credits per profile found (30 Dec 2026 margin rule), then the usual
                  lookup runs on the list like any uploaded CSV. -->
             <div id="lfLiSearch" class="lf-li-search" style="display:none;">
                 <div class="lf-li-search-head"><i class="fab fa-linkedin"></i> <strong>No LinkedIn URLs?</strong> Search LinkedIn and we build the list for you.</div>
@@ -1406,7 +1407,7 @@ body.sp-has-pick #creditCost{display:none !important;}
                     <select id="lfLiCount"><option value="25">25 profiles</option><option value="50" selected>50 profiles</option><option value="100">100 profiles</option><option value="200">200 profiles</option></select>
                     <button type="button" class="btn" id="lfLiBtn" onclick="lfLiSearchRun()"><i class="fas fa-search"></i> Find profiles</button>
                 </div>
-                <div class="lf-li-search-note" id="lfLiNote">1 credit per profile found, no LinkedIn account needed. The list then runs like an uploaded file.</div>
+                <div class="lf-li-search-note" id="lfLiNote">6 credits per profile found, no LinkedIn account needed. The list then runs like an uploaded file.</div>
             </div>
             <!-- Offered here rather than buried in a menu: this is the moment
                  someone is exporting a sheet, uploading it, and about to import
@@ -6106,6 +6107,7 @@ function navigateToPage(page){
         case 'api': window.location.href=addGclid(`https://linkfinderai.com/api-access?token=${userToken}`); break;
         case 'account': window.location.href=addGclid(`https://linkfinderai.com/account?token=${userToken}`); break;
         case 'history': window.location.href=addGclid(`https://linkfinderai.com/history?token=${userToken}`); break;
+        case 'exportLeads': window.location.href=addGclid(`https://linkfinderai.com/lead-search?token=${userToken}`); break;
         case 'crmSync': window.location.href=addGclid(`https://linkfinderai.com/crm-sync?token=${userToken}`); break;
         // app-integrations, not /integrations — the latter is the signed-out
         // landing page. A logged-in user should see what THEY have connected.
@@ -7243,7 +7245,7 @@ async function lfLiSearchRun() {
         return;
     }
     try { posthog.capture('li_search_input_done', { profiles: urls.length, seconds: Math.round((Date.now() - t0) / 1000) }); } catch (e) {}
-    note.textContent = urls.length + ' profiles found (' + urls.length + ' credits). Check the list below, then run it.';
+    note.textContent = urls.length + ' profiles found (' + (urls.length * 6) + ' credits). Check the list below, then run it.';
     const q2 = v => '"' + String(v || '').replace(/"/g, '""') + '"';
     const csv = 'linkedin url,full name,job title,company,location\n' + (leads || []).filter(l => l.linkedin_url)
         .map(l => [l.linkedin_url, l.full_name, l.job_title, l.company, l.location].map(q2).join(',')).join('\n');

@@ -1,5 +1,7 @@
 # LinkedIn search & Sales Navigator export — proposal (30 Dec 2026)
 
+> **Status 30 Dec 2026: Sales Navigator export is built and live** (Export Leads tab, 10 credits/lead, edge function lead-search v10). Test results are in `docs/lead-search.md`. The ID-URL → email question is settled: the normal email lookup works (3/3).
+
 Owner idea, 30 Dec: "people can export a LinkedIn search, a Sales Navigator search", like the Instagram exports.
 **Not built.** This is the research and the plan, waiting for the owner's go.
 

@@ -9,18 +9,19 @@
 // never in this public repo.
 //
 // Credits: the maximum is reserved up front (15 per requested lead), the run
-// is billed 15 per lead with an email and 5 per lead without, and the rest is
+// is billed 15 per lead with an email and 10 per lead without, and the rest is
 // given back when the run finishes. A failed start gives everything back.
 //
 // Actions (POST JSON, auth = the app token):
 //   start  {token, criteria}       -> {id, max_items, reserved}
 //   status {token, id}             -> {status, leads?, charged?, refunded?}
 //   list   {token}                 -> {runs: [...]}
-//   start {kind:'urls'}            -> app input: profiles without email, 1 credit each
+//   start {kind:'urls'}            -> app input: profiles without email, 6 credits each
+//   start {kind:'salesnav', criteria:{url, maxItems}} -> Sales Navigator search -> leads, 10 credits each
 //   preview {criteria}             -> /liste-gratuite, no account: free, capped per IP and per day
 //   preview_status {id}            -> poll an anonymous preview
 
-import { buildInput, mapLead, hasEmail, maxUsdFor, KINDS, chargeFor } from './map.js';
+import { buildInput, mapLead, hasEmail, maxUsdFor, KINDS, chargeFor, SALESNAV_ACTOR, buildSalesNav, mapSalesNav, maxUsdSalesNav } from './map.js';
 
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!;
 const SERVICE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
@@ -75,6 +76,12 @@ async function proxy(body: Record<string, unknown>) {
     // or one per dataset row for 'items'.
     return Array.isArray(data.data) ? data.data : [];
 }
+
+// Sales Navigator runs call Apify directly with the project's APIFY_TOKEN secret (as insta-finder
+// does): the n8n proxy above only allows the harvestapi actor.
+const apify = (path: string, init: RequestInit = {}) =>
+    fetch('https://api.apify.com/v2' + path, { ...init, headers: { Authorization: `Bearer ${Deno.env.get('APIFY_TOKEN')}`, 'Content-Type': 'application/json', ...(init.headers ?? {}) } });
+const isDirect = (row: any) => !!(row && row.criteria && row.criteria._kind === 'salesnav');
 
 async function getUser(token: string) {
     if (!/^[A-Za-z0-9_-]{8,128}$/.test(token || '')) return null;
@@ -132,7 +139,7 @@ async function start(token: string, criteria: any, kind = 'leads') {
             return json({ error: 'limit_day' }, 429);
         }
     }
-    const built = buildInput(criteria, K.withEmails, K.max);
+    const built = kind === 'salesnav' ? buildSalesNav(criteria, K.max) : buildInput(criteria, K.withEmails, K.max);
     if ('error' in built) return json({ error: built.error }, 400);
     const { input, n } = built as { input: Record<string, unknown>; n: number };
     const reserve = n * K.reservePer;
@@ -155,8 +162,15 @@ async function start(token: string, criteria: any, kind = 'leads') {
     });
     const row = (await ins.json())[0];
     try {
-        const out = await proxy({ op: 'start', input, maxUsd: maxUsdFor(n) });
-        const d = out[0] && out[0].data;
+        let d: any;
+        if (kind === 'salesnav') {
+            const r = await apify(`/acts/${SALESNAV_ACTOR}/runs?maxItems=${n}&maxTotalChargeUsd=${maxUsdSalesNav(n)}`, { method: 'POST', body: JSON.stringify(input) });
+            d = (await r.json()).data;
+            if (!r.ok) throw new Error('apify start ' + r.status);
+        } else {
+            const out = await proxy({ op: 'start', input, maxUsd: maxUsdFor(n) });
+            d = out[0] && out[0].data;
+        }
         if (!d || !d.id) throw new Error('no run id');
         await patchRun(row.id, { status: 'running', apify_run_id: d.id, dataset_id: d.defaultDatasetId });
     } catch (e) {
@@ -173,10 +187,12 @@ async function finalize(row: any, runStatus: string) {
     if (!claimed.length) return null;
     let leads: any[] = [];
     try {
-        const arr = await proxy({ op: 'items', datasetId: row.dataset_id, limit: row.max_items + 10 });
+        const arr = isDirect(row)
+            ? await (await apify(`/datasets/${row.dataset_id}/items?clean=true&limit=${row.max_items + 10}`)).json()
+            : await proxy({ op: 'items', datasetId: row.dataset_id, limit: row.max_items + 10 });
         const seen = new Set<string>();
-        for (const it of arr) {
-            const m = mapLead(it);
+        for (const it of Array.isArray(arr) ? arr : []) {
+            const m = isDirect(row) ? mapSalesNav(it) : mapLead(it);
             if (!m) continue;
             const key = m.linkedin_url || m.full_name;
             if (seen.has(key)) continue;
@@ -204,7 +220,7 @@ async function finalize(row: any, runStatus: string) {
         await db('enrichment_history', {
             method: 'POST',
             body: JSON.stringify({
-                user_id: row.user_token, type: kind === 'urls' ? 'linkedin_search_to_linkedin_url' : 'linkedin_people_search', source: 'app',
+                user_id: row.user_token, type: kind === 'urls' ? 'linkedin_search_to_linkedin_url' : kind === 'salesnav' ? 'sales_navigator_export' : 'linkedin_people_search', source: 'app',
                 input: JSON.stringify(row.criteria).slice(0, 1000),
                 result: JSON.stringify({ result: `${leads.length} leads, ${emails} emails`, status: 'success' }),
                 credits_used: charged,
@@ -221,8 +237,9 @@ async function status(token: string, id: string) {
     if (!row) return json({ error: 'not found' }, 404);
     if (row.status === 'running') {
         try {
-            const out = await proxy({ op: 'run', runId: row.apify_run_id });
-            const d = out[0] && out[0].data;
+            const d = isDirect(row)
+                ? (await (await apify(`/actor-runs/${row.apify_run_id}`)).json()).data
+                : ((await proxy({ op: 'run', runId: row.apify_run_id }))[0] || {}).data;
             const st = d && d.status;
             if (st && !['READY', 'RUNNING', 'TIMING-OUT', 'ABORTING'].includes(st)) {
                 await finalize(row, st);
@@ -256,7 +273,7 @@ Deno.serve(async (req) => {
     try { body = await req.json(); } catch { return json({ error: 'bad json' }, 400); }
     const token = String(body.token || '');
     try {
-        if (body.action === 'start') return await start(token, body.criteria || {}, body.kind === 'urls' ? 'urls' : 'leads');
+        if (body.action === 'start') return await start(token, body.criteria || {}, body.kind === 'urls' ? 'urls' : body.kind === 'salesnav' ? 'salesnav' : 'leads');
         if (body.action === 'preview') return await start(await ipKey(req), body.criteria || {}, 'preview');
         if (body.action === 'preview_status') {
             const id = String(body.id || '');

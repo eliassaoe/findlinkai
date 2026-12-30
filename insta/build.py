@@ -222,11 +222,10 @@ def build_app():
     # "More searches" (LinkedIn groups) -> the list exports page.
     s = rsub(s, r"'<div class=\"sp-more-wrap\"><button type=\"button\" class=\"sp-more-toggle\" onclick=\"toggleMoreSearches\(\)\">.*?</button>'",
              EXPORTS_LINE.replace('\\', '\\\\'), 'more searches', re.S)
-    # Nav: Data Enrichment, Exports, History, Account, LinkFinder AI.
-    s = rsub(s, r'\s*<a href="#" class="nav-tab" data-page="crmSync">.*?</a>', '', 'nav crm', re.S)
-    s = rsub(s, r'\s*<a href="#" class="nav-tab" data-page="integrations">.*?</a>', '', 'nav integrations', re.S)
-    s = sub(s, '<a href="#" class="nav-tab" data-page="api">', '<a href="/insta-exports" class="nav-tab" data-page="exports"><i class="fas fa-users"></i> Exports</a>\n            <a href="#" class="nav-tab" data-page="api">')
-    s = sub(s, "        case 'account':", "        case 'exports': window.location.href='/insta-exports'; break;\n        case 'account':")
+    # Nav (owner, 30 Dec 2026): Enrich Data, Export Leads, API & MCP, History, Account — same as LinkFinder's,
+    # Export Leads opening the Instagram exports.
+    s = sub(s, "        case 'exportLeads': window.location.href=addGclid(`https://linkfinderai.com/lead-search?token=${userToken}`); break;",
+            "        case 'exportLeads': window.location.href='/insta-exports'; break;")
     s = sub(s, "        case 'api': window.location.href=addGclid(`https://linkfinderai.com/api-access?token=${userToken}`); break;",
             "        case 'api': window.location.href=addGclid(`https://linkfinderai.com/insta-api?token=${userToken}`); break;")
     s = brand(s)
@@ -238,11 +237,8 @@ def build_app():
 
 def build_history():
     s = read('history.html')
-    s = sub(s, "const m = { enrichment: 'app', api: 'api-access', account: 'account', crmSync: 'crm-sync', integrations: 'app-integrations' };",
-            "const m = { enrichment: 'insta-finder', api: 'insta-api', exports: 'insta-exports', account: 'insta-account' };")
-    s = rsub(s, r'\s*<button class="nav-tab" onclick="nav\(\'crmSync\'\)">.*?</button>', '', 'history nav crm', re.S)
-    s = rsub(s, r'\s*<button class="nav-tab" onclick="nav\(\'integrations\'\)">.*?</button>', '', 'history nav integrations', re.S)
-    s = sub(s, '<button class="nav-tab" onclick="nav(\'api\')">', '<button class="nav-tab" onclick="nav(\'exports\')"><i class="fas fa-users"></i> Exports</button>\n            <button class="nav-tab" onclick="nav(\'api\')">')
+    s = sub(s, "const m = { enrichment: 'app', exportLeads: 'lead-search', api: 'api-access', account: 'account', crmSync: 'crm-sync', integrations: 'app-integrations' };",
+            "const m = { enrichment: 'insta-finder', exportLeads: 'insta-exports', api: 'insta-api', account: 'insta-account' };")
     # Instagram labels and the credits each row really cost (credits_used).
     s = sub(s, "function calcCredits(item) {\n", "function calcCredits(item) {\n    if (item && item.credits_used != null && !isNaN(Number(item.credits_used))) return Number(item.credits_used);\n")
     s = sub(s, "    return map[type] || { label: 'Enrichment', icon: 'fas fa-magic', cls: 'default', badge: 'badge-default' };",
@@ -263,11 +259,8 @@ def build_history():
 
 def build_account():
     s = read('account.html')
-    s = sub(s, "const map = { finder:'app', api:'api-access', history:\"history\", referral:'referral-program', crmSync:'crm-sync', integrations:'app-integrations'",
-            "const map = { finder:'insta-finder', api:'insta-api', exports:'insta-exports', history:'insta-history', referral:'referral-program', crmSync:'crm-sync', integrations:'app-integrations'")
-    s = rsub(s, r'\s*<button class="nav-tab" onclick="navigateToPage\(\'crmSync\'\)">.*?</button>', '', 'account nav crm', re.S)
-    s = rsub(s, r'\s*<button class="nav-tab" onclick="navigateToPage\(\'integrations\'\)">.*?</button>', '', 'account nav integrations', re.S)
-    s = sub(s, '<button class="nav-tab" onclick="navigateToPage(\'api\')">', '<button class="nav-tab" onclick="navigateToPage(\'exports\')"><i class="fas fa-users"></i> Exports</button>\n      <button class="nav-tab" onclick="navigateToPage(\'api\')">')
+    s = sub(s, "const map = { finder:'app', exportLeads:'lead-search', api:'api-access', history:\"history\", referral:'referral-program', crmSync:'crm-sync', integrations:'app-integrations'",
+            "const map = { finder:'insta-finder', exportLeads:'insta-exports', api:'insta-api', history:'insta-history', referral:'referral-program', crmSync:'crm-sync', integrations:'app-integrations'")
     s = brand(s)
     s = common_links(s)
     s = s.replace('href="https://linkfinderai.com/account"', 'href="https://linkfinderai.com/insta-account"')
@@ -301,14 +294,13 @@ INSTA_API_CARD = """
 def build_api():
     s = read('api-access.html')
     s = rsub(s, r"case 'finder':window\.location\.href=addGclid\('https://LinkFinderai\.com/app\?token='\+userToken\);break;",
-             "case 'finder':window.location.href=addGclid('https://linkfinderai.com/insta-finder?token='+userToken);break;\n            case 'exports':window.location.href='/insta-exports';break;", 'api nav finder', re.I)
+             "case 'finder':window.location.href=addGclid('https://linkfinderai.com/insta-finder?token='+userToken);break;", 'api nav finder', re.I)
+    s = sub(s, "case 'exportLeads':window.location.href=addGclid('https://linkfinderai.com/lead-search?token='+userToken);break;",
+            "case 'exportLeads':window.location.href='/insta-exports';break;")
     s = rsub(s, r"case 'account':window\.location\.href=addGclid\('https://LinkFinderai\.com/account\?token='\+userToken\);break;",
              "case 'account':window.location.href=addGclid('https://linkfinderai.com/insta-account?token='+userToken);break;", 'api nav account', re.I)
     s = sub(s, "case 'history':window.location.href=addGclid('https://linkfinderai.com/history?token='+userToken);break;",
             "case 'history':window.location.href=addGclid('https://linkfinderai.com/insta-history?token='+userToken);break;")
-    s = rsub(s, r'\s*<a href="#" class="nav-tab" data-page="crmSync">.*?</a>', '', 'api nav crm', re.S)
-    s = rsub(s, r'\s*<a href="#" class="nav-tab" data-page="integrations">.*?</a>', '', 'api nav integrations', re.S)
-    s = sub(s, '<a href="#" class="nav-tab active" data-page="api">', '<a href="#" class="nav-tab" data-page="exports"><i class="fas fa-users"></i> Exports</a>\n            <a href="#" class="nav-tab active" data-page="api">')
     s = s.replace('<title>API & MCP - LinkFinder AI</title>', '<title>API & MCP - InstaFinder AI</title>')
     s = sub(s, '        <!-- MCP Server Card -->', INSTA_API_CARD + '        <!-- MCP Server Card -->')
     s = brand(s)

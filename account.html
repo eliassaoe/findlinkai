@@ -353,10 +353,9 @@ body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:
 <nav class="nav-menu">
   <div class="container">
     <div class="nav-tabs">
-      <button class="nav-tab" onclick="navigateToPage('finder')"><i class="fas fa-search"></i> Data Enrichment</button>
+      <button class="nav-tab" onclick="navigateToPage('finder')"><i class="fas fa-search"></i> Enrich Data</button>
+      <button class="nav-tab" onclick="navigateToPage('exportLeads')"><i class="fas fa-file-export"></i> Export Leads</button>
       <button class="nav-tab" onclick="navigateToPage('api')"><i class="fas fa-code"></i> API & MCP</button>
-      <button class="nav-tab" onclick="navigateToPage('crmSync')"><i class="fab fa-hubspot"></i> CRM Sync</button>
-      <button class="nav-tab" onclick="navigateToPage('integrations')"><i class="fas fa-puzzle-piece"></i> Integrations</button>
       <button class="nav-tab" onclick="navigateToPage('history')"><i class="fas fa-history"></i> History</button>
       <button class="nav-tab active"><i class="fas fa-user"></i> Account</button>
 </div>
@@ -1429,7 +1428,7 @@ async function managePlanDirectly() {
 function logout() { localStorage.removeItem('linkFinderToken'); window.location.href = addGclid('https://linkfinderai.com/'); }
 
 function navigateToPage(page) {
-  const map = { finder:'app', api:'api-access', history:"history", referral:'referral-program', crmSync:'crm-sync', integrations:'app-integrations' };
+  const map = { finder:'app', exportLeads:'lead-search', api:'api-access', history:"history", referral:'referral-program', crmSync:'crm-sync', integrations:'app-integrations' };
   if (map[page]) window.location.href = addGclid('https://linkfinderai.com/' + map[page] + '?token=' + userToken);
 }
 

@@ -95,3 +95,24 @@ number found loses money on the bigger plans.
 
 Sources: fullenrich.com/pricing.md, help.kaspr.io (pricing article),
 basile.cc/blog/phone-finder, coldiq.com/benchmarks/fullenrich-vs-linkup.
+
+## 30 Dec 2026: Export Leads tab, Sales Navigator, new prices (owner)
+
+- The page is now **Export Leads**, the second tab of the app menu: Enrich Data,
+  Export Leads, API & MCP, History, Account. CRM Sync and Integrations left the
+  menu; their pages still exist and route. `tests/crm-sync-ui.test.mjs` pins the order.
+- **Sales Navigator link** mode: the user pastes a people search link
+  (`linkedin.com/sales/search/people…`). Edge function `kind:'salesnav'` runs
+  `pratikdani/sales-navigator-search-scraper-no-cookies` directly with the
+  `APIFY_TOKEN` secret (the n8n proxy only allows harvestapi). 100–1,000 leads.
+  It returns name, title, company, industry, location, time in role, open
+  profile and LinkedIn URL. There is no email; the user runs the CSV in Enrich Data.
+- Prices follow the 70%-margin-on-Professional rule (`docs/insta-pricing.md`):
+  - search with email: 15 per lead with an email, **10** without (was 5);
+  - app "search LinkedIn" input: **6** per profile (was 1);
+  - Sales Navigator: **10** per lead ($0.013–0.015 cost, 70% Pro / 85% Starter).
+- Live test, function v10 (30 Dec):
+  - 25-lead "Head of Sales, France" export: 25/25 had a sales title, a company and a
+    LinkedIn URL; it billed exactly 250 credits.
+  - The URLs are ID-style (`/in/ACwAA…`), and the normal email lookup works on them:
+    3/3 found, each on the right company domain.

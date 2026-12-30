@@ -2,7 +2,9 @@
 // and exports. Plain JavaScript so tests/lead-search.test.mjs imports this file.
 
 export const CREDITS_WITH_EMAIL = 15;   // same as linkedin_profile_to_profile_email
-export const CREDITS_PROFILE_ONLY = 5;  // a lead whose email we did not find
+// 30 Dec 2026 (owner rule: >= 70% margin on a Professional credit, docs/insta-pricing.md): a lead costs ~$0.014
+// whether or not the email search finds one, so a lead without email is 10, not 5.
+export const CREDITS_PROFILE_ONLY = 10; // a lead whose email we did not find
 export const MAX_ITEMS = 100;
 
 const s = (v) => (v == null ? '' : String(v).trim());
@@ -104,18 +106,22 @@ export function buildInput(c, withEmails = true, max = MAX_ITEMS) {
 }
 
 // Three kinds of search (10 Nov 2026, docs/lead-search.md):
-//   leads   - /lead-search page: full profile + email, 15 / 5 credits a lead
+//   leads   - /lead-search page: full profile + email, 15 / 10 credits a lead
 //   urls    - app input "no URLs? search LinkedIn": full profile, no email,
-//             1 credit per profile found; the app then runs its usual lookup
+//             6 credits per profile found; the app then runs its usual lookup
 //   preview - /liste-gratuite "pas de liste ?": anonymous, free, max 50,
 //             full profile, no email (the page finds the emails itself)
 export const KINDS = {
     leads: { withEmails: true, reservePer: CREDITS_WITH_EMAIL, max: MAX_ITEMS },
-    urls: { withEmails: false, reservePer: 1, max: 200 },
+    urls: { withEmails: false, reservePer: 6, max: 200 },   // Full profile ~$0.008: 6 credits = 73% margin on Pro
+    // Sales Navigator search URL -> leads (30 Dec 2026, docs/linkedin-search-export-proposal.md).
+    // pratikdani's no-cookie scraper, $0.015 a lead: 10 credits = 70% on Pro, 85% on Starter.
+    salesnav: { withEmails: false, reservePer: 10, max: 1000, direct: true },
     preview: { withEmails: false, reservePer: 0, max: 50 },
 };
 export function chargeFor(kind, rows) {
-    if (kind === 'urls') return rows.length;
+    if (kind === 'urls') return rows.length * KINDS.urls.reservePer;
+    if (kind === 'salesnav') return rows.length * KINDS.salesnav.reservePer;
     if (kind === 'preview') return 0;
     return priceFor(rows);
 }
@@ -123,4 +129,45 @@ export function chargeFor(kind, rows) {
 // What Apify may bill for one run, used as its spending cap.
 export function maxUsdFor(n) {
     return Math.min(3, Math.round((0.1 * Math.ceil(n / 25) + 0.011 * n + 0.1) * 100) / 100);
+}
+
+
+// ---- Sales Navigator export (30 Dec 2026) ----
+export const SALESNAV_ACTOR = 'pratikdani~sales-navigator-search-scraper-no-cookies';
+const SN_URL = /^https?:\/\/(www\.)?linkedin\.com\/sales\/search\/people\b/i;
+
+export function buildSalesNav(c, max = 1000) {
+    const url = s(c && c.url);
+    if (!SN_URL.test(url)) return { error: 'Paste a Sales Navigator people search link: it starts with https://www.linkedin.com/sales/search/people' };
+    const n = Math.max(25, Math.min(max, Math.floor(Number(c && c.maxItems) || 100)));
+    return { input: { searchUrls: [url], maxResults: n }, n, url };
+}
+
+export function mapSalesNav(it) {
+    if (!it || typeof it !== 'object') return null;
+    const cur = it.current_position || {};
+    const co = cur.company_urn_resolution_result || {};
+    const first = s(it.first_name), last = s(it.last_name);
+    const url = s(it.navigation_url);
+    if (!url && !first && !last) return null;
+    const ty = cur.tenure_at_position || {};
+    return {
+        full_name: s(it.full_name) || [first, last].filter(Boolean).join(' '),
+        first_name: first,
+        last_name: last,
+        job_title: s(cur.title),
+        company: s(cur.company_name || co.name),
+        company_industry: s(co.industry),
+        company_location: s(co.location),
+        location: s(it.geo_region),
+        linkedin_url: url,
+        headline: s(it.summary).replace(/\s+/g, ' ').slice(0, 300),
+        time_in_role: [ty.num_years ? `${ty.num_years} yr` : '', ty.num_months ? `${ty.num_months} mo` : ''].filter(Boolean).join(' '),
+        open_profile: !!it.open_link,
+        email: '', email_status: '', personal_email: '',
+    };
+}
+
+export function maxUsdSalesNav(n) {
+    return Math.min(20, Math.round((0.02 * n + 0.05) * 100) / 100);
 }

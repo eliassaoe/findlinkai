@@ -214,21 +214,17 @@ test('settings carry both the new key and the one older records used', () => {
 const MARKETPLACE = 'workspace.google.com/marketplace/app/linkfinder_ai/1096371450007';
 const read = (name) => readFileSync(join(REPO, name), 'utf8');
 
-test('the app menu has an Integrations tab, between CRM Sync and History', () => {
+test('the app menu is the five tabs the owner set on 30 Dec 2026', () => {
+  // Owner, 30 Dec 2026: "Enrich Data, Export Leads, API & MCP, History, Account".
+  // Export Leads replaces CRM Sync (and the Integrations tab) in the menu; the
+  // crm-sync and app-integrations pages still exist and still route.
   const app = read('app.html');
   const nav = app.slice(app.indexOf('<nav class="nav-menu">'), app.indexOf('</nav>'));
   const order = [...nav.matchAll(/data-page="(\w+)"/g)].map((m) => m[1]);
-
-  assert.ok(order.includes('integrations'), 'no Integrations tab');
-  assert.strictEqual(
-    order.indexOf('integrations'),
-    order.indexOf('crmSync') + 1,
-    'Integrations should sit straight after CRM Sync',
-  );
-  assert.ok(order.indexOf('integrations') < order.indexOf('history'), 'Integrations should come before History');
-
-  // A tab that does not route anywhere is a dead tab. It must reach the app
-  // page — the destination test below pins which one, and why.
+  assert.deepStrictEqual(order, ['enrichment', 'exportLeads', 'api', 'history', 'account']);
+  assert.match(nav, /Enrich Data/);
+  assert.match(nav, /Export Leads/);
+  assert.match(app, /case 'exportLeads':[^\n]*lead-search/);
   assert.match(app, /case 'integrations':[^\n]*linkfinderai\.com\/app-integrations/);
 });
 
@@ -385,15 +381,12 @@ test('the page is an app page: token-gated and kept out of search', () => {
   assert.match(page, /if \(!token\) \{ window\.location\.href = 'https:\/\/linkfinderai\.com\/'/);
 });
 
-test('it wears the app chrome, with Integrations marked active', () => {
+test('it wears the app chrome with the five-tab menu', () => {
   const page = read('app-integrations.html');
   const nav = page.slice(page.indexOf('<nav class="nav-menu">'), page.indexOf('</nav>'));
-
-  for (const tab of ['Data Enrichment', 'API &amp; MCP', 'CRM Sync', 'Integrations', 'History', 'Account']) {
+  for (const tab of ['Enrich Data', 'Export Leads', 'API &amp; MCP', 'History', 'Account']) {
     assert.ok(nav.includes(tab), `the nav is missing ${tab}`);
   }
-  assert.match(nav, /nav-tab active"><i class="fas fa-puzzle-piece"><\/i> Integrations/);
-  // The credits header and logout, like every other app page.
   assert.match(page, /id="creditsCount"/);
   assert.match(page, /onclick="logout\(\)"/);
 });
@@ -428,11 +421,12 @@ test('the three states mean three different things', () => {
   assert.match(states, /ready:\s*\{ label:'ask for it'/);
 });
 
-test('every app page can reach the tab', () => {
-  for (const file of ['app.html', 'account.html', 'crm-sync.html']) {
+test('every app page can reach Export Leads', () => {
+  for (const file of ['app.html', 'account.html', 'history.html', 'api-access.html', 'crm-sync.html', 'app-integrations.html']) {
     const page = read(file);
-    assert.ok(page.includes('app-integrations'), `${file} cannot route to the integrations page`);
-    assert.match(page, /Integrations<\/button>|Integrations<\/a>/, `${file} has no Integrations tab`);
+    assert.match(page, /Export Leads<\/button>|Export Leads<\/a>/, `${file} has no Export Leads tab`);
+    assert.ok(page.includes('lead-search'), `${file} cannot route to Export Leads`);
+    assert.doesNotMatch(page, /> CRM Sync<\/(button|a)>/, `${file} still shows a CRM Sync tab`);
   }
 });
 

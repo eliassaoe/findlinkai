@@ -254,10 +254,9 @@ table.gaps tfoot td{font-weight:700;color:var(--gray-900);border-top:2px solid v
 <nav class="nav-menu">
     <div class="container">
         <div class="nav-tabs">
-            <button class="nav-tab" onclick="nav('enrichment')"><i class="fas fa-search"></i> Data Enrichment</button>
+            <button class="nav-tab" onclick="nav('enrichment')"><i class="fas fa-search"></i> Enrich Data</button>
+            <button class="nav-tab" onclick="nav('exportLeads')"><i class="fas fa-file-export"></i> Export Leads</button>
             <button class="nav-tab" onclick="nav('api')"><i class="fas fa-code"></i> API & MCP</button>
-            <button class="nav-tab active"><i class="fab fa-hubspot"></i> CRM Sync</button>
-            <button class="nav-tab" onclick="nav('integrations')"><i class="fas fa-puzzle-piece"></i> Integrations</button>
             <button class="nav-tab" onclick="nav('history')"><i class="fas fa-history"></i> History</button>
             <button class="nav-tab" onclick="nav('account')"><i class="fas fa-user"></i> Account</button>
 </div>
@@ -500,7 +499,7 @@ function checkAuth(){
 }
 function logout(){ localStorage.removeItem('linkFinderToken'); window.location.href='https://linkfinderai.com/'; }
 function nav(page){
-    const m={enrichment:'app',api:'api-access',history:'history',account:'account',integrations:'app-integrations'};
+    const m={enrichment:'app',exportLeads:'lead-search',api:'api-access',history:'history',account:'account',integrations:'app-integrations'};
     window.location.href = addGclid('https://linkfinderai.com/'+m[page]+'?token='+userToken);
 }
 

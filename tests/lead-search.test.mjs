@@ -46,12 +46,12 @@ test('maps a profile to the exported row', () => {
     assert.equal(mapLead({}), null);
 });
 
-test('billing: 15 per lead with an email, 5 without', () => {
+test('billing: 15 per lead with an email, 10 without (70% margin rule)', () => {
     const withMail = mapLead(item({ emails: [{ email: 'ada@acme.example', status: 'valid', free: false }] }));
     const without = mapLead(item());
     assert.equal(priceFor([withMail, without]), CREDITS_WITH_EMAIL + CREDITS_PROFILE_ONLY);
     assert.equal(CREDITS_WITH_EMAIL, 15);
-    assert.equal(CREDITS_PROFILE_ONLY, 5);
+    assert.equal(CREDITS_PROFILE_ONLY, 10);
 });
 
 test('criteria: needs words or a title, caps the count at 100, drops unknown filters', () => {
@@ -75,16 +75,17 @@ test('no Lead Search tab in the app (owner, 10 Nov: an enrichment input first); 
     const app = readFileSync(new URL('../app.html', import.meta.url), 'utf8');
     assert.doesNotMatch(app, /data-page="leadSearch"/);
     const page = readFileSync(new URL('../lead-search.html', import.meta.url), 'utf8');
-    assert.match(page, /PER_EMAIL = 15, PER_PROFILE = 5/);
+    assert.match(page, /PER_EMAIL = 15, PER_PROFILE = 10/);
+    assert.match(page, /Export Leads/);
     assert.match(page, /noindex/);
 });
 
-test('search kinds: urls bills 1 per profile, preview is free and capped at 50, leads stays 15/5', async () => {
+test('search kinds: urls bills 6 per profile, preview is free and capped at 50, leads 15/10', async () => {
     const { KINDS, chargeFor } = await import('../supabase/functions/lead-search/map.js');
     const rows = [mapLead(item()), mapLead(item({ linkedinUrl: 'https://www.linkedin.com/in/b' }))];
-    assert.equal(chargeFor('urls', rows), 2);
+    assert.equal(chargeFor('urls', rows), 12);
     assert.equal(chargeFor('preview', rows), 0);
-    assert.equal(chargeFor('leads', rows), 10);
+    assert.equal(chargeFor('leads', rows), 20);
     assert.equal(KINDS.preview.max, 50);
     assert.equal(KINDS.urls.withEmails, false);
     assert.equal(buildInput({ query: 'x', maxItems: 500 }, false, KINDS.preview.max).n, 50);
@@ -104,4 +105,22 @@ test('app: LinkedIn search fills the list for LinkedIn profile lookups', () => {
     assert.match(app, /currentInputType === 'linkedin_profile' \? '' : 'none'/);
     assert.match(app, /kind: 'urls'/);
     assert.match(app, /parseCSV\(csv\)/);
+});
+
+test('Sales Navigator export: link check, mapping, 10 credits a lead', async () => {
+    const { KINDS, chargeFor, buildSalesNav, mapSalesNav, maxUsdSalesNav } = await import('../supabase/functions/lead-search/map.js');
+    assert.ok(buildSalesNav({ url: 'https://www.linkedin.com/search/results/people/?keywords=cto' }).error);
+    const b = buildSalesNav({ url: 'https://www.linkedin.com/sales/search/people?query=(x)', maxItems: 5000 });
+    assert.equal(b.n, 1000);
+    assert.deepEqual(b.input.searchUrls, ['https://www.linkedin.com/sales/search/people?query=(x)']);
+    const row = mapSalesNav({ first_name: 'Ada', last_name: 'Doe', full_name: 'Ada Doe', navigation_url: 'https://www.linkedin.com/in/ACwAAA1',
+        geo_region: 'Paris', current_position: { title: 'CTO', company_name: 'Acme', tenure_at_position: { num_years: 2 } } });
+    assert.equal(row.job_title, 'CTO');
+    assert.equal(row.company, 'Acme');
+    assert.equal(row.time_in_role, '2 yr');
+    assert.equal(chargeFor('salesnav', [row, row]), 20);
+    assert.equal(KINDS.salesnav.reservePer, 10);
+    // 10 credits at Professional ($0.00495) must leave >= 70% over the provider's $0.015.
+    assert.ok(1 - 0.015 / (10 * 99 / 20000) >= 0.69);
+    assert.ok(maxUsdSalesNav(100) <= 2.05);
 });
