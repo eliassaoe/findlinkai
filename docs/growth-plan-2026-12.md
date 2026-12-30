@@ -143,3 +143,19 @@ usually land below the midpoint.
 Acquire's method (owner): **5× yearly profit** ($40k ≈ 5 × ~$8k). With costs ≈ $3.6k/yr fixed + ~15% of revenue
 (data providers, fees): $100k = $20k profit ≈ $28k revenue ≈ **$2.3k MRR**; $250k = $50k profit ≈ $63k revenue ≈
 **$5.3k MRR**. Every $100/month cut in costs adds ~$6k to the sale price.
+
+## 30 Dec 2026 — lever 1, 2-week check (16–29 Dec vs 18 Nov–15 Dec, GSC; per day because the periods differ)
+| Page | Clicks/day before → after | Position before → after | US clicks (US position) before → after |
+| --- | --- | --- | --- |
+| `/linkedin-url-finder` | 7.2 → 10.0 (+39 %) | 8.7 → 6.2 | 5 in 28 d (11.9) → 6 in 14 d (9.7) |
+| `/linkedin-search-by-email` | 12.6 → 17.3 (+37 %) | 16.1 → 10.0 | 11 in 28 d (25.9) → 4 in 14 d (19.9) |
+Head terms (linkedin profile finder, linkedin finder, find linkedin by email, linkedin url finder, …): 40 clicks in
+14 d vs 41 the 14 d before, average position 5.3 → 4.0; impressions down (holidays). US head terms: the homepage now
+gets 19 impressions at position 13.8, the two tool pages get the rest (url-finder 5.9, search-by-email 3.8): the
+homepage/tool-page split is no longer the problem.
+Internal links (PostHog, pageviews of the two pages coming from our own pages): 12 views / 10 people in 14 days
+(before: 8 in 28 d). **0 from `/linkedin-phone-number-finder`** (483 Google clicks in the period). The links are not
+read by visitors; the position gains match the link swaps landing on these pages (adaptlypost, onhires, mailsfinder)
+more than the internal links. → title/H1 rework of `/linkedin-url-finder` **not proposed** (condition of the plan not
+met). Payments since 16 Dec (Dodo): 1 new customer (23 Dec, annual Starter, came direct to /pricing), the rest
+renewals. Next check 13 Jan.
