@@ -987,3 +987,8 @@ Owner wants paid list placements to be a real revenue line: $2,000–5,000. Pric
   (passage on starting from a known person; the article has no outside tool links yet). In return: a link to the
   monid.ai page of his choice from one of our guides. MentionAgent's draft pointed at `/enrichlayer-alternative`
   and was replaced (last two swaps went to `/linkedin-url-finder`, so this one is `/linkedin-search-by-email`).
+- 30 Dec 10:46: **marketingupgrade.pro** (Joris) proposed pair 3 (deliverability): his mailreach-vs-lemwarm article in
+  "What clean data cannot fix" of `/resources/scraped-vs-purchased-email-lists-deliverability`. Checked: **his side of
+  pair 2 was never placed** (build-cold-email-list-ai-agent has no link to us; ours live since 16 Dec). Sent (owner's go):
+  asked for the pending pair-2 link ("LinkedIn profile finder" → `/linkedin-url-finder`) first, and for pair 3 to point
+  to `/linkedin-email-finder` (anchor "LinkedIn email finder") instead of the guide. We place ours once pair 2 is live.
