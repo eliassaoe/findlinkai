@@ -124,3 +124,6 @@ Threads are in the Instantly Unibox (Affiliates campaign); no contact details he
   (`docs/growth-diagnosis-2026-11.md`), so check his top countries before paying.
 - ARC Tutorials (YouTube, ~70k subs): $100 dedicated video / $50 integration. Owner 30 Dec: ignore.
 Nothing is paid until the owner pays the creator's link himself.
+**Owner rule (31 Dec 2026): pick the placement with the most expected views.** Views and revenue go together;
+20× the views beats a better-fitting format with few views. So on a channel where our topic flops, a mention
+inside a big video beats a dedicated video on our topic.
