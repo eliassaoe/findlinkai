@@ -50,7 +50,8 @@ const apify = (path: string, init: RequestInit = {}) =>
 export const KINDS: Record<string, { actor: string; per: number; min: number; max: number; label: string }> = {
     followers: { actor: 'scraping_solutions~instagram-scraper-followers-following-no-cookies', per: 0.5, min: 25, max: 5000, label: 'Followers of @' },
     following: { actor: 'scraping_solutions~instagram-scraper-followers-following-no-cookies', per: 0.5, min: 25, max: 5000, label: 'Accounts followed by @' },
-    likers: { actor: 'datadoping~instagram-likes-scraper', per: 1, min: 10, max: 1000, label: 'Likers of ' },
+    // Likers: Instagram shows ~100 likers per post to a logged-out reader (export audit 30 Dec 2026: 100 on every post tried).
+    likers: { actor: 'datadoping~instagram-likes-scraper', per: 1, min: 10, max: 100, label: 'Likers of ' },
     commenters: { actor: 'apify~instagram-comment-scraper', per: 1, min: 10, max: 2000, label: 'Commenters on ' },
     hashtag: { actor: 'apify~instagram-hashtag-scraper', per: 1, min: 10, max: 1000, label: 'Accounts posting #' },
     search: { actor: 'apify~instagram-search-scraper', per: 1, min: 5, max: 250, label: 'Accounts matching ' },
@@ -74,7 +75,9 @@ function postOf(v: string) {
     return m ? `https://www.instagram.com/${m[1].toLowerCase()}/${m[2]}/` : '';
 }
 
-export function buildInput(kind: string, target: string, n: number): { input: Record<string, unknown>; target: string } | { error: string } {
+// `fetch` = rows asked from the provider: more than n where one person can appear several times
+// (several posts under a hashtag, several comments), so the user still gets n different accounts.
+export function buildInput(kind: string, target: string, n: number): { input: Record<string, unknown>; target: string; fetch?: number } | { error: string } {
     if (kind === 'followers' || kind === 'following') {
         const h = handleOf(target);
         if (!h) return { error: 'Enter the Instagram username to export, like nike.' };
@@ -83,12 +86,15 @@ export function buildInput(kind: string, target: string, n: number): { input: Re
     if (kind === 'likers' || kind === 'commenters') {
         const p = postOf(target);
         if (!p) return { error: 'Paste the link of an Instagram post or reel, like https://www.instagram.com/p/ABC123/.' };
-        return { target: p, input: kind === 'likers' ? { posts: [p], max_count: n } : { directUrls: [p], resultsLimit: n } };
+        if (kind === 'likers') return { target: p, input: { posts: [p], max_count: n } };
+        const f = Math.min(n * 2, 4000);
+        return { target: p, fetch: f, input: { directUrls: [p], resultsLimit: f, includeNestedComments: true } };
     }
     if (kind === 'hashtag') {
         const t = String(target || '').trim().replace(/^#/, '').toLowerCase();
         if (!/^[\p{L}\p{N}_]{1,60}$/u.test(t)) return { error: 'Enter one hashtag, without spaces, like veganrecipes.' };
-        return { target: t, input: { hashtags: [t], resultsLimit: n, resultsType: 'posts' } };
+        const f = Math.min(n * 2, 2000);
+        return { target: t, fetch: f, input: { hashtags: [t], resultsLimit: f, resultsType: 'posts' } };
     }
     if (kind === 'search') {
         const q = String(target || '').trim().replace(/[!?.,:;\-+=*&%$#@/\\~^|<>()[\]{}"'`]/g, ' ').replace(/\s+/g, ' ').trim();
@@ -415,8 +421,9 @@ async function start(token: string, kind: string, target: string, max: number) {
     const row = (await ins.json())[0];
     try {
         // Cap Apify spend at roughly 3x the list price of the rows asked for.
-        const maxUsd = Math.max(0.5, Math.round(n * 0.008 * 100) / 100);
-        const r = await apify(`/acts/${K.actor}/runs?maxItems=${n}&maxTotalChargeUsd=${maxUsd}`, { method: 'POST', body: JSON.stringify(built.input) });
+        const fetchN = built.fetch || n;
+        const maxUsd = Math.max(0.5, Math.round(fetchN * 0.008 * 100) / 100);
+        const r = await apify(`/acts/${K.actor}/runs?maxItems=${fetchN}&maxTotalChargeUsd=${maxUsd}`, { method: 'POST', body: JSON.stringify(built.input) });
         const d = (await r.json()).data;
         if (!r.ok || !d || !d.id) throw new Error('apify start ' + r.status);
         await patchRun(row.id, { status: 'running', apify_run_id: d.id, dataset_id: d.defaultDatasetId });
@@ -452,8 +459,12 @@ async function finalize(row: any, runStatus: string) {
     const charged = Math.min(Math.ceil(items.length * K.per), Number(row.credits_reserved));
     const refund = Number(row.credits_reserved) - charged;
     if (refund > 0) await addCredits(row.user_token, refund);
+    // An empty follower list is almost always a private account: say so instead of a silent 0.
+    const emptyNote = !items.length && (row.kind === 'followers' || row.kind === 'following')
+        ? 'This account is private or shows no list publicly. No credits were used.'
+        : !items.length ? 'Nothing public was found for this input. No credits were used.' : null;
     await patchRun(row.id, { status: items.length || runStatus === 'SUCCEEDED' ? 'done' : 'failed', items, items_count: items.length, credits_charged: charged,
-        error: runStatus === 'SUCCEEDED' ? null : `provider run ${runStatus}` });
+        error: runStatus === 'SUCCEEDED' ? emptyNote : `provider run ${runStatus}` });
     await history(row.user_token, 'instagram_' + row.kind + '_export', String(row.input && row.input.target), `${items.length} accounts`, charged);
 }
 
@@ -476,7 +487,7 @@ async function status(token: string, id: string) {
         }
     }
     if (row.status === 'finalizing') return json({ ...pub(row), status: 'running' });
-    return json({ ...pub(row), items: row.status === 'done' ? row.items || [] : [] });
+    return json({ ...pub(row), note: exportNote(pub(row)), items: row.status === 'done' ? row.items || [] : [] });
 }
 
 async function list(token: string) {
@@ -606,6 +617,14 @@ export const INSTA_API_TYPES: Record<string, { kind?: string; cost: string; inpu
     instagram_export_status: { cost: 'free', input: 'job_id returned by an export' },
 };
 
+// Why an export returned fewer accounts than asked (30 Dec 2026 audit). Only the platform's real limits.
+export function exportNote(d: any): string | undefined {
+    if (!d || d.status !== 'done' || !d.items_count || d.items_count >= d.max_items) return undefined;
+    if (d.kind === 'followers' || d.kind === 'following') return 'Instagram shows only part of the list of very large accounts to a logged-out reader; this is everything it showed. You paid only for these accounts.';
+    if (d.kind === 'likers') return 'Instagram shows about 100 likers per post; export other posts or the commenters for more.';
+    return 'This is every different account found. You paid only for these.';
+}
+
 async function readJson(r: Response) { try { return await r.json(); } catch { return {}; } }
 
 export function splitName(v: string) {
@@ -646,7 +665,8 @@ async function apiCall(key: string, b: any) {
     }
     if (type === 'instagram_export_status') {
         return out(await status(token, String(input)), (d) => ({ status: d.status === 'done' ? 'success' : d.status === 'running' ? 'processing' : d.status,
-            job_id: d.id, kind: d.kind, target: d.target, items_count: d.items_count, credits_used: d.credits_charged, result: d.items || [], error: d.error || undefined }));
+            job_id: d.id, kind: d.kind, target: d.target, items_count: d.items_count, max_results: d.max_items, credits_used: d.credits_charged,
+            note: exportNote(d), result: d.items || [], error: d.error || undefined }));
     }
     return out(await start(token, spec.kind!, String(input), Number(b.max_results ?? b.max ?? 100)), (d) => ({
         status: 'processing', job_id: d.id, max_results: d.max_items, credits_reserved: d.reserved, credits_left: d.credits_left,

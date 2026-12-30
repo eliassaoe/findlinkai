@@ -60,3 +60,28 @@ for brands and creators; for businesses (the customers' real lists) it is 82%.
   `error: not_found` inside a 200. Documented behaviour, n8n not touched (owner rule).
 
 Test credits used and given back: balance restored to 80.05.
+
+---
+
+# Export audit — 30 Dec 2026 (afternoon)
+
+Every export type through the production API, then fixed and re-run (edge function **v8**).
+
+| Export | Asked | Before | After v8 | Notes |
+| --- | --- | --- | --- | --- |
+| Followers, small account (figarosalon, ~1.1k) | 100 / 1,000 | 100 / **1,000** | same | 48 of 48 accounts in Apify's official follower scraper are in our list: the followers are real |
+| Followers, huge account (nike) | 300 | 44, no explanation | 44 + `note` | **Instagram limit**, not ours: 4 other providers (apify official, datadoping, instagram-data-api, ours with cache bypass) all stop at 44–46; one says "Instagram shows only part of this account's list" |
+| Following (wearegroupx) | 100 | 100 | same | |
+| Likers (pinchofyum post) | 200 | 100 | capped at 100 + `note` | Provider claims 1,000; returned exactly 100 per post on 3 posts. Max set to 100; pages and docs corrected |
+| Commenters (post with 106 comments) | 200 | 70 | **72** (replies included) + `note` | Every distinct commenter. The provider returns no full name: pages no longer promise one |
+| Hashtag (#veganbakery) | 100 | **74** | **100** | We capped the provider at 100 posts, then removed duplicate owners. Now 2× posts are asked |
+| Keyword ("dentist miami") | 30 | 30 in ~3 min | same | Slow but complete |
+| Private account (alexhormozi) | 25 | 0, "success", silent | 0 + "This account is private…" | Nothing charged either way |
+| Wrong input (profile URL for likers) | — | refused, 0 charged | same | |
+
+Credits were right in every case: the maximum is held, only returned rows are charged, the rest comes back.
+No duplicate usernames in any export; username and id on 100% of rows.
+
+**Apify accounts**: the Apify connector here is a *free* account (`TwnF…`, $5/month, 5 leads per run on some
+actors). Production runs on another account (`Wme6…`, paid tier: $0.00065 per follower row vs $0.00085 free).
+Test runs made through the connector can hit free-plan caps (700 followers, "daily limit reached"); production does not.

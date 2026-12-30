@@ -200,7 +200,7 @@ var GOALS=[
     {label:'Keyword',run:'search',exp:true,example:'yoga studio miami'}]}
 ];
 var EX={followers:{per:.5,min:25,max:5000,label:'Instagram username',ph:'e.g., nike'},following:{per:.5,min:25,max:5000,label:'Instagram username',ph:'e.g., nike'},
-  likers:{per:1,min:10,max:1000,label:'Instagram post or reel URL',ph:'e.g., instagram.com/p/ABC123/'},commenters:{per:1,min:10,max:2000,label:'Instagram post or reel URL',ph:'e.g., instagram.com/p/ABC123/'},
+  likers:{per:1,min:10,max:100,label:'Instagram post or reel URL',ph:'e.g., instagram.com/p/ABC123/'},commenters:{per:1,min:10,max:2000,label:'Instagram post or reel URL',ph:'e.g., instagram.com/p/ABC123/'},
   hashtag:{per:1,min:10,max:1000,label:'Hashtag',ph:'e.g., veganrecipes'},search:{per:1,min:5,max:250,label:'Keyword',ph:'e.g., yoga studio miami'}};
 var KIND_NAME={followers:'Followers of',following:'Followed by',likers:'Likers of',commenters:'Commenters on',hashtag:'Posting #',search:'Matching'};
 
@@ -361,7 +361,7 @@ function poll(id,tries){
     var d=x.data||{};
     if(d.status==='running'){msg('info','<i class="fas fa-spinner fa-spin"></i> Exporting… usually 20 seconds to a few minutes. You can leave: it finishes on its own and waits for you in History.');if(tries<300)setTimeout(function(){poll(id,tries+1);},6000);return;}
     busy(false);refreshCredits();
-    if(d.status==='done')showRows(d.items||[],(KIND_NAME[d.kind]||'')+' '+(d.target||''),d.credits_charged,d.kind);
+    if(d.status==='done'){showRows(d.items||[],(KIND_NAME[d.kind]||'')+' '+(d.target||''),d.credits_charged,d.kind,d.note||d.error);}
     else msg('err','The export failed'+(d.error?' ('+esc(d.error)+')':'')+'. Your credits are back.');
   }).catch(function(){setTimeout(function(){poll(id,tries+1);},8000);});
 }
@@ -371,10 +371,10 @@ function table(rows){
   var cols=['username','first_name','last_name','full_name','followers','engagement_rate','email','website','category','comment','post_url','status'].filter(function(c){return rows.some(function(r){return r[c]!=null&&r[c]!=='';});});
   return '<table><thead><tr>'+cols.map(function(c){return '<th>'+esc(c.replace(/_/g,' '))+'</th>';}).join('')+'</tr></thead><tbody>'+rows.slice(0,200).map(function(r){return '<tr>'+cols.map(function(c){var v=r[c];if(c==='username'&&v)return '<td><a href="https://www.instagram.com/'+esc(v)+'/" target="_blank" rel="noopener">@'+esc(v)+'</a></td>';return '<td>'+esc(v==null?'':(c==='followers'?fmt(v):String(v).slice(0,140)))+'</td>';}).join('')+'</tr>';}).join('')+'</tbody></table>'+(rows.length>200?'<p class="hint" style="margin-top:.5rem">Showing 200 of '+rows.length.toLocaleString('en-US')+'. The CSV has all of them.</p>':'');
 }
-function showRows(rows,title,charged,kind){
+function showRows(rows,title,charged,kind,note){
   lastRows=rows;
-  if(!rows.length){msg('info','No accounts came back. Nothing was charged.');return;}
-  $('out').innerHTML='<div class="msg msg--ok"><b>'+rows.length.toLocaleString('en-US')+'</b> accounts · '+esc(title)+(charged!=null?' · '+charged+' credits':'')+'</div>'+
+  if(!rows.length){msg('info',note||'No accounts came back. Nothing was charged.');return;}
+  $('out').innerHTML='<div class="msg msg--ok"><b>'+rows.length.toLocaleString('en-US')+'</b> accounts · '+esc(title)+(charged!=null?' · '+charged+' credits':'')+(note?'<br><span style="font-weight:400">'+esc(note)+'</span>':'')+'</div>'+
     '<div class="actions"><button class="btn" id="csvBtn"><i class="fas fa-download"></i> Export CSV</button>'+(kind?'<button class="btn btn--ghost" id="enrichBtn"><i class="fas fa-envelope"></i> Find their emails (3 credits per email found)</button>':'')+'</div>'+table(rows);
   $('csvBtn').onclick=function(){csv(lastRows,'insta-finder-'+(kind||'list'));};
   if($('enrichBtn'))$('enrichBtn').onclick=function(){var list=lastRows.slice(0,500).map(function(r){return r.username;}).join('\n');pick('email',0,'bulk');$('pasteIn').value=list;lfTrack('insta_export_to_bulk',{rows:Math.min(500,lastRows.length)});window.scrollTo(0,0);};

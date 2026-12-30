@@ -180,7 +180,7 @@ PAGES = [
              "Then their emails in one click (3 credits per email found)",
              "1 credit per account exported, you set the maximum"],
             [("Export the likes of a post", EXPORTS), ("Export comments instead", f"{S}/instagram-comment-exporter")],
-            "Public posts only. Instagram shows a limited number of likers on very large posts, so huge posts may return fewer accounts than their like count."),
+            "Public posts only. Instagram shows about 100 likers per post without logging in, so each post gives up to 100 accounts: export several posts, or the commenters, for a bigger list."),
         sections=[
             ("Why likers are a good list", """
       <p>Someone who liked a competitor's launch post, a webinar announcement or a niche tutorial told you what they care about. That is a sharper list than followers, many of whom followed years ago and no longer engage.</p>"""),
@@ -203,15 +203,15 @@ PAGES = [
     dict(
         slug="instagram-comment-exporter",
         title="Instagram Comment Exporter: Commenters of a Post to CSV",
-        description="Export the comments of an Instagram post or reel to CSV: username, name and comment text, then the commenters' emails. 1 credit per comment row.",
+        description="Export the comments of an Instagram post or reel to CSV: username, comment text and date, then the commenters' emails. 1 credit per commenter.",
         h1="Instagram Comment Exporter",
         crumb="Instagram Comment Exporter",
         subtitle="Export every comment on a post or reel: who wrote it, what they wrote and when. Use it to pick giveaway winners, read feedback, or build a list of engaged accounts.",
         **actions_card(
-            ["Username, name, comment text and date for each comment",
+            ["Username, comment text and date for each comment, replies included",
              "Each commenter once, so the list is ready to use",
              "Add the commenters' emails in one click",
-             "1 credit per row, you set the maximum"],
+             "1 credit per commenter, you set the maximum"],
             [("Export comments", EXPORTS), ("Export likes instead", f"{S}/export-instagram-likes")],
             "Public posts only. Replies under comments may not all be included on very large threads."),
         sections=[

@@ -111,3 +111,18 @@ test('ordinary words are not read as a North American clue', () => {
     assert.equal(m.countryHint('Coach based on la côte, ca va', [null]), null);
     assert.equal(m.countryHint('Bakery in Brooklyn', [null]), '1');
 });
+
+// Exports (30 Dec 2026 export audit, docs/insta-quality-audit-2026-12.md).
+test('hashtag and commenters ask the provider for more rows than accounts wanted', () => {
+    assert.equal(m.buildInput('hashtag', '#veganbakery', 100).fetch, 200);
+    const c = m.buildInput('commenters', 'https://www.instagram.com/p/Dgp3MQnAf_d/', 200);
+    assert.equal(c.fetch, 400); assert.equal(c.input.includeNestedComments, true);
+    assert.equal(m.buildInput('followers', 'nike', 300).fetch, undefined);
+    assert.equal(m.KINDS.likers.max, 100);
+});
+
+test('a short export says why, an empty one never looks like success', () => {
+    assert.match(m.exportNote({ status: 'done', kind: 'followers', items_count: 44, max_items: 300 }), /very large accounts/);
+    assert.match(m.exportNote({ status: 'done', kind: 'likers', items_count: 100, max_items: 200 }), /100 likers/);
+    assert.equal(m.exportNote({ status: 'done', kind: 'followers', items_count: 100, max_items: 100 }), undefined);
+});

@@ -62,7 +62,7 @@ owner's password is never typed. Apify is called with the `APIFY_TOKEN` secret.
 | Instagram Profile URL Finder | Profile URL finder (`action: name`) | n8n free-tools branch `instagram_profile_finder`, called server-side; URL in `insta_finder_config.name_webhook_url` | 1 when found, 0 on a miss |
 | Instagram Follower Collector | Followers | `scraping_solutions~instagram-scraper-followers-following-no-cookies` | 0.5 per follower |
 | Instagram Following Collector | Following | same actor, `Followings` | 0.5 per account |
-| Instagram Photo Likers | Post likers | `datadoping~instagram-likes-scraper` (max ~1,000 per post) | 1 per liker |
+| Instagram Photo Likers | Post likers | `datadoping~instagram-likes-scraper` (100 per post in practice, export audit 30 Dec 2026) | 1 per liker |
 | Instagram Post Commenters Export | Post commenters | `apify~instagram-comment-scraper` | 1 per commenter |
 | Instagram Hashtag Search Export | Hashtag | `apify~instagram-hashtag-scraper` (unique post owners) | 1 per account |
 | (none) | Keyword account search | `apify~instagram-search-scraper`, `searchType: user` | 1 per account |
