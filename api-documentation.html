@@ -369,8 +369,9 @@
         <div class="sidebar-section">
             <div class="sidebar-section-label">Getting started</div>
             <a href="#quickstart" class="sidebar-link"><i class="fas fa-rocket"></i> Quick Start</a>
+            <a href="#lookups" class="sidebar-link"><i class="fas fa-table-list"></i> Every lookup</a>
             <a href="#auth" class="sidebar-link"><i class="fas fa-key"></i> Authentication</a>
-            <a href="#async" class="sidebar-link"><i class="fas fa-clock-rotate-left"></i> Sync vs Async <span class="sidebar-badge async">Read me</span></a>
+            <a href="#async" class="sidebar-link"><i class="fas fa-clock-rotate-left"></i> Long lookups (job_id)</a>
             <a href="#credits" class="sidebar-link"><i class="fas fa-coins"></i> Credits &amp; Limits</a>
             <a href="#errors" class="sidebar-link"><i class="fas fa-exclamation-circle"></i> Error Codes</a>
         </div>
@@ -450,7 +451,7 @@
 
                 <div class="stats-row">
                     <div class="stat-card"><div class="val">1</div><div class="lbl">Endpoint for everything</div></div>
-                    <div class="stat-card"><div class="val">1 credit</div><div class="lbl">Per enrichment request</div></div>
+                    <div class="stat-card"><div class="val">From 0.5</div><div class="lbl">Credits per lookup, shown on each</div></div>
                     <div class="stat-card"><div class="val">~3 sec</div><div class="lbl">Average response time</div></div>
                 </div>
 
@@ -459,21 +460,21 @@
                         <div class="qs-num">1</div>
                         <div class="qs-body">
                             <h4>Get your API key</h4>
-                            <p><a href="https://linkfinderai.com/sign-up">Sign up</a> for a free trial — your API key is in your dashboard under Settings → API Key. You get free credits to start.</p>
+                            <p><a href="https://linkfinderai.com/sign-up?intent=api">Create a free account</a> (free credits included). Your key is in the app, in the <a href="https://linkfinderai.com/api-access">API &amp; MCP</a> tab. Copy it.</p>
                         </div>
                     </div>
                     <div class="qs-step">
                         <div class="qs-num">2</div>
                         <div class="qs-body">
                             <h4>Make your first call</h4>
-                            <p>All requests go to one endpoint: <code>POST https://api.linkfinderai.com</code>. Change the <code>type</code> field to select the enrichment you need.</p>
+                            <p>Every lookup is the same request: <code>POST https://api.linkfinderai.com</code> with two fields, <code>type</code> (what you want, see the table below) and <code>input_data</code> (what you have).</p>
                         </div>
                     </div>
                     <div class="qs-step">
                         <div class="qs-num">3</div>
                         <div class="qs-body">
                             <h4>Handle the response</h4>
-                            <p>Every response includes a <code>status</code> field (<code>"success"</code> or <code>"error"</code>) and a <code>result</code> field with your data. <strong>Some requests respond differently</strong> — see <a href="#async">Sync vs Async</a> below.</p>
+                            <p>You get JSON back. <code>status</code> says <code>"success"</code> or not, <code>result</code> holds the data. If the answer has a <code>job_id</code> instead, the lookup is still running: see <a href="#async">Long lookups</a>.</p>
                         </div>
                     </div>
                 </div>
@@ -551,8 +552,20 @@ console.log(data.result); <span class="cm">// "tesla.com"</span></pre>
 
                 <div class="info-box blue">
                     <i class="fas fa-info-circle"></i>
-                    <div>Credit cost varies by endpoint — from <strong>1 credit</strong> for company lookups up to <strong>50 credits</strong> for <code>linkedin_profile_to_phone</code>. Each endpoint below shows its own cost. Every request is charged <strong>including failed lookups where no data is found</strong>. Check your remaining credits in your dashboard.</div>
+                    <div><strong>What you pay.</strong> Each lookup shows its price in the table below. LinkedIn and company lookups are charged even when nothing is found. Instagram email, phone and name lookups cost nothing on a miss, and Instagram exports charge only for the accounts returned. Your balance is in the app.</div>
                 </div>
+            </div>
+
+
+            <!-- ══ LOOKUPS AT A GLANCE (30 Dec 2026: one table, find your type in 5 seconds) ══ -->
+            <div class="doc-section" id="lookups">
+                <h2 class="section-heading"><i class="fas fa-table-list"></i> Every lookup at a glance</h2>
+                <p class="section-sub">Find what you have and what you want, copy the <code>type</code>. Costs are in credits. Each type has an example further down.</p>
+                <div style="overflow-x:auto"><table class="rate-table" style="margin-bottom:1rem;font-size:.85rem">
+                    <thead><tr><th>Source</th><th>You have</th><th>You get</th><th>type</th><th>Credits</th></tr></thead>
+                    <tbody><tr><td>Company</td><td>company name</td><td>website</td><td><code>company_name_to_website</code></td><td>1</td></tr><tr><td>Company</td><td>company name</td><td>phone</td><td><code>company_name_to_phone</code></td><td>1</td></tr><tr><td>Company</td><td>company name</td><td>email</td><td><code>company_name_to_email</code></td><td>5</td></tr><tr><td>Company</td><td>company name</td><td>employee count</td><td><code>company_name_to_employee_count</code></td><td>1</td></tr><tr><td>Company</td><td>company name</td><td>LinkedIn page</td><td><code>company_name_to_linkedin_url</code></td><td>1</td></tr><tr><td>Company</td><td>domain (tesla.com)</td><td>list of employees</td><td><code>company_domain_to_employees</code></td><td>2 per employee</td></tr><tr><td>LinkedIn</td><td>LinkedIn profile URL</td><td>email</td><td><code>linkedin_profile_to_email</code></td><td>10</td></tr><tr><td>LinkedIn</td><td>LinkedIn profile URL</td><td>phone</td><td><code>linkedin_profile_to_phone</code></td><td>50</td></tr><tr><td>LinkedIn</td><td>LinkedIn profile URL</td><td>full profile</td><td><code>linkedin_profile_to_linkedin_info</code></td><td>10</td></tr><tr><td>LinkedIn</td><td>full name + company</td><td>LinkedIn URL</td><td><code>lead_full_name_to_linkedin_url</code></td><td>1</td></tr><tr><td>LinkedIn</td><td>email</td><td>LinkedIn URL</td><td><code>email_to_linkedin_url</code></td><td>5</td></tr><tr><td>LinkedIn</td><td>LinkedIn company URL</td><td>company data</td><td><code>linkedin_company_to_linkedin_info</code></td><td>6</td></tr><tr><td>LinkedIn</td><td>LinkedIn company URL</td><td>employee count</td><td><code>linkedin_company_to_employee_count</code></td><td>1</td></tr><tr><td>LinkedIn</td><td>LinkedIn post URL</td><td>people who reacted</td><td><code>linkedin_post_to_reactions</code></td><td>1 per person</td></tr><tr><td>Instagram</td><td>username or URL</td><td>profile data</td><td><code>instagram_profile_to_instagram_info</code></td><td>1</td></tr><tr><td>Instagram</td><td>username or URL</td><td>email</td><td><code>instagram_profile_to_email</code></td><td>3 if found</td></tr><tr><td>Instagram</td><td>username or URL</td><td>phone</td><td><code>instagram_profile_to_phone</code></td><td>3 if found</td></tr><tr><td>Instagram</td><td>full name</td><td>Instagram URL</td><td><code>lead_full_name_to_instagram_url</code></td><td>1 if found</td></tr><tr><td>Instagram</td><td>username</td><td>followers / following</td><td><code>instagram_profile_to_followers</code></td><td>0.5 per account</td></tr><tr><td>Instagram</td><td>post URL</td><td>likers / commenters</td><td><code>instagram_post_to_likers</code></td><td>1 per account</td></tr><tr><td>Instagram</td><td>hashtag or keyword</td><td>accounts</td><td><code>instagram_hashtag_to_accounts</code></td><td>1 per account</td></tr></tbody>
+                </table></div>
+                <p class="section-sub" style="font-size:.85rem">Also: <code>instagram_profile_to_following</code>, <code>instagram_post_to_commenters</code>, <code>instagram_keyword_to_accounts</code> (same prices as the row above them). Exports take an optional <code>max_results</code>.</p>
             </div>
 
             <!-- ══ AUTH ══ -->
@@ -585,54 +598,47 @@ console.log(data.result); <span class="cm">// "tesla.com"</span></pre>
 
             <!-- ══ SYNC VS ASYNC ══ -->
             <div class="doc-section" id="async">
-                <h2 class="section-heading"><i class="fas fa-clock-rotate-left"></i> Sync vs Async Requests</h2>
-                <p class="section-sub">Most endpoints respond immediately with your data. One endpoint — <code>linkedin_profile_to_linkedin_info</code> — always returns a <code>job_id</code> instead, which you then poll for the result. Look for the <span class="sync-tag"><i class="fas fa-bolt"></i> Sync</span> / <span class="async-tag"><i class="fas fa-hourglass-half"></i> Async</span> tag on each endpoint below; the async one shows the exact request + poll calls side by side in its section.</p>
-                <div class="info-box yellow">
-                    <i class="fas fa-triangle-exclamation"></i>
-                    <div>A <code>202</code> response with <code>status: "processing"</code> is not an error — it's the expected response for the always-async endpoint. Poll the returned <code>poll_url</code> until <code>status</code> is <code>"done"</code>. Job results expire after <strong>10 minutes</strong>.</div>
-                </div>
+                <h2 class="section-heading"><i class="fas fa-clock-rotate-left"></i> Long lookups (job_id)</h2>
+                <p class="section-sub">Most lookups answer in a few seconds. Some take longer, and then you get a <code>job_id</code> instead of the result. One rule covers all of them:</p>
                 <div class="info-box blue">
-                    <i class="fas fa-clock"></i>
-                    <div><code>linkedin_profile_to_linkedin_info</code> triggers a live LinkedIn scrape, which normally takes about <strong>one minute</strong>. Wait ~60s before your first poll, then poll every <strong>10-15s</strong> after that — polling immediately or more frequently will just return <code>"status": "processing"</code> until the scrape finishes, and can trip our rate limits.</div>
-                </div>
-                <div class="info-box purple">
                     <i class="fas fa-circle-info"></i>
-                    <div><strong>Any endpoint can occasionally respond this way.</strong> Every request — not just the always-async one — races against a ~27 second window on our side. If the lookup hasn't finished by then, you'll get the same <code>202</code> / <code>job_id</code> / <code>poll_url</code> shape instead of an immediate result, even for endpoints tagged <span class="sync-tag" style="vertical-align:middle"><i class="fas fa-bolt"></i> Sync</span>. This is most likely on <code>company_domain_to_employees</code>, since bulk employee lookups can take longer than average. Don't assume a fixed response shape based on endpoint name alone — always check whether the response contains a <code>job_id</code> before parsing it as a final result.</div>
+                    <div><strong>If the answer has a <code>job_id</code>, ask again later. If not, it is your result.</strong> A <code>job_id</code> answer (HTTP <code>202</code>, <code>"status": "processing"</code>) is normal, not an error.</div>
                 </div>
+                <table class="rate-table" style="margin-bottom:1rem;font-size:.85rem">
+                    <thead><tr><th>Lookup</th><th>How to get the result</th><th>When</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>linkedin_profile_to_linkedin_info</code> (always), any other LinkedIn or company lookup that takes over ~27 s</td><td><code>GET</code> the <code>poll_url</code> you were given</td><td>Wait 60 s, then every 10&ndash;15 s. Kept 10 minutes.</td></tr>
+                        <tr><td>Instagram exports (followers, following, likers, commenters, hashtag, keyword)</td><td>Same request with <code>"type": "instagram_export_status"</code> and <code>"input_data": "JOB_ID"</code></td><td>Every 15&ndash;30 s, usually done in 1&ndash;5 minutes</td></tr>
+                    </tbody>
+                </table>
             </div>
 
             <!-- ══ CREDITS & LIMITS ══ -->
             <div class="doc-section" id="credits">
                 <h2 class="section-heading"><i class="fas fa-coins"></i> Credits &amp; Rate Limits</h2>
-                <p class="section-sub">1 credit = 1 API request, regardless of endpoint. Credits reset at the start of each billing cycle.</p>
+                <p class="section-sub">The API uses the same credits as the app. Plan credits are added every month; credit packs are available too.</p>
 
                 <table class="rate-table" style="margin-bottom:1.25rem">
-                    <thead>
-                        <tr><th>Plan</th><th>Credits / month</th><th>Requests / second</th><th>Batch size</th></tr>
-                    </thead>
+                    <thead><tr><th>Plan</th><th>Price</th><th>Credits / month</th></tr></thead>
                     <tbody>
-                        <tr><td>Starter</td><td>5,000</td><td>5 req/s</td><td>Up to 500 URLs</td></tr>
-                        <tr><td>Professional</td><td>20,000</td><td>10 req/s</td><td>Up to 500 URLs</td></tr>
-                        <tr><td>Enterprise</td><td>50,000</td><td>20 req/s</td><td>Up to 500 URLs</td></tr>
-                        <tr><td>HyperGrowth</td><td>250,000</td><td>50 req/s</td><td>Up to 500 URLs</td></tr>
+                        <tr><td>Starter</td><td>$49 / month</td><td>5,000</td></tr>
+                        <tr><td>Professional</td><td>$99 / month</td><td>20,000</td></tr>
+                        <tr><td>Scale</td><td>$249 / month</td><td>70,000</td></tr>
+                        <tr><td>Enterprise</td><td>on a call</td><td>250,000+</td></tr>
                     </tbody>
                 </table>
+                <p class="section-sub" style="font-size:.85rem">Annual plans are 40% cheaper. <a href="https://linkfinderai.com/pricing">See pricing</a>.</p>
 
                 <div class="info-box blue">
                     <i class="fas fa-gauge-high"></i>
-                    <div>For a single, individual lookup (one <code>input_data</code> value, no bulk parameter), space requests out to roughly <strong>one per second per API key</strong> — firing them back-to-back is the most common cause of <code>429</code> errors. If you need to process a large list of URLs, contact support about bulk/batch access rather than looping individual calls.</div>
-                </div>
-
-                <div class="info-box green">
-                    <i class="fas fa-circle-check"></i>
-                    <div>If you exceed your rate limit, requests return <code>429 Too Many Requests</code>. Implement exponential backoff — wait 1s, then 2s, then 4s between retries.</div>
+                    <div><strong>Speed limit: about 1 request per second per key</strong> (10 per 10 seconds). Above that you get <code>429 Too Many Requests</code>: wait 1 s, then 2 s, then 4 s, and retry. For big lists, upload a CSV in the app or <a href="mailto:support@linkfinderai.com">ask us</a> about bulk.</div>
                 </div>
             </div>
 
             <!-- ══ COMPANY ENRICHMENT ══ -->
             <div class="doc-section" id="company">
                 <h2 class="section-heading"><i class="fas fa-building"></i> Company Enrichment</h2>
-                <p class="section-sub">Look up company details from a name or domain. Each request costs 1 credit. All endpoints in this section are <span class="sync-tag"><i class="fas fa-bolt"></i> Sync</span>.</p>
+                <p class="section-sub">Look up company details from a name or a domain. The price is shown on each lookup.</p>
 
                 <!-- Company → Website -->
                 <div class="endpoint-card">
@@ -710,7 +716,7 @@ console.log(data.result); <span class="cm">// "tesla.com"</span></pre>
                 <div class="endpoint-card">
                     <div class="endpoint-header" onclick="toggleEndpoint(this)">
                         <div><div class="endpoint-title-row"><span class="method-badge">POST</span><span class="endpoint-name">company_domain_to_employees</span><span class="sync-tag"><i class="fas fa-bolt"></i> Sync</span></div><div class="endpoint-desc">Get a filtered list of employees from a company domain — filter by department and seniority</div></div>
-                        <div style="display:flex;align-items:center;gap:.5rem"><span class="credit-pill">1 credit / employee</span><i class="fas fa-chevron-down endpoint-chevron"></i></div>
+                        <div style="display:flex;align-items:center;gap:.5rem"><span class="credit-pill">2 credits / employee</span><i class="fas fa-chevron-down endpoint-chevron"></i></div>
                     </div>
                     <div class="endpoint-body">
                         <table class="params-table">
@@ -737,7 +743,7 @@ console.log(data.result); <span class="cm">// "tesla.com"</span></pre>
                         </div>
                         <div class="info-box blue" style="margin-top:.75rem">
                             <i class="fas fa-circle-info"></i>
-                            <div>This endpoint is normally sync, but larger employee lists can take longer to resolve. If a lookup exceeds our ~27s sync window, you'll receive a <code>202</code> with a <code>job_id</code> instead — if so, follow the same polling flow described in <a href="#async">Sync vs Async</a>.</div>
+                            <div>This endpoint is normally sync, but larger employee lists can take longer to resolve. If a lookup exceeds our ~27s sync window, you'll receive a <code>202</code> with a <code>job_id</code> instead — if so, follow the same polling flow described in <a href="#async">Long lookups</a>.</div>
                         </div>
                     </div>
                 </div>
@@ -836,7 +842,7 @@ console.log(data.result); <span class="cm">// "tesla.com"</span></pre>
                         </div>
                         <div class="info-box blue" style="margin-top:.75rem">
                             <i class="fas fa-circle-info"></i>
-                            <div>This endpoint is normally sync and resolves quickly. In rare cases where a lookup takes unusually long, you may receive a <code>202</code> with a <code>job_id</code> instead — if so, follow the same polling flow described in <a href="#async">Sync vs Async</a>.</div>
+                            <div>This endpoint is normally sync and resolves quickly. In rare cases where a lookup takes unusually long, you may receive a <code>202</code> with a <code>job_id</code> instead — if so, follow the same polling flow described in <a href="#async">Long lookups</a>.</div>
                         </div>
                     </div>
                 </div>
@@ -887,7 +893,7 @@ console.log(data.result); <span class="cm">// "tesla.com"</span></pre>
                         </div>
                         <div class="info-box blue" style="margin-top:.75rem">
                             <i class="fas fa-circle-info"></i>
-                            <div>This endpoint is normally sync and resolves quickly. In rare cases where a lookup takes unusually long, you may receive a <code>202</code> with a <code>job_id</code> instead — if so, follow the same polling flow described in <a href="#async">Sync vs Async</a>.</div>
+                            <div>This endpoint is normally sync and resolves quickly. In rare cases where a lookup takes unusually long, you may receive a <code>202</code> with a <code>job_id</code> instead — if so, follow the same polling flow described in <a href="#async">Long lookups</a>.</div>
                         </div>
                     </div>
                 </div>
@@ -1135,19 +1141,10 @@ console.log(data.result); <span class="cm">// "tesla.com"</span></pre>
             <!-- ══ ERRORS ══ -->
             <div class="doc-section" id="errors">
                 <h2 class="section-heading"><i class="fas fa-exclamation-circle"></i> Error Codes</h2>
-                <p class="section-sub">All errors return a JSON body with <code>status: "error"</code> and a <code>message</code> field.</p>
+                <p class="section-sub">Every answer is JSON. When something is wrong, <code>message</code> says what.</p>
                 <table class="errors-table">
                     <thead><tr><th>HTTP Code</th><th>Meaning</th><th>What to do</th></tr></thead>
-                    <tbody>
-                        <tr><td><span class="http-code ok">200</span></td><td>Success</td><td>Check <code>result</code> field — may be <code>null</code> if data wasn't found (still costs 1 credit)</td></tr>
-                        <tr><td><span class="http-code async">202</span></td><td>Accepted — processing async</td><td><strong>Not an error.</strong> Save the <code>job_id</code> and poll <code>poll_url</code> until <code>status</code> is <code>"done"</code> or <code>"error"</code>. Always returned by <code>linkedin_profile_to_linkedin_info</code> — and may occasionally be returned by any other endpoint (most commonly <code>company_domain_to_employees</code>) if it takes longer than ~27 seconds to resolve.</td></tr>
-                        <tr><td><span class="http-code err4">401</span></td><td>Unauthorized</td><td>Missing or invalid API key — check your Authorization header</td></tr>
-                        <tr><td><span class="http-code err4">402</span></td><td>Insufficient credits</td><td>Top up credits or wait for next billing cycle</td></tr>
-                        <tr><td><span class="http-code err4">404</span></td><td>Job not found or expired</td><td>On <code>/status/:job_id</code> — job results expire after 10 minutes. Poll sooner next time.</td></tr>
-                        <tr><td><span class="http-code err4">422</span></td><td>Invalid request</td><td>Check the <code>type</code> value and <code>input_data</code> format</td></tr>
-                        <tr><td><span class="http-code err4">429</span></td><td>Rate limit exceeded</td><td>Implement exponential backoff — wait 1s, 2s, 4s between retries</td></tr>
-                        <tr><td><span class="http-code err5">500</span></td><td>Server error</td><td>Retry after 30 seconds. If persistent, contact support</td></tr>
-                    </tbody>
+                    <tbody><tr><td><code>200</code></td><td>It worked</td><td>Read <code>result</code>. A lookup that found nothing also answers 200 (<code>"status": "not_found"</code> or an empty <code>result</code>).</td></tr><tr><td><code>202</code></td><td>Still running</td><td>Not an error. You got a <code>job_id</code>: see <a href="#async">Long lookups</a>.</td></tr><tr><td><code>400</code></td><td>Bad request</td><td><code>type</code> is misspelled or <code>input_data</code> is missing. The message lists every valid type.</td></tr><tr><td><code>401</code></td><td>No key sent</td><td>Add the header <code>Authorization: Bearer YOUR_API_KEY</code>.</td></tr><tr><td><code>402 / 403 "not enough credits"</code></td><td>Out of credits</td><td>Buy credits or upgrade: the answer includes an <code>upgrade_url</code>.</td></tr><tr><td><code>403 "Enter a valid API key"</code></td><td>Wrong key</td><td>Copy the key again from the API &amp; MCP tab. If you reset it, the old one stops working.</td></tr><tr><td><code>404</code></td><td>Job expired</td><td>Results are kept 10 minutes. Run the lookup again.</td></tr><tr><td><code>429</code></td><td>Too fast</td><td>Wait 1 s, then 2 s, then 4 s, and retry.</td></tr><tr><td><code>500 / 502 / 503</code></td><td>Our side</td><td>Retry in 30 seconds. If it keeps happening, write to support@linkfinderai.com.</td></tr></tbody>
                 </table>
             </div>
 
