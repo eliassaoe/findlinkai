@@ -1006,3 +1006,8 @@ Owner wants paid list placements to be a real revenue line: $2,000–5,000. Pric
   pair 2 was never placed** (build-cold-email-list-ai-agent has no link to us; ours live since 16 Dec). Sent (owner's go):
   asked for the pending pair-2 link ("LinkedIn profile finder" → `/linkedin-url-finder`) first, and for pair 3 to point
   to `/linkedin-email-finder` (anchor "LinkedIn email finder") instead of the guide. We place ours once pair 2 is live.
+- 30 Dec ~11:20: **MentionAgent workspace updated** (owner's ask to add Instagram backlinks). "First email voice" rewritten
+  to fit its 1,000-character limit, same LinkedIn rules, plus the Instagram rule (Instagram/social/influencer/creator/
+  e-commerce/local-business articles → `/instagram-profile-url-finder`, then `/instagram-email-finder`, then
+  `/export-instagram-followers`, product named "Insta Finder AI (by LinkFinder AI)"). "Who to target" (600 max) now also
+  covers Instagram, influencer, creator and social media tools articles. Both checked saved after reload.
