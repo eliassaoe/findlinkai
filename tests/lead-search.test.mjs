@@ -161,7 +161,19 @@ test('Export Leads page: the app chrome, the 680px column, one box, no filter gr
     assert.match(page, /\.container\{max-width:680px/);
     assert.match(page, /nav-tab active"><i class="fas fa-file-export"><\/i> Export Leads/);
     assert.match(page, /id="creditsCount"/);
-    assert.match(page, /<textarea class="ask" id="ask"/);
+    assert.match(page, /<textarea class="fld" id="askAi"/);
     assert.match(page, /kind: 'auto'/);
     assert.doesNotMatch(page, /id="seniority"|id="headcount"|id="titles"/);
+});
+
+test('Export Leads: three source cards first, then one input; Enrich this list hands the CSV to the app', () => {
+    const page = readFileSync(new URL('../lead-search.html', import.meta.url), 'utf8');
+    for (const k of ['ai', 'li', 'sn']) assert.match(page, new RegExp(`data-src="${k}"`));
+    assert.match(page, /Lead Finder AI/);
+    assert.match(page, /id="step1"/);
+    assert.match(page, /sessionStorage\.setItem\('lf_export_csv'/);
+    assert.match(page, /action=enrich_export/);
+    const app = readFileSync(new URL('../app.html', import.meta.url), 'utf8');
+    assert.match(app, /action==='enrich_export'/);
+    assert.match(app, /quickStartBulk\('linkedin_profile', out\)/);
 });

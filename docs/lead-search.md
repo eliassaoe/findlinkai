@@ -137,3 +137,13 @@ basile.cc/blog/phone-finder, coldiq.com/benchmarks/fullenrich-vs-linkup.
     25/25 in Paris, 24 marketing titles, 20 emails, 350 credits.
   - Sales Navigator "Head of Sales, France": 25 leads, 21 emails (84%), clean links, 488 credits.
 - `MAX_ITEMS` for a search is raised to 500; the Apify cap is $10 per run.
+
+## 31 Dec 2026: three source cards, then one input; "Enrich this list" (owner)
+- Step 1 "Where do your leads come from?": **Lead Finder AI** (description in words), **LinkedIn search link**,
+  **Sales Navigator link**, each with its price. Step 2 asks only for that one thing (description or link), with an
+  example and the count. The page refuses the wrong kind of input (a Sales Navigator link on the LinkedIn card, a link
+  on the AI card) and says which card to pick. Backend unchanged (`kind:'auto'`).
+- Owner: "our strength is enrichment, not lead export". After the results, **Enrich this list**: "Add phone numbers"
+  / "Add full LinkedIn profiles" put the list (linkedin_url, name, title, company, email) in sessionStorage and open
+  `/app?action=enrich_export`, which runs `quickStartBulk('linkedin_profile', out)` and loads the CSV into the real
+  file input, as `?action=clean_crm` does for the CRM audit.

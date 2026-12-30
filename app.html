@@ -6562,6 +6562,32 @@ function checkAuth(){
             showAlert('Your enrichment is set up — select your CSV again to start.','warning');
         }
     },700);
+    // ?action=enrich_export: Export Leads hands over its list (lead-search.html,
+    // "Enrich this list", 31 Dec 2026). Same idea as clean_crm: pick the lookup
+    // the normal way (quickStartBulk), then put the CSV into the real file input.
+    else if(action==='enrich_export') setTimeout(()=>{
+        let csv=null, out=null;
+        try{
+            csv = sessionStorage.getItem('lf_export_csv'); out = sessionStorage.getItem('lf_export_out');
+            sessionStorage.removeItem('lf_export_csv'); sessionStorage.removeItem('lf_export_out');
+        }catch(e){}
+        if(['phone','linkedin_info','email'].indexOf(out) === -1) return;
+        try{ posthog.capture('export_enrich_landed',{output:out, had_file:!!csv}); }catch(e){}
+        try { if (typeof hideRouteChooser === 'function') hideRouteChooser(); } catch(e) {}
+        quickStartBulk('linkedin_profile', out);
+        if(!csv) return;
+        setTimeout(()=>{
+            try{
+                const input = document.getElementById('csvFile');
+                const dt = new DataTransfer();
+                dt.items.add(new File([csv], 'exported-leads.csv', { type:'text/csv' }));
+                input.files = dt.files;
+                input.dispatchEvent(new Event('change'));
+            }catch(e){
+                showAlert('Your enrichment is set up: select the CSV you downloaded from Export Leads to start.','warning');
+            }
+        },600);
+    },700);
     // ?action=sample / ?action=bulk: the bulk email's button. Opens list mode,
     // and with sample, loads the sample list so they can watch one run.
     else if(action==='sample' || action==='bulk') setTimeout(()=>{

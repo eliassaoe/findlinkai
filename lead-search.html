@@ -106,6 +106,30 @@ body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:
 .hist .m{color:var(--gray-500);font-size:.78rem;white-space:nowrap;}
 .empty{color:var(--gray-500);font-size:.85rem;}
 @media(max-width:640px){.nav-tab{padding:.5rem .65rem;font-size:.78rem;}.lead{flex-direction:column;gap:.15rem;}.lead .e{text-align:left;}}
+/* Step 1: pick a source (owner, 31 Dec 2026), same idea as the Enrich Data cards. */
+.pick-label{font-size:1.05rem;font-weight:700;color:var(--gray-900);margin-bottom:.7rem;}
+.src-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.65rem;margin-bottom:1rem;}
+.src{font:inherit;text-align:left;background:white;border:1.5px solid var(--gray-200);border-radius:14px;padding:1rem;cursor:pointer;display:flex;flex-direction:column;min-height:132px;transition:border-color .15s,background .15s;}
+.src:hover{border-color:var(--primary);background:#f8faff;}
+.src i{font-size:1.25rem;color:var(--primary);margin-bottom:.55rem;}
+.src b{font-size:.95rem;color:var(--gray-900);}
+.src span{font-size:.78rem;color:var(--gray-600);margin-top:.2rem;line-height:1.35;}
+.src em{font-style:normal;font-size:.72rem;color:var(--gray-400);margin-top:auto;padding-top:.5rem;}
+.chosen{display:flex;align-items:center;gap:.6rem;padding:.7rem .9rem;border:1.5px solid var(--primary);border-radius:12px;background:#eff6ff;margin-bottom:.8rem;}
+.chosen i{color:var(--primary);}
+.chosen b{color:var(--gray-900);font-size:.92rem;}
+.chosen button{margin-left:auto;font:inherit;font-size:.8rem;color:var(--primary);background:none;border:0;cursor:pointer;font-weight:600;}
+.fld{width:100%;font:inherit;font-size:.92rem;border:1px solid var(--gray-300);border-radius:10px;padding:.7rem .8rem;color:var(--gray-800);}
+.fld:focus{outline:2px solid var(--primary);outline-offset:0;border-color:transparent;}
+textarea.fld{resize:vertical;min-height:84px;}
+.help{font-size:.8rem;color:var(--gray-500);margin-top:.45rem;line-height:1.45;}
+.help a{color:var(--primary);cursor:pointer;}
+.enrich{border:1.5px solid #bfdbfe;background:#f8faff;}
+.enrich h2{font-size:1rem;color:var(--gray-900);margin-bottom:.2rem;}
+.enrich p{font-size:.82rem;color:var(--gray-600);margin-bottom:.7rem;}
+.enrich-row{display:flex;gap:.5rem;flex-wrap:wrap;}
+.enrich-row .btn{font-size:.85rem;}
+@media(max-width:640px){.src-grid{grid-template-columns:1fr;}.src{min-height:0;}}
 </style>
 </head>
 <body>
@@ -143,10 +167,22 @@ body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:
 <div class="container">
   <div class="main">
     <h1 class="page-title"><i class="fas fa-file-export"></i> Export Leads</h1>
-    <p class="page-sub">Paste a Sales Navigator or LinkedIn search link, or say who you want. You get each person with their email.</p>
+    <p class="page-sub">Get a list of people with their email. Then add phone numbers or full LinkedIn profiles in one click.</p>
 
-    <form class="card" id="form" autocomplete="off">
-      <textarea class="ask" id="ask" maxlength="4000" placeholder="Heads of Sales at SaaS companies in France, 50 to 200 employees&#10;&#10;or paste https://www.linkedin.com/sales/search/people?query=…"></textarea>
+    <section id="step1">
+      <div class="pick-label">Where do your leads come from?</div>
+      <div class="src-grid">
+        <button type="button" class="src" data-src="ai"><i class="fas fa-wand-magic-sparkles"></i><b>Lead Finder AI</b><span>Describe the people you want. The AI builds the search.</span><em>15 credits per lead with email</em></button>
+        <button type="button" class="src" data-src="li"><i class="fab fa-linkedin"></i><b>LinkedIn search link</b><span>Paste a people search you ran on LinkedIn.</span><em>15 credits per lead with email</em></button>
+        <button type="button" class="src" data-src="sn"><i class="fas fa-compass"></i><b>Sales Navigator link</b><span>Paste a lead search from Sales Navigator.</span><em>20 credits per lead with email</em></button>
+      </div>
+    </section>
+
+    <form class="card hidden" id="form" autocomplete="off">
+      <div class="chosen"><i id="chosenIcon" class="fas fa-wand-magic-sparkles"></i><b id="chosenTitle">Lead Finder AI</b><button type="button" id="change">Change</button></div>
+      <textarea class="fld" id="askAi" maxlength="500" placeholder="Heads of Sales at SaaS companies in France, 50 to 200 employees"></textarea>
+      <input class="fld hidden" id="askUrl" type="url" maxlength="4000">
+      <p class="help" id="help"></p>
       <div class="bar">
         <div class="seg" id="count" role="group" aria-label="Number of leads">
           <button type="button" data-v="25" aria-pressed="true">25</button>
@@ -168,6 +204,15 @@ body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:
       <div class="res-head"><h2 id="resTitle">Results</h2><button class="btn btn-outline btn-sm" id="csv" type="button"><i class="fas fa-download"></i> CSV</button></div>
       <div id="resMsg" class="msg ok" style="margin:0 0 .5rem"></div>
       <div id="rows"></div>
+    </section>
+
+    <section class="card enrich hidden" id="enrich">
+      <h2><i class="fas fa-bolt" style="color:var(--primary)"></i> Enrich this list</h2>
+      <p>Your leads are ready. Run them through Enrich Data to add more about each person.</p>
+      <div class="enrich-row">
+        <button class="btn" type="button" data-out="phone"><i class="fas fa-phone"></i> Add phone numbers</button>
+        <button class="btn btn-outline" type="button" data-out="linkedin_info"><i class="fab fa-linkedin"></i> Add full LinkedIn profiles</button>
+      </div>
     </section>
 
     <section class="card">
@@ -205,16 +250,41 @@ body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:
   }
 
   const isSalesNav = (t) => /^https?:\/\/(www\.)?linkedin\.com\/sales\/search\/people/i.test(t.trim());
+  const isLiSearch = (t) => /^https?:\/\/(www\.)?linkedin\.com\/search\/results\/people/i.test(t.trim());
+  // Step 1: the source. Each one asks for exactly one thing (owner, 31 Dec 2026).
+  const SRC = {
+    ai: { icon: 'fas fa-wand-magic-sparkles', title: 'Lead Finder AI', hi: PER_EMAIL, lo: PER_PROFILE,
+      help: 'Say the job, the place and the company type. Try: <a data-ex="Marketing managers at SaaS companies in London">Marketing managers at SaaS companies in London</a> · <a data-ex="CTOs of fintech startups in New York, 11 to 50 employees">CTOs of fintech startups in New York</a>' },
+    li: { icon: 'fab fa-linkedin', title: 'LinkedIn search link', hi: PER_EMAIL, lo: PER_PROFILE,
+      placeholder: 'https://www.linkedin.com/search/results/people/?keywords=…',
+      help: 'On LinkedIn, search for people, then copy the address bar. We read the search words and the job title in it.' },
+    sn: { icon: 'fas fa-compass', title: 'Sales Navigator link', hi: SN_EMAIL, lo: SN_NO_EMAIL,
+      placeholder: 'https://www.linkedin.com/sales/search/people?query=…',
+      help: 'In Sales Navigator, run a lead search with your filters, then copy the address bar. Every filter is kept.' },
+  };
+  let src = null;
+  const askEl = () => src === 'ai' ? $('askAi') : $('askUrl');
+  function pick(k) {
+    src = k; const c = SRC[k];
+    $('step1').classList.add('hidden'); $('form').classList.remove('hidden'); $('formMsg').classList.add('hidden');
+    $('chosenIcon').className = c.icon; $('chosenTitle').textContent = c.title; $('help').innerHTML = c.help;
+    $('askAi').classList.toggle('hidden', k !== 'ai'); $('askUrl').classList.toggle('hidden', k === 'ai');
+    if (k !== 'ai') { $('askUrl').placeholder = c.placeholder; $('askUrl').value = ''; }
+    showCost(); askEl().focus();
+    track('export_source_picked', { source: k });
+  }
+  document.querySelectorAll('.src').forEach(b => b.addEventListener('click', () => pick(b.dataset.src)));
+  $('change').addEventListener('click', () => { src = null; $('form').classList.add('hidden'); $('step1').classList.remove('hidden'); });
+  $('help').addEventListener('click', (e) => { const a = e.target.closest('a[data-ex]'); if (a) { $('askAi').value = a.dataset.ex; $('askAi').focus(); } });
   const count = () => Number(($('count').querySelector('[aria-pressed="true"]') || {}).dataset?.v || 25);
   $('count').addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return;
     $('count').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
     showCost();
   });
-  $('ask').addEventListener('input', showCost);
   function showCost() {
-    const n = count(), sn = isSalesNav($('ask').value);
-    const hi = sn ? SN_EMAIL : PER_EMAIL, lo = sn ? SN_NO_EMAIL : PER_PROFILE;
+    if (!src) return;
+    const n = count(), hi = SRC[src].hi, lo = SRC[src].lo;
     $('cost').innerHTML = `Up to <b>${fmt(n * hi)} credits</b> · ${hi} per lead with an email, ${lo} without. Unused credits come back.`
       + (credits != null && credits < n * hi ? ` <span style="color:#b91c1c">You have ${fmt(Math.floor(credits))}.</span>` : '');
   }
@@ -225,8 +295,11 @@ body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:
   $('form').addEventListener('submit', async (e) => {
     e.preventDefault();
     $('formMsg').classList.add('hidden');
-    const input = $('ask').value.trim();
-    if (!input) { showErr('Paste a link or say who you want.'); $('ask').focus(); return; }
+    const input = askEl().value.trim();
+    if (!input) { showErr(src === 'ai' ? 'Say who you want, for example: Heads of Sales in France.' : 'Paste the link first.'); askEl().focus(); return; }
+    if (src === 'sn' && !isSalesNav(input)) { showErr('This is not a Sales Navigator lead search link. It starts with https://www.linkedin.com/sales/search/people'); return; }
+    if (src === 'li' && !isLiSearch(input)) { showErr(isSalesNav(input) ? 'This is a Sales Navigator link: go back and pick "Sales Navigator link".' : 'This is not a LinkedIn people search link. It starts with https://www.linkedin.com/search/results/people'); return; }
+    if (src === 'ai' && /^https?:\/\//i.test(input)) { showErr('That is a link: go back and pick "LinkedIn search link" or "Sales Navigator link".'); return; }
     $('go').disabled = true;
     $('go').innerHTML = '<i class="fas fa-spinner fa-spin"></i> Starting…';
     const { ok, status, d } = await call('start', { kind: 'auto', input, maxItems: count() });
@@ -264,7 +337,7 @@ body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:
 
   function watch(id, criteria) {
     current = id; startedAt = Date.now();
-    $('results').classList.add('hidden'); $('progress').classList.remove('hidden');
+    $('results').classList.add('hidden'); $('enrich').classList.add('hidden'); $('progress').classList.remove('hidden');
     const n = (criteria && criteria.maxItems) || 25;
     $('progTitle').textContent = criteria && criteria.summary ? criteria.summary : 'Exporting and finding emails…';
     $('progText').textContent = `About ${Math.max(2, Math.round(n / 25 * 2))} minutes for ${n} leads. You can leave: it keeps running and appears under "Your exports".`;
@@ -287,6 +360,7 @@ body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:
   function show(d) {
     shown = d.leads || [];
     $('results').classList.remove('hidden');
+    $('enrich').classList.toggle('hidden', !shown.some(r => r.linkedin_url));
     $('resTitle').textContent = `${shown.length} lead${shown.length === 1 ? '' : 's'} · ${labelOf(d.criteria)}`.slice(0, 90);
     const back = Number(d.credits_reserved || 0) - Number(d.credits_charged || 0);
     $('resMsg').textContent = `${d.emails_count || 0} of ${shown.length} with an email · ${fmt(d.credits_charged || 0)} credits used` + (back > 0 ? `, ${fmt(back)} given back` : '');
@@ -310,6 +384,18 @@ body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
     track('lead_search_csv', { leads: shown.length });
   });
+
+  // Enrichment is the product's strength (owner, 31 Dec 2026): hand the exported list to
+  // Enrich Data as a CSV (app.html ?action=enrich_export), with the lookup already picked.
+  document.querySelectorAll('#enrich [data-out]').forEach(b => b.addEventListener('click', () => {
+    const rows = shown.filter(r => r.linkedin_url);
+    const q = (v) => { const s = String(v ?? ''); return /[",\n;]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+    const cols = ['linkedin_url', 'full_name', 'job_title', 'company', 'email'];
+    const csv = [cols.join(',')].concat(rows.map(r => cols.map(k => q(r[k])).join(','))).join('\n');
+    try { sessionStorage.setItem('lf_export_csv', csv); sessionStorage.setItem('lf_export_out', b.dataset.out); } catch (e) {}
+    track('export_enrich_clicked', { output: b.dataset.out, rows: rows.length });
+    location.href = 'https://linkfinderai.com/app?token=' + encodeURIComponent(token) + '&action=enrich_export';
+  }));
 
   async function loadHistory() {
     const { ok, d } = await call('list', {});
