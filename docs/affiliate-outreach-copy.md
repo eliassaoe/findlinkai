@@ -93,3 +93,12 @@ Four steps, waits 3/4/5 days, Email 1 body with `{{opener}}`, `{{product_line}}`
 variables and `{{subject}}` as subject; follow-ups empty subject (= reply in thread). Open + click tracking off,
 plain text, stop on reply. Replies are handled like AF's Inbox: a yes → /sign-up + reply with email → 500 test
 credits → /affiliate link.
+
+## Paid creators who refuse commission-only (owner, 30 Dec 2026)
+Rule: the first video is a paid **test**, at the lowest price we can get. Tracked link + code, measure signups and
+paying customers, then book several videos upfront if it converts. The 25% commission stays on top of the fee.
+Threads are in the Instantly Unibox (Affiliates campaign); no contact details here, the repo is public.
+- Julian Goldie (agency): asked $150 upfront, no commission-only. 30 Dec: countered $80 for the first mention.
+- Build With Hassan (TikTok / Instagram / WhatsApp Channel): fixed fee only. 30 Dec: asked his price and usual views.
+- ARC Tutorials (YouTube, ~70k subs): $100 dedicated video / $50 integration. Not answered yet (owner's call).
+Nothing is paid until the owner pays the creator's link himself.
