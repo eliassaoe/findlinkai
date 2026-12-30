@@ -258,7 +258,7 @@ How: the edge function `insta-finder` (v6) answers any body with `type` and no `
 no credits gets 402 with `upgrade_url`.
 
 The API worker (`workers/api-worker/worker.js`, `INSTA_API_TYPES`) forwards these types to the edge function after its
-rate limits, so `api.linkfinderai.com` works for them **once the worker is redeployed** (dashboard paste, see its README).
+rate limits, so `api.linkfinderai.com` works for them (worker version 427cc996, deployed 30 Dec 2026, checked live).
 `tests/insta-quality.test.mjs` pins the key decoding and that both type lists are identical.
 
 Checked live 30 Dec on the edge function with the owner's key: made-up key → 403; glossier email → gteam@glossier.com,

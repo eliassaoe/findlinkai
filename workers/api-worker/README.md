@@ -73,7 +73,7 @@ Channel: the body's own `source` if it is `[a-z_]{2,20}`, else User-Agent `Googl
 linkfinderai.com → `app_api_test` (the Run-it-now buttons), anything else → `api`. Lookups made inside the app
 never reach this worker, so an account with lookups in `enrichment_history` and no row here used the app only.
 Fire-and-forget through `ctx.waitUntil`: a Supabase outage never slows or fails a lookup.
-**Status: committed, not deployed** — needs the owner signed in to Cloudflare (dashboard paste, as above).
+**Status: deployed 30 Dec 2026 with the InstaFinder change (version 427cc996).**
 Check after deploy: one API call → one row in `lookup_channel_events`.
 
 ## 30 Dec 2026 — InstaFinder AI types forwarded to Supabase
@@ -81,5 +81,7 @@ Check after deploy: one API call → one row in `lookup_channel_events`.
 `instagram_export_status`) are added to `validTypes` and, after the rate limits and `logChannel`, forwarded to the edge
 function `insta-finder` with the caller's `Authorization` header; its answer and status are passed through. Nothing else
 changed: every other type still goes to n8n. `instagram_profile_to_instagram_info` still goes to n8n.
-**Status: committed; live once pasted in the dashboard.** Check after deploy: made-up key + `instagram_profile_to_email` → 403
-"Enter a valid API key"; `linkedin_profile_to_email` unchanged.
+**Status: deployed 30 Dec 2026 ~11:35 Paris (version 427cc996), pasted through the dashboard editor; this deploy also
+put the 18 Dec channel logging live.** Checked in production right after: made-up key + `instagram_profile_to_email` → 403
+"Enter a valid API key"; made-up key + `company_name_to_website` → same 403; owner key + glossier email → gteam@glossier.com;
+owner key + Tesla website → tesla.com (n8n path unchanged); rows appear in `lookup_channel_events`. Test credits given back.
