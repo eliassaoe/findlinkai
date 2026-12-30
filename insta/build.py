@@ -182,8 +182,8 @@ function instaPaymentLink(planKey, email, attemptId) {
 
 INSTA_SWITCH = '''<!-- product-switch: one account, two tools. -->
             <div class="product-switch" role="group" aria-label="Switch tool">
-                <a class="ps-opt" href="/app" onclick="return lfSwitchTool('/app','linkedin')"><i class="fab fa-linkedin" style="color:#0a66c2"></i><span> LinkedIn</span></a>
-                <a class="ps-opt active" href="/insta-finder" aria-current="page"><i class="fab fa-instagram"></i><span> Instagram</span></a>
+                <a class="ps-opt" href="/app" onclick="return lfSwitchTool('/app','linkedin')" title="LinkedIn tools (LinkFinder AI), same account"><i class="fab fa-linkedin" style="color:#0a66c2"></i><span> LinkedIn</span></a>
+                <a class="ps-opt active" href="/insta-finder" aria-current="page" title="Instagram tools (Insta Finder AI)"><i class="fab fa-instagram"></i><span> Instagram</span></a>
             </div>
             <!-- /product-switch -->'''
 
