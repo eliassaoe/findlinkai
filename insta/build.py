@@ -141,8 +141,8 @@ SEARCH_GOALS = '''const SEARCH_GOALS = [
 ];
 '''
 
-CREDIT_COSTS = ("const creditCosts={'lead_full_name_to_linkedin_url':1,'linkedin_profile_to_email':3,"
-                "'linkedin_profile_to_phone':3,'linkedin_profile_to_linkedin_info':1,};")
+CREDIT_COSTS = ("const creditCosts={'lead_full_name_to_linkedin_url':6,'linkedin_profile_to_email':7,"
+                "'linkedin_profile_to_phone':7,'linkedin_profile_to_linkedin_info':1,};")
 
 EXPORTS_LINE = ('\'<div class="sp-more-wrap"><a class="sp-more-toggle" href="/insta-exports" style="text-decoration:none" '
                 'onclick="try{posthog.capture(\\\'insta_exports_link_clicked\\\')}catch(e){}"><span class="sp-more-plus">+</span> '
@@ -282,13 +282,13 @@ INSTA_API_CARD = """
             <table style="width:100%;border-collapse:collapse;font-size:.85rem;margin:.8rem 0">
                 <tr><th style="text-align:left;padding:.35rem 0">type</th><th style="text-align:left">input_data</th><th style="text-align:right">credits</th></tr>
                 <tr><td><code>instagram_profile_to_instagram_info</code></td><td>profile URL</td><td style="text-align:right">1</td></tr>
-                <tr><td><code>instagram_profile_to_email</code></td><td>username or URL</td><td style="text-align:right">3 if found</td></tr>
-                <tr><td><code>instagram_profile_to_phone</code></td><td>username or URL</td><td style="text-align:right">3 if found</td></tr>
-                <tr><td><code>lead_full_name_to_instagram_url</code></td><td>full name (+ company)</td><td style="text-align:right">1 if found</td></tr>
+                <tr><td><code>instagram_profile_to_email</code></td><td>username or URL</td><td style="text-align:right">7 if found</td></tr>
+                <tr><td><code>instagram_profile_to_phone</code></td><td>username or URL</td><td style="text-align:right">7 if found</td></tr>
+                <tr><td><code>lead_full_name_to_instagram_url</code></td><td>full name (+ company)</td><td style="text-align:right">6 if found</td></tr>
                 <tr><td><code>instagram_profile_to_followers</code> / <code>_following</code></td><td>username, max_results</td><td style="text-align:right">0.5 / account</td></tr>
-                <tr><td><code>instagram_post_to_likers</code> / <code>_commenters</code></td><td>post URL, max_results</td><td style="text-align:right">1 / account</td></tr>
-                <tr><td><code>instagram_hashtag_to_accounts</code></td><td>hashtag, max_results</td><td style="text-align:right">1 / account</td></tr>
-                <tr><td><code>instagram_keyword_to_accounts</code></td><td>keyword, max_results</td><td style="text-align:right">1 / account</td></tr>
+                <tr><td><code>instagram_post_to_likers</code> / <code>_commenters</code></td><td>post URL, max_results</td><td style="text-align:right">1 / liker, 3 / commenter</td></tr>
+                <tr><td><code>instagram_hashtag_to_accounts</code></td><td>hashtag, max_results</td><td style="text-align:right">3 / account</td></tr>
+                <tr><td><code>instagram_keyword_to_accounts</code></td><td>keyword, max_results</td><td style="text-align:right">3 / account</td></tr>
                 <tr><td><code>instagram_export_status</code></td><td>job_id of an export</td><td style="text-align:right">free</td></tr>
             </table>
             <pre style="background:#0f172a;color:#e2e8f0;border-radius:8px;padding:.8rem;font-size:.75rem;white-space:pre-wrap;word-break:break-all">curl -X POST https://api.linkfinderai.com \\

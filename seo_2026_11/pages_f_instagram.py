@@ -10,10 +10,10 @@ details by url" and the Portuguese/Turkish "whose instagram is this url" queries
 hashtag exports, "best instagram email scraper", "apify instagram scraper alternative".
 
 Facts, all checked 29-30 Dec 2026 in the live product (docs/insta-finder.md): profile
-lookup 1 credit; email or phone from the contact button, bio, link-in-bio or website 3
+lookup 1 credit; email or phone from the contact button, bio, link-in-bio or website 7
 credits per result found, nothing on a miss, every email checked for a mail server;
-name -> Instagram 1 credit when found, checked against the real profile; exports:
-followers/following 0.5 credit per account, likers, commenters, hashtag rows 1 credit
+name -> Instagram 6 credits when found, checked against the real profile; exports:
+followers/following 0.5 credit per account, likers 1 credit, commenters, hashtag and keyword rows 3 credits
 each; public accounts and posts only, no Instagram login, no cookies. PhantomBuster
 plans Start $69 / Grow $159 / Scale $439 a month, billed on execution time (their
 pricing page, 29 Dec 2026). Never claim more than that, and never a competitor's
@@ -39,7 +39,7 @@ PAGES = [
         **actions_card(
             ["Name and company from the LinkedIn profile is all you need",
              "The account is checked against the person's name before it is returned",
-             "1 credit when an account is found, nothing when it is not",
+             "6 credits when an account is found, nothing when it is not",
              "Works for a whole list: paste names and companies, get one CSV"],
             [("Find an Instagram account", f"{S}/instagram-profile-url-finder"), ("Run a list in InstaFinder AI", f"{APP}?tool=name")],
             "Need their email too? LinkFinder AI finds work emails from the same LinkedIn profile, and InstaFinder AI finds the email on the Instagram account."),
@@ -59,7 +59,7 @@ PAGES = [
         faq=[
             ("Can I find an Instagram account from a LinkedIn URL alone?", "Not directly: LinkedIn and Instagram are not connected. The name and company on the LinkedIn profile are what we search with."),
             ("What if the person has no Instagram?", "You get no result and are not charged."),
-            ("Is it free?", "Your first searches on a free account are covered by the free credits. After that, 1 credit per account found."),
+            ("Is it free?", "Your first searches on a free account are covered by the free credits. After that, 6 credits per account found."),
         ],
         related=related("linkedin-to-instagram"),
         cta=("Find the Instagram of your whole contact list", "Upload names and companies to InstaFinder AI and get one CSV. Free account, no card."),
@@ -91,14 +91,14 @@ PAGES = [
         faq=[
             ("Does the account owner know I looked them up?", "No. Only public information is read and Instagram does not notify anyone."),
             ("Can I see who owns a private account?", "You see the public header: name, bio, counts and profile picture. Posts stay private."),
-            ("Can I find the email behind the link?", "If the account shows one (contact button, bio, link in bio or website), the <a href=\"https://linkfinderai.com/instagram-email-finder\">Instagram email finder</a> returns it, at 3 credits per email found."),
+            ("Can I find the email behind the link?", "If the account shows one (contact button, bio, link in bio or website), the <a href=\"https://linkfinderai.com/instagram-email-finder\">Instagram email finder</a> returns it, at 7 credits per email found."),
         ],
         related=related("instagram-account-details-by-url"),
     ),
     dict(
         slug="instagram-phone-number-finder",
         title="Instagram Phone Number Finder: Get a Business Account's Number",
-        description="Find the phone number a business Instagram account shows on its contact button, bio or website. 3 credits per number found, nothing when there is none.",
+        description="Find the phone number a business Instagram account shows on its contact button, bio or website. 7 credits per number found, nothing when there is none.",
         h1="Instagram Phone Number Finder",
         crumb="Instagram Phone Number Finder",
         subtitle="Get the phone number a business or creator account publishes: from its contact button, bio, link-in-bio page or website. You pay only when a number is found.",
@@ -106,7 +106,7 @@ PAGES = [
             ["Reads the Call button of business and creator accounts",
              "Then the bio, the link-in-bio page and the website",
              "Numbers are cleaned up; fake or too-short ones are refused",
-             "3 credits per number found, nothing on a miss"],
+             "7 credits per number found, nothing on a miss"],
             [("Find a phone number", f"{APP}?tool=phone"), ("Find an email instead", f"{S}/instagram-email-finder")],
             "Personal accounts rarely publish a number. The finder only returns numbers the account itself made public."),
         sections=[
@@ -122,7 +122,7 @@ PAGES = [
         ],
         faq=[
             ("Can I find the phone number of any Instagram user?", "Only numbers the account made public. Instagram never shows the phone number used to sign up, and we do not try to get it."),
-            ("How much does it cost?", "3 credits per number found. When there is no public number, nothing is charged."),
+            ("How much does it cost?", "7 credits per number found. When there is no public number, nothing is charged."),
             ("Do I need an Instagram account?", "No. Nothing is done with your Instagram account or cookies."),
         ],
         related=related("instagram-phone-number-finder"),
@@ -139,7 +139,7 @@ PAGES = [
             ["Upload usernames, or start from followers, likers or a hashtag",
              "Reads the Email button, the bio, the link-in-bio page and the website",
              "Junk addresses dropped; every email's domain must accept mail",
-             "3 credits per email found, nothing on a miss"],
+             "7 credits per email found, nothing on a miss"],
             [("Scrape emails from a list", APP), ("Start from a follower export", EXPORTS)],
             "Public data only: we never guess an address or buy it from a database."),
         sections=[
@@ -177,7 +177,7 @@ PAGES = [
         **actions_card(
             ["Any public post or reel, yours or someone else's",
              "Username and name of each account that liked it",
-             "Then their emails in one click (3 credits per email found)",
+             "Then their emails in one click (7 credits per email found)",
              "1 credit per account exported, you set the maximum"],
             [("Export the likes of a post", EXPORTS), ("Export comments instead", f"{S}/instagram-comment-exporter")],
             "Public posts only. Instagram shows about 100 likers per post without logging in, so each post gives up to 100 accounts: export several posts, or the commenters, for a bigger list."),
@@ -203,7 +203,7 @@ PAGES = [
     dict(
         slug="instagram-comment-exporter",
         title="Instagram Comment Exporter: Commenters of a Post to CSV",
-        description="Export the comments of an Instagram post or reel to CSV: username, comment text and date, then the commenters' emails. 1 credit per commenter.",
+        description="Export the comments of an Instagram post or reel to CSV: username, comment text and date, then the commenters' emails. 3 credits per commenter.",
         h1="Instagram Comment Exporter",
         crumb="Instagram Comment Exporter",
         subtitle="Export every comment on a post or reel: who wrote it, what they wrote and when. Use it to pick giveaway winners, read feedback, or build a list of engaged accounts.",
@@ -211,7 +211,7 @@ PAGES = [
             ["Username, comment text and date for each comment, replies included",
              "Each commenter once, so the list is ready to use",
              "Add the commenters' emails in one click",
-             "1 credit per commenter, you set the maximum"],
+             "3 credits per commenter, you set the maximum"],
             [("Export comments", EXPORTS), ("Export likes instead", f"{S}/export-instagram-likes")],
             "Public posts only. Replies under comments may not all be included on very large threads."),
         sections=[
@@ -238,7 +238,7 @@ PAGES = [
     dict(
         slug="instagram-hashtag-scraper",
         title="Instagram Hashtag Scraper: Accounts Posting Under a Hashtag",
-        description="Scrape the accounts posting under an Instagram hashtag: usernames, names, post links and likes in a CSV, then their emails and phones. 1 credit per row.",
+        description="Scrape the accounts posting under an Instagram hashtag: usernames, names, post links and likes in a CSV, then their emails and phones. 3 credits per account.",
         h1="Instagram Hashtag Scraper",
         crumb="Instagram Hashtag Scraper",
         subtitle="Enter a hashtag and get the accounts posting under it, with the post links and likes. The fastest way to find creators and businesses in a niche.",
@@ -246,7 +246,7 @@ PAGES = [
             ["Accounts posting under the hashtag, each once",
              "Post link, likes and date of their post",
              "Add emails and phones to the list in one click",
-             "1 credit per row, you set the maximum"],
+             "3 credits per account, you set the maximum"],
             [("Scrape a hashtag", EXPORTS), ("Search accounts by keyword", EXPORTS)],
             "Pick niche hashtags (#veganbakerylondon, not #food): the accounts are more relevant and more of them are businesses with public contacts."),
         sections=[
@@ -320,7 +320,7 @@ PAGES = [
       </ol>"""),
             ("The options", """
       <h3>InstaFinder AI (by LinkFinder AI)</h3>
-      <p>Reads the Email button, bio, link-in-bio page and website; 3 credits per email found and nothing on a miss; every domain checked for a mail server; no Instagram login. Follower, following, likers, commenters and hashtag exports in the same app, so you can go from an account to an email list in two steps. Best for: lead lists from Instagram audiences.</p>
+      <p>Reads the Email button, bio, link-in-bio page and website; 7 credits per email found and nothing on a miss; every domain checked for a mail server; no Instagram login. Follower, following, likers, commenters and hashtag exports in the same app, so you can go from an account to an email list in two steps. Best for: lead lists from Instagram audiences.</p>
       <h3>PhantomBuster</h3>
       <p>Automation platform with Instagram "phantoms" (profile scraper, follower collector, likers and commenters exports). Billed on execution time (plans from $69 a month on their pricing page, 29 Dec 2026) and most Instagram phantoms run with your Instagram session cookie. Best for: teams already automating LinkedIn and other platforms in PhantomBuster. See <a href="https://linkfinderai.com/phantombuster-instagram-alternative">PhantomBuster Instagram alternative</a>.</p>
       <h3>Apify Instagram actors</h3>
@@ -360,7 +360,7 @@ PAGES = [
       </ol>"""),
             ("The options", """
       <h3>InstaFinder AI (by LinkFinder AI)</h3>
-      <p>No Instagram login or cookies. 0.5 credit per follower exported, credits held for the maximum you set and the unused part given back. Up to 5,000 followers per run. Emails for the whole list in one click (3 credits per email found). Also exports following, likers, commenters and hashtags.</p>
+      <p>No Instagram login or cookies. 0.5 credit per follower exported, credits held for the maximum you set and the unused part given back. Up to 5,000 followers per run. Emails for the whole list in one click (7 credits per email found). Also exports following, likers, commenters and hashtags.</p>
       <h3>PhantomBuster Instagram Follower Collector</h3>
       <p>Part of PhantomBuster's automation suite, billed on execution time (plans from $69 a month on their pricing page, 29 Dec 2026). Runs with your Instagram session cookie, within daily limits meant to protect your account.</p>
       <h3>Apify follower scrapers</h3>

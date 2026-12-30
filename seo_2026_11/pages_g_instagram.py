@@ -15,7 +15,7 @@ our own reading of their pricing page unless it is):
 - MailerFind: Instagram audience extraction + email finding + sending in one
   subscription; Starter $97, Enterprise $297, Unlimited $997 a month (GetApp); credits
   are spent per profile analysed (Tomba's review).
-Our facts: docs/insta-finder.md (3 credits per email or phone found, nothing on a
+Our facts: docs/insta-finder.md (7 credits per email or phone found, nothing on a
 miss; 0.5 credit per follower exported; 1 credit per profile; no login, no cookies).
 Bulk = the app's CSV upload, which runs every InstaFinder lookup on a list.
 """
@@ -79,7 +79,7 @@ PAGES = [
          ("Exports", "Followers, following, likers, commenters, hashtag, keyword search", "Followers, hashtags, keywords and more"),
          ("Other networks", "Instagram here; LinkedIn in LinkFinder AI, same account", "Several networks in one plan")],
         "If you scrape tens of thousands of emails every month across several networks, a flat plan like IGLeads' can cost less per email. If your volume varies, or you mostly work on Instagram, paying per email found usually costs less.",
-        [("Is InstaFinder AI cheaper than IGLeads?", "For small and irregular volumes, usually: 1,000 emails found cost 3,000 credits, and months with no work cost nothing. At very high, steady volume, a flat plan can win."),
+        [("Is InstaFinder AI cheaper than IGLeads?", "For small and irregular volumes, usually: 1,000 emails found cost 7,000 credits, and months with no work cost nothing. At very high, steady volume, a flat plan can win."),
          ("Does either tool need my Instagram account?", "Neither does, according to IGLeads' own listings. InstaFinder AI never uses your account or cookies.")],
     ),
     alternative(
@@ -130,14 +130,14 @@ PAGES = [
     dict(
         slug="bulk-instagram-email-finder",
         title="Bulk Instagram Email Finder: Emails for a CSV of Usernames",
-        description="Upload a CSV of Instagram usernames or profile URLs and get each account's public email back in the same file. 3 credits per email found, nothing on a miss.",
+        description="Upload a CSV of Instagram usernames or profile URLs and get each account's public email back in the same file. 7 credits per email found, nothing on a miss.",
         h1="Bulk Instagram Email Finder",
         crumb="Bulk Instagram Email Finder",
         subtitle="Upload a CSV of Instagram usernames or profile links. Each account's contact button, bio, link in bio and website are read, and the emails come back in your file.",
         **card(["CSV or pasted list of usernames or profile URLs",
                 "Your columns are kept; an email column is added",
                 "Every email's domain is checked for a mail server",
-                "3 credits per email found, nothing on a miss"],
+                "7 credits per email found, nothing on a miss"],
                [("Upload a list", APP), ("One account first", f"{S}/instagram-email-finder")],
                "Keep the tab open while the list runs: you see each row fill in as it is found."),
         sections=[
@@ -153,21 +153,21 @@ PAGES = [
       <p>Build one first: <a href="https://linkfinderai.com/export-instagram-followers">export the followers</a> of an account, the <a href="https://linkfinderai.com/export-instagram-likes">likers</a> of a post or the accounts under a <a href="https://linkfinderai.com/instagram-hashtag-scraper">hashtag</a>, then click <strong>Find their emails</strong>.</p>"""),
         ],
         faq=[("How many usernames can I upload?", "As many as your credits cover. Credits are only used for emails found."),
-             ("Can I get phones in the same run?", "Yes, choose the phone lookup on the same list: 3 credits per number found.")],
+             ("Can I get phones in the same run?", "Yes, choose the phone lookup on the same list: 7 credits per number found.")],
         related=related("bulk-instagram-email-finder"),
         cta=("Upload your list", "Free credits, no card."),
     ),
     dict(
         slug="bulk-instagram-phone-number-finder",
         title="Bulk Instagram Phone Number Finder: Phones for a List",
-        description="Upload a list of Instagram business accounts and get the phone number each one publishes. 3 credits per number found, nothing when there is none.",
+        description="Upload a list of Instagram business accounts and get the phone number each one publishes. 7 credits per number found, nothing when there is none.",
         h1="Bulk Instagram Phone Number Finder",
         crumb="Bulk Instagram Phone Finder",
         subtitle="For lists of shops, salons, restaurants and local businesses on Instagram: upload the usernames and get the phone number each account publishes.",
         **card(["Reads the Call button, bio, link in bio and website",
                 "International format, fake numbers refused",
                 "Your columns kept, a phone column added",
-                "3 credits per number found"],
+                "7 credits per number found"],
                [("Upload a list", f"{APP}?tool=phone"), ("One account first", f"{S}/instagram-phone-number-finder")],
                "Personal accounts rarely publish a phone; business accounts often do."),
         sections=[

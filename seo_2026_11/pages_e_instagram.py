@@ -15,8 +15,8 @@ it returns name, bio, followers, following, posts, Instagram ID, website,
 business/verified/private flags and the latest 12 posts with likes and comments.
 Updated later on 29 Dec 2026: exports run in the app (/insta-exports, edge
 function insta-finder): followers/following 0.5 credit per account exported,
-likers, commenters, hashtag and keyword rows 1 credit each; email or phone from
-the contact button, bio, link-in-bio or website 3 credits per result found.
+likers 1 credit each, commenters, hashtag and keyword rows 3 credits each; email or phone from
+the contact button, bio, link-in-bio or website 7 credits per result found.
 Never claim more than that.
 """
 S = "https://linkfinderai.com"
@@ -98,7 +98,7 @@ PAGES = [
         ],
         faq=[
             ("Is the Instagram username search free?", "Your first lookup is free with no account. After that, a free InstaFinder AI account comes with credits, and each lookup costs 1 credit."),
-            ("Can I get the email of the account too?", "Yes. InstaFinder AI reads the email from the account's contact button, bio, link-in-bio page and website, at 3 credits per email found and nothing when there is none."),
+            ("Can I get the email of the account too?", "Yes. InstaFinder AI reads the email from the account's contact button, bio, link-in-bio page and website, at 7 credits per email found and nothing when there is none."),
             ("Does the account owner know I searched them?", "No. The lookup reads the public profile; Instagram does not notify anyone."),
             ("Can I search a private account?", "You get its public header: name, bio, follower and post counts. Posts of private accounts stay private."),
             ("Can I check if a username is taken?", "Yes. If no account comes back, the username is not in use by a public account right now."),
@@ -155,7 +155,7 @@ PAGES = [
             ("What a good engagement rate looks like", """
       <p>As a rough guide, small accounts (under 10,000 followers) often sit between 2% and 6%, and very large accounts under 1%. What matters more is comparison: check a creator against others of the same size in the same niche. A large account with a rate far below its peers, or a sudden follower jump with flat likes, is worth a closer look before a paid partnership.</p>"""),
             ("Checking a shortlist of creators", """
-      <p>Vetting influencers one by one is slow. In <a href="https://linkfinderai.com/insta-finder">InstaFinder AI</a>, upload the usernames of your shortlist, run them together and download one CSV with followers, bio and website for each, at 1 credit per account. Add their emails in the same run, at 3 credits per email found.</p>"""),
+      <p>Vetting influencers one by one is slow. In <a href="https://linkfinderai.com/insta-finder">InstaFinder AI</a>, upload the usernames of your shortlist, run them together and download one CSV with followers, bio and website for each, at 1 credit per account. Add their emails in the same run, at 7 credits per email found.</p>"""),
         ],
         faq=[
             ("Is this Instagram analyzer free?", "The first analysis is free with no account. After that, each account costs 1 credit on a free InstaFinder AI account."),
@@ -177,7 +177,7 @@ PAGES = [
             ("1. The bio", """
       <p>Creators and small brands often write their email straight into the bio, sometimes spelled out ("name at gmail dot com") to avoid spam bots. The tool above reads the bio and pulls out any address written in it.</p>"""),
             ("2. The Email button (business and creator accounts)", """
-      <p>Business and creator accounts can add a contact button under the bio. On the Instagram mobile app, open the profile and tap <strong>Email</strong> or <strong>Contact</strong>. This button is only shown inside the app, but the address behind it is public: <a href="https://linkfinderai.com/insta-finder?tool=email">InstaFinder AI</a> reads it for you, along with the bio and website, at 3 credits per email found.</p>"""),
+      <p>Business and creator accounts can add a contact button under the bio. On the Instagram mobile app, open the profile and tap <strong>Email</strong> or <strong>Contact</strong>. This button is only shown inside the app, but the address behind it is public: <a href="https://linkfinderai.com/insta-finder?tool=email">InstaFinder AI</a> reads it for you, along with the bio and website, at 7 credits per email found.</p>"""),
             ("3. The website in the bio", """
       <p>When the bio links to the account's own website (not a link-in-bio page), the contact page usually lists an email. The tool above opens that website and returns the contact email it publishes.</p>
       <div class="note">Every email shown comes from what the account publishes: contact button, bio, link-in-bio page or website. Nothing is guessed or bought from a database.</div>"""),
@@ -187,7 +187,7 @@ PAGES = [
         faq=[
             ("Can you see the email of any Instagram account?", "No. You can only see an email the account chose to publish, in its bio, on its contact button or on its website."),
             ("Is it legal to email someone I found on Instagram?", "Reading a published email is fine. Sending to it is governed by anti-spam and privacy laws where the person lives (CAN-SPAM, GDPR), so keep it relevant and easy to opt out of."),
-            ("How do I find the emails of many accounts?", "Upload the usernames to InstaFinder AI; it checks the contact button, bio and website of each and returns one CSV, at 3 credits per email found and nothing for accounts without one."),
+            ("How do I find the emails of many accounts?", "Upload the usernames to InstaFinder AI; it checks the contact button, bio and website of each and returns one CSV, at 7 credits per email found and nothing for accounts without one."),
             ("Can I get the emails of an account's followers?", "Yes. Export the followers in InstaFinder AI (0.5 credit per follower), then run the email finder on the list with one click."),
         ],
         related=related("instagram-email-finder"),
@@ -219,7 +219,7 @@ PAGES = [
       <ul class="plain">
         <li>Open <a href="https://linkfinderai.com/insta-exports">Exports</a>, type the account and the maximum number of followers you want.</li>
         <li>It costs 0.5 credit per follower exported, so 1,000 followers is 500 credits.</li>
-        <li>You get a CSV with each follower's username and name, and can run the email finder on the whole list in one click (3 credits per email found).</li>
+        <li>You get a CSV with each follower's username and name, and can run the email finder on the whole list in one click (7 credits per email found).</li>
       </ul>
       <p>Typical uses: finding micro-influencers who already follow a competitor, building an audience list for a launch, or checking who follows a brand before a partnership.</p>"""),
             ("Do not use your own account for scraping", """
@@ -227,7 +227,7 @@ PAGES = [
         ],
         faq=[
             ("Can I export the followers of any Instagram account?", "Of any public account, yes, through an export request. Private accounts' follower lists are not visible, so they cannot be exported."),
-            ("How much does a follower export cost?", "0.5 credit per follower exported. Emails for those followers are optional, at 3 credits per email found."),
+            ("How much does a follower export cost?", "0.5 credit per follower exported. Emails for those followers are optional, at 7 credits per email found."),
             ("Does Instagram let me download my own followers?", "Yes, from Download your information in Accounts Center. It gives usernames and follow dates."),
         ],
         related=related("export-instagram-followers"),
@@ -256,12 +256,12 @@ PAGES = [
             ("Step 2: keep only the accounts worth contacting", """
       <p>Run the usernames through <a href="https://linkfinderai.com/insta-finder">InstaFinder AI</a>. For each account you get followers, business flag and category, bio and website, so you can filter in a spreadsheet: business accounts only, a follower range, a category. For creators, the <a href="https://linkfinderai.com/instagram-profile-analyzer">profile analyzer</a> shows engagement rate.</p>"""),
             ("Step 3: get a way to reach them", """
-      <p>The email finder reads each account's contact button, bio and website for a published email, at 3 credits per email found. For brands with a team behind them, find the right person on LinkedIn with <a href="https://linkfinderai.com/linkedin-url-finder">LinkFinder AI</a> and get their work email; both products share one credit balance.</p>
+      <p>The email finder reads each account's contact button, bio and website for a published email, at 7 credits per email found. For brands with a team behind them, find the right person on LinkedIn with <a href="https://linkfinderai.com/linkedin-url-finder">LinkFinder AI</a> and get their work email; both products share one credit balance.</p>
       <div class="note">Contact people about something relevant to them, say who you are, and make it easy to opt out. That keeps you within anti-spam rules and gets more replies.</div>"""),
         ],
         faq=[
             ("Is Instagram good for B2B lead generation?", "For businesses that sell to shops, creators, restaurants, salons, coaches or DTC brands, yes: many of them are easier to find on Instagram than in B2B databases."),
-            ("How much does it cost?", "1 credit per profile looked up, 3 credits per email found, 0.5 credit per follower exported. A free account comes with credits to try it."),
+            ("How much does it cost?", "1 credit per profile looked up, 7 credits per email found, 0.5 credit per follower exported. A free account comes with credits to try it."),
         ],
         related=related("instagram-lead-generation"),
     ),
@@ -288,7 +288,7 @@ PAGES = [
         <li><strong>Hosted exports</strong> read the public list without your account, so the risk does not land on you.</li>
       </ul>"""),
             ("What you get from our export", """
-      <p>For a public account you name, a CSV with each follower's username and name. From there, <a href="https://linkfinderai.com/insta-finder">InstaFinder AI</a> adds each follower's email (3 credits per email found) or full profile (1 credit each), so you can filter for business accounts or a follower range.</p>
+      <p>For a public account you name, a CSV with each follower's username and name. From there, <a href="https://linkfinderai.com/insta-finder">InstaFinder AI</a> adds each follower's email (7 credits per email found) or full profile (1 credit each), so you can filter for business accounts or a follower range.</p>
       <div class="note">Private accounts' follower lists are not visible, so they cannot be exported by anyone.</div>"""),
             ("After the export: reaching the followers", """
       <p>A follower list is only useful once you contact people. Add the emails of the accounts that publish one with <a href="https://linkfinderai.com/instagram-email-scraper">the email scraper</a>, and for the rest, reach them where they already are: in their Instagram DMs. <a href="https://instantdm.com/">InstantDM</a> automates Instagram DM replies and follow-ups, so a list of followers can turn into conversations without sending every message by hand.</p>"""),

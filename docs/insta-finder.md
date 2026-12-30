@@ -158,7 +158,7 @@ push, and make one real purchase test.
 - `insta/promote_pages.py` puts an InstaFinder AI strip on the 11 hand-made Instagram pages and
   turns their sign-up links into `intent=insta`. Re-run it after editing one of those pages.
 - The generated cluster (`seo_2026_11/pages_e_instagram.py`) now states the real costs (email
-  3 credits per email found, followers 0.5 per account) and sends exports to `/insta-exports`.
+  7 credits per email found, followers 0.5 per account) and sends exports to `/insta-exports`.
 - Logo on every Insta page: LinkFinder's search icon in purple (#8134af), "by LinkFinder AI" under
   the name (owner, 29 Dec).
 - Tabs on every Insta app page: Data Enrichment, Exports, API & MCP, History, Account.
@@ -244,11 +244,11 @@ Every InstaFinder lookup is on the public API, same key and prices as the app. D
 | type | input_data | credits |
 | --- | --- | --- |
 | `instagram_profile_to_instagram_info` | profile URL | 1 (n8n, unchanged) |
-| `instagram_profile_to_email` / `_phone` | username or URL | 3 when found, 0 on a miss |
-| `lead_full_name_to_instagram_url` | full name (+ `company`, `location`) | 1 when found |
+| `instagram_profile_to_email` / `_phone` | username or URL | 7 when found, 0 on a miss |
+| `lead_full_name_to_instagram_url` | full name (+ `company`, `location`) | 6 when found |
 | `instagram_profile_to_followers` / `_following` | username, `max_results` (default 100) | 0.5 per account |
-| `instagram_post_to_likers` / `_commenters` | post URL, `max_results` | 1 per account |
-| `instagram_hashtag_to_accounts` / `instagram_keyword_to_accounts` | hashtag / keyword, `max_results` | 1 per account |
+| `instagram_post_to_likers` / `_commenters` | post URL, `max_results` | 1 per liker / 3 per commenter |
+| `instagram_hashtag_to_accounts` / `instagram_keyword_to_accounts` | hashtag / keyword, `max_results` | 3 per account |
 | `instagram_export_status` | `job_id` | free |
 
 How: the edge function `insta-finder` (v6) answers any body with `type` and no `action`. It decodes the API key

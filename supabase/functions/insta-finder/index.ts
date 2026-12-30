@@ -16,7 +16,7 @@
 //   status {token, id}                -> {status, items?, credits_charged?}
 //   list   {token}                    -> {runs, credits}
 //   name   {token, first_name, last_name, company?, location?} -> {instagram_url|null, credits_left}
-//   contact {token, username, want: 'email'|'phone'} -> {email, emails, phone, ...} (3 credits when found)
+//   contact {token, username, want: 'email'|'phone'} -> {email, emails, phone, ...} (7 credits when found)
 //
 // Public API (30 Dec 2026, docs: api-documentation.html#instagram): a body with
 // `type` + `input_data` and `Authorization: Bearer <API key>` (the key shown in
@@ -52,15 +52,17 @@ export const KINDS: Record<string, { actor: string; per: number; min: number; ma
     following: { actor: 'scraping_solutions~instagram-scraper-followers-following-no-cookies', per: 0.5, min: 25, max: 5000, label: 'Accounts followed by @' },
     // Likers: Instagram shows ~100 likers per post to a logged-out reader (export audit 30 Dec 2026: 100 on every post tried).
     likers: { actor: 'datadoping~instagram-likes-scraper', per: 1, min: 10, max: 100, label: 'Likers of ' },
-    commenters: { actor: 'apify~instagram-comment-scraper', per: 1, min: 10, max: 2000, label: 'Commenters on ' },
-    hashtag: { actor: 'apify~instagram-hashtag-scraper', per: 1, min: 10, max: 1000, label: 'Accounts posting #' },
-    search: { actor: 'apify~instagram-search-scraper', per: 1, min: 5, max: 250, label: 'Accounts matching ' },
+    commenters: { actor: 'apify~instagram-comment-scraper', per: 3, min: 10, max: 2000, label: 'Commenters on ' },
+    hashtag: { actor: 'apify~instagram-hashtag-scraper', per: 3, min: 10, max: 1000, label: 'Accounts posting #' },
+    search: { actor: 'apify~instagram-search-scraper', per: 3, min: 5, max: 250, label: 'Accounts matching ' },
 };
-const NAME_COST = 1;
+// Prices (owner rule 30 Dec 2026): at least 70% margin on a Professional credit ($99/20,000),
+// 80-90% on Starter ($49/5,000), from production Apify prices. docs/insta-pricing.md.
+const NAME_COST = 6;
 // Email or phone of an account: contact button, bio, Linktree-style pages and the
 // linked website (memo23~instagram-email-phone-scraper, ~$0.002 per profile +
 // $0.005 per contact). Charged only when the asked-for contact is found.
-const CONTACT_COST = 3;
+const CONTACT_COST = 7;
 const CONTACT_ACTOR = 'memo23~instagram-email-phone-scraper';
 
 function handleOf(v: string) {
@@ -370,7 +372,7 @@ async function nameRescue(first: string, last: string, company: string): Promise
     if (!first || !last) return null;
     try {
         const r = await apify(`/acts/apify~instagram-search-scraper/run-sync-get-dataset-items?timeout=60&maxTotalChargeUsd=0.05`, {
-            method: 'POST', body: JSON.stringify({ search: q, searchType: 'user', searchLimit: 10 }) });
+            method: 'POST', body: JSON.stringify({ search: q, searchType: 'user', searchLimit: 5 }) });
         if (!r.ok) return null;
         return pickPerson(await r.json(), first, last, company);
     } catch { return null; }
@@ -536,7 +538,7 @@ async function contactOf(h: string) {
     if (cached && cached.data && cached.data.v === 3 && (cached.data.email || cached.data.phone || Date.parse(cached.fetched_at) > Date.now() - 7 * 864e5)) return cached.data;
     let it: any = {};
     try {
-        const r = await apify(`/acts/${CONTACT_ACTOR}/run-sync-get-dataset-items?timeout=100&maxTotalChargeUsd=0.08`, {
+        const r = await apify(`/acts/${CONTACT_ACTOR}/run-sync-get-dataset-items?timeout=100&maxTotalChargeUsd=0.03`, {
             method: 'POST', body: JSON.stringify({ usernames: [h], scrapeLinkInBio: true, maxChildLinks: 3, includeThirdPartyContacts: false }) });
         if (r.ok) it = ((await r.json()) || [])[0] || {};
     } catch { /* second pass below */ }
@@ -605,15 +607,15 @@ export function apiKeyToToken(key: string): string {
 }
 
 export const INSTA_API_TYPES: Record<string, { kind?: string; cost: string; input: string }> = {
-    instagram_profile_to_email: { cost: '3 credits when an email is found, 0 on a miss', input: 'Instagram username or profile URL' },
-    instagram_profile_to_phone: { cost: '3 credits when a phone is found, 0 on a miss', input: 'Instagram username or profile URL' },
-    lead_full_name_to_instagram_url: { cost: '1 credit when found, 0 on a miss', input: 'Full name, e.g. "Gary Vaynerchuk" (optional company, location)' },
+    instagram_profile_to_email: { cost: '7 credits when an email is found, 0 on a miss', input: 'Instagram username or profile URL' },
+    instagram_profile_to_phone: { cost: '7 credits when a phone is found, 0 on a miss', input: 'Instagram username or profile URL' },
+    lead_full_name_to_instagram_url: { cost: '6 credits when found, 0 on a miss', input: 'Full name, e.g. "Gary Vaynerchuk" (optional company, location)' },
     instagram_profile_to_followers: { kind: 'followers', cost: '0.5 credit per account returned', input: 'Instagram username or profile URL' },
     instagram_profile_to_following: { kind: 'following', cost: '0.5 credit per account returned', input: 'Instagram username or profile URL' },
     instagram_post_to_likers: { kind: 'likers', cost: '1 credit per account returned', input: 'Instagram post or reel URL' },
-    instagram_post_to_commenters: { kind: 'commenters', cost: '1 credit per account returned', input: 'Instagram post or reel URL' },
-    instagram_hashtag_to_accounts: { kind: 'hashtag', cost: '1 credit per account returned', input: 'Hashtag, with or without #' },
-    instagram_keyword_to_accounts: { kind: 'search', cost: '1 credit per account returned', input: 'Keyword, e.g. "vegan bakery paris"' },
+    instagram_post_to_commenters: { kind: 'commenters', cost: '3 credits per account returned', input: 'Instagram post or reel URL' },
+    instagram_hashtag_to_accounts: { kind: 'hashtag', cost: '3 credits per account returned', input: 'Hashtag, with or without #' },
+    instagram_keyword_to_accounts: { kind: 'search', cost: '3 credits per account returned', input: 'Keyword, e.g. "vegan bakery paris"' },
     instagram_export_status: { cost: 'free', input: 'job_id returned by an export' },
 };
 

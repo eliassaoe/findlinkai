@@ -4,10 +4,10 @@
 // intercepts those calls and answers them with Instagram data, in the shapes the
 // app already renders:
 //
-//   lead_full_name_to_linkedin_url    -> name + company -> Instagram URL      (edge fn insta-finder, action name, 1 credit if found)
-//   linkedin_profile_to_email         -> username -> email (contact button,   (edge fn, action contact, 3 credits if found)
+//   lead_full_name_to_linkedin_url    -> name + company -> Instagram URL      (edge fn insta-finder, action name, 6 credits if found)
+//   linkedin_profile_to_email         -> username -> email (contact button,   (edge fn, action contact, 7 credits if found)
 //                                        bio, Linktree, website)
-//   linkedin_profile_to_phone         -> username -> phone                    (edge fn, action contact, 3 credits if found)
+//   linkedin_profile_to_phone         -> username -> phone                    (edge fn, action contact, 7 credits if found)
 //   linkedin_profile_to_linkedin_info -> username -> profile card            (n8n instagram_profile_to_instagram_info, 1 credit)
 //
 // The pair keys stay the LinkedIn ones on purpose: that reuses the app's forms,
