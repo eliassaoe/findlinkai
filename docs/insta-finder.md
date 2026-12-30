@@ -226,3 +226,13 @@ which would have given an Insta pack 1,000 / 3,500, hence the copies.
 
 Order to go live: owner publishes the draft → set `INSTA_OWN_CHECKOUT = True` in `insta/build.py`,
 rebuild, push → one real purchase of the cheapest Insta pack to check the credits land.
+
+## Cluster wave 2 (30 Dec 2026) — `seo_2026_11/pages_f_instagram.py`
+11 pages: linkedin-to-instagram, instagram-account-details-by-url, instagram-phone-number-finder,
+instagram-email-scraper, export-instagram-likes, instagram-comment-exporter, instagram-hashtag-scraper,
+export-instagram-following, best-instagram-email-finders, best-instagram-follower-export-tools,
+phantombuster-instagram-alternative. Picked from the 250 Instagram queries we already get impressions on
+(GSC, 90 days) + Semrush. Every page of both generator files links to the Insta home, the profile finder
+(87% of Instagram clicks) and 6 rotating cluster pages; `insta/promote_pages.py` adds a 22-link
+"More Instagram tools" block before the footer of the 11 hand-made pages. All signups `?intent=insta`.
+Baseline to beat (GSC 2–29 Dec): 804 clicks/28 d on Instagram pages, 699 of them on instagram-profile-url-finder.
