@@ -99,6 +99,9 @@ Rule: the first video is a paid **test**, at the lowest price we can get. Tracke
 paying customers, then book several videos upfront if it converts. The 25% commission stays on top of the fee.
 Threads are in the Instantly Unibox (Affiliates campaign); no contact details here, the repo is public.
 - Julian Goldie (agency): asked $150 upfront, no commission-only. 30 Dec: countered $80 for the first mention.
-- Build With Hassan (TikTok / Instagram / WhatsApp Channel): fixed fee only. 30 Dec: asked his price and usual views.
-- ARC Tutorials (YouTube, ~70k subs): $100 dedicated video / $50 integration. Not answered yet (owner's call).
+- Build With Hassan (TikTok @buildwithhassan6 + WhatsApp Channel, no YouTube): fixed fee only, quoted $50.
+  TokPortal (scraped 30 Oct 2026): 9,037 followers, 160 videos, avg 121k views over the last 10 (likely skewed by one
+  or two viral videos). Audience country unknown: our signup refuses IN, PK, BD, PH, EG, ID…
+  (`docs/growth-diagnosis-2026-11.md`), so check his top countries before paying.
+- ARC Tutorials (YouTube, ~70k subs): $100 dedicated video / $50 integration. Owner 30 Dec: ignore.
 Nothing is paid until the owner pays the creator's link himself.
