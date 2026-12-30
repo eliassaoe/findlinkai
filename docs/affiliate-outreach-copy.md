@@ -115,7 +115,8 @@ Threads are in the Instantly Unibox (Affiliates campaign); no contact details he
   connector videos 10k–26k. Decision: the $80 mention goes **inside his next Claude or Hermes video**, shown as the
   LinkFinder MCP connector (Claude Settings > Connectors / Hermes), then a list in Enrich Data. Audience to convert:
   agency owners and consultants who run outreach. He signs up himself; we add 1,000 test credits and make his
-  `?ref=` partner link (no account created on his behalf). Brief kept in `work/` (git-ignored), sent once paid.
+  `?ref=` partner link (no account created on his behalf). Brief kept in `work/` (git-ignored). **Sent 31 Dec 00:13** with a request for a PayPal invoice instead of
+  Stripe (owner's choice); owner pays the invoice. Next: his signup email → +1,000 test credits + `?ref=` partner row.
 - Build With Hassan (TikTok @buildwithhassan6 + WhatsApp Channel, no YouTube): fixed fee only, quoted $50 (+$30 bio link).
   30 Dec: audience mostly Pakistan, Instagram reels 1–5k views, WhatsApp 5.4k followers with few reactions → advised to pass.
   TokPortal (scraped 30 Oct 2026): 9,037 followers, 160 videos, avg 121k views over the last 10 (likely skewed by one
