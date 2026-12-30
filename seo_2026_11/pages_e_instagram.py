@@ -282,6 +282,8 @@ PAGES = [
             ("What you get from our export", """
       <p>For a public account you name, a CSV with each follower's username and name. From there, <a href="https://linkfinderai.com/insta-finder">InstaFinder AI</a> adds each follower's email (3 credits per email found) or full profile (1 credit each), so you can filter for business accounts or a follower range.</p>
       <div class="note">Private accounts' follower lists are not visible, so they cannot be exported by anyone.</div>"""),
+            ("After the export: reaching the followers", """
+      <p>A follower list is only useful once you contact people. Add the emails of the accounts that publish one with <a href="https://linkfinderai.com/instagram-email-scraper">the email scraper</a>, and for the rest, reach them where they already are: in their Instagram DMs. <a href="https://instantdm.com/">InstantDM</a> automates Instagram DM replies and follow-ups, so a list of followers can turn into conversations without sending every message by hand.</p>"""),
             ("Your own followers", """
       <p>For your own account, Instagram's free data download includes your followers. The steps are on <a href="https://linkfinderai.com/export-instagram-followers">how to export Instagram followers</a>.</p>"""),
         ],
