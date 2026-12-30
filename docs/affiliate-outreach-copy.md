@@ -106,6 +106,10 @@ Threads are in the Instantly Unibox (Affiliates campaign); no contact details he
   box + LinkFinder MCP). Titles scored on his channel: "NEW AI Lead Finder Agent is INSANE! (Finds Emails For You)" 92,
   "This AI Agent Finds 100 Leads With Emails in 2 Minutes!" 91. Keywords: ai lead generation (219k/mo, US 20%),
   ai lead generation tutorial (+114%), ai lead generation agency (US 27%). Risk: lead-gen searches are IN/PK heavy.
+  31 Dec, owner: the video must show **enrichment** (our strength), not lead export. New titles scored on his channel:
+  "NEW AI Agent Turns LinkedIn Profiles Into Emails & Phone Numbers!" 94, "This NEW AI Tool Finds Anyone's Email From
+  LinkedIn (INSANE!)" 93. Demo path: Export Leads (AI card) → "Enrich this list" → phones / full profiles, or a list of
+  LinkedIn URLs straight into Enrich Data.
 - Build With Hassan (TikTok @buildwithhassan6 + WhatsApp Channel, no YouTube): fixed fee only, quoted $50 (+$30 bio link).
   30 Dec: audience mostly Pakistan, Instagram reels 1–5k views, WhatsApp 5.4k followers with few reactions → advised to pass.
   TokPortal (scraped 30 Oct 2026): 9,037 followers, 160 videos, avg 121k views over the last 10 (likely skewed by one
