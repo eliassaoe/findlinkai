@@ -1,4 +1,4 @@
-// Insta Finder AI list exports and the charged name -> Instagram lookup.
+// InstaFinder AI list exports and the charged name -> Instagram lookup.
 // docs/insta-finder.md. Same shape as supabase/functions/lead-search.
 //
 // Matches PhantomBuster's Instagram Phantoms (checked 29 Dec 2026): follower

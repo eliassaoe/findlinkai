@@ -209,7 +209,7 @@ PAGES = [
         ],
         cta=("Turn post engagement into leads", "Export the people who react to your posts and get their work emails. Free credits, no card."),
     ),
-    # instagram-follower-scraper moved to pages_e_instagram.py (29 Dec 2026, Insta Finder AI cluster).
+    # instagram-follower-scraper moved to pages_e_instagram.py (29 Dec 2026, InstaFinder AI cluster).
     dict(
         slug="youtube-email-finder",
         title="How to Find a YouTuber's Email Address (Business Contact)",

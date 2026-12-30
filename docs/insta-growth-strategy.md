@@ -1,6 +1,6 @@
-# Insta Finder AI — growth strategy (owner, 30 Dec 2026)
+# InstaFinder AI — growth strategy (owner, 30 Dec 2026)
 
-Goal: make Insta Finder AI a profitable product inside LinkFinder AI (same domain, same account, same credits),
+Goal: make InstaFinder AI a profitable product inside LinkFinder AI (same domain, same account, same credits),
 and use it to speed up the growth of the whole business.
 
 ## Where we start (GSC 2–29 Dec 2026)

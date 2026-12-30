@@ -55,7 +55,7 @@ than profiles.
 Every swap asks for one of these two pages until both are in the top 3–5, then `/linkedin-email-finder`, then the three alternatives above. Never the homepage (a directory listing is the only exception). Stack links on one page.
 
 ## Instagram targets (owner, 30 Dec 2026: "add backlinks to the Instagram pages")
-Insta Finder AI is now a product (own plans, `docs/insta-growth-strategy.md`). **Every partner whose article is about
+InstaFinder AI is now a product (own plans, `docs/insta-growth-strategy.md`). **Every partner whose article is about
 Instagram, social media, influencers, creators, e-commerce or local businesses gets an Instagram target**; the others
 keep the LinkedIn priority pages above. Stack on one page before moving on:
 
@@ -1009,5 +1009,5 @@ Owner wants paid list placements to be a real revenue line: $2,000–5,000. Pric
 - 30 Dec ~11:20: **MentionAgent workspace updated** (owner's ask to add Instagram backlinks). "First email voice" rewritten
   to fit its 1,000-character limit, same LinkedIn rules, plus the Instagram rule (Instagram/social/influencer/creator/
   e-commerce/local-business articles → `/instagram-profile-url-finder`, then `/instagram-email-finder`, then
-  `/export-instagram-followers`, product named "Insta Finder AI (by LinkFinder AI)"). "Who to target" (600 max) now also
+  `/export-instagram-followers`, product named "InstaFinder AI (by LinkFinder AI)"). "Who to target" (600 max) now also
   covers Instagram, influencer, creator and social media tools articles. Both checked saved after reload.

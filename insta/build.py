@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""insta/build.py - build Insta Finder AI from the LinkFinder AI pages.
+"""insta/build.py - build InstaFinder AI from the LinkFinder AI pages.
 
-Owner, 29 Dec 2026: "Insta Finder AI is its own duplicate tool ... a complete
+Owner, 29 Dec 2026: "InstaFinder AI is its own duplicate tool ... a complete
 duplicate from LinkFinder AI. Duplicate the page code and replace some stuff."
 
 So the Instagram product is generated, never hand-edited:
@@ -13,7 +13,7 @@ So the Instagram product is generated, never hand-edited:
 plus insta-exports.html (hand-written: followers, following, likers, commenters,
 hashtag, keyword exports) and insta/adapter.js (answers the app's lookups with
 Instagram data; see its header). Re-run this script after changing app.html,
-history.html or account.html so Insta Finder keeps every improvement.
+history.html or account.html so InstaFinder keeps every improvement.
 
 Every replacement is asserted: if LinkFinder's markup moves, the build stops
 instead of shipping a half-branded page.
@@ -39,7 +39,7 @@ COLORS = [
 LOGO_CSS = ('.logo-icon{background:#8134af !important;}'
             '.logo-text{display:flex;flex-direction:column;line-height:1.1;}'
             '.logo-by{font-size:.68rem;font-weight:500;color:#6b7280;letter-spacing:.01em;margin-top:2px;}')
-LOGO_TEXT = '<span class="logo-text">Insta Finder AI<span class="logo-by">by LinkFinder AI</span></span>'
+LOGO_TEXT = '<span class="logo-text">InstaFinder AI<span class="logo-by">by LinkFinder AI</span></span>'
 
 
 def read(name):
@@ -63,7 +63,7 @@ def brand(s):
     for a, b in COLORS:
         s = s.replace(a, b).replace(a.upper(), b)
     s = s.replace('<span class="logo-text">LinkFinder AI</span>', '@@LOGO@@')
-    s = s.replace('LinkFinder AI', 'Insta Finder AI')
+    s = s.replace('LinkFinder AI', 'InstaFinder AI')
     s = s.replace('@@LOGO@@', LOGO_TEXT)
     s = re.sub(r'\bLinkedIn\b', 'Instagram', s)
     s = s.replace('fab fa-linkedin', 'fab fa-instagram')
@@ -118,7 +118,7 @@ IG_TYPES_JS = '''const IG_TYPES = {
 
 # ---------------------------------------------------------------- the app
 DATA_CONFIG = '''const dataConfigurations = {
-    // Insta Finder AI (insta/build.py): the LinkedIn pair keys are kept so the forms,
+    // InstaFinder AI (insta/build.py): the LinkedIn pair keys are kept so the forms,
     // CSV mapping and result tables work unchanged; insta/adapter.js answers them.
     lead_full_name: { label:"Enter Full Name + Company or City", placeholder:"e.g., Gary Vaynerchuk VaynerMedia, Melanie Perkins Canva", outputs:{linkedin_url:"Instagram Profile URL"} },
     linkedin_profile: { label:"Enter Instagram username or profile URL", placeholder:"e.g., glossier or instagram.com/glossier", outputs:{email:"Email Address",phone:"Phone Number",linkedin_info:"Instagram Profile Data"} },
@@ -149,7 +149,7 @@ EXPORTS_LINE = ('\'<div class="sp-more-wrap"><a class="sp-more-toggle" href="/in
                 '<span><strong>Export lists</strong> <span class="sp-more-hint">· followers, following, post likers, commenters, hashtags…</span></span></a>\'')
 
 
-# Insta Finder AI's own Dodo products (docs/insta-finder.md). Plan keys are the app's.
+# InstaFinder AI's own Dodo products (docs/insta-finder.md). Plan keys are the app's.
 INSTA_PRODUCTS = {
     'starter_monthly': 'pdt_0NvADdKVg1xMaDDdugju4', 'starter_annual': 'pdt_0NvAHRT7WuEHNYPX2xi4V',
     'pro_monthly': 'pdt_0NvADnhBSVFBogAHlGItS', 'pro_annual': 'pdt_0NvAHa2L33tT608xWDVOX',
@@ -160,7 +160,7 @@ INSTA_PRODUCTS = {
 # a payment on an Insta product would grant nothing, so checkout stays on LinkFinder's.
 INSTA_OWN_CHECKOUT = True  # n8n upgrade dodo published 30 Dec 2026 (version e2d8e77d)
 INSTA_CHECKOUT_JS = '''
-// Insta Finder AI checkout (insta/build.py): every plan and pack opens Dodo's page for
+// InstaFinder AI checkout (insta/build.py): every plan and pack opens Dodo's page for
 // the Insta product, never a LinkFinder one; a key with no Insta product is refused.
 const INSTA_OWN_CHECKOUT = %s;
 const INSTA_PRODUCTS = %s;
@@ -183,7 +183,7 @@ function instaPaymentLink(planKey, email, attemptId) {
 INSTA_SWITCH = '''<!-- product-switch: one account, two tools. -->
             <div class="product-switch" role="group" aria-label="Switch tool">
                 <a class="ps-opt" href="/app" onclick="return lfSwitchTool('/app','linkedin')" title="LinkedIn tools (LinkFinder AI), same account"><i class="fab fa-linkedin" style="color:#0a66c2"></i><span> LinkedIn</span></a>
-                <a class="ps-opt active" href="/insta-finder" aria-current="page" title="Instagram tools (Insta Finder AI)"><i class="fab fa-instagram"></i><span> Instagram</span></a>
+                <a class="ps-opt active" href="/insta-finder" aria-current="page" title="Instagram tools (InstaFinder AI)"><i class="fab fa-instagram"></i><span> Instagram</span></a>
             </div>
             <!-- /product-switch -->'''
 
@@ -202,9 +202,9 @@ def build_app():
             "        const link = instaPaymentLink(planKey, (typeof userEmail !== 'undefined' && userEmail) || null, lastCheckoutAttemptId);\n"
             "        try { posthog.capture('checkout_redirect', { plan: analyticsPlanName, plan_key: planKey, product: 'insta_finder', via: 'insta_direct_link', ok: !!link, attempt_id: lastCheckoutAttemptId }); } catch (e) {}\n"
             "        checkoutInFlight = false;\n"
-            "        if (!link) { showAlert('This plan is not available for Insta Finder AI. Contact support@linkfinderai.com.', 'error'); return; }\n"
+            "        if (!link) { showAlert('This plan is not available for InstaFinder AI. Contact support@linkfinderai.com.', 'error'); return; }\n"
             "        window.location.href = link;\n        return;\n    }\n")
-    s = sub(s, '<title>LinkFinder AI - Data Sync</title>', '<title>Insta Finder AI - Instagram Data Enrichment</title>')
+    s = sub(s, '<title>LinkFinder AI - Data Sync</title>', '<title>InstaFinder AI - Instagram Data Enrichment</title>')
     # The adapter must wrap fetch before any app code runs.
     s = sub(s, '<head>', '<head>\n<script src="/insta/adapter.js"></script>')
     s = rsub(s, r'const dataConfigurations = \{.*?\n\};\n', DATA_CONFIG.replace('\\', '\\\\'), 'dataConfigurations', re.S)
@@ -212,7 +212,7 @@ def build_app():
     s = rsub(s, r"const creditCosts=\{[^}]*\};", CREDIT_COSTS, 'creditCosts')
     # Instagram input: no linkedin.com/in/ check, no person/company auto-switch.
     s = rsub(s, r"    if \(currentInputType==='linkedin_profile' && !inputValue\.toLowerCase\(\)\.includes\('linkedin\.com/in/'\)\)[^\n]*\n", '', 'linkedin url check')
-    s = sub(s, "    if (!el || currentOutputType !== 'linkedin_info') return false;", "    if (true) return false; // Insta Finder: one kind of profile")
+    s = sub(s, "    if (!el || currentOutputType !== 'linkedin_info') return false;", "    if (true) return false; // InstaFinder: one kind of profile")
     # Card labels.
     s = sub(s, "label:'Connections'", "label:'Following'")
     # CSV lists are marked so each History page shows only its own product's lists.
@@ -285,7 +285,7 @@ def build_api():
     s = rsub(s, r'\s*<a href="#" class="nav-tab" data-page="crmSync">.*?</a>', '', 'api nav crm', re.S)
     s = rsub(s, r'\s*<a href="#" class="nav-tab" data-page="integrations">.*?</a>', '', 'api nav integrations', re.S)
     s = sub(s, '<a href="#" class="nav-tab active" data-page="api">', '<a href="#" class="nav-tab" data-page="exports"><i class="fas fa-users"></i> Exports</a>\n            <a href="#" class="nav-tab active" data-page="api">')
-    s = s.replace('<title>API & MCP - LinkFinder AI</title>', '<title>API & MCP - Insta Finder AI</title>')
+    s = s.replace('<title>API & MCP - LinkFinder AI</title>', '<title>API & MCP - InstaFinder AI</title>')
     s = brand(s)
     s = common_links(s)
     return s.replace('\n', '\n' + BUILT.format(src='api-access.html'), 1)

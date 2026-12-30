@@ -1,4 +1,4 @@
-# Insta Finder AI — the Instagram product inside linkfinderai.com
+# InstaFinder AI — the Instagram product inside linkfinderai.com
 
 Owner decision, 29 Dec 2026: reactivate the Instagram traffic and turn it into a
 sub-product of LinkFinder AI, on the same domain (no subdomain: a subdomain is
@@ -50,13 +50,13 @@ authority). Same account, same credits.
 
 ## Exports and charged name search (29 Dec 2026, 22:30)
 
-Owner: name → Instagram must cost credits, and Insta Finder AI must match
+Owner: name → Instagram must cost credits, and InstaFinder AI must match
 PhantomBuster's Instagram Phantoms. Done in the Supabase edge function
 `insta-finder` (`supabase/functions/insta-finder/`, migration
 `20261229220000_insta_finder.sql`), not n8n: the n8n session had expired and the
 owner's password is never typed. Apify is called with the `APIFY_TOKEN` secret.
 
-| PhantomBuster Phantom | Insta Finder | Apify actor | Credits |
+| PhantomBuster Phantom | InstaFinder | Apify actor | Credits |
 | --- | --- | --- | --- |
 | Instagram Profile Scraper | Profile scraper | app v4 `instagram_profile_to_instagram_info` | 1 |
 | Instagram Profile URL Finder | Profile URL finder (`action: name`) | n8n free-tools branch `instagram_profile_finder`, called server-side; URL in `insta_finder_config.name_webhook_url` | 1 when found, 0 on a miss |
@@ -90,7 +90,7 @@ Brand: Instagram gradient / purple (#8134af), kept by the owner.
 Deep links: `/insta-finder?tool=email|profile|name|followers&q=<handle>`.
 Credits and plans are LinkFinder AI's (one wallet); "Buy credits" goes to `/app#pricing`.
 
-## Insta Finder AI is a generated duplicate of LinkFinder AI (owner, 29 Dec 2026, 22:36)
+## InstaFinder AI is a generated duplicate of LinkFinder AI (owner, 29 Dec 2026, 22:36)
 
 "It should be a complete duplicate from LinkFinder AI: duplicate the page code and
 replace some stuff." So:
@@ -129,15 +129,15 @@ Owner: "different products, so we know when someone subscribes for Insta AI". Sa
 
 | Product | Dodo id | Price | Credits |
 | --- | --- | --- | --- |
-| Insta Finder AI — Starter | `pdt_0NvADdKVg1xMaDDdugju4` | $49 / month | 5,000 / month |
-| Insta Finder AI — Professional | `pdt_0NvADnhBSVFBogAHlGItS` | $99 / month | 20,000 / month |
-| Insta Finder AI — Scale | `pdt_0NvADu07yvxGk1kW12DkN` | $249 / month | 70,000 / month |
-| Insta Finder AI — Credit Pack Essential | `pdt_0NvAE1M8kblYLNHJYW9kk` | $50 once | 2,000 |
-| Insta Finder AI — Credit Pack Business | `pdt_0NvAE7SSaqe8PTRDbWyQC` | $100 once | 5,000 |
-| Insta Finder AI — Credit Pack Volume | `pdt_0NvAECL5SQoa03IOT4jRV` | $250 once | 15,000 |
-| Insta Finder AI — Starter Annual | `pdt_0NvAHRT7WuEHNYPX2xi4V` | $348 / year | 5,000 / month |
-| Insta Finder AI — Professional Annual | `pdt_0NvAHa2L33tT608xWDVOX` | $708 / year | 20,000 / month |
-| Insta Finder AI — Scale Annual | `pdt_0NvAHrQ9S7uTQvIZsGBMq` | $1,788 / year | 70,000 / month |
+| InstaFinder AI — Starter | `pdt_0NvADdKVg1xMaDDdugju4` | $49 / month | 5,000 / month |
+| InstaFinder AI — Professional | `pdt_0NvADnhBSVFBogAHlGItS` | $99 / month | 20,000 / month |
+| InstaFinder AI — Scale | `pdt_0NvADu07yvxGk1kW12DkN` | $249 / month | 70,000 / month |
+| InstaFinder AI — Credit Pack Essential | `pdt_0NvAE1M8kblYLNHJYW9kk` | $50 once | 2,000 |
+| InstaFinder AI — Credit Pack Business | `pdt_0NvAE7SSaqe8PTRDbWyQC` | $100 once | 5,000 |
+| InstaFinder AI — Credit Pack Volume | `pdt_0NvAECL5SQoa03IOT4jRV` | $250 once | 15,000 |
+| InstaFinder AI — Starter Annual | `pdt_0NvAHRT7WuEHNYPX2xi4V` | $348 / year | 5,000 / month |
+| InstaFinder AI — Professional Annual | `pdt_0NvAHa2L33tT608xWDVOX` | $708 / year | 20,000 / month |
+| InstaFinder AI — Scale Annual | `pdt_0NvAHrQ9S7uTQvIZsGBMq` | $1,788 / year | 70,000 / month |
 
 **Checkout code is ready, switched off.** `insta/build.py` has `INSTA_PRODUCTS` (plan key → id
 above) and `INSTA_OWN_CHECKOUT`. When true, every plan and pack button in `/insta-finder` opens
@@ -154,8 +154,8 @@ push, and make one real purchase test.
 - `/insta-finder-ai` (`insta-finder-ai.html`, hand-written): the Insta home: live lookup widget,
   one card per tool with its real credit cost, the export → email workflow, plans, FAQ, a block
   linking to LinkFinder AI. Every CTA is `sign-up?intent=insta`.
-- LinkFinder's homepage (`index.html`) links to it from the hero ("New: Insta Finder AI").
-- `insta/promote_pages.py` puts an Insta Finder AI strip on the 11 hand-made Instagram pages and
+- LinkFinder's homepage (`index.html`) links to it from the hero ("New: InstaFinder AI").
+- `insta/promote_pages.py` puts an InstaFinder AI strip on the 11 hand-made Instagram pages and
   turns their sign-up links into `intent=insta`. Re-run it after editing one of those pages.
 - The generated cluster (`seo_2026_11/pages_e_instagram.py`) now states the real costs (email
   3 credits per email found, followers 0.5 per account) and sends exports to `/insta-exports`.

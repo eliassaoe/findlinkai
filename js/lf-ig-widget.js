@@ -1,4 +1,4 @@
-// Instagram lookup widget for the Insta Finder AI page cluster (29 Dec 2026).
+// Instagram lookup widget for the InstaFinder AI page cluster (29 Dec 2026).
 //
 // One widget, several jobs, so every Instagram page offers a real tool instead of
 // a link: <div data-lf-ig data-mode="details|id|email|analyzer"></div>.
@@ -72,7 +72,7 @@
             '.lfig__cta{display:inline-block;margin-top:.8rem;padding:.6rem 1rem;border-radius:10px;background:#111827;color:#fff!important;text-decoration:none;font-weight:600}' +
             '@media(max-width:600px){.lfig__go{flex-direction:column}.lfig dl{grid-template-columns:1fr}}</style>' +
             '<div class="lfig"><div class="lfig__go"><input type="text" aria-label="Instagram username" placeholder="' + esc(c.ph) + '"><button type="button">' + esc(c.btn) + '</button></div>' +
-            '<p class="lfig__note">Public data only. 1 free lookup, then a free <a href="/insta-finder">Insta Finder AI</a> account.</p><div class="lfig__out"></div></div>';
+            '<p class="lfig__note">Public data only. 1 free lookup, then a free <a href="/insta-finder">InstaFinder AI</a> account.</p><div class="lfig__out"></div></div>';
         var input = el.querySelector('input'), btn = el.querySelector('button'), out = el.querySelector('.lfig__out');
         function show(html, bad) { out.innerHTML = '<div class="lfig__box' + (bad ? ' lfig__box--no' : '') + '">' + html + '</div>'; }
 
@@ -115,7 +115,7 @@
                     if (site) rows += '<dt>Website</dt><dd>' + esc(site) + '</dd>';
                     if (mode === 'email') rows += '<dt>Email</dt><dd>' + (emails.length ? emails.map(function (x) { return '<b>' + esc(x[0]) + '</b> (' + x[1] + ')'; }).join('<br>') : 'no public email in the bio' + (needSite ? ' or on the website' : '')) + '</dd>';
                     if (p.biography && mode !== 'id') rows += '<dt>Bio</dt><dd>' + esc(p.biography).replace(/\n/g, '<br>') + '</dd>';
-                    show('<dl>' + rows + '</dl><a class="lfig__cta" href="/sign-up?intent=insta" onclick="try{posthog.capture(\'widget_result_cta_clicked\',{tool:\'instagram_widget\'})}catch(e){}">Run a whole list in Insta Finder AI →</a>');
+                    show('<dl>' + rows + '</dl><a class="lfig__cta" href="/sign-up?intent=insta" onclick="try{posthog.capture(\'widget_result_cta_clicked\',{tool:\'instagram_widget\'})}catch(e){}">Run a whole list in InstaFinder AI →</a>');
                     track('widget_result_shown', { mode: mode, found: true, email_found: mode === 'email' ? emails.length > 0 : undefined });
                 });
             }).catch(function () { show('Something went wrong. Try again in a moment.', true); }).then(function () { btn.disabled = false; });

@@ -1,4 +1,4 @@
-"""Point every hand-made Instagram page at Insta Finder AI (owner, 29 Dec 2026:
+"""Point every hand-made Instagram page at InstaFinder AI (owner, 29 Dec 2026:
 "improve the existing Insta pages to really redirect toward Insta AI, that's our
 first way to monetize it").
 
@@ -7,7 +7,7 @@ on every run. Pages built by seo_2026_11/build.py are skipped (their generator,
 pages_e_instagram.py, already links to /insta-finder-ai).
 
 What it does on each page:
-  * a strip under the page header: "Insta Finder AI: emails, phones, follower
+  * a strip under the page header: "InstaFinder AI: emails, phones, follower
     exports" with a Start free button (sign-up?intent=insta) and a link to the
     Insta home;
   * every sign-up link on the page gets intent=insta, so the signup lands in
@@ -53,11 +53,11 @@ def links_block(rel):
     items = "".join(f'<a href="/{s}">{t}</a>' for s, t in LINKS if s != me)
     return (LSTART + """
 <style>.lfil{font-family:Inter,system-ui,sans-serif;border-top:1px solid #e9d5ff;background:#faf5ff;padding:1.5rem 1.25rem}.lfil__in{max-width:1100px;margin:0 auto}.lfil h2{font-size:1.05rem;margin:0 0 .75rem;color:#4a1d6b}.lfil__g{display:flex;flex-wrap:wrap;gap:.45rem}.lfil__g a{font-size:.85rem;color:#6a2a91;background:#fff;border:1px solid #e9d5ff;border-radius:999px;padding:.35rem .75rem;text-decoration:none}.lfil__g a:hover{border-color:#8134af}</style>
-<nav class="lfil" aria-label="Instagram tools"><div class="lfil__in"><h2>More Instagram tools from Insta Finder AI</h2><div class="lfil__g">""" + items + """<a href="/insta-finder-ai"><b>All tools: Insta Finder AI</b></a></div></div></nav>
+<nav class="lfil" aria-label="Instagram tools"><div class="lfil__in"><h2>More Instagram tools from InstaFinder AI</h2><div class="lfil__g">""" + items + """<a href="/insta-finder-ai"><b>All tools: InstaFinder AI</b></a></div></div></nav>
 """ + LEND)
 BLOCK = START + """
 <style>.lfip{background:#faf5ff;border-bottom:1px solid #e9d5ff;font-family:Inter,system-ui,sans-serif}.lfip__in{max-width:1100px;margin:0 auto;padding:.65rem 1.25rem;display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;font-size:.9rem;color:#4b5563}.lfip__i{width:30px;height:30px;border-radius:7px;background:#8134af;color:#fff;display:inline-flex;align-items:center;justify-content:center;flex:none}.lfip b{color:#6a2a91}.lfip__go{margin-left:auto;display:flex;gap:.5rem;flex-wrap:wrap}.lfip__go a{font-weight:600;font-size:.85rem;padding:.45rem .8rem;border-radius:7px;text-decoration:none}.lfip__a{background:#8134af;color:#fff!important}.lfip__b{color:#8134af!important;border:1px solid #e9d5ff;background:#fff}</style>
-<div class="lfip"><div class="lfip__in"><span class="lfip__i"><i class="fas fa-search"></i></span><span><b>Insta Finder AI</b> finds the email and phone behind Instagram accounts and exports followers, likers and commenters. No Instagram login.</span><span class="lfip__go"><a class="lfip__a" href="/sign-up?intent=insta" onclick="try{posthog.capture('insta_promo_clicked',{page:location.pathname,cta:'signup'})}catch(e){}">Start free</a><a class="lfip__b" href="/insta-finder-ai" onclick="try{posthog.capture('insta_promo_clicked',{page:location.pathname,cta:'home'})}catch(e){}">See all tools</a></span></div></div>
+<div class="lfip"><div class="lfip__in"><span class="lfip__i"><i class="fas fa-search"></i></span><span><b>InstaFinder AI</b> finds the email and phone behind Instagram accounts and exports followers, likers and commenters. No Instagram login.</span><span class="lfip__go"><a class="lfip__a" href="/sign-up?intent=insta" onclick="try{posthog.capture('insta_promo_clicked',{page:location.pathname,cta:'signup'})}catch(e){}">Start free</a><a class="lfip__b" href="/insta-finder-ai" onclick="try{posthog.capture('insta_promo_clicked',{page:location.pathname,cta:'home'})}catch(e){}">See all tools</a></span></div></div>
 <script>try{localStorage.setItem('lf_intent','insta');}catch(e){}</script>
 """ + END
 
@@ -69,7 +69,7 @@ def fix(s, rel=""):
     if f < 0:
         f = s.rfind("</body>")
     s = s[:f] + links_block(rel) + s[f:]
-    # every sign-up link lands in Insta Finder AI
+    # every sign-up link lands in InstaFinder AI
     s = re.sub(r'((?:https://linkfinderai\.com)?/sign-up)(\?intent=[a-z_]+)?(?=["\'#&])', r'\1?intent=insta', s)
     m = re.search(r"</header>", s) or re.search(r"<body[^>]*>", s)
     if not m:

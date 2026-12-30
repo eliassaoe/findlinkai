@@ -1,4 +1,4 @@
-// Insta Finder AI adapter (29 Dec 2026). Loaded first on the pages built by
+// InstaFinder AI adapter (29 Dec 2026). Loaded first on the pages built by
 // insta/build.py from the LinkFinder AI app. The app code is unchanged: it still
 // posts {type, input_data, token, is_bulk} to the linkfinderapp worker. This file
 // intercepts those calls and answers them with Instagram data, in the shapes the
@@ -110,7 +110,7 @@
                     });
                 });
         }
-        return respond(200, { result: '', message: 'Not available in Insta Finder AI' });
+        return respond(200, { result: '', message: 'Not available in InstaFinder AI' });
     }
 
     // Deep links from the Instagram pages: /insta-finder?tool=email|phone|profile|name&q=<handle>

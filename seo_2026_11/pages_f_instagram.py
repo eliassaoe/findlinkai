@@ -1,5 +1,5 @@
-"""Insta Finder AI cluster, wave 2 (30 Dec 2026, owner: "massively increase traffic to
-Insta Finder AI: many Instagram pages, listicles, and internal links to push the
+"""InstaFinder AI cluster, wave 2 (30 Dec 2026, owner: "massively increase traffic to
+InstaFinder AI: many Instagram pages, listicles, and internal links to push the
 existing pages up").
 
 Picked from Search Console (Instagram queries we already get impressions on, 90 days
@@ -41,8 +41,8 @@ PAGES = [
              "The account is checked against the person's name before it is returned",
              "1 credit when an account is found, nothing when it is not",
              "Works for a whole list: paste names and companies, get one CSV"],
-            [("Find an Instagram account", f"{S}/instagram-profile-url-finder"), ("Run a list in Insta Finder AI", f"{APP}?tool=name")],
-            "Need their email too? LinkFinder AI finds work emails from the same LinkedIn profile, and Insta Finder AI finds the email on the Instagram account."),
+            [("Find an Instagram account", f"{S}/instagram-profile-url-finder"), ("Run a list in InstaFinder AI", f"{APP}?tool=name")],
+            "Need their email too? LinkFinder AI finds work emails from the same LinkedIn profile, and InstaFinder AI finds the email on the Instagram account."),
         sections=[
             ("How to find someone's Instagram from LinkedIn", """
       <ol>
@@ -50,9 +50,9 @@ PAGES = [
         <li>Paste them into the <a href="https://linkfinderai.com/instagram-profile-url-finder">Instagram profile finder</a>. The company is optional, but it is what separates two people with the same name.</li>
         <li>You get the Instagram profile URL, with the account's name, bio and followers so you can confirm it is the same person.</li>
       </ol>
-      <p>For a list of LinkedIn contacts, upload the names and companies to <a href="https://linkfinderai.com/insta-finder">Insta Finder AI</a> and download one CSV with an Instagram column.</p>"""),
+      <p>For a list of LinkedIn contacts, upload the names and companies to <a href="https://linkfinderai.com/insta-finder">InstaFinder AI</a> and download one CSV with an Instagram column.</p>"""),
             ("Why we check the account before returning it", """
-      <p>Search engines happily return a look-alike: a fan account, a namesake, a brand page. Before an account is returned (and before you are charged), Insta Finder AI reads the profile and checks that both names appear in its display name, username or bio, or that the company does. When it is not sure, it returns nothing. No account is better than the wrong person.</p>"""),
+      <p>Search engines happily return a look-alike: a fan account, a namesake, a brand page. Before an account is returned (and before you are charged), InstaFinder AI reads the profile and checks that both names appear in its display name, username or bio, or that the company does. When it is not sure, it returns nothing. No account is better than the wrong person.</p>"""),
             ("The other way round: from Instagram to LinkedIn", """
       <p>If you start from an Instagram account and need the person's work details, look the account up with the <a href="https://linkfinderai.com/instagram-username-search">Instagram username search</a> to get the real name and website, then use <a href="https://linkfinderai.com/linkedin-url-finder">LinkFinder AI's LinkedIn profile finder</a> with that name and company.</p>"""),
         ],
@@ -62,7 +62,7 @@ PAGES = [
             ("Is it free?", "Your first searches on a free account are covered by the free credits. After that, 1 credit per account found."),
         ],
         related=related("linkedin-to-instagram"),
-        cta=("Find the Instagram of your whole contact list", "Upload names and companies to Insta Finder AI and get one CSV. Free account, no card."),
+        cta=("Find the Instagram of your whole contact list", "Upload names and companies to InstaFinder AI and get one CSV. Free account, no card."),
     ),
     dict(
         slug="instagram-account-details-by-url",
@@ -114,7 +114,7 @@ PAGES = [
       <p>Instagram lets business and creator accounts add contact options: email, phone and directions. When an account adds a phone, a <strong>Call</strong> button appears on the profile in the app. Shops, salons, restaurants, studios, real estate agents and local services often have one; personal accounts almost never do.</p>"""),
             ("How the finder works", """
       <ol>
-        <li>Enter the username or profile URL in <a href="https://linkfinderai.com/insta-finder?tool=phone">Insta Finder AI</a>.</li>
+        <li>Enter the username or profile URL in <a href="https://linkfinderai.com/insta-finder?tool=phone">InstaFinder AI</a>.</li>
         <li>It reads the contact options of the account, then its bio, link-in-bio page and website.</li>
         <li>You get the number in international format, with the account's name and category.</li>
       </ol>
@@ -126,7 +126,7 @@ PAGES = [
             ("Do I need an Instagram account?", "No. Nothing is done with your Instagram account or cookies."),
         ],
         related=related("instagram-phone-number-finder"),
-        cta=("Phones for a whole list of businesses", "Upload usernames to Insta Finder AI and get one CSV with phones and emails. Free account, no card."),
+        cta=("Phones for a whole list of businesses", "Upload usernames to InstaFinder AI and get one CSV with phones and emails. Free account, no card."),
     ),
     dict(
         slug="instagram-email-scraper",
@@ -152,7 +152,7 @@ PAGES = [
       <p>Before an address is returned, its domain is checked for a mail server, so typos and dead domains are not billed.</p>"""),
             ("Three ways to build the list", """
       <ol>
-        <li><strong>Your own list</strong>: paste or upload usernames in <a href="https://linkfinderai.com/insta-finder">Insta Finder AI</a>.</li>
+        <li><strong>Your own list</strong>: paste or upload usernames in <a href="https://linkfinderai.com/insta-finder">InstaFinder AI</a>.</li>
         <li><strong>A competitor's audience</strong>: <a href="https://linkfinderai.com/export-instagram-followers">export the followers</a> of an account (0.5 credit per follower), then run the email scraper on the list in one click.</li>
         <li><strong>The people already engaging</strong>: export the <a href="https://linkfinderai.com/export-instagram-likes">likers</a> or <a href="https://linkfinderai.com/instagram-comment-exporter">commenters</a> of a post, or the accounts posting under a <a href="https://linkfinderai.com/instagram-hashtag-scraper">hashtag</a>.</li>
       </ol>"""),
@@ -160,12 +160,12 @@ PAGES = [
       <p>It depends on the list. Brands, shops and creators who do partnerships usually publish an email; personal accounts usually do not. A list of followers of a consumer brand will have far fewer emails than a list of accounts posting under a niche business hashtag. Since misses cost nothing, the hit rate changes what you pay, not what you get per credit.</p>"""),
         ],
         faq=[
-            ("Is scraping Instagram emails legal?", "Insta Finder AI only reads what accounts publish themselves. How you use the emails is up to you: follow the anti-spam and privacy rules of the countries you send to (for example CAN-SPAM, GDPR)."),
+            ("Is scraping Instagram emails legal?", "InstaFinder AI only reads what accounts publish themselves. How you use the emails is up to you: follow the anti-spam and privacy rules of the countries you send to (for example CAN-SPAM, GDPR)."),
             ("Do I need to log in to Instagram or give cookies?", "No. Your Instagram account is never used, so it is never at risk."),
             ("How is this different from the Instagram email finder?", "Same lookup. The <a href=\"https://linkfinderai.com/instagram-email-finder\">email finder</a> page is for one account; this is the list version."),
         ],
         related=related("instagram-email-scraper"),
-        cta=("Get the emails of your list", "Upload usernames to Insta Finder AI. You pay only for emails found. Free account, no card."),
+        cta=("Get the emails of your list", "Upload usernames to InstaFinder AI. You pay only for emails found. Free account, no card."),
     ),
     dict(
         slug="export-instagram-likes",
@@ -307,7 +307,7 @@ PAGES = [
              "Whether you pay for misses",
              "Whether it needs your Instagram login or cookies",
              "Whether it works on lists and exports"],
-            [("Try Insta Finder AI", APP), ("Free single lookup", f"{S}/instagram-email-finder")],
+            [("Try InstaFinder AI", APP), ("Free single lookup", f"{S}/instagram-email-finder")],
             "Prices change often: check each tool's own pricing page before you decide."),
         sections=[
             ("What to check before you pay", """
@@ -319,7 +319,7 @@ PAGES = [
         <li><strong>Checks.</strong> Does the tool drop junk addresses and dead domains before charging?</li>
       </ol>"""),
             ("The options", """
-      <h3>Insta Finder AI (by LinkFinder AI)</h3>
+      <h3>InstaFinder AI (by LinkFinder AI)</h3>
       <p>Reads the Email button, bio, link-in-bio page and website; 3 credits per email found and nothing on a miss; every domain checked for a mail server; no Instagram login. Follower, following, likers, commenters and hashtag exports in the same app, so you can go from an account to an email list in two steps. Best for: lead lists from Instagram audiences.</p>
       <h3>PhantomBuster</h3>
       <p>Automation platform with Instagram "phantoms" (profile scraper, follower collector, likers and commenters exports). Billed on execution time (plans from $69 a month on their pricing page, 29 Dec 2026) and most Instagram phantoms run with your Instagram session cookie. Best for: teams already automating LinkedIn and other platforms in PhantomBuster. See <a href="https://linkfinderai.com/phantombuster-instagram-alternative">PhantomBuster Instagram alternative</a>.</p>
@@ -335,7 +335,7 @@ PAGES = [
             ("Can any tool find the email an Instagram account signed up with?", "No legitimate tool can: that address is private. Tools that claim to are guessing or using leaked data."),
         ],
         related=related("best-instagram-email-finders"),
-        cta=("Compare on your own list", "Run 20 accounts through Insta Finder AI and count the emails found. Free account, no card."),
+        cta=("Compare on your own list", "Run 20 accounts through InstaFinder AI and count the emails found. Free account, no card."),
     ),
     dict(
         slug="best-instagram-follower-export-tools",
@@ -359,7 +359,7 @@ PAGES = [
         <li><strong>What comes next.</strong> A list of usernames is a start. Being able to add emails and phones to the same list is what makes it a lead list.</li>
       </ol>"""),
             ("The options", """
-      <h3>Insta Finder AI (by LinkFinder AI)</h3>
+      <h3>InstaFinder AI (by LinkFinder AI)</h3>
       <p>No Instagram login or cookies. 0.5 credit per follower exported, credits held for the maximum you set and the unused part given back. Up to 5,000 followers per run. Emails for the whole list in one click (3 credits per email found). Also exports following, likers, commenters and hashtags.</p>
       <h3>PhantomBuster Instagram Follower Collector</h3>
       <p>Part of PhantomBuster's automation suite, billed on execution time (plans from $69 a month on their pricing page, 29 Dec 2026). Runs with your Instagram session cookie, within daily limits meant to protect your account.</p>
@@ -387,12 +387,12 @@ PAGES = [
              "Post likers and commenters exports",
              "Hashtag and keyword account search, profile scraper",
              "Emails and phones of the list, in the same app"],
-            [("Try Insta Finder AI", APP), ("See the exports", EXPORTS)],
+            [("Try InstaFinder AI", APP), ("See the exports", EXPORTS)],
             "PhantomBuster's Story Viewers export needs your login; we do not offer it."),
         sections=[
             ("How the two compare", """
       <table class="cmp">
-        <tr><th></th><th>Insta Finder AI</th><th>PhantomBuster</th></tr>
+        <tr><th></th><th>InstaFinder AI</th><th>PhantomBuster</th></tr>
         <tr><td>Billing</td><td>Credits per row returned; emails only when found</td><td>Plans by execution time (Start $69, Grow $159, Scale $439 a month, their pricing page, 29 Dec 2026)</td></tr>
         <tr><td>Instagram login</td><td>Never</td><td>Most Instagram phantoms use your session cookie</td></tr>
         <tr><td>Large lists</td><td>One run, up to 5,000 followers</td><td>Runs within daily limits set to protect your account</td></tr>
@@ -400,19 +400,19 @@ PAGES = [
         <tr><td>Other platforms</td><td>Instagram here; LinkedIn in LinkFinder AI (same account)</td><td>Many platforms in one tool</td></tr>
       </table>"""),
             ("When PhantomBuster is the better choice", """
-      <p>If you already run LinkedIn, Sales Navigator and other automations in PhantomBuster and want one tool and one invoice, staying there is simpler. If Instagram is the job, the per-result billing and the absence of cookie risk usually make Insta Finder AI cheaper and safer.</p>"""),
+      <p>If you already run LinkedIn, Sales Navigator and other automations in PhantomBuster and want one tool and one invoice, staying there is simpler. If Instagram is the job, the per-result billing and the absence of cookie risk usually make InstaFinder AI cheaper and safer.</p>"""),
             ("Moving a phantom over", """
       <ul class="plain">
         <li>Follower Collector → <a href="https://linkfinderai.com/export-instagram-followers">Export followers</a></li>
         <li>Following Collector → <a href="https://linkfinderai.com/export-instagram-following">Export following</a></li>
         <li>Photo Likers → <a href="https://linkfinderai.com/export-instagram-likes">Export likes</a></li>
         <li>Post Commenters Export → <a href="https://linkfinderai.com/instagram-comment-exporter">Comment exporter</a></li>
-        <li>Profile Scraper → <a href="https://linkfinderai.com/instagram-username-search">Username search</a> or a list in Insta Finder AI</li>
+        <li>Profile Scraper → <a href="https://linkfinderai.com/instagram-username-search">Username search</a> or a list in InstaFinder AI</li>
         <li>Profile URL Finder → <a href="https://linkfinderai.com/instagram-profile-url-finder">Instagram profile finder</a></li>
       </ul>"""),
         ],
         faq=[
-            ("Is Insta Finder AI cheaper than PhantomBuster?", "For Instagram jobs, usually: you pay per row returned (0.5 credit per follower) and nothing for empty or stopped runs. Compare on your own volume."),
+            ("Is InstaFinder AI cheaper than PhantomBuster?", "For Instagram jobs, usually: you pay per row returned (0.5 credit per follower) and nothing for empty or stopped runs. Compare on your own volume."),
             ("Do I need to give my Instagram cookie?", "No, never."),
         ],
         related=related("phantombuster-instagram-alternative"),

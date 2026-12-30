@@ -3,7 +3,7 @@
 Owner, 29 Dec 2026: become "the PhantomBuster of enrichment". LinkFinder AI stays
 the main product (LinkedIn). Each other platform gets its own small product,
 built by copying what works in LinkFinder AI, on the same domain, with one
-account and one credit balance across all of them. Insta Finder AI is the first
+account and one credit balance across all of them. InstaFinder AI is the first
 (`docs/insta-finder.md`).
 
 ## What PhantomBuster does (checked 29 Dec 2026)
@@ -36,13 +36,13 @@ account and one credit balance across all of them. Insta Finder AI is the first
 
 ## Order
 
-1. **Insta Finder AI** — live 29 Dec. Next: charged name → Instagram in app v4.
+1. **InstaFinder AI** — live 29 Dec. Next: charged name → Instagram in app v4.
 2. **TikTok Finder AI** — lowest KD on real volume (username search 1,000/23, profile finder 170/4).
 3. **YouTube Finder AI** — channel finder 1,900, channel email finder (we already rank a page).
 4. **Facebook Finder AI** — email finder 170/4, group scraper, and the Ads Library advertiser leads.
 5. A `/finders` hub listing every finder and lookup, like PhantomBuster's store.
 
-## How each finder is built (copy of Insta Finder AI)
+## How each finder is built (copy of InstaFinder AI)
 
 - One app page `/<platform>-finder` using the user's `linkFinderToken`, credits from
   `linkfinderaicredits`, lookups through `linkfinderapp` (charged in n8n app v4),
