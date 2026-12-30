@@ -55,3 +55,25 @@ test('hyphenated display names still match', () => {
         { username: 'garyvee', fullName: 'Gary Vay-Ner-Chuk', verified: true, followersCount: 12568265 },
     ], 'Gary', 'Vaynerchuk', ''), 'garyvee');
 });
+
+// Public API (30 Dec 2026): the key shown in the app decodes to the account token.
+test('API key decodes like lfApiKey() in app.html', () => {
+    const enc = (t) => [...t].map((c) => (c.charCodeAt(0) + 7).toString(16).padStart(2, '0')).join('Z');
+    assert.equal(m.apiKeyToToken(enc('AbC-12_xyz')), 'AbC-12_xyz');
+    assert.equal(m.apiKeyToToken('not-a-key'), '');
+    assert.equal(m.apiKeyToToken(''), '');
+});
+
+test('API types cover every Instagram lookup and export', () => {
+    for (const t of ['instagram_profile_to_email', 'instagram_profile_to_phone', 'lead_full_name_to_instagram_url', 'instagram_profile_to_followers',
+        'instagram_profile_to_following', 'instagram_post_to_likers', 'instagram_post_to_commenters', 'instagram_hashtag_to_accounts',
+        'instagram_keyword_to_accounts', 'instagram_export_status']) assert.ok(m.INSTA_API_TYPES[t], t);
+    for (const [t, s] of Object.entries(m.INSTA_API_TYPES)) if (s.kind) assert.ok(m.KINDS[s.kind], t);
+    assert.deepEqual(m.splitName('Gary  Vee Chuk'), { first: 'Gary', last: 'Vee Chuk' });
+});
+
+test('API worker forwards exactly the edge function Instagram types', () => {
+    const w = readFileSync('workers/api-worker/worker.js', 'utf8');
+    const list = w.match(/const INSTA_API_TYPES = \[([\s\S]*?)\];/)[1].match(/'([a-z_]+)'/g).map((x) => x.slice(1, -1));
+    assert.deepEqual(list.sort(), Object.keys(m.INSTA_API_TYPES).sort());
+});

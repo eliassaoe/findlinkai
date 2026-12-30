@@ -379,7 +379,7 @@
             <div class="sidebar-section-label">Endpoints</div>
             <a href="#company" class="sidebar-link"><i class="fas fa-building"></i> Company Enrichment</a>
             <a href="#linkedin" class="sidebar-link"><i class="fab fa-linkedin"></i> B2B Data Lookup</a>
-            <a href="#instagram" class="sidebar-link"><i class="fab fa-instagram"></i> Instagram lookup</a>
+            <a href="#instagram" class="sidebar-link"><i class="fab fa-instagram"></i> Instagram (InstaFinder AI)</a>
         </div>
 
         <div class="sidebar-section">
@@ -991,7 +991,7 @@ console.log(data.result); <span class="cm">// "tesla.com"</span></pre>
             <!-- ══ INSTAGRAM ══ -->
             <div class="doc-section" id="instagram">
                 <h2 class="section-heading"><i class="fab fa-instagram"></i> Instagram lookup</h2>
-                <p class="section-sub">Extract profile data from public Instagram accounts.</p>
+                <p class="section-sub">Profile data, emails, phone numbers and list exports from public Instagram accounts (InstaFinder AI).</p>
                 <div class="endpoint-card">
                     <div class="endpoint-header" onclick="toggleEndpoint(this)">
                         <div><div class="endpoint-title-row"><span class="method-badge">POST</span><span class="endpoint-name">instagram_profile_to_instagram_info</span><span class="sync-tag"><i class="fas fa-bolt"></i> Sync</span></div><div class="endpoint-desc">Extract followers, bio, posts, and profile details from any public Instagram account</div></div>
@@ -1006,6 +1006,129 @@ console.log(data.result); <span class="cm">// "tesla.com"</span></pre>
     <span class="ky">"type"</span>: <span class="st">"instagram_profile_to_instagram_info"</span>,
     <span class="ky">"input_data"</span>: <span class="st">"https://www.instagram.com/username"</span>
 })</pre></div></div></div>
+                </div>
+                <h3 style="margin:2rem 0 .4rem;font-size:1.1rem">InstaFinder AI: emails, phones and exports</h3>
+                <p class="section-sub">Same endpoint, same API key, same credits as every other lookup. Email, phone and name lookups answer in one call and cost nothing on a miss. Exports (followers, following, likers, commenters, hashtag, keyword) reserve the credits for <code>max_results</code>, run in the background, and give back what was not used: you pay only for the accounts returned.</p>
+                <div class="endpoint-card">
+                    <div class="endpoint-header" onclick="toggleEndpoint(this)">
+                        <div><div class="endpoint-title-row"><span class="method-badge">POST</span><span class="endpoint-name">instagram_profile_to_email</span><span class="sync-tag"><i class="fas fa-bolt"></i> Sync</span></div><div class="endpoint-desc">Find the email of an Instagram account: contact button, bio, link-in-bio page and website. Every address is checked for a mail server.</div></div>
+                        <div style="display:flex;align-items:center;gap:.5rem"><span class="credit-pill">3 credits if found</span><i class="fas fa-chevron-down endpoint-chevron"></i></div>
+                    </div>
+                    <div class="endpoint-body"><div class="code-block-wrap"><div class="code-tabs"><button class="code-tab active" onclick="switchTab(this,'igx0-curl')">cURL</button><button class="code-tab" onclick="switchTab(this,'igx0-resp')">Response</button></div>
+                    <div id="igx0-curl" class="code-pane active"><pre class="code-block">curl -X POST "https://api.linkfinderai.com" \
+     -H "Content-Type: application/json" \
+     -H "Authorization: Bearer <span class="st">YOUR_API_KEY</span>" \
+     -d '{"type": <span class="st">"instagram_profile_to_email"</span>, "input_data": <span class="st">"glossier"</span>}'</pre></div>
+                    <div id="igx0-resp" class="code-pane"><pre class="code-block">{"status":"success","result":{"email":"gteam@glossier.com","emails":["gteam@glossier.com"],"email_source":"contact_button"},
+ "profile":{"username":"glossier","full_name":"Glossier","followers":3123173},"credits_used":3}</pre></div></div></div>
+                </div>
+                <div class="endpoint-card">
+                    <div class="endpoint-header" onclick="toggleEndpoint(this)">
+                        <div><div class="endpoint-title-row"><span class="method-badge">POST</span><span class="endpoint-name">instagram_profile_to_phone</span><span class="sync-tag"><i class="fas fa-bolt"></i> Sync</span></div><div class="endpoint-desc">Find the public phone number of an Instagram business or creator account.</div></div>
+                        <div style="display:flex;align-items:center;gap:.5rem"><span class="credit-pill">3 credits if found</span><i class="fas fa-chevron-down endpoint-chevron"></i></div>
+                    </div>
+                    <div class="endpoint-body"><div class="code-block-wrap"><div class="code-tabs"><button class="code-tab active" onclick="switchTab(this,'igx1-curl')">cURL</button><button class="code-tab" onclick="switchTab(this,'igx1-resp')">Response</button></div>
+                    <div id="igx1-curl" class="code-pane active"><pre class="code-block">curl -X POST "https://api.linkfinderai.com" \
+     -H "Content-Type: application/json" \
+     -H "Authorization: Bearer <span class="st">YOUR_API_KEY</span>" \
+     -d '{"type": <span class="st">"instagram_profile_to_phone"</span>, "input_data": <span class="st">"https://www.instagram.com/username/"</span>}'</pre></div>
+                    <div id="igx1-resp" class="code-pane"><pre class="code-block">{"status":"success","result":{"phone":"+14155550134","phones":["+14155550134"]},"credits_used":3}
+// No phone: {"status":"not_found", ..., "credits_used":0}</pre></div></div></div>
+                </div>
+                <div class="endpoint-card">
+                    <div class="endpoint-header" onclick="toggleEndpoint(this)">
+                        <div><div class="endpoint-title-row"><span class="method-badge">POST</span><span class="endpoint-name">lead_full_name_to_instagram_url</span><span class="sync-tag"><i class="fas fa-bolt"></i> Sync</span></div><div class="endpoint-desc">Find a person's Instagram profile from their name. Add "company" and "location" for better matches. The account is checked against the name before you are charged.</div></div>
+                        <div style="display:flex;align-items:center;gap:.5rem"><span class="credit-pill">1 credit if found</span><i class="fas fa-chevron-down endpoint-chevron"></i></div>
+                    </div>
+                    <div class="endpoint-body"><div class="code-block-wrap"><div class="code-tabs"><button class="code-tab active" onclick="switchTab(this,'igx2-curl')">cURL</button><button class="code-tab" onclick="switchTab(this,'igx2-resp')">Response</button></div>
+                    <div id="igx2-curl" class="code-pane active"><pre class="code-block">curl -X POST "https://api.linkfinderai.com" \
+     -H "Content-Type: application/json" \
+     -H "Authorization: Bearer <span class="st">YOUR_API_KEY</span>" \
+     -d '{"type": <span class="st">"lead_full_name_to_instagram_url"</span>, "input_data": <span class="st">"Gary Vaynerchuk"</span>, <span class="ky">"company"</span>: "VaynerMedia"}'</pre></div>
+                    <div id="igx2-resp" class="code-pane"><pre class="code-block">{"status":"success","result":{"instagram_url":"https://www.instagram.com/garyvee/"},"credits_used":1}</pre></div></div></div>
+                </div>
+                <div class="endpoint-card">
+                    <div class="endpoint-header" onclick="toggleEndpoint(this)">
+                        <div><div class="endpoint-title-row"><span class="method-badge">POST</span><span class="endpoint-name">instagram_profile_to_followers</span><span class="sync-tag" style="background:#fef3c7;color:#92400e"><i class="fas fa-clock"></i> Async</span></div><div class="endpoint-desc">Export the followers of a public account (up to 5,000 per call, "max_results", default 100).</div></div>
+                        <div style="display:flex;align-items:center;gap:.5rem"><span class="credit-pill">0.5 credit / account</span><i class="fas fa-chevron-down endpoint-chevron"></i></div>
+                    </div>
+                    <div class="endpoint-body"><div class="code-block-wrap"><div class="code-tabs"><button class="code-tab active" onclick="switchTab(this,'igx3-curl')">cURL</button></div>
+                    <div id="igx3-curl" class="code-pane active"><pre class="code-block">curl -X POST "https://api.linkfinderai.com" \
+     -H "Content-Type: application/json" \
+     -H "Authorization: Bearer <span class="st">YOUR_API_KEY</span>" \
+     -d '{"type": <span class="st">"instagram_profile_to_followers"</span>, "input_data": <span class="st">"nike"</span>, <span class="ky">"max_results"</span>: 500}'</pre></div></div></div>
+                </div>
+                <div class="endpoint-card">
+                    <div class="endpoint-header" onclick="toggleEndpoint(this)">
+                        <div><div class="endpoint-title-row"><span class="method-badge">POST</span><span class="endpoint-name">instagram_profile_to_following</span><span class="sync-tag" style="background:#fef3c7;color:#92400e"><i class="fas fa-clock"></i> Async</span></div><div class="endpoint-desc">Export the accounts a public profile follows (up to 5,000).</div></div>
+                        <div style="display:flex;align-items:center;gap:.5rem"><span class="credit-pill">0.5 credit / account</span><i class="fas fa-chevron-down endpoint-chevron"></i></div>
+                    </div>
+                    <div class="endpoint-body"><div class="code-block-wrap"><div class="code-tabs"><button class="code-tab active" onclick="switchTab(this,'igx4-curl')">cURL</button></div>
+                    <div id="igx4-curl" class="code-pane active"><pre class="code-block">curl -X POST "https://api.linkfinderai.com" \
+     -H "Content-Type: application/json" \
+     -H "Authorization: Bearer <span class="st">YOUR_API_KEY</span>" \
+     -d '{"type": <span class="st">"instagram_profile_to_following"</span>, "input_data": <span class="st">"nike"</span>, <span class="ky">"max_results"</span>: 500}'</pre></div></div></div>
+                </div>
+                <div class="endpoint-card">
+                    <div class="endpoint-header" onclick="toggleEndpoint(this)">
+                        <div><div class="endpoint-title-row"><span class="method-badge">POST</span><span class="endpoint-name">instagram_post_to_likers</span><span class="sync-tag" style="background:#fef3c7;color:#92400e"><i class="fas fa-clock"></i> Async</span></div><div class="endpoint-desc">Export the accounts that liked a post or reel (up to 1,000).</div></div>
+                        <div style="display:flex;align-items:center;gap:.5rem"><span class="credit-pill">1 credit / account</span><i class="fas fa-chevron-down endpoint-chevron"></i></div>
+                    </div>
+                    <div class="endpoint-body"><div class="code-block-wrap"><div class="code-tabs"><button class="code-tab active" onclick="switchTab(this,'igx5-curl')">cURL</button></div>
+                    <div id="igx5-curl" class="code-pane active"><pre class="code-block">curl -X POST "https://api.linkfinderai.com" \
+     -H "Content-Type: application/json" \
+     -H "Authorization: Bearer <span class="st">YOUR_API_KEY</span>" \
+     -d '{"type": <span class="st">"instagram_post_to_likers"</span>, "input_data": <span class="st">"https://www.instagram.com/p/ABC123/"</span>, <span class="ky">"max_results"</span>: 200}'</pre></div></div></div>
+                </div>
+                <div class="endpoint-card">
+                    <div class="endpoint-header" onclick="toggleEndpoint(this)">
+                        <div><div class="endpoint-title-row"><span class="method-badge">POST</span><span class="endpoint-name">instagram_post_to_commenters</span><span class="sync-tag" style="background:#fef3c7;color:#92400e"><i class="fas fa-clock"></i> Async</span></div><div class="endpoint-desc">Export the accounts that commented on a post or reel, with their comment (up to 2,000).</div></div>
+                        <div style="display:flex;align-items:center;gap:.5rem"><span class="credit-pill">1 credit / account</span><i class="fas fa-chevron-down endpoint-chevron"></i></div>
+                    </div>
+                    <div class="endpoint-body"><div class="code-block-wrap"><div class="code-tabs"><button class="code-tab active" onclick="switchTab(this,'igx6-curl')">cURL</button></div>
+                    <div id="igx6-curl" class="code-pane active"><pre class="code-block">curl -X POST "https://api.linkfinderai.com" \
+     -H "Content-Type: application/json" \
+     -H "Authorization: Bearer <span class="st">YOUR_API_KEY</span>" \
+     -d '{"type": <span class="st">"instagram_post_to_commenters"</span>, "input_data": <span class="st">"https://www.instagram.com/p/ABC123/"</span>, <span class="ky">"max_results"</span>: 200}'</pre></div></div></div>
+                </div>
+                <div class="endpoint-card">
+                    <div class="endpoint-header" onclick="toggleEndpoint(this)">
+                        <div><div class="endpoint-title-row"><span class="method-badge">POST</span><span class="endpoint-name">instagram_hashtag_to_accounts</span><span class="sync-tag" style="background:#fef3c7;color:#92400e"><i class="fas fa-clock"></i> Async</span></div><div class="endpoint-desc">Export the accounts posting under a hashtag (up to 1,000).</div></div>
+                        <div style="display:flex;align-items:center;gap:.5rem"><span class="credit-pill">1 credit / account</span><i class="fas fa-chevron-down endpoint-chevron"></i></div>
+                    </div>
+                    <div class="endpoint-body"><div class="code-block-wrap"><div class="code-tabs"><button class="code-tab active" onclick="switchTab(this,'igx7-curl')">cURL</button></div>
+                    <div id="igx7-curl" class="code-pane active"><pre class="code-block">curl -X POST "https://api.linkfinderai.com" \
+     -H "Content-Type: application/json" \
+     -H "Authorization: Bearer <span class="st">YOUR_API_KEY</span>" \
+     -d '{"type": <span class="st">"instagram_hashtag_to_accounts"</span>, "input_data": <span class="st">"veganbakery"</span>, <span class="ky">"max_results"</span>: 100}'</pre></div></div></div>
+                </div>
+                <div class="endpoint-card">
+                    <div class="endpoint-header" onclick="toggleEndpoint(this)">
+                        <div><div class="endpoint-title-row"><span class="method-badge">POST</span><span class="endpoint-name">instagram_keyword_to_accounts</span><span class="sync-tag" style="background:#fef3c7;color:#92400e"><i class="fas fa-clock"></i> Async</span></div><div class="endpoint-desc">Find accounts matching a keyword, with bio, followers, website and public email or phone when shown (up to 250).</div></div>
+                        <div style="display:flex;align-items:center;gap:.5rem"><span class="credit-pill">1 credit / account</span><i class="fas fa-chevron-down endpoint-chevron"></i></div>
+                    </div>
+                    <div class="endpoint-body"><div class="code-block-wrap"><div class="code-tabs"><button class="code-tab active" onclick="switchTab(this,'igx8-curl')">cURL</button></div>
+                    <div id="igx8-curl" class="code-pane active"><pre class="code-block">curl -X POST "https://api.linkfinderai.com" \
+     -H "Content-Type: application/json" \
+     -H "Authorization: Bearer <span class="st">YOUR_API_KEY</span>" \
+     -d '{"type": <span class="st">"instagram_keyword_to_accounts"</span>, "input_data": <span class="st">"yoga studio miami"</span>, <span class="ky">"max_results"</span>: 50}'</pre></div></div></div>
+                </div>
+                <div class="endpoint-card">
+                    <div class="endpoint-header" onclick="toggleEndpoint(this)">
+                        <div><div class="endpoint-title-row"><span class="method-badge">POST</span><span class="endpoint-name">instagram_export_status</span><span class="sync-tag"><i class="fas fa-bolt"></i> Sync</span></div><div class="endpoint-desc">Get the result of an export. Exports usually finish in 1&ndash;5 minutes: poll every 15&ndash;30 seconds.</div></div>
+                        <div style="display:flex;align-items:center;gap:.5rem"><span class="credit-pill">Free</span><i class="fas fa-chevron-down endpoint-chevron"></i></div>
+                    </div>
+                    <div class="endpoint-body"><div class="code-block-wrap"><div class="code-tabs"><button class="code-tab active" onclick="switchTab(this,'igs-curl')">cURL</button><button class="code-tab" onclick="switchTab(this,'igs-resp')">Response</button></div>
+                    <div id="igs-curl" class="code-pane active"><pre class="code-block">curl -X POST "https://api.linkfinderai.com" \
+     -H "Content-Type: application/json" \
+     -H "Authorization: Bearer <span class="st">YOUR_API_KEY</span>" \
+     -d '{"type": <span class="st">"instagram_export_status"</span>, "input_data": <span class="st">"JOB_ID"</span>}'</pre></div>
+                    <div id="igs-resp" class="code-pane"><pre class="code-block"><span class="cm">// Starting an export answers at once:</span>
+{"status":"processing","job_id":"a421...","max_results":100,"credits_reserved":100}
+<span class="cm">// Then instagram_export_status gives:</span>
+{"status":"processing", ...}  <span class="cm">// still running</span>
+{"status":"success","items_count":87,"credits_used":87,
+ "result":[{"username":"...","full_name":"...","id":"...","is_verified":false}, ...]}</pre></div></div></div>
                 </div>
             </div>
 

@@ -236,3 +236,31 @@ phantombuster-instagram-alternative. Picked from the 250 Instagram queries we al
 (87% of Instagram clicks) and 6 rotating cluster pages; `insta/promote_pages.py` adds a 22-link
 "More Instagram tools" block before the footer of the 11 hand-made pages. All signups `?intent=insta`.
 Baseline to beat (GSC 2–29 Dec): 804 clicks/28 d on Instagram pages, 699 of them on instagram-profile-url-finder.
+
+## Public API (30 Dec 2026)
+
+Every InstaFinder lookup is on the public API, same key and prices as the app. Docs: `/api-documentation#instagram`; the InstaFinder API tab (`insta-api.html`, card `INSTA_API_CARD` in `insta/build.py`) lists them too.
+
+| type | input_data | credits |
+| --- | --- | --- |
+| `instagram_profile_to_instagram_info` | profile URL | 1 (n8n, unchanged) |
+| `instagram_profile_to_email` / `_phone` | username or URL | 3 when found, 0 on a miss |
+| `lead_full_name_to_instagram_url` | full name (+ `company`, `location`) | 1 when found |
+| `instagram_profile_to_followers` / `_following` | username, `max_results` (default 100) | 0.5 per account |
+| `instagram_post_to_likers` / `_commenters` | post URL, `max_results` | 1 per account |
+| `instagram_hashtag_to_accounts` / `instagram_keyword_to_accounts` | hashtag / keyword, `max_results` | 1 per account |
+| `instagram_export_status` | `job_id` | free |
+
+How: the edge function `insta-finder` (v6) answers any body with `type` and no `action`. It decodes the API key
+(`apiKeyToToken`, the reverse of `lfApiKey()` / `transformerToken()`: each char +7, hex, joined by `Z`) and calls the same
+`contact` / `nameLookup` / `start` / `status` functions as the app; history rows get `source: 'api'`. Exports reserve
+`max_results` credits and give back the rest. A wrong key gets n8n's answer word for word (`403 Enter a valid API key`),
+no credits gets 402 with `upgrade_url`.
+
+The API worker (`workers/api-worker/worker.js`, `INSTA_API_TYPES`) forwards these types to the edge function after its
+rate limits, so `api.linkfinderai.com` works for them **once the worker is redeployed** (dashboard paste, see its README).
+`tests/insta-quality.test.mjs` pins the key decoding and that both type lists are identical.
+
+Checked live 30 Dec on the edge function with the owner's key: made-up key → 403; glossier email → gteam@glossier.com,
+3 credits; "Gary Vaynerchuk" → garyvee, 1 credit; hashtag veganbakery, 10 reserved → 9 accounts, 9 charged, 1 returned;
+bad type → 400. Test credits (13) given back.

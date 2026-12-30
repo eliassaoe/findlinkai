@@ -274,6 +274,30 @@ def build_account():
     return s.replace('\n', '\n' + BUILT.format(src='account.html'), 1)
 
 
+INSTA_API_CARD = """
+        <!-- insta-api-card: InstaFinder API types (30 Dec 2026), docs: /api-documentation#instagram -->
+        <div class="card">
+            <h2><i class="fab fa-instagram"></i> Instagram API</h2>
+            <p>Your key above also runs every InstaFinder lookup, on the same endpoint: <code>POST https://api.linkfinderai.com</code> with <code>type</code> and <code>input_data</code>.</p>
+            <table style="width:100%;border-collapse:collapse;font-size:.85rem;margin:.8rem 0">
+                <tr><th style="text-align:left;padding:.35rem 0">type</th><th style="text-align:left">input_data</th><th style="text-align:right">credits</th></tr>
+                <tr><td><code>instagram_profile_to_instagram_info</code></td><td>profile URL</td><td style="text-align:right">1</td></tr>
+                <tr><td><code>instagram_profile_to_email</code></td><td>username or URL</td><td style="text-align:right">3 if found</td></tr>
+                <tr><td><code>instagram_profile_to_phone</code></td><td>username or URL</td><td style="text-align:right">3 if found</td></tr>
+                <tr><td><code>lead_full_name_to_instagram_url</code></td><td>full name (+ company)</td><td style="text-align:right">1 if found</td></tr>
+                <tr><td><code>instagram_profile_to_followers</code> / <code>_following</code></td><td>username, max_results</td><td style="text-align:right">0.5 / account</td></tr>
+                <tr><td><code>instagram_post_to_likers</code> / <code>_commenters</code></td><td>post URL, max_results</td><td style="text-align:right">1 / account</td></tr>
+                <tr><td><code>instagram_hashtag_to_accounts</code></td><td>hashtag, max_results</td><td style="text-align:right">1 / account</td></tr>
+                <tr><td><code>instagram_keyword_to_accounts</code></td><td>keyword, max_results</td><td style="text-align:right">1 / account</td></tr>
+                <tr><td><code>instagram_export_status</code></td><td>job_id of an export</td><td style="text-align:right">free</td></tr>
+            </table>
+            <pre style="background:#0f172a;color:#e2e8f0;border-radius:8px;padding:.8rem;font-size:.75rem;white-space:pre-wrap;word-break:break-all">curl -X POST https://api.linkfinderai.com \\
+  -H "Authorization: Bearer YOUR_API_KEY" -H "Content-Type: application/json" \\
+  -d '{"type":"instagram_profile_to_email","input_data":"glossier"}'</pre>
+            <p style="font-size:.8rem">Exports answer at once with a <code>job_id</code>; poll <code>instagram_export_status</code> every 15&ndash;30 s. Unused reserved credits are given back. <a href="/api-documentation#instagram">Full Instagram API docs</a></p>
+        </div>
+"""
+
 def build_api():
     s = read('api-access.html')
     s = rsub(s, r"case 'finder':window\.location\.href=addGclid\('https://LinkFinderai\.com/app\?token='\+userToken\);break;",
@@ -286,6 +310,7 @@ def build_api():
     s = rsub(s, r'\s*<a href="#" class="nav-tab" data-page="integrations">.*?</a>', '', 'api nav integrations', re.S)
     s = sub(s, '<a href="#" class="nav-tab active" data-page="api">', '<a href="#" class="nav-tab" data-page="exports"><i class="fas fa-users"></i> Exports</a>\n            <a href="#" class="nav-tab active" data-page="api">')
     s = s.replace('<title>API & MCP - LinkFinder AI</title>', '<title>API & MCP - InstaFinder AI</title>')
+    s = sub(s, '        <!-- MCP Server Card -->', INSTA_API_CARD + '        <!-- MCP Server Card -->')
     s = brand(s)
     s = common_links(s)
     return s.replace('\n', '\n' + BUILT.format(src='api-access.html'), 1)

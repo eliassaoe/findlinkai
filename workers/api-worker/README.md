@@ -75,3 +75,11 @@ never reach this worker, so an account with lookups in `enrichment_history` and 
 Fire-and-forget through `ctx.waitUntil`: a Supabase outage never slows or fails a lookup.
 **Status: committed, not deployed** — needs the owner signed in to Cloudflare (dashboard paste, as above).
 Check after deploy: one API call → one row in `lookup_channel_events`.
+
+## 30 Dec 2026 — InstaFinder AI types forwarded to Supabase
+`INSTA_API_TYPES` (email, phone, name → Instagram, followers/following/likers/commenters/hashtag/keyword exports and
+`instagram_export_status`) are added to `validTypes` and, after the rate limits and `logChannel`, forwarded to the edge
+function `insta-finder` with the caller's `Authorization` header; its answer and status are passed through. Nothing else
+changed: every other type still goes to n8n. `instagram_profile_to_instagram_info` still goes to n8n.
+**Status: committed; live once pasted in the dashboard.** Check after deploy: made-up key + `instagram_profile_to_email` → 403
+"Enter a valid API key"; `linkedin_profile_to_email` unchanged.

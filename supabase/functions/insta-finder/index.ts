@@ -17,6 +17,11 @@
 //   list   {token}                    -> {runs, credits}
 //   name   {token, first_name, last_name, company?, location?} -> {instagram_url|null, credits_left}
 //   contact {token, username, want: 'email'|'phone'} -> {email, emails, phone, ...} (3 credits when found)
+//
+// Public API (30 Dec 2026, docs: api-documentation.html#instagram): a body with
+// `type` + `input_data` and `Authorization: Bearer <API key>` (the key shown in
+// the app, apiKeyToToken below). Reached through api.linkfinderai.com (the API
+// worker forwards INSTA_API_TYPES here) or this URL directly. Same prices.
 
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!;
 const SERVICE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
@@ -295,9 +300,10 @@ async function patchRun(id: string, patch: Record<string, unknown>, where = '') 
     const r = await db(`insta_finder_runs?id=eq.${id}${where}`, { method: 'PATCH', headers: { Prefer: 'return=representation' }, body: JSON.stringify({ ...patch, updated_at: new Date().toISOString() }) });
     return r.ok ? await r.json() : [];
 }
+let HISTORY_SOURCE = 'app';
 async function history(token: string, type: string, input: string, result: string, credits: number) {
     try {
-        await db('enrichment_history', { method: 'POST', body: JSON.stringify({ user_id: token, type, source: 'app', input: input.slice(0, 1000), result: { result, status: 'success' }, credits_used: credits }) });
+        await db('enrichment_history', { method: 'POST', body: JSON.stringify({ user_id: token, type, source: HISTORY_SOURCE, input: input.slice(0, 1000), result: { result, status: 'success' }, credits_used: credits }) });
     } catch { /* best effort */ }
 }
 function pub(r: any) {
@@ -482,13 +488,88 @@ async function contact(token: string, b: any) {
     return json({ ...d, charged: hit ? CONTACT_COST : 0, credits_left: left });
 }
 
+
+// ---- Public API ----
+// The app's API key is the account token, each character +7 in hex, joined by 'Z'
+// (lfApiKey() in app.html). n8n decodes it the same way.
+export function apiKeyToToken(key: string): string {
+    const k = String(key || '').trim();
+    if (!/^[0-9a-f]{2}(Z[0-9a-f]{2})+$/i.test(k)) return '';
+    return k.split('Z').map((h) => String.fromCharCode(parseInt(h, 16) - 7)).join('');
+}
+
+export const INSTA_API_TYPES: Record<string, { kind?: string; cost: string; input: string }> = {
+    instagram_profile_to_email: { cost: '3 credits when an email is found, 0 on a miss', input: 'Instagram username or profile URL' },
+    instagram_profile_to_phone: { cost: '3 credits when a phone is found, 0 on a miss', input: 'Instagram username or profile URL' },
+    lead_full_name_to_instagram_url: { cost: '1 credit when found, 0 on a miss', input: 'Full name, e.g. "Gary Vaynerchuk" (optional company, location)' },
+    instagram_profile_to_followers: { kind: 'followers', cost: '0.5 credit per account returned', input: 'Instagram username or profile URL' },
+    instagram_profile_to_following: { kind: 'following', cost: '0.5 credit per account returned', input: 'Instagram username or profile URL' },
+    instagram_post_to_likers: { kind: 'likers', cost: '1 credit per account returned', input: 'Instagram post or reel URL' },
+    instagram_post_to_commenters: { kind: 'commenters', cost: '1 credit per account returned', input: 'Instagram post or reel URL' },
+    instagram_hashtag_to_accounts: { kind: 'hashtag', cost: '1 credit per account returned', input: 'Hashtag, with or without #' },
+    instagram_keyword_to_accounts: { kind: 'search', cost: '1 credit per account returned', input: 'Keyword, e.g. "vegan bakery paris"' },
+    instagram_export_status: { cost: 'free', input: 'job_id returned by an export' },
+};
+
+async function readJson(r: Response) { try { return await r.json(); } catch { return {}; } }
+
+export function splitName(v: string) {
+    const parts = String(v || '').trim().split(/\s+/).filter(Boolean);
+    return { first: parts[0] || '', last: parts.slice(1).join(' ') };
+}
+
+async function apiCall(key: string, b: any) {
+    const token = apiKeyToToken(key);
+    if (!token || !(await getUser(token))) return json({ code: 403, message: 'Enter a valid API key' }, 403);
+    const type = String(b.type || '');
+    const spec = INSTA_API_TYPES[type];
+    if (!spec) return json({ error: 'Invalid type parameter', message: `Type must be one of: ${Object.keys(INSTA_API_TYPES).join(', ')}` }, 400);
+    const raw = b.input_data;
+    if (raw == null || raw === '') return json({ error: 'Missing required parameter', message: 'Parameter "input_data" is required' }, 400);
+    const input = typeof raw === 'string' ? raw.trim() : raw;
+    HISTORY_SOURCE = 'api';
+    const out = (r: Response, map: (d: any, st: number) => any) => readJson(r).then((d) => {
+        if (r.status === 402) return json({ code: 402, message: 'You do not have enough credits. Enable auto-top up or buy new credits', credits: d.credits, needed: d.needed,
+            upgrade_url: 'https://linkfinderai.com/insta-finder?action=upgrade' }, 402);
+        if (r.status >= 400) return json({ status: 'error', type, message: d.error || 'Request failed' }, r.status);
+        return json({ type, input_data: input, ...map(d, r.status) });
+    });
+
+    if (type === 'instagram_profile_to_email' || type === 'instagram_profile_to_phone') {
+        const want = type.endsWith('phone') ? 'phone' : 'email';
+        return out(await contact(token, { username: String(input), want }), (d) => ({
+            status: (want === 'phone' ? d.phone : d.email) ? 'success' : 'not_found',
+            result: want === 'phone' ? { phone: d.phone, phones: d.phones } : { email: d.email, emails: d.emails, email_source: d.email_source },
+            profile: { username: d.username, full_name: d.full_name, followers: d.followers, category: d.category, website: d.website, is_business: d.is_business },
+            credits_used: d.charged, credits_left: d.credits_left }));
+    }
+    if (type === 'lead_full_name_to_instagram_url') {
+        const o = typeof input === 'object' ? input : splitName(String(input));
+        const q = { first_name: o.first_name ?? o.first, last_name: o.last_name ?? o.last, company: b.company ?? o.company, location: b.location ?? o.location };
+        return out(await nameLookup(token, q), (d) => ({ status: d.instagram_url ? 'success' : 'not_found', result: { instagram_url: d.instagram_url },
+            credits_used: d.instagram_url ? NAME_COST : 0, credits_left: d.credits_left }));
+    }
+    if (type === 'instagram_export_status') {
+        return out(await status(token, String(input)), (d) => ({ status: d.status === 'done' ? 'success' : d.status === 'running' ? 'processing' : d.status,
+            job_id: d.id, kind: d.kind, target: d.target, items_count: d.items_count, credits_used: d.credits_charged, result: d.items || [], error: d.error || undefined }));
+    }
+    return out(await start(token, spec.kind!, String(input), Number(b.max_results ?? b.max ?? 100)), (d) => ({
+        status: 'processing', job_id: d.id, max_results: d.max_items, credits_reserved: d.reserved, credits_left: d.credits_left,
+        message: 'Exports run in the background (usually 1-5 minutes). Poll with type "instagram_export_status" and input_data = job_id. Unused reserved credits are given back.' }));
+}
+
 Deno.serve(async (req) => {
     if (req.method === 'OPTIONS') return new Response('ok', { headers: CORS });
     if (req.method !== 'POST') return json({ error: 'POST only' }, 405);
     let body: any = {};
     try { body = await req.json(); } catch { return json({ error: 'bad json' }, 400); }
     const token = String(body.token || '');
+    HISTORY_SOURCE = 'app';
     try {
+        if (body.type && !body.action) {
+            const auth = req.headers.get('authorization') || '';
+            return await apiCall(auth.replace(/^bearer\s+/i, ''), body);
+        }
         if (body.action === 'start') return await start(token, String(body.kind || ''), String(body.target || ''), Number(body.max));
         if (body.action === 'status') return await status(token, String(body.id || ''));
         if (body.action === 'list') return await list(token);

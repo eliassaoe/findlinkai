@@ -1,3 +1,12 @@
+// InstaFinder AI types, answered by supabase/functions/insta-finder (INSTA_API_TYPES there).
+const INSTA_API_URL = 'https://snxhsboboatjywgwdeds.supabase.co/functions/v1/insta-finder';
+const INSTA_API_TYPES = [
+  'instagram_profile_to_email', 'instagram_profile_to_phone', 'lead_full_name_to_instagram_url',
+  'instagram_profile_to_followers', 'instagram_profile_to_following', 'instagram_post_to_likers',
+  'instagram_post_to_commenters', 'instagram_hashtag_to_accounts', 'instagram_keyword_to_accounts',
+  'instagram_export_status'
+];
+
 // Cloudflare worker "linkedfinderapiaccess" — serves https://api.linkfinderai.com
 // Master copy. The live copy is edited in the Cloudflare dashboard (the MCP
 // connector can read workers but cannot deploy them). See README.md.
@@ -114,7 +123,8 @@ export default {
         'company_name_to_employee_count',
         'company_domain_to_employees',
         'instagram_profile_to_instagram_info',
-        'leads_finder_ai'
+        'leads_finder_ai',
+        ...INSTA_API_TYPES
       ];
 
       if (!requestData.type) {
@@ -166,6 +176,20 @@ export default {
 
       // Channel of each lookup (18 Dec 2026, growth plan: churn by channel). Best effort, never blocks the call.
       ctx.waitUntil(logChannel(apiKey, requestData, channelOf(request, requestData)));
+
+      // InstaFinder AI (30 Dec 2026): Instagram email/phone/name lookups and exports run in the
+      // Supabase edge function insta-finder, not n8n. Same key, same prices; answer passed through as is.
+      if (INSTA_API_TYPES.includes(requestData.type)) {
+        const r = await fetch(INSTA_API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + apiKey },
+          body: JSON.stringify({ type: requestData.type, input_data: requestData.input_data, max_results: requestData.max_results,
+            company: requestData.company, location: requestData.location })
+        });
+        let body;
+        try { body = await r.json(); } catch (e) { body = { error: 'Upstream error', message: 'Instagram service did not answer. Try again in a minute.' }; }
+        return jsonResponse(body, r.status, allowedOrigin);
+      }
 
       if (!env.jobs_kv) {
         return jsonResponse({ error: 'Configuration error', message: 'JOBS_KV binding is not configured.' }, 500, allowedOrigin);
