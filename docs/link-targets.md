@@ -1015,3 +1015,11 @@ Owner wants paid list placements to be a real revenue line: $2,000–5,000. Pric
   and checked live: "InstantDM" → https://instantdm.com/ on `/instagram-follower-scraper` ("After the export: reaching
   the followers"). Message sent asking for "Instagram profile finder" → `/instagram-profile-url-finder` in their
   Instagram lead generation / outreach content (cancels the 28 Dec homepage request). Waiting for their URL.
+- 30 Dec ~18:45: **marketingupgrade.pro** (Joris): his pair-2 link is live, checked in the page: "LinkedIn profile finder"
+  → `/linkedin-url-finder`, approval step of build-cold-email-list-ai-agent, rel noopener noreferrer (followed). Pair 3:
+  ours placed first, "MailReach vs lemwarm" → marketingupgrade.pro/blog/mailreach-vs-lemwarm in "What clean data cannot
+  fix" of `/resources/scraped-vs-purchased-email-lists-deliverability`. He refused `/linkedin-email-finder`: the page
+  calls itself an email scraper for entire lists, which contradicts his "no warm-up saves a scraped list" line. Owner
+  (30 Dec): ask for `/linkedin-url-finder` or an Instagram page instead → asked for `/linkedin-url-finder`, anchor
+  "find a LinkedIn profile URL". **Copy flag:** our email finder page calling itself a "scraper for entire lists" costs
+  us links from deliverability writers; worth rewording (owner's call).
