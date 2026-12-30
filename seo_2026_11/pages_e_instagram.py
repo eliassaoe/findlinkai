@@ -38,11 +38,28 @@ IG_RELATED = [
     ("instagram-profile-analyzer", "Instagram profile analyzer", "Engagement rate and posting rhythm"),
     ("export-instagram-followers", "Export Instagram followers", "Followers of any public account, as CSV"),
     ("instagram-lead-generation", "Instagram lead generation", "From accounts to contacts"),
+    # 30 Dec 2026 (pages_f_instagram.py)
+    ("linkedin-to-instagram", "LinkedIn to Instagram", "Find the Instagram of a LinkedIn profile"),
+    ("instagram-account-details-by-url", "Instagram account details by URL", "Who is behind a profile link"),
+    ("instagram-phone-number-finder", "Instagram phone number finder", "The number on a business account"),
+    ("instagram-email-scraper", "Instagram email scraper", "Emails for a whole list of accounts"),
+    ("export-instagram-likes", "Export Instagram likes", "Everyone who liked a post"),
+    ("instagram-comment-exporter", "Instagram comment exporter", "Every commenter on a post"),
+    ("instagram-hashtag-scraper", "Instagram hashtag scraper", "Accounts posting under a hashtag"),
+    ("export-instagram-following", "Export Instagram following", "Accounts an account follows"),
+    ("best-instagram-email-finders", "Best Instagram email finders", "Tools compared"),
+    ("best-instagram-follower-export-tools", "Best follower export tools", "Tools compared"),
+    ("phantombuster-instagram-alternative", "PhantomBuster Instagram alternative", "Pay per result, no cookies"),
 ]
 
 
 def related(*skip):
-    return [r for r in IG_RELATED if r[0] not in skip][:6]
+    """The home and the main traffic page on every page, then 6 others that rotate
+    with the page, so every page of the cluster gets links from several others."""
+    fixed = [r for r in IG_RELATED[:2] if r[0] not in skip]
+    rest = [r for r in IG_RELATED[2:] if r[0] not in skip]
+    k = sum(map(ord, "".join(skip))) % max(1, len(rest))
+    return fixed + (rest[k:] + rest[:k])[:6]
 
 
 PAGES = [
@@ -277,3 +294,8 @@ PAGES = [
         cta=("Get the followers of a public account", "Export them in Insta Finder AI. Free account, no card."),
     ),
 ]
+
+
+# Owner, 30 Dec 2026: signups from every Instagram page land in Insta Finder AI.
+for _p in PAGES:
+    _p.setdefault("signup_query", "?intent=insta")

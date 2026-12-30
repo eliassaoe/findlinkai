@@ -198,7 +198,7 @@ def render(p, tpl):
         + "\n" + "".join(secs)
         + '  <section class="cta-band">\n    <div class="container">\n'
         f"      <h2>{cta_h}</h2>\n      <p>{cta_p}</p>\n"
-        f'      <a href="{SITE}/sign-up" class="btn">Start free &mdash; no card required</a>\n'
+        f'      <a href="{SITE}/sign-up{p.get("signup_query", "")}" class="btn">Start free &mdash; no card required</a>\n'
         "    </div>\n  </section>\n</main>\n  "
         + footer + "\n\n" + scripts + "</body>\n</html>\n")
     return out
