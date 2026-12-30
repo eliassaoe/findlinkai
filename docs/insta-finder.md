@@ -202,3 +202,27 @@ for a doubtful result. `tests/insta-quality.test.mjs` pins the pure parts.
 
 9 found out of 9 that exist, 0 wrong, 0 charged on the 2 that don't. Test credits refunded.
 A miss on a name can take ~70 s (first search + check + backup).
+
+## n8n "upgrade dodo" (scalelinkfinderai, `Azd5dYtQWHKqWcUm`) — Insta added 30 Dec 2026, draft `e2d8e77d`
+
+Purely additive, checked before saving: every LinkFinder step and connection is identical; only the
+two product switches got 9 rules appended at the end (no fallback output, so no index moved).
+Switch2 is the path where the buyer is found from the payment; Switch4 is the path where the buyer
+is found by email. Each has the same 9 Insta rules:
+
+| Insta product | Goes to |
+| --- | --- |
+| Starter / Professional monthly | the same steps as LinkFinder Starter / Pro (5,000 / 20,000) |
+| Starter / Professional annual | the same steps as LinkFinder's annual (60,000 / 240,000) |
+| Scale monthly / annual | new steps "Insta Scale monthly/annual (S2/S4)": 70,000 / 840,000 |
+| Packs 2,000 / 5,000 / 15,000 | new steps "Insta pack … (S2/S4)": fixed amounts |
+
+The new steps are copies of the LinkFinder ones (same WHERE, same next step: Instantly / PostHog),
+only the amount differs. LinkFinder's pack steps pick the amount with `CASE WHEN product_id = …`,
+which would have given an Insta pack 1,000 / 3,500, hence the copies.
+
+**LinkFinder discrepancy found, not touched (owner rule):** the app sells Scale as 70,000 a month
+(840,000 a year) but n8n grants 50,000 (600,000 a year) — steps Postgres42/44 and Postgres52/54.
+
+Order to go live: owner publishes the draft → set `INSTA_OWN_CHECKOUT = True` in `insta/build.py`,
+rebuild, push → one real purchase of the cheapest Insta pack to check the credits land.
