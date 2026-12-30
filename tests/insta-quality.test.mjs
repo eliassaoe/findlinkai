@@ -77,3 +77,37 @@ test('API worker forwards exactly the edge function Instagram types', () => {
     const list = w.match(/const INSTA_API_TYPES = \[([\s\S]*?)\];/)[1].match(/'([a-z_]+)'/g).map((x) => x.slice(1, -1));
     assert.deepEqual(list.sort(), Object.keys(m.INSTA_API_TYPES).sort());
 });
+
+// Phones (30 Dec 2026 audit, docs/insta-quality-audit-2026-12.md): real cases from the 50-account set.
+test('phones go out in international format, with the country taken from the account', () => {
+    assert.equal(m.toE164('3057545081', m.countryHint('littlestarsdentistry Little Stars Dentistry Miami, FL', ['http://littlestarsdentistry.com/'])), '+13057545081');
+    assert.equal(m.toE164('4165881480', m.countryHint('mayahairsalon.toronto Maya Hair Salon', [null])), '+14165881480');
+    assert.equal(m.toE164('087 260 68 90', m.countryHint('weddingsindublin', ['http://www.weddingsindublin.com/'], ['+353872606890'])), '+353872606890');
+    assert.equal(m.toE164('+44 7815 187632', null), '+447815187632');
+    assert.equal(m.toE164('0044 7815 187632', null), '+447815187632');
+    assert.equal(m.toE164('1-888-208-0797', null), '+18882080797');
+});
+
+test('a number that cannot be right is dropped, never guessed', () => {
+    assert.equal(m.toE164('+3469292197', null), null);          // Spain needs 9 digits after +34
+    assert.equal(m.toE164('9625976071', null), null);           // no country clue: not assumed North American
+    assert.equal(m.toE164('2010.188528', '1'), null);
+    assert.equal(m.toE164('0000000', null), null);
+    assert.equal(m.countryHint('cyolena skincare', ['https://amzn.in/d/x']), '91');
+});
+
+test('phones are read from tel:, WhatsApp links and +numbers on a page', () => {
+    const html = '<a href="tel:+375296956858">Call me</a> <a href="https://wa.me/48662893438">WA</a> <p>Phone: +48 662 893 438</p> <p>(416) 901-8187</p> <script>var x="+11111111111"</script>';
+    const p = m.phonesIn(html);
+    assert.ok(p.includes('+375296956858') && p.includes('+48662893438') && p.includes('(416) 901-8187'));
+    assert.ok(!p.some((x) => x.includes('11111111111')));
+});
+
+test('a +number from a country missing from the length table is kept', () => {
+    assert.equal(m.toE164('+675 7123 4567', null), '+67571234567');   // Papua New Guinea, not in NSN
+});
+
+test('ordinary words are not read as a North American clue', () => {
+    assert.equal(m.countryHint('Coach based on la côte, ca va', [null]), null);
+    assert.equal(m.countryHint('Bakery in Brooklyn', [null]), '1');
+});

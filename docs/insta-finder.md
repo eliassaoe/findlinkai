@@ -261,6 +261,8 @@ The API worker (`workers/api-worker/worker.js`, `INSTA_API_TYPES`) forwards thes
 rate limits, so `api.linkfinderai.com` works for them (worker version 427cc996, deployed 30 Dec 2026, checked live).
 `tests/insta-quality.test.mjs` pins the key decoding and that both type lists are identical.
 
+Quality audit 30 Dec (50 accounts, v7): see `docs/insta-quality-audit-2026-12.md`.
+
 Checked live 30 Dec on the edge function with the owner's key: made-up key → 403; glossier email → gteam@glossier.com,
 3 credits; "Gary Vaynerchuk" → garyvee, 1 credit; hashtag veganbakery, 10 reserved → 9 accounts, 9 charged, 1 returned;
 bad type → 400. Test credits (13) given back.

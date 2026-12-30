@@ -157,6 +157,79 @@ export function cleanPhone(p: unknown): string | null {
     return (raw.startsWith('+') ? '+' : '') + digits;
 }
 
+
+// ---- Phones (30 Dec 2026 audit, docs/insta-quality-audit-2026-12.md) ----
+// Every phone goes out in international format (+CC...), or is dropped when its
+// length cannot be right for its country. The country comes only from the account's
+// own clues (another +number, the website's domain, a city or state in the name/bio):
+// never a guess.
+// National significant number lengths for the calling codes seen in practice.
+const NSN: Record<string, number[]> = {
+    '1': [10], '7': [10], '20': [10], '27': [9], '30': [10], '31': [9], '32': [8, 9], '33': [9], '34': [9], '36': [8, 9],
+    '39': [9, 10, 11], '40': [9], '41': [9], '43': [10, 11, 12, 13], '44': [10], '45': [8], '46': [7, 8, 9], '47': [8], '48': [9],
+    '49': [10, 11], '51': [9], '52': [10], '54': [10, 11], '55': [10, 11], '56': [9], '57': [10], '58': [10], '60': [9, 10],
+    '61': [9], '62': [9, 10, 11, 12], '63': [10], '64': [8, 9, 10], '65': [8], '66': [9], '81': [10], '82': [9, 10], '84': [9, 10],
+    '86': [11], '90': [10], '91': [10], '92': [10], '94': [9], '212': [9], '213': [9], '216': [8], '234': [10], '254': [9],
+    '351': [9], '352': [9], '353': [9], '354': [7], '356': [8], '357': [8], '358': [9, 10], '359': [9], '370': [8], '371': [8],
+    '372': [7, 8], '380': [9], '381': [9], '385': [9], '386': [8], '420': [9], '421': [9], '852': [8], '880': [10], '961': [7, 8],
+    '962': [9], '965': [8], '966': [9], '971': [8, 9], '972': [9], '974': [8], '998': [9],
+};
+const TLD_CC: Record<string, string> = { ca: '1', us: '1', uk: '44', fr: '33', de: '49', es: '34', it: '39', ae: '971', pl: '48', ie: '353',
+    se: '46', cz: '420', in: '91', ng: '234', uz: '998', au: '61', nl: '31', be: '32', ch: '41', at: '43', pt: '351', br: '55', mx: '52',
+    za: '27', nz: '64', sg: '65', dk: '45', no: '47', fi: '358', gr: '30', ro: '40', hu: '36', tr: '90', sa: '966', il: '972', ua: '380', ma: '212' };
+// Only words that cannot be ordinary English/French/Spanish words (no "on", "la", "ca").
+const NANP_HINT = /\b(usa|united states|canada|new york|nyc|brooklyn|manhattan|miami|florida|los angeles|california|texas|houston|dallas|austin|chicago|boston|atlanta|seattle|denver|phoenix|las vegas|san francisco|san diego|philadelphia|new jersey|toronto|ontario|vancouver|montreal|calgary|ottawa|ny|fl|tx|nj)\b/i;
+
+const NANP = /^[2-9]\d{2}[2-9]\d{6}$/;
+const okNsn = (cc: string, nat: string) => !!NSN[cc] && NSN[cc].includes(nat.length) && (cc !== '1' || NANP.test(nat));
+function splitCC(digits: string): [string, string] | null {
+    for (const n of [1, 2, 3]) { const cc = digits.slice(0, n); if (okNsn(cc, digits.slice(n))) return [cc, digits.slice(n)]; }
+    return null;
+}
+// Calling code suggested by the account itself, or null.
+export function countryHint(text: string, urls: (string | null | undefined)[], otherPhones: string[] = []): string | null {
+    for (const p of otherPhones) { if (p && p.startsWith('+')) { const s = splitCC(p.slice(1)); if (s) return s[0]; } }
+    for (const u of urls) {
+        try { const h = new URL(String(u)).hostname.toLowerCase(); const tld = h.split('.').pop() || ''; if (TLD_CC[tld]) return TLD_CC[tld]; } catch { /* not a URL */ }
+    }
+    return NANP_HINT.test(String(text || '').replace(/[._-]/g, ' ')) ? '1' : null;
+}
+// +CC... when the number can be right, null when it cannot.
+export function toE164(raw: unknown, cc: string | null): string | null {
+    let t = String(raw || '').trim();
+    if (!t) return null;
+    t = t.replace(/^(tel:|whatsapp:)/i, '');
+    const plus = t.startsWith('+') || t.startsWith('00');
+    let d = t.replace(/[^0-9]/g, '');
+    if (t.startsWith('00')) d = d.slice(2);
+    if (d.length < 7 || d.length > 15 || /^(\d)\1+$/.test(d)) return null;
+    if (plus) {
+        const s = splitCC(d);
+        if (s) return '+' + s[0] + s[1];
+        // A known country with an impossible length is wrong; a country not in NSN is kept as given.
+        return [1, 2, 3].some((n) => NSN[d.slice(0, n)]) ? null : '+' + d;
+    }
+    if (cc) {
+        if (d.startsWith(cc) && okNsn(cc, d.slice(cc.length))) return '+' + d;   // country code typed without +
+        const nat = d.replace(/^0/, '');
+        return okNsn(cc, nat) ? '+' + cc + nat : null;
+    }
+    // No country clue: a bare 11-digit 1XXXXXXXXXX is North American; anything else is left out rather than guessed.
+    if (d.length === 11 && d.startsWith('1') && NANP.test(d.slice(1))) return '+' + d;
+    return null;
+}
+// Phones a page publishes on purpose: tel: links, WhatsApp links, and +numbers written in the text.
+export function phonesIn(html: string): string[] {
+    const out: string[] = [];
+    const add = (v: string) => { let x = v; try { x = decodeURIComponent(v); } catch { /* keep raw */ } x = x.trim(); if (x && !out.includes(x)) out.push(x); };
+    for (const m of html.matchAll(/href=["']tel:([^"']+)["']/gi)) add(m[1]);
+    for (const m of html.matchAll(/(?:wa\.me\/|api\.whatsapp\.com\/send\/?\?phone=|whatsapp\.com\/send\?phone=)\+?(\d{7,15})/gi)) add('+' + m[1]);
+    const text = html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]+>/g, ' ');
+    for (const m of text.matchAll(/(?:^|[\s:(])(\+\d[\d\s().-]{6,18}\d)/g)) add(m[1]);
+    for (const m of text.matchAll(/(?:^|[\s:])(\(?\d{3}\)?[\s.-]\d{3}[\s.-]\d{4})(?!\d)/g)) add(m[1]);
+    return out.slice(0, 10);
+}
+
 const mxSeen = new Map<string, boolean>();
 // A domain with no mail server cannot receive email: such an address is never charged.
 async function hasMx(email: string): Promise<boolean> {
@@ -185,31 +258,44 @@ async function getText(url: string): Promise<string> {
     } catch { return ''; }
 }
 
-// Second pass when the contact provider has no email: the bio, then the website
-// (home page, then /contact). Emails on the website's own domain come first.
-export async function emailsFromBioAndSite(bio: string, website: string | null): Promise<{ emails: string[]; source: string | null }> {
-    const fromBio = emailsIn(bio);
-    if (fromBio.length) return { emails: fromBio, source: 'bio' };
-    if (!website || !/^https?:\/\//i.test(website)) return { emails: [], source: null };
+// Second pass when the contact provider misses: the bio, then the website (home
+// page, then the contact pages). Emails on the website's own domain come first.
+// Phones: tel: and WhatsApp links and +numbers from the same pages.
+export async function scanBioAndSite(bio: string, website: string | null, wantEmail = true, wantPhone = true): Promise<{ emails: string[]; source: string | null; phones: string[]; phone_source: string | null }> {
+    const res = { emails: [] as string[], source: null as string | null, phones: [] as string[], phone_source: null as string | null };
+    if (wantEmail) { const b = emailsIn(bio); if (b.length) { res.emails = b; res.source = 'bio'; wantEmail = false; } }
+    if (wantPhone) { const b = phonesIn(String(bio || '')); if (b.length) { res.phones = b; res.phone_source = 'bio'; wantPhone = false; } }
+    if ((!wantEmail && !wantPhone) || !website || !/^https?:\/\//i.test(website)) return res;
     let host = '';
-    try { host = new URL(website).hostname.replace(/^www\./, ''); } catch { return { emails: [], source: null }; }
-    if (/instagram\.com|facebook\.com|tiktok\.com|youtube\.com|twitter\.com|x\.com|wa\.me|whatsapp/i.test(host)) return { emails: [], source: null };
+    try { host = new URL(website).hostname.replace(/^www\./, ''); } catch { return res; }
+    if (/instagram\.com|facebook\.com|tiktok\.com|youtube\.com|youtu\.be|twitter\.com|x\.com|amzn\.|onelink\.me|apps\.apple\.com|play\.google\.com/i.test(host)) return res;
+    if (/wa\.me|whatsapp/i.test(host)) { if (wantPhone) { const p = phonesIn(`href="${website}"`); if (p.length) { res.phones = p; res.phone_source = 'whatsapp_link'; } } return res; }
     const pages = [website];
-    if (!/linktr\.ee|beacons\.ai|bio\.link|lnk\.bio|linkin\.bio|taplink|campsite\.bio|later\.com|stan\.store/i.test(host)) {
+    if (!/linktr\.ee|beacons\.ai|bio\.link|lnk\.bio|linkin\.bio|taplink|campsite\.bio|later\.com|stan\.store|msha\.ke/i.test(host)) {
         const base = new URL(website).origin;
-        pages.push(base + '/contact', base + '/contact-us', base + '/pages/contact');
+        pages.push(base + '/contact', base + '/contact-us', base + '/pages/contact', base + '/contacts');
     }
     for (const u of pages) {
+        if (!wantEmail && !wantPhone) break;
         const html = await getText(u);
         if (!html) continue;
-        const mailto = [...html.matchAll(/mailto:([^"'?>\s]+)/gi)].map((m) => decodeURIComponent(m[1]));
-        const found = cleanEmails([...mailto, html.replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<[^>]+>/g, ' ')]);
-        if (found.length) {
-            found.sort((a, b) => Number(b.endsWith('@' + host) || b.endsWith('.' + host)) - Number(a.endsWith('@' + host) || a.endsWith('.' + host)));
-            return { emails: found.slice(0, 5), source: u === website ? 'website' : 'website_contact_page' };
+        const src = u === website ? 'website' : 'website_contact_page';
+        if (wantEmail) {
+            const mailto = [...html.matchAll(/mailto:([^"'?>\s]+)/gi)].map((m) => { try { return decodeURIComponent(m[1]); } catch { return m[1]; } });
+            const found = cleanEmails([...mailto, html.replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<[^>]+>/g, ' ')]);
+            if (found.length) {
+                found.sort((a, b) => Number(b.endsWith('@' + host) || b.endsWith('.' + host)) - Number(a.endsWith('@' + host) || a.endsWith('.' + host)));
+                res.emails = found.slice(0, 5); res.source = src; wantEmail = false;
+            }
         }
+        if (wantPhone) { const p = phonesIn(html); if (p.length) { res.phones = p; res.phone_source = src; wantPhone = false; } }
     }
-    return { emails: [], source: null };
+    return res;
+}
+// Kept for the tests and callers written before 30 Dec.
+export async function emailsFromBioAndSite(bio: string, website: string | null) {
+    const r = await scanBioAndSite(bio, website, true, false);
+    return { emails: r.emails, source: r.source };
 }
 
 const norm = (t: string) => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
@@ -436,7 +522,7 @@ async function nameLookup(token: string, b: any) {
 async function contactOf(h: string) {
     // Hits are kept 30 days, misses 7: a creator may add an email to the bio next week.
     const cached = (await (await db(`insta_contact_cache?username=eq.${encodeURIComponent(h)}&fetched_at=gte.${new Date(Date.now() - 30 * 864e5).toISOString()}&select=data,fetched_at`)).json())[0];
-    if (cached && cached.data && cached.data.v === 2 && (cached.data.email || cached.data.phone || Date.parse(cached.fetched_at) > Date.now() - 7 * 864e5)) return cached.data;
+    if (cached && cached.data && cached.data.v === 3 && (cached.data.email || cached.data.phone || Date.parse(cached.fetched_at) > Date.now() - 7 * 864e5)) return cached.data;
     let it: any = {};
     try {
         const r = await apify(`/acts/${CONTACT_ACTOR}/run-sync-get-dataset-items?timeout=100&maxTotalChargeUsd=0.08`, {
@@ -447,7 +533,15 @@ async function contactOf(h: string) {
     let source: string | null = emails.length ? (it.emailSource || (it.igPublicEmail ? 'contact_button' : 'bio_or_website')) : null;
     const bio = String(it.biography || it.bio || '');
     let website: string | null = it.externalUrl || it.website || null;
-    if (!emails.length) {
+    const rawPhones = [].concat(it.igPublicPhone || [], it.phone || [], it.phones || []).map(String).filter(Boolean);
+    const hintText = () => [h, it.displayName, it.fullName, it.biography, it.city, it.address].join(' ');
+    const norm164 = (list: string[], extra: string[] = []) => {
+        const cc = countryHint(hintText(), [website, it.externalUrl], [...list, ...extra]);
+        return [...new Set(list.map((p) => toE164(p, cc)).filter(Boolean) as string[])];
+    };
+    let phones = norm164(rawPhones);
+    let phone_source: string | null = phones.length ? (it.igPublicPhone ? 'contact_button' : 'bio_or_website') : null;
+    if (!emails.length || !phones.length) {
         if (!it.username) {
             // The contact provider missed the account entirely: read the public profile ourselves.
             try {
@@ -457,15 +551,16 @@ async function contactOf(h: string) {
                 if (p.username) { it = { ...p, displayName: p.fullName, followersCount: p.followersCount, isBusiness: p.isBusinessAccount, category: p.businessCategoryName, username: p.username, biography: p.biography }; website = p.externalUrl || website; }
             } catch { /* nothing */ }
         }
-        const second = await emailsFromBioAndSite(String(it.biography || bio), website);
-        emails = second.emails; source = second.source;
+        const second = await scanBioAndSite(String(it.biography || bio), website, !emails.length, !phones.length);
+        if (!emails.length) { emails = second.emails; source = second.source; }
+        if (!phones.length && second.phones.length) { phones = norm164(second.phones, rawPhones); if (phones.length) phone_source = second.phone_source; }
     }
     // Never hand over (or charge for) an address whose domain cannot receive mail.
     const checked: string[] = [];
     for (const e of emails.slice(0, 5)) if (await hasMx(e)) checked.push(e);
-    const phones = [...new Set([].concat(it.igPublicPhone || [], it.phone || [], it.phones || []).map(cleanPhone).filter(Boolean) as string[])];
-    const data = { v: 2, username: h, found: !!it.username, emails: checked, email: checked[0] || null, email_source: checked.length ? source : null,
-        phones, phone: phones[0] || null, full_name: it.displayName || it.fullName || null, followers: it.followersCount ?? null, category: it.category || null, city: it.city || null,
+    const data = { v: 3, username: h, found: !!it.username, emails: checked, email: checked[0] || null, email_source: checked.length ? source : null,
+        phones, phone: phones[0] || null, phone_source: phones.length ? phone_source : null,
+        full_name: it.displayName || it.fullName || null, followers: it.followersCount ?? null, category: it.category || null, city: it.city || null,
         website, is_business: it.isBusiness ?? null };
     await db('insta_contact_cache', { method: 'POST', headers: { Prefer: 'resolution=merge-duplicates' }, body: JSON.stringify({ username: h, data, fetched_at: new Date().toISOString() }) });
     return data;
@@ -539,7 +634,7 @@ async function apiCall(key: string, b: any) {
         const want = type.endsWith('phone') ? 'phone' : 'email';
         return out(await contact(token, { username: String(input), want }), (d) => ({
             status: (want === 'phone' ? d.phone : d.email) ? 'success' : 'not_found',
-            result: want === 'phone' ? { phone: d.phone, phones: d.phones } : { email: d.email, emails: d.emails, email_source: d.email_source },
+            result: want === 'phone' ? { phone: d.phone, phones: d.phones, phone_source: d.phone_source } : { email: d.email, emails: d.emails, email_source: d.email_source },
             profile: { username: d.username, full_name: d.full_name, followers: d.followers, category: d.category, website: d.website, is_business: d.is_business },
             credits_used: d.charged, credits_left: d.credits_left }));
     }
