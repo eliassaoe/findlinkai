@@ -54,6 +54,20 @@ than profiles.
 
 Every swap asks for one of these two pages until both are in the top 3–5, then `/linkedin-email-finder`, then the three alternatives above. Never the homepage (a directory listing is the only exception). Stack links on one page.
 
+## Instagram targets (owner, 30 Dec 2026: "add backlinks to the Instagram pages")
+Insta Finder AI is now a product (own plans, `docs/insta-growth-strategy.md`). **Every partner whose article is about
+Instagram, social media, influencers, creators, e-commerce or local businesses gets an Instagram target**; the others
+keep the LinkedIn priority pages above. Stack on one page before moving on:
+
+| Order | Page | Now | Anchors to ask for |
+| --- | --- | --- | --- |
+| 1 | `/instagram-profile-url-finder` (87% of Instagram clicks) | pos 12.2, 8.4k impressions/28 d | Instagram profile finder · find Instagram account · Instagram account finder |
+| 2 | `/instagram-email-finder` | pos 18.2 | Instagram email finder · find email from Instagram username |
+| 3 | `/export-instagram-followers` | new | export Instagram followers · Instagram follower export |
+| 4 | `/best-instagram-scrapers` (2.6k impressions, pos 25.7) | | best Instagram scrapers |
+
+Already live: instantdm.com → Instagram page (29 Dec).
+
 ## Priority 1 — page 2-3, mid-size competitor: links move these most
 
 | Page | Impressions | Avg. position | Anchor to ask for |

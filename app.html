@@ -51,6 +51,13 @@ window.__lfSanitize=function(p){['$current_url','$referrer','$initial_current_ur
     .logo{display:flex;align-items:center;gap:0.5rem;color:var(--gray-900);text-decoration:none;}
     .logo-icon{width:32px;height:32px;background:var(--primary);border-radius:6px;display:flex;align-items:center;justify-content:center;color:white;font-size:1rem;}
     .logo-text{font-size:1.25rem;font-weight:600;color:var(--gray-900);}
+    /* One account, two tools: LinkedIn (LinkFinder AI) and Instagram (Insta Finder AI). */
+    .product-switch{display:inline-flex;background:var(--gray-100);border:1px solid var(--gray-200);border-radius:999px;padding:3px;gap:2px}
+    .ps-opt{display:inline-flex;align-items:center;gap:.35rem;padding:.35rem .8rem;border-radius:999px;font-size:.82rem;font-weight:600;color:var(--gray-600);text-decoration:none;white-space:nowrap}
+    .ps-opt:hover{color:var(--gray-900)}
+    .ps-opt.active{background:#fff;color:var(--gray-900);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+    .ps-opt .fa-linkedin{color:#0a66c2}.ps-opt .fa-instagram{color:#c13584}
+    @media(max-width:560px){.ps-opt span{display:none}.ps-opt{padding:.4rem .6rem}}
     .user-info{display:flex;align-items:center;gap:0.75rem;font-size:0.875rem;}
     .credits{display:flex;align-items:center;gap:0.5rem;background:var(--gray-100);padding:0.5rem 0.75rem;border-radius:1rem;font-weight:500;color:var(--gray-700);font-size:0.875rem;}
     .credits i{color:var(--warning);font-size:0.875rem;}
@@ -1101,6 +1108,12 @@ body.sp-has-pick #creditCost{display:none !important;}
                 <div class="logo-icon"><i class="fas fa-search"></i></div>
                 <span class="logo-text">LinkFinder AI</span>
             </a>
+            <!-- product-switch: one account, two tools (owner, 30 Dec 2026). insta/build.py swaps this block for the Insta app. -->
+            <div class="product-switch" role="group" aria-label="Switch tool">
+                <a class="ps-opt active" href="/app" aria-current="page"><i class="fab fa-linkedin"></i><span> LinkedIn</span></a>
+                <a class="ps-opt" href="/insta-finder" onclick="return lfSwitchTool('/insta-finder','instagram')"><i class="fab fa-instagram"></i><span> Instagram</span></a>
+            </div>
+            <!-- /product-switch -->
             <div class="user-info">
                 <div class="credits" id="creditsDisplay">
     <i class="fas fa-coins"></i>
@@ -2662,6 +2675,15 @@ function fireGoogleAdsConversion(event) {
     }
 }
 
+// Switch between LinkFinder AI and Insta Finder AI without signing in again:
+// both apps read the same token (localStorage linkFinderToken); it is passed on
+// the URL too, in case the other app is opened in a fresh tab.
+function lfSwitchTool(path, tool) {
+    try { posthog.capture('product_switch_clicked', { to: tool, from: location.pathname }); } catch (e) {}
+    const t = (typeof userToken !== 'undefined' && userToken) || localStorage.getItem('linkFinderToken');
+    window.location.href = path + (t ? '?token=' + encodeURIComponent(t) : '');
+    return false;
+}
 function backupAuthToken() {
     if (userToken) localStorage.setItem('lf_token_backup', userToken);
 }

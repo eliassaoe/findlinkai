@@ -158,7 +158,7 @@ INSTA_PRODUCTS = {
 }
 # True only once n8n "upgrade dodo" grants credits for every id above: before that,
 # a payment on an Insta product would grant nothing, so checkout stays on LinkFinder's.
-INSTA_OWN_CHECKOUT = False
+INSTA_OWN_CHECKOUT = True  # n8n upgrade dodo published 30 Dec 2026 (version e2d8e77d)
 INSTA_CHECKOUT_JS = '''
 // Insta Finder AI checkout (insta/build.py): every plan and pack opens Dodo's page for
 // the Insta product, never a LinkFinder one; a key with no Insta product is refused.
@@ -180,8 +180,18 @@ function instaPaymentLink(planKey, email, attemptId) {
 '''
 
 
+INSTA_SWITCH = '''<!-- product-switch: one account, two tools. -->
+            <div class="product-switch" role="group" aria-label="Switch tool">
+                <a class="ps-opt" href="/app" onclick="return lfSwitchTool('/app','linkedin')"><i class="fab fa-linkedin" style="color:#0a66c2"></i><span> LinkedIn</span></a>
+                <a class="ps-opt active" href="/insta-finder" aria-current="page"><i class="fab fa-instagram"></i><span> Instagram</span></a>
+            </div>
+            <!-- /product-switch -->'''
+
+
 def build_app():
     s = read('app.html')
+    # The switch must survive brand() (which turns LinkedIn into Instagram): park it first.
+    s = rsub(s, r'<!-- product-switch:.*?<!-- /product-switch -->', '@@SWITCH@@', 'product switch', re.S)
     import json as _json
     s = sub(s, 'function buildDirectPaymentLink(planKey, email, attemptId) {\n',
             INSTA_CHECKOUT_JS % ('true' if INSTA_OWN_CHECKOUT else 'false', _json.dumps(INSTA_PRODUCTS))
@@ -221,6 +231,7 @@ def build_app():
             "        case 'api': window.location.href=addGclid(`https://linkfinderai.com/insta-api?token=${userToken}`); break;")
     s = brand(s)
     s = common_links(s)
+    s = sub(s, '@@SWITCH@@', INSTA_SWITCH)
     s = s.replace("<link rel=\"canonical\" href=\"https://linkfinderai.com/app\"", "<link rel=\"canonical\" href=\"https://linkfinderai.com/insta-finder\"")
     return s.replace('\n', '\n' + BUILT.format(src='app.html'), 1)
 
