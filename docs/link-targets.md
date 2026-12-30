@@ -1011,3 +1011,7 @@ Owner wants paid list placements to be a real revenue line: $2,000–5,000. Pric
   e-commerce/local-business articles → `/instagram-profile-url-finder`, then `/instagram-email-finder`, then
   `/export-instagram-followers`, product named "InstaFinder AI (by LinkFinder AI)"). "Who to target" (600 max) now also
   covers Instagram, influencer, creator and social media tools articles. Both checked saved after reload.
+- 30 Dec ~11:30: **instantdm.com** (Aravindh): owner now wants an Instagram page, not the homepage. Our side placed first
+  and checked live: "InstantDM" → https://instantdm.com/ on `/instagram-follower-scraper` ("After the export: reaching
+  the followers"). Message sent asking for "Instagram profile finder" → `/instagram-profile-url-finder` in their
+  Instagram lead generation / outreach content (cancels the 28 Dec homepage request). Waiting for their URL.
