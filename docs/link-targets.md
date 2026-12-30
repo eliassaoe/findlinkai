@@ -982,3 +982,8 @@ Owner wants paid list placements to be a real revenue line: $2,000–5,000. Pric
   - The CSV was being mapped in the upload dialog when the Chrome extension disconnected, so it is not imported yet.
   - Still to do: import, sequence (email 1 + day-4 bump), senders, schedule from 4 Jan, rename.
   - The Instantly API answers 402 (no paid plan), so all of this goes through the UI.
+- 30 Dec 10:05: **monid.ai** (Jasper Li, DR 59) answered the 22 Dec outreach. Sent (owner's go): ask for "find the
+  LinkedIn profile by email" → `/linkedin-search-by-email` in "How to Build a B2B Contact Database for Your Team"
+  (passage on starting from a known person; the article has no outside tool links yet). In return: a link to the
+  monid.ai page of his choice from one of our guides. MentionAgent's draft pointed at `/enrichlayer-alternative`
+  and was replaced (last two swaps went to `/linkedin-url-finder`, so this one is `/linkedin-search-by-email`).
