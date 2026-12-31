@@ -127,6 +127,29 @@ textarea.fld{resize:vertical;min-height:84px;}
 .enrich{border:1.5px solid #bfdbfe;background:#f8faff;}
 .enrich h2{font-size:1rem;color:var(--gray-900);margin-bottom:.2rem;}
 .enrich p{font-size:.82rem;color:var(--gray-600);margin-bottom:.7rem;}
+/* LinkedIn / Instagram switch, same as app.html (owner 31 Dec 2026: on Export Leads too). */
+.product-switch{display:inline-flex;background:var(--gray-100);border:1px solid var(--gray-200);border-radius:999px;padding:3px;gap:2px}
+.ps-opt{display:inline-flex;align-items:center;gap:.35rem;padding:.4rem .6rem;border-radius:999px;font-size:.95rem;font-weight:600;color:var(--gray-600);text-decoration:none;white-space:nowrap}
+.ps-opt:hover{color:var(--gray-900)}
+.ps-opt.active{background:#fff;color:var(--gray-900);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.ps-opt .fa-linkedin{color:#0a66c2}.ps-opt .fa-instagram{color:#c13584}
+.ps-opt span{display:none}
+/* Your exports (owner 31 Dec 2026: easy to find a list and download it). */
+.hx{display:flex;flex-direction:column;gap:.5rem;}
+.hx-row{display:flex;align-items:center;gap:.75rem;border:1px solid var(--gray-200);border-radius:10px;padding:.7rem .8rem;background:#fff;}
+.hx-row:hover{border-color:var(--gray-300);}
+.hx-ic{width:34px;height:34px;flex:0 0 34px;border-radius:8px;display:flex;align-items:center;justify-content:center;background:var(--gray-100);color:var(--gray-600);font-size:.95rem;}
+.hx-ic.sn{color:#0a66c2;background:#e8f1fb;}.hx-ic.li{color:#0a66c2;background:#e8f1fb;}.hx-ic.ai{color:var(--primary);background:#eef2ff;}
+.hx-main{flex:1;min-width:0;}
+.hx-t{font-size:.9rem;font-weight:600;color:var(--gray-900);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.hx-m{font-size:.78rem;color:var(--gray-500);margin-top:.1rem;}
+.hx-m b{color:var(--gray-700);font-weight:600;}
+.hx-act{display:flex;gap:.4rem;flex:0 0 auto;}
+.hx-act .btn{font-size:.8rem;padding:.4rem .7rem;}
+.hx-st{font-size:.75rem;font-weight:600;border-radius:999px;padding:.2rem .55rem;white-space:nowrap;}
+.hx-st.run{background:#fff7ed;color:#c2410c;}.hx-st.fail{background:#fef2f2;color:#b91c1c;}
+.hx-find{width:100%;font:inherit;font-size:.85rem;border:1px solid var(--gray-200);border-radius:8px;padding:.5rem .7rem;margin-bottom:.6rem;}
+@media(max-width:560px){.hx-row{flex-wrap:wrap}.hx-act{width:100%}.hx-act .btn{flex:1;justify-content:center}}
 .enrich-row{display:flex;gap:.5rem;flex-wrap:wrap;}
 .enrich-row .btn{font-size:.85rem;}
 @media(max-width:640px){.src-grid{grid-template-columns:1fr;}.src{min-height:0;}}
@@ -142,6 +165,10 @@ textarea.fld{resize:vertical;min-height:84px;}
                 <span class="logo-text">LinkFinder AI</span>
             </a>
             <div class="user-info">
+                <div class="product-switch" role="group" aria-label="Switch tool">
+                    <a class="ps-opt active" href="/lead-search" aria-current="page" title="LinkedIn tools (LinkFinder AI)"><i class="fab fa-linkedin"></i><span> LinkedIn</span></a>
+                    <a class="ps-opt" href="/insta-exports" id="psInsta" title="Instagram tools (InstaFinder AI), same account"><i class="fab fa-instagram"></i><span> Instagram</span></a>
+                </div>
                 <div class="credits">
                     <i class="fas fa-coins"></i>
                     <span id="creditsCount">--</span> credits
@@ -216,8 +243,9 @@ textarea.fld{resize:vertical;min-height:84px;}
     </section>
 
     <section class="card">
-      <div class="res-head"><h2>Your exports</h2></div>
-      <div class="hist" id="hist"><span class="empty">Loading…</span></div>
+      <div class="res-head"><h2>Your exports</h2><span class="hx-m" id="histCount"></span></div>
+      <input class="hx-find hidden" id="histFind" type="search" placeholder="Find an export by its search or link…" aria-label="Find an export">
+      <div class="hx" id="hist"><span class="empty">Loading…</span></div>
     </section>
   </div>
 </div>
@@ -330,7 +358,8 @@ textarea.fld{resize:vertical;min-height:84px;}
   }
   function labelOf(c) {
     if (!c) return 'Export';
-    if (c._kind === 'salesnav') return 'Sales Navigator link';
+    if (c._kind === 'salesnav') return 'Sales Navigator search';
+    if (c.source === 'linkedin_url' && !c.prompt && !c.summary) return 'LinkedIn search' + ([c.query, typeof c.titles === 'string' ? c.titles : (c.titles || []).join(', ')].filter(Boolean).length ? ': ' + [c.query, typeof c.titles === 'string' ? c.titles : (c.titles || []).join(', ')].filter(Boolean).join(' · ') : '');
     return c.prompt || c.summary || [c.query, typeof c.titles === 'string' ? c.titles : (c.titles || []).join(', '),
       typeof c.locations === 'string' ? c.locations : (c.locations || []).join(', ')].filter(Boolean).join(' · ') || 'Search';
   }
@@ -355,10 +384,10 @@ textarea.fld{resize:vertical;min-height:84px;}
     else pollTimer = setTimeout(poll, 10000);
   }
 
-  let shown = [];
+  let shown = [], shownLabel = '';
   const SHOW_MAX = 50;
   function show(d) {
-    shown = d.leads || [];
+    shown = d.leads || []; shownLabel = labelOf(d.criteria);
     $('results').classList.remove('hidden');
     $('enrich').classList.toggle('hidden', !shown.some(r => r.linkedin_url));
     $('resTitle').textContent = `${shown.length} lead${shown.length === 1 ? '' : 's'} · ${labelOf(d.criteria)}`.slice(0, 90);
@@ -375,13 +404,17 @@ textarea.fld{resize:vertical;min-height:84px;}
   }
 
   const COLS = ['full_name','first_name','last_name','job_title','company','company_website','location','email','email_status','personal_email','linkedin_url','headline','experience','education','skills','company_industry','time_in_role'];
-  $('csv').addEventListener('click', () => {
+  function downloadCsv(rows, label, date) {
     const q = (v) => { const s = String(v ?? ''); return /[",\n;]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
-    const csv = [COLS.join(',')].concat(shown.map(r => COLS.map(k => q(r[k])).join(','))).join('\n');
+    const csv = [COLS.join(',')].concat(rows.map(r => COLS.map(k => q(r[k])).join(','))).join('\n');
+    const slug = String(label || 'leads').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'leads';
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' }));
-    a.download = 'linkfinder-leads-' + new Date().toISOString().slice(0, 10) + '.csv'; a.click();
+    a.download = 'linkfinder-' + slug + '-' + (date || new Date().toISOString()).slice(0, 10) + '.csv'; a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
+  $('csv').addEventListener('click', () => {
+    downloadCsv(shown, shownLabel);
     track('lead_search_csv', { leads: shown.length });
   });
 
@@ -397,24 +430,54 @@ textarea.fld{resize:vertical;min-height:84px;}
     location.href = 'https://linkfinderai.com/app?token=' + encodeURIComponent(token) + '&action=enrich_export';
   }));
 
+  let runsAll = [];
+  const kindOf = (c) => c && (c._kind === 'salesnav' || c.source === 'salesnav_url') ? 'sn' : c && c.source === 'linkedin_url' ? 'li' : 'ai';
+  const ICON = { sn: 'fas fa-compass', li: 'fab fa-linkedin', ai: 'fas fa-wand-magic-sparkles' };
+  function renderHistory() {
+    const f = ($('histFind').value || '').trim().toLowerCase();
+    const runs = runsAll.filter(r => !f || labelOf(r.criteria).toLowerCase().includes(f));
+    $('hist').innerHTML = runs.length ? runs.map(r => {
+      const when = new Date(r.created_at).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
+      const k = kindOf(r.criteria), done = r.status === 'done', failed = r.status === 'failed';
+      const meta = done ? `<b>${fmt(r.leads_count || 0)} leads</b> · ${fmt(r.emails_count || 0)} emails · ${esc(when)}`
+        : failed ? `${esc(when)} · credits given back` : `${esc(when)}`;
+      const act = done ? (r.leads_count ? `<button class="btn" type="button" data-dl="${r.id}"><i class="fas fa-download"></i> Download CSV</button>` : '')
+          + `<button class="btn btn-outline" type="button" data-view="${r.id}">View</button>`
+        : failed ? '<span class="hx-st fail">Failed</span>'
+        : `<span class="hx-st run"><i class="fas fa-spinner fa-spin"></i> Running</span><button class="btn btn-outline" type="button" data-watch="${r.id}">Follow</button>`;
+      return `<div class="hx-row"><div class="hx-ic ${k}"><i class="${ICON[k]}"></i></div>
+        <div class="hx-main"><div class="hx-t" title="${esc(labelOf(r.criteria))}">${esc(labelOf(r.criteria))}</div><div class="hx-m">${meta}</div></div>
+        <div class="hx-act">${act}</div></div>`;
+    }).join('') : `<span class="empty">${f ? 'No export matches this search.' : 'No exports yet. Your first one will appear here, ready to download.'}</span>`;
+  }
   async function loadHistory() {
     const { ok, d } = await call('list', {});
     if (!ok) { $('hist').innerHTML = '<span class="empty">Could not load your exports.</span>'; return; }
     setCredits(d.credits);
-    const runs = d.runs || [];
-    $('hist').innerHTML = runs.length ? runs.map(r => {
-      const when = new Date(r.created_at).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
-      const st = r.status === 'done' ? `${r.leads_count} leads, ${r.emails_count} emails` : r.status === 'failed' ? 'failed, credits given back' : 'running…';
-      return `<button type="button" data-id="${r.id}" data-st="${r.status}"><span>${esc(labelOf(r.criteria))}</span><span class="m">${esc(st)} · ${esc(when)}</span></button>`;
-    }).join('') : '<span class="empty">No exports yet. Your first one will appear here.</span>';
-    const running = runs.find(r => r.status === 'running' || r.status === 'starting' || r.status === 'finalizing');
+    runsAll = d.runs || [];
+    $('histCount').textContent = runsAll.length ? `${runsAll.length} export${runsAll.length === 1 ? '' : 's'}` : '';
+    $('histFind').classList.toggle('hidden', runsAll.length < 6);
+    renderHistory();
+    const running = runsAll.find(r => r.status === 'running' || r.status === 'starting' || r.status === 'finalizing');
     if (running && !current) watch(running.id, running.criteria);
   }
+  $('histFind').addEventListener('input', renderHistory);
   $('hist').addEventListener('click', async (e) => {
-    const b = e.target.closest('button[data-id]'); if (!b) return;
-    if (b.dataset.st !== 'done') { if (b.dataset.st !== 'failed') watch(b.dataset.id); return; }
-    const { ok, d } = await call('status', { id: b.dataset.id });
-    if (ok) { current = null; show(d); }
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.watch) { watch(b.dataset.watch); return; }
+    const id = b.dataset.dl || b.dataset.view; if (!id) return;
+    const html = b.innerHTML; b.disabled = true; b.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+    const { ok, d } = await call('status', { id });
+    b.disabled = false; b.innerHTML = html;
+    if (!ok) return;
+    if (b.dataset.dl) { downloadCsv(d.leads || [], labelOf(d.criteria), d.created_at); track('lead_search_csv', { leads: (d.leads || []).length, from: 'history' }); }
+    else { current = null; show(d); }
+  });
+  // LinkedIn / Instagram switch keeps the session (same as lfSwitchTool in app.html).
+  $('psInsta').addEventListener('click', (e) => {
+    e.preventDefault();
+    track('product_switch_clicked', { to: 'instagram', from: '/lead-search' });
+    location.href = '/insta-exports' + (token ? '?token=' + encodeURIComponent(token) : '');
   });
   loadHistory();
 })();
