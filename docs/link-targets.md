@@ -1030,3 +1030,10 @@ Owner wants paid list placements to be a real revenue line: $2,000–5,000. Pric
   Tools for B2B Sales" (smartlead.ai/blog/ai-lead-enrichment-tool): gap = only Lusha starts from LinkedIn, no tool
   works in Google Sheets. Draft entry sent in their format (price, stand-out, honest limitations, best for), link
   `/linkedin-email-finder`, anchor "LinkFinder AI" or "LinkedIn email finder". We place our link first once they agree.
+
+## 31 Dec 2026, ~12:55 — flowengine.cloud second swap (DR 13)
+- Amit asked for a link to `v2.flowengine.cloud/agents`, anchor "FlowEngine AI agent cloud", from our Claude MCP guide,
+  with a line on long-running agents. Placed and checked live: new tip card "Move long-running jobs to a hosted agent"
+  in `resources/linkedin-scraping-claude-ai.html` (hand-made page), dofollow.
+- Theirs (pending): `/linkedin-url-finder`, anchor "LinkedIn profile finder", from their post about an AI agent that
+  researches new sales leads. Reply sent in the MentionAgent thread asking for the URL once live.
