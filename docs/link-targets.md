@@ -1032,7 +1032,7 @@ Owner wants paid list placements to be a real revenue line: $2,000–5,000. Pric
   `/linkedin-email-finder`, anchor "LinkFinder AI" or "LinkedIn email finder". We place our link first once they agree.
 
 ## 31 Dec 2026, ~12:55 — flowengine.cloud second swap (DR 13)
-- Amit asked for a link to `v2.flowengine.cloud/agents`, anchor "FlowEngine AI agent cloud", from our Claude MCP guide,
+- Amit asked for a link to `v2.flowengine.cloud/agents` (changed to `https://flowengine.cloud` at his request, 31 Dec ~17:30), anchor "FlowEngine AI agent cloud", from our Claude MCP guide,
   with a line on long-running agents. Placed and checked live: new tip card "Move long-running jobs to a hosted agent"
   in `resources/linkedin-scraping-claude-ai.html` (hand-made page), dofollow.
 - Theirs (pending): `/linkedin-url-finder`, anchor "LinkedIn profile finder", from their post about an AI agent that
