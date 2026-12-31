@@ -1023,3 +1023,10 @@ Owner wants paid list placements to be a real revenue line: $2,000–5,000. Pric
   (30 Dec): ask for `/linkedin-url-finder` or an Instagram page instead → asked for `/linkedin-url-finder`, anchor
   "find a LinkedIn profile URL". **Copy flag:** our email finder page calling itself a "scraper for entire lists" costs
   us links from deliverability writers; worth rewording (owner's call).
+- 31 Dec ~11:40: **smartlead.ai** (DR 77, SEO lead Visha Garg): declined paid placement. Owner: big player, worth a
+  careful reply. Offered a straight exchange: dofollow link to the Smartlead page of their choice from Smartlead's
+  existing entry in `/lemlist-alternative` (it had no outbound link), plus an optional free entry in
+  `/best-emails-api-for-cold-outreach`. Asked in return for a LinkFinder AI entry in their "11 Best AI Lead Enrichment
+  Tools for B2B Sales" (smartlead.ai/blog/ai-lead-enrichment-tool): gap = only Lusha starts from LinkedIn, no tool
+  works in Google Sheets. Draft entry sent in their format (price, stand-out, honest limitations, best for), link
+  `/linkedin-email-finder`, anchor "LinkFinder AI" or "LinkedIn email finder". We place our link first once they agree.
