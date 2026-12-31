@@ -194,3 +194,14 @@ Notes:
 - Nothing is armed, no budget set, no Instantly campaign created. Cost reference: ~1.3 Explee credits (~$0.013)
   per person searched, ~27–35% get a verified email, so ~$0.04–0.05 of Explee per sendable lead.
 - In Instantly, turn on "skip leads already in another campaign" so two clones of one client never double-contact.
+
+## 31 Dec 2026, 18:30 — preparing the Monday 4 Jan launch (owner: ISB industriel, P'tit Logiciel, Prescient, Omlod)
+- **Blocked, owner's money:** (1) Instantly workspace has no active plan (API 402 "Workspace does not have an active
+  paid plan"; billing page offers plans only) → Hyper Growth to take again before any `instantly_create`/`push`;
+  (2) Explee `POST /search/people` → 402 "Insufficient balance" → top up before any `search`.
+- Instantly UI shows the Inframail boxes connected (SMTP, Active, health 100 %, 0/10 per day, warm-up on).
+- Follow-ups drafted (not approved) for `isb-pme`, `ptitlog-devis`, `omlod-tisax-hiring`, `prescient-food`
+  (`state.followups_draft`). Prescient #2 says "voici mon agenda" but links are stripped: edit before approving.
+- All clones disarmed again (budget 0). ISB Santé left aside (owner: industrial first).
+- Volume reference: 55 boxes × 10/day ≈ 550 emails/day; with 5 emails per lead, ~100 new leads/day in total.
+  ~4.3 Explee credits (~$0.043) per sendable lead → ~100 leads/day ≈ 430 credits/day.
