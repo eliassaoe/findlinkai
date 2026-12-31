@@ -15,7 +15,7 @@ ChatGPT and a look at today's Google results (SEMrush was not reachable from thi
   Findymail, lemlist), kept because the feature is new and the intent is buying.
 Not built, on purpose: linkedin email extractor and linkedin data extractor (existing pages
 already rank 10-17; a synonym page would split them), email enrichment (ZoomInfo, Apollo,
-FullEnrich own it; /email-enrichment-api exists), social media finder (we cover two networks).
+FullEnrich rank, but SEMrush gave KD 21: built later the same day), social media finder (we cover two networks).
 
 Facts (docs/insta-finder.md, docs/lead-search.md, 31 Dec 2026): name -> Instagram 6 credits
 per account found; profile lookup 1 credit; email or phone 7 per result found; followers and
@@ -39,7 +39,7 @@ LF_RELATED = [
 PAGES = [
     dict(
         slug="instagram-finder",
-        title="Instagram Finder: Find Accounts by Name, Keyword or Username",
+        title="Instagram Finder: Account Search by Name, Keyword or Username",
         description="Find Instagram accounts from a person's name, a keyword or a username, then get their email, phone and profile data. Free to try, no Instagram login.",
         h1="Instagram Finder",
         crumb="Instagram Finder",
@@ -190,5 +190,114 @@ PAGES = [
         ],
         related=LF_RELATED,
         cta=("Describe your next 100 leads", "Write one sentence, get the leads with their emails. Free account, no card."),
+    ),
+    dict(
+        slug="email-enrichment",
+        title="Email Enrichment: Turn an Email Into a Full LinkedIn Profile",
+        description="Email enrichment from an email address: find the person's LinkedIn profile, then their name, job title, company and location. One email or a whole CSV.",
+        h1="Email Enrichment",
+        crumb="Email Enrichment",
+        subtitle="Start from an email address and get the person behind it: their LinkedIn profile, then their name, job title, company, location and work history. One email at a time or a whole list.",
+        checks=[
+            "Email in, LinkedIn profile URL out (5 credits)",
+            "Add the full profile: name, title, company, location, experience (10 credits)",
+            "Paste one email or upload a CSV; export to CSV, Google Sheets or HubSpot",
+            "Personal emails (Gmail, Outlook) and work emails both work",
+        ],
+        actions=[("Enrich an email free", f"{S}/sign-up"), ("Reverse email lookup", f"{S}/reverse-email-lookup")],
+        card_note="Not every email belongs to someone with a LinkedIn profile. When none is found, you see it in the result.",
+        sections=[
+            ("What you get from one email", """
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Step</th><th>You get</th><th>Credits</th></tr></thead>
+        <tbody>
+          <tr><td>Email &rarr; LinkedIn</td><td>The LinkedIn profile URL of the person</td><td>5</td></tr>
+          <tr><td>LinkedIn &rarr; profile</td><td>Full name, headline, current job title and company, location, past roles</td><td>10</td></tr>
+          <tr><td>LinkedIn &rarr; phone (optional)</td><td>A direct phone number when one is found</td><td>50</td></tr>
+        </tbody></table></div>
+      <p>You choose the steps. Most teams stop after the profile: it is enough to know who signed up, route a lead to the right rep, or personalise a first message.</p>"""),
+            ("Enrich a whole list of emails", """
+      <ol>
+        <li>Sign up and open <a href="https://linkfinderai.com/app">Enrich Data</a> in the app.</li>
+        <li>Pick <em>Email</em> as what you have and <em>LinkedIn profile</em> as what you want, then upload your CSV.</li>
+        <li>Download the enriched CSV, or send it to Google Sheets or HubSpot.</li>
+      </ol>
+      <p>For a signup form or a CRM, the same lookup runs from the <a href="https://linkfinderai.com/email-enrichment-api">email enrichment API</a>.</p>"""),
+            ("Where email enrichment pays off", """
+      <ul class="plain">
+        <li><strong>Signups:</strong> see which company and role each new user comes from, and spot the ones worth a call.</li>
+        <li><strong>Inbound leads:</strong> forms with only an email become a lead with a name, a title and a company.</li>
+        <li><strong>Old CRM lists:</strong> find who still works where, before you email a list from two years ago.</li>
+      </ul>"""),
+        ],
+        faq=[
+            ("What is email enrichment?", "Adding information about the person behind an email address: who they are, where they work, their role and their LinkedIn profile."),
+            ("How much does it cost?", "5 credits to find the LinkedIn profile from an email, 10 more for the full profile. The Starter plan is $49 a month for 5,000 credits."),
+            ("Does it work with Gmail addresses?", "Yes. Personal and work emails both work, as long as the person has a LinkedIn profile."),
+            ("Can I go the other way, from a name to an email?", "Yes. From a LinkedIn profile, LinkFinder AI finds the work email (10 credits); from a full name and company, 7 credits."),
+        ],
+        related=[
+            ("reverse-email-lookup", "Reverse email lookup", "Who is behind an email address"),
+            ("email-enrichment-api", "Email enrichment API", "The same lookup from your code"),
+            ("company-enrichment", "Company enrichment", "Website, phone, size and LinkedIn of a company"),
+            ("b2b-data-enrichment", "B2B data enrichment", "People and companies in one list"),
+            ("bulk-linkedin-email-finder", "Bulk LinkedIn email finder", "The opposite: emails for a list of profiles"),
+            ("ai-lead-finder", "AI lead finder", "New leads from one sentence"),
+        ],
+        cta=("Enrich your first list of emails", "Upload a CSV of emails and see who is behind them. Free account, no card."),
+    ),
+    dict(
+        slug="company-enrichment",
+        title="Company Enrichment: Website, Phone, Email, Size and LinkedIn",
+        description="Company enrichment from a company name: website, main phone, contact email, employee count and LinkedIn page, from 1 credit each. One company or a CSV.",
+        h1="Company Enrichment",
+        crumb="Company Enrichment",
+        subtitle="Start from a company name and fill in the rest: website, main phone line, contact email, employee count, LinkedIn page, and the people who work there.",
+        checks=[
+            "Company name in, website, phone, LinkedIn page or employee count out (1 credit each)",
+            "Contact email of the company (5 credits)",
+            "LinkedIn company page details (6 credits) and employees (2 credits each)",
+            "One company or a whole CSV; export to CSV, Google Sheets or HubSpot",
+        ],
+        actions=[("Enrich a company free", f"{S}/sign-up"), ("Company enrichment API", f"{S}/company-enrichment-api")],
+        card_note="Pick only the columns you need: each one is charged on its own.",
+        sections=[
+            ("What you can add to a company", """
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>From</th><th>You get</th><th>Credits</th></tr></thead>
+        <tbody>
+          <tr><td>Company name</td><td>Website</td><td>1</td></tr>
+          <tr><td>Company name</td><td>Main phone number</td><td>1</td></tr>
+          <tr><td>Company name</td><td>LinkedIn company page</td><td>1</td></tr>
+          <tr><td>Company name</td><td>Employee count</td><td>1</td></tr>
+          <tr><td>Company name</td><td>Contact email</td><td>5</td></tr>
+          <tr><td>LinkedIn company page</td><td>The page's details, such as industry, size and headquarters</td><td>6</td></tr>
+          <tr><td>Company name or domain</td><td>Employees with their LinkedIn profiles</td><td>2 per employee</td></tr>
+        </tbody></table></div>"""),
+            ("Enrich a list of companies", """
+      <ol>
+        <li>Sign up and open <a href="https://linkfinderai.com/app">Enrich Data</a>.</li>
+        <li>Pick <em>Company name</em> as what you have, choose the column you want, and upload your CSV.</li>
+        <li>Run another column on the same file if you need more: website first, then employee count, then phone.</li>
+      </ol>
+      <p>To reach people rather than the company, find its employees with the <a href="https://linkfinderai.com/company-employee-finder">company employee finder</a>, then add their work emails.</p>"""),
+            ("Why enrich companies first", """
+      <p>A list of company names is hard to act on. With a website you can de-duplicate and match it to your CRM; with an employee count you can drop companies that are too small or too big; with a LinkedIn page you can find the decision makers. Each step costs 1 credit, so cleaning a list of 1,000 companies is cheap before you spend more on contacts.</p>"""),
+        ],
+        faq=[
+            ("What is company enrichment?", "Adding firmographic data to a company record: website, phone, size, LinkedIn page, contact email and more."),
+            ("How much does it cost?", "1 credit per company for the website, phone, LinkedIn page or employee count; 5 for a contact email; 6 for LinkedIn page details; 2 per employee returned."),
+            ("Can I enrich companies in HubSpot?", "Yes. Run the list from HubSpot, or send the enriched CSV back to it."),
+            ("Is there an API?", "Yes, every company lookup is in the <a href=\"https://linkfinderai.com/company-enrichment-api\">company enrichment API</a>."),
+        ],
+        related=[
+            ("company-enrichment-api", "Company enrichment API", "The same lookups from your code"),
+            ("company-email-finder", "Company email finder", "The contact email of a company"),
+            ("company-employee-finder", "Company employee finder", "Who works there"),
+            ("b2b-data-enrichment", "B2B data enrichment", "People and companies in one list"),
+            ("email-enrichment", "Email enrichment", "The person behind an email"),
+            ("ai-lead-finder", "AI lead finder", "New leads from one sentence"),
+        ],
+        cta=("Enrich your list of companies", "Upload company names, add the columns you need. Free account, no card."),
     ),
 ]
