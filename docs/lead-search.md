@@ -147,3 +147,13 @@ basile.cc/blog/phone-finder, coldiq.com/benchmarks/fullenrich-vs-linkup.
   / "Add full LinkedIn profiles" put the list (linkedin_url, name, title, company, email) in sessionStorage and open
   `/app?action=enrich_export`, which runs `quickStartBulk('linkedin_profile', out)` and loads the CSV into the real
   file input, as `?action=clean_crm` does for the CRM audit.
+
+## 31 Dec 2026, ~13:40 — owner's three changes
+- **LinkedIn / Instagram switch** in the Export Leads header (same pill as `/app`); Instagram goes to `/insta-exports`
+  with the token, and the switch on `/insta-exports` now comes back to `/lead-search` instead of `/app`.
+- **"Your exports" redesigned**: one card per export (icon by source: Lead Finder AI, LinkedIn search, Sales Navigator),
+  the search as title, "N leads · N emails · date" under it, a **Download CSV** button straight on the card (fetches the
+  run, builds the same CSV columns, file named after the search and date), View, Running/Follow, Failed. A search box
+  appears from 6 exports. Event `lead_search_csv` now carries `from: 'history'` for those downloads.
+- **InstaFinder Export Leads**: the "Already have a list of accounts? … Enrich Data" line under the start card is gone.
+  The "Find their emails (7 credits per email found)" button after an export is kept.
