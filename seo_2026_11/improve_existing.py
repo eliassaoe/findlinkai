@@ -65,6 +65,16 @@ BLOCKS = {
 """ + links(("find-business-owner-email", "Find a business owner's email"), ("company-email-finder", "Company email finder"), ("find-business-email", "Find a business email")),
 
     "linkedin-email-finder.html": """
+<h2>LinkedIn email extractor for a whole list</h2>
+<p>Most "LinkedIn email extractors" read whatever email a page shows, and LinkedIn almost never shows one. LinkFinder AI works the other way: you give it LinkedIn profile URLs, and it finds each person's verified work email outside LinkedIn, without your LinkedIn account or a browser extension.</p>
+<ol>
+<li>Export or copy the profile URLs: from a <a href="https://linkfinderai.com/export-sales-navigator-leads">Sales Navigator list</a>, a search, an event or a post.</li>
+<li>Upload them as a CSV to the <a href="https://linkfinderai.com/bulk-linkedin-email-finder">bulk LinkedIn email finder</a>, or paste them in the app.</li>
+<li>Download the CSV with an email column, or send it to Google Sheets or HubSpot.</li>
+</ol>
+<p>10 credits per profile looked up. For paying users, about 9 profiles in 10 come back with a work email. No profile list yet? The <a href="https://linkfinderai.com/ai-lead-finder">AI lead finder</a> builds one from a sentence, with the emails included.</p>
+<h3>How to find someone's email on LinkedIn, by hand</h3>
+<p>Open their profile and click <em>Contact info</em>: if you are connected and they added an email, it is there. If not, paste their profile URL in the box above.</p>
 <h2>Other ways to find a work email</h2>
 <p>No profile URL yet? Start from a <a href="https://linkfinderai.com/find-email-by-name">name and a company</a>, or from <a href="https://linkfinderai.com/company-email-finder">the company alone</a>. Here is how every route compares, with real find rates: <a href="https://linkfinderai.com/email-finder">email finder routes</a>. And if you came here to scrape emails off LinkedIn pages, read <a href="https://linkfinderai.com/scrape-emails-from-linkedin">why that finds so few</a> first.</p>
 """ + links(("how-to-find-someones-email", "How to find someone's email"), ("find-business-email", "Find a business email"), ("export-sales-navigator-leads", "Export Sales Navigator leads")),
@@ -140,6 +150,31 @@ BLOCKS = {
 <h3>Social networks and free tools</h3>
 """ + links(("linkedin-post-formatter", "LinkedIn post formatter"), ("instagram-follower-scraper", "Instagram follower exports"), ("youtube-email-finder", "YouTube email finder"),
             ("facebook-email-finder", "Facebook email finder"), ("twitter-email-finder", "Twitter (X) email finder")),
+
+    "linkedin-profile-scraper.html": """
+<h2>LinkedIn data extractor: what you get per profile</h2>
+<p>Paste a LinkedIn profile URL, or upload a list, and the extractor returns the public profile as structured data: name, headline, current job title and company, location, the about section, past roles and education. It never logs in to LinkedIn as you, so there is no account to restrict, and there is no browser extension to install.</p>
+<ul>
+<li><strong>One profile:</strong> the box above, 10 credits.</li>
+<li><strong>A list:</strong> the <a href="https://linkfinderai.com/bulk-linkedin-enrichment">bulk LinkedIn enrichment</a> page takes a CSV of profile URLs and returns one row per person.</li>
+<li><strong>From code or a sheet:</strong> the same extraction runs from the <a href="https://linkfinderai.com/linkedin-profile-scraper-api">API</a> or <a href="https://linkfinderai.com/linkedin-profile-scraper-google-sheets">Google Sheets</a>.</li>
+</ul>
+<p>Need contacts, not only the profile? Add the <a href="https://linkfinderai.com/linkedin-email-finder">work email</a> (10 credits) or the <a href="https://linkfinderai.com/linkedin-phone-number-finder">direct phone</a> (50 credits) to the same list.</p>
+""" + links(("linkedin-email-finder", "LinkedIn email extractor"), ("ai-lead-finder", "AI lead finder"), ("export-sales-navigator-leads", "Export Sales Navigator leads")),
+
+    "b2b-data-enrichment.html": """
+<h2>B2B data enrichment, column by column</h2>
+<p>Start from the column you have and add the ones you are missing. Each lookup is charged per row, so you pay only for the columns you need.</p>
+<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:.92rem">
+<tr><th style="text-align:left;border-bottom:1px solid #e5e7eb;padding:.45rem">You have</th><th style="text-align:left;border-bottom:1px solid #e5e7eb;padding:.45rem">You can add</th><th style="text-align:left;border-bottom:1px solid #e5e7eb;padding:.45rem">Credits</th></tr>
+<tr><td style="padding:.45rem">LinkedIn profile URL</td><td style="padding:.45rem">Work email · direct phone · full profile</td><td style="padding:.45rem">10 · 50 · 10</td></tr>
+<tr><td style="padding:.45rem">Email address</td><td style="padding:.45rem">LinkedIn profile, then the full profile (<a href="https://linkfinderai.com/email-enrichment">email enrichment</a>)</td><td style="padding:.45rem">5 + 10</td></tr>
+<tr><td style="padding:.45rem">Full name + company</td><td style="padding:.45rem">LinkedIn profile · work email</td><td style="padding:.45rem">1 · 7</td></tr>
+<tr><td style="padding:.45rem">Company name</td><td style="padding:.45rem">Website, phone, LinkedIn page, employee count · contact email (<a href="https://linkfinderai.com/company-enrichment">company enrichment</a>)</td><td style="padding:.45rem">1 each · 5</td></tr>
+<tr><td style="padding:.45rem">Company domain or LinkedIn page</td><td style="padding:.45rem">Employees with their LinkedIn profiles</td><td style="padding:.45rem">2 per employee</td></tr>
+</table></div>
+<p style="margin-top:.85rem">Run it on a CSV in the app, in Google Sheets, from the API, or on your HubSpot contacts. No list yet? The <a href="https://linkfinderai.com/ai-lead-finder">AI lead finder</a> builds one from a sentence.</p>
+""" + links(("email-enrichment", "Email enrichment"), ("company-enrichment", "Company enrichment"), ("bulk-linkedin-email-finder", "Bulk LinkedIn email finder")),
 
     "best-social-media-finder.html": """
 <h2>Finding the email behind a social profile</h2>

@@ -157,7 +157,7 @@ PAGES = [
     dict(
         slug="ai-lead-finder",
         title="AI Lead Finder: Describe Your Leads, Get Them With Emails",
-        description="Describe the people you want in one sentence. LinkFinder AI's lead finder builds the LinkedIn search and returns the leads with their work emails. No cookies.",
+        description="An AI lead finder and lead generator: describe the people you want in one sentence, get them from LinkedIn with their work emails. No cookies, no filters.",
         h1="AI Lead Finder",
         crumb="AI Lead Finder",
         subtitle="Write who you want to reach, like <em>Heads of Sales at SaaS companies in London</em>. The AI turns it into a LinkedIn search and you get the people back with their work emails.",
@@ -183,6 +183,7 @@ PAGES = [
       <p>The AI only writes the search: it reads your sentence and fills in the LinkedIn filters. The people come from LinkedIn, and the emails are looked up for each person, so nothing is made up. Light searches find more people: if a sentence asks for many filters at once, the list gets shorter. Lists from a Sales Navigator search keep every Sales Navigator filter: paste the link instead of a sentence.</p>"""),
         ],
         faq=[
+            ("Is this an AI lead generator?", "Yes, for B2B leads on LinkedIn: you describe who you want and it generates the list, with names, titles, companies, LinkedIn profiles and work emails. It does not write or send your outreach; export the list to your sequencer or CRM for that."),
             ("How much does a lead cost?", "15 credits per lead with a work email, 10 per lead without one. The Starter plan is $49 a month for 5,000 credits, about 330 leads with emails."),
             ("How many leads have an email?", "In our recent searches, about 8 in 10 leads came back with a work email. It depends on the market: it is lower for very small companies and some countries."),
             ("Can I write the request in another language?", "Yes. Write it in your language; the AI translates it into the LinkedIn search."),
