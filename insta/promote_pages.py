@@ -33,6 +33,8 @@ START, END = "<!-- insta-promo -->", "<!-- /insta-promo -->"
 LSTART, LEND = "<!-- insta-links -->", "<!-- /insta-links -->"
 # Keyword anchors to every page of the cluster (30 Dec 2026: push the cluster up with internal links).
 LINKS = [
+    ("instagram-finder", "Instagram finder"), ("instagram-scraper", "Instagram scraper"),
+    ("instagram-keyword-search", "Instagram keyword search"),
     ("instagram-profile-url-finder", "Instagram profile finder"), ("instagram-email-finder", "Instagram email finder"),
     ("instagram-email-scraper", "Instagram email scraper"), ("instagram-phone-number-finder", "Instagram phone number finder"),
     ("instagram-username-search", "Instagram username search"), ("instagram-account-details-by-url", "Instagram account details by URL"),

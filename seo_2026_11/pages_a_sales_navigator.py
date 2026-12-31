@@ -5,8 +5,9 @@
 - Core $119.99/mo ($89.99/mo billed yearly), Advanced $159.99/mo ($149.99/mo
   yearly), Advanced Plus on quote (LinkedIn compare-plans page, Oct 2026).
 - LinkFinder: profile URL -> email 10 credits, -> phone 50, -> full profile 10;
-  App search (bulk card, "No LinkedIn URLs? Search LinkedIn", docs/lead-search.md): job title or
-  keywords + location, 25-200 people, 1 credit per profile found, no cookies; emails 10 credits each.
+  Export Leads tab (31 Dec 2026, docs/lead-search.md): a Sales Navigator link (every filter kept),
+  a LinkedIn search link, or a sentence for Lead Finder AI; 25/100/500 leads with emails in the same
+  run; 15 credits per lead with email / 10 without; Sales Navigator link 20 / 17. No cookies.
 """
 
 S = "https://linkfinderai.com"
@@ -38,7 +39,7 @@ PAGES = [
       <h3 class="sub">3. A cloud scraper using your session cookie</h3>
       <p>Same idea, run from a server. You paste your <code>li_at</code> cookie and the service browses as you. It handles larger volumes, and it carries the same account risk, because LinkedIn sees your account doing the browsing.</p>
       <h3 class="sub">4. Rebuild the list without Sales Navigator</h3>
-      <p>If what you need is "VPs of Sales in Germany", you do not have to extract it from Sales Navigator at all. In the LinkFinder AI app, the bulk enrichment card has a <em>Search LinkedIn</em> option: type a job title or keywords and a location, pick 25 to 200 people, and it finds matching LinkedIn profiles without using your account or any cookie, for 1 credit per profile found. Add their work emails in the same run for 10 credits each, about 11 credits per lead with an email.</p>"""),
+      <p>If what you need is "VPs of Sales in Germany", you do not have to extract it from Sales Navigator at all. In the LinkFinder AI app, the <a href="https://linkfinderai.com/lead-search">Export Leads</a> tab has an <a href="https://linkfinderai.com/ai-lead-finder">AI lead finder</a>: describe the people in a sentence, pick 25, 100 or 500 leads, and it finds matching LinkedIn profiles with their work emails, without your account or any cookie. 15 credits per lead with an email. If you do have a Sales Navigator search, paste its link there instead: every filter is kept, and each lead comes back with its email (20 credits per lead with an email).</p>"""),
             ("Exporting Sales Navigator leads to Excel", """
       <p>Whichever export you use, you end up with a CSV. Excel opens it directly, but two things go wrong often enough to check:</p>
       <ol>
@@ -97,7 +98,7 @@ PAGES = [
             ("Get the leads without scraping your account", """
       <p>LinkFinder AI takes a different route, on purpose. It does not log in to LinkedIn as you and never asks for a cookie.</p>
       <ul class="plain">
-        <li><strong>If you do not have the list yet:</strong> LinkFinder AI can search LinkedIn for you from a job title or keywords and a location, without your account or any cookie, for 1 credit per profile found, then add each person's work email for 10 credits. About 11 credits per lead with an email.</li>
+        <li><strong>If you do not have the list yet:</strong> describe the people in a sentence in LinkFinder AI's Export Leads tab, and it finds them on LinkedIn with their work emails, without your account or any cookie. 15 credits per lead with an email.</li>
         <li><strong>If you already exported or scraped a list:</strong> upload it. Matching on the profile URL, LinkFinder adds a verified work email (10 credits), a direct dial when one exists (50 credits) and a refreshed profile (10 credits).</li>
         <li><strong>If you want it in your own stack:</strong> the same lookups run from the <a href="https://linkfinderai.com/data-enrichment-api">API</a>, n8n, Make, Zapier or the Google Sheets add-on.</li>
       </ul>"""),
@@ -215,13 +216,13 @@ PAGES = [
       <p>That is the gap LinkFinder AI fills. Upload any list with LinkedIn profile URLs and get verified work emails back for 10 credits each and direct dials for 50. See <a href="https://linkfinderai.com/export-sales-navigator-leads">how to export Sales Navigator leads</a> first if your list is still inside Sales Navigator.</p>"""),
             ("Do you need Sales Navigator at all?", """
       <p>It depends on what you use it for. If your team lives in InMail and account alerts, a seat earns its price. If you mainly use it to build lists and then hunt for emails elsewhere, you are paying twice.</p>
-      <p>LinkFinder AI covers the list-building part without a seat for simple targets: give it a job title or keywords and a location, and it finds the LinkedIn profiles (1 credit each) and their work emails (10 credits each). Sales Navigator's finer filters, such as seniority or company growth, are not part of it. A Starter plan is $49 a month for 5,000 credits.</p>"""),
+      <p>LinkFinder AI covers the list-building part without a seat for simple targets: describe the people in a sentence and Lead Finder AI finds the LinkedIn profiles with their work emails (15 credits per lead with an email). It sets job titles, location, seniority and company size from your sentence; filters such as company growth stay Sales Navigator's. A Starter plan is $49 a month for 5,000 credits.</p>"""),
         ],
         faq=[
             ("How much is LinkedIn Sales Navigator per month?", "Core is $119.99 a month billed monthly or $89.99 a month billed yearly. Advanced is $159.99 monthly or $149.99 a month yearly. Advanced Plus is quoted. Prices vary by country and before tax."),
             ("Is there a free trial of Sales Navigator?", "LinkedIn regularly offers a one-month free trial of Sales Navigator Core to eligible accounts. Check the offer shown on your own account."),
             ("Does Sales Navigator include email addresses?", "No. Sales Navigator does not show work emails or phone numbers for leads. You need an enrichment tool for that step."),
-            ("What is a cheaper way to build B2B lead lists?", "If you mainly use Sales Navigator for lists, a lead search tool that returns profiles and emails together can replace that part. With LinkFinder AI, about 11 credits per lead: 1 to find the profile from a title and location, 10 for the work email."),
+            ("What is a cheaper way to build B2B lead lists?", "If you mainly use Sales Navigator for lists, a lead search tool that returns profiles and emails together can replace that part. With LinkFinder AI, 15 credits per lead with a work email, from a sentence or a LinkedIn search link."),
         ],
         related=[
             ("export-sales-navigator-leads", "Export Sales Navigator leads", "CSV and Excel, step by step"),

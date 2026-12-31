@@ -58,6 +58,10 @@ IG_RELATED = [
     ("bulk-instagram-email-finder", "Bulk Instagram email finder", "Emails for a CSV of usernames"),
     ("bulk-instagram-phone-number-finder", "Bulk Instagram phone finder", "Phones for a list of businesses"),
     ("bulk-instagram-profile-scraper", "Bulk Instagram profile scraper", "Data for a list of accounts"),
+    # 31 Dec 2026 (pages_h_2026_12.py): GSC gap pages
+    ("instagram-finder", "Instagram finder", "Find accounts by name, keyword or username"),
+    ("instagram-scraper", "Instagram scraper", "Every Instagram export in one place"),
+    ("instagram-keyword-search", "Instagram keyword search", "Accounts matching a keyword, as CSV"),
 ]
 
 

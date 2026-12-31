@@ -1,10 +1,10 @@
 """Lead lists and LinkedIn export cluster. Facts (docs/lead-search.md, 12 Nov 2026):
-- The standalone Lead Search tab is unlinked since 10 Nov (owner). What users
-  reach today: app bulk card, "No LinkedIn URLs? Search LinkedIn": query (title
-  or keywords) + location, 25/50/100/200 people, 1 credit per profile found,
-  no LinkedIn account or cookie; returns linkedin url, full name, job title,
-  company, location as a list, then any lookup (email 10 credits) runs on it.
-  No seniority or company-size filter. Do not promise one.
+- Updated 31 Dec 2026: the app's second tab is **Export Leads** (/lead-search, docs/lead-search.md).
+  Three sources: Lead Finder AI (describe the people in words; the AI sets job titles, location,
+  seniority and company size), a LinkedIn people search link, or a Sales Navigator link (every
+  filter kept). 25, 100 or 500 leads; each comes back with its email in the same run.
+  Price: 15 credits per lead with an email, 10 without (AI or LinkedIn link); 20 / 17 for a Sales
+  Navigator link. No LinkedIn account or cookie. Then "Enrich this list" adds phones or profiles.
 - Post reactions: 1 credit per person returned.
 - LinkedIn has no native export of search results.
 """
@@ -15,11 +15,11 @@ LEAD_SEARCH = """
       <div class="tbl-wrap"><table>
         <thead><tr><th>You give</th><th>You get back, per person</th></tr></thead>
         <tbody>
-          <tr><td>A job title or keywords (for example <em>Head of Sales</em>)</td><td>LinkedIn profile URL and full name</td></tr>
-          <tr><td>A location (city or country)</td><td>Current job title and company</td></tr>
-          <tr><td>How many people: 25, 50, 100 or 200</td><td>Location, then a verified work email if you add it</td></tr>
+          <tr><td>A sentence (for example <em>Heads of Sales at SaaS companies in London</em>), a LinkedIn search link, or a Sales Navigator link</td><td>LinkedIn profile URL and full name</td></tr>
+          <tr><td>How many leads: 25, 100 or 500</td><td>Current job title, company and location</td></tr>
+          <tr><td>Nothing else: no filters to set</td><td>The work email, found in the same run</td></tr>
         </tbody></table></div>
-      <p style="margin-top:1rem;">It runs from the bulk enrichment card in the app ("No LinkedIn URLs? Search LinkedIn"), with no LinkedIn account, Sales Navigator seat or cookie involved. 1 credit per profile found, plus 10 credits per work email: about 11 credits per lead with an email.</p>"""
+      <p style="margin-top:1rem;">It runs in the app's <a href="https://linkfinderai.com/lead-search">Export Leads</a> tab, with no LinkedIn account, Sales Navigator seat or cookie involved. 15 credits per lead with an email and 10 per lead without one (20 and 17 from a Sales Navigator link).</p>"""
 
 PAGES = [
     dict(
@@ -31,30 +31,31 @@ PAGES = [
         subtitle="Tell LinkFinder AI the job title and location you are after. It searches LinkedIn for you, without your account or a Sales Navigator seat, and adds each lead's work email.",
         checks=[
             "No LinkedIn login, cookie or browser extension",
-            "A job title or keywords, a location, 25 to 200 people",
-            "Profiles first (1 credit each), then verified work emails (10 credits each)",
+            "Describe the people in a sentence, or paste a LinkedIn or Sales Navigator search link",
+            "25, 100 or 500 leads, each with its work email in the same run",
         ],
         actions=[("Extract leads free", f"{S}/sign-up"), ("Already have a list? Enrich it", f"{S}/bulk-linkedin-email-finder")],
         sections=[
             ("What the lead extractor does", """
-      <p>Most LinkedIn lead extractors are scrapers: they open your search in your logged-in browser and copy the results, which puts your account at risk and still gives you no email addresses. LinkFinder AI's Lead Search works the other way round. You give it a job title and a location, it finds matching LinkedIn profiles without touching your account, and you add the work email for each one in the same run.</p>""" + LEAD_SEARCH),
+      <p>Most LinkedIn lead extractors are scrapers: they open your search in your logged-in browser and copy the results, which puts your account at risk and still gives you no email addresses. LinkFinder AI's Lead Search works the other way round. You describe the people you want in a sentence (or paste a LinkedIn or Sales Navigator search link), it finds matching LinkedIn profiles without touching your account, and each one comes back with its work email.</p>""" + LEAD_SEARCH),
             ("How to extract a lead list", """
       <ol>
-        <li>Sign up and open the bulk enrichment card in the app, with LinkedIn profile as the input.</li>
-        <li>Click <em>No LinkedIn URLs? Search LinkedIn</em>, type a job title or keywords (for example <em>Head of Sales</em>) and a location.</li>
-        <li>Pick 25, 50, 100 or 200 people. The profiles found become your list.</li>
-        <li>Choose work email as the lookup, run it, and download the CSV or send it to HubSpot or Google Sheets.</li>
+        <li>Sign up and open the <strong>Export Leads</strong> tab in the app.</li>
+        <li>Pick <em>Lead Finder AI</em> and describe the people (for example <em>Heads of Sales at SaaS companies in London</em>), or paste a LinkedIn or Sales Navigator search link.</li>
+        <li>Pick 25, 100 or 500 leads and click <em>Export leads</em>. Each lead comes back with its work email.</li>
+        <li>Download the CSV, or click <em>Enrich this list</em> to add phone numbers or full LinkedIn profiles.</li>
       </ol>"""),
             ("Already extracted a list somewhere else?", """
       <p>If you have profile URLs from Sales Navigator, an event, a post or another tool, you do not need to search again. Upload them to the <a href="https://linkfinderai.com/bulk-linkedin-email-finder">bulk LinkedIn email finder</a> for work emails (10 credits each) or the <a href="https://linkfinderai.com/bulk-linkedin-phone-number-finder">bulk phone finder</a> for direct dials (50 credits each).</p>"""),
         ],
         faq=[
             ("Is the LinkedIn lead extractor safe for my account?", "Yes. It never logs in to LinkedIn as you and never asks for a cookie, so there is nothing on your account for LinkedIn to restrict."),
-            ("Do I need Sales Navigator?", "No. The search uses its own access to LinkedIn data and filters by job title or keywords and location. For finer filters such as seniority or company size, build the list elsewhere and upload it."),
-            ("How much does it cost per lead?", "1 credit per LinkedIn profile found, plus 10 credits for the verified work email: about 11 credits per lead with an email."),
+            ("Do I need Sales Navigator?", "No. Lead Finder AI turns your sentence into job titles, location, seniority and company size. If you do have Sales Navigator, paste the search link and every filter is kept."),
+            ("How much does it cost per lead?", "15 credits per lead with a work email and 10 per lead without one (20 and 17 from a Sales Navigator link). Unused credits come back when the export ends."),
         ],
         related=[
             ("b2b-lead-lists", "B2B lead lists", "Build one for your market"),
+            ("ai-lead-finder", "AI lead finder", "Describe your leads in one sentence"),
             ("export-linkedin-search-results", "Export LinkedIn search results", "Without copy-paste"),
             ("sales-navigator-scraper", "Sales Navigator scrapers", "The risk, and the alternative"),
             ("lead-sourcing", "Lead sourcing", "Where good leads come from"),
@@ -135,7 +136,7 @@ PAGES = [
         ],
         faq=[
             ("Where can I get B2B lead lists?", "You can buy them from data vendors, or build them from LinkedIn with a tool like LinkFinder AI, which gives current profiles with verified work emails for your exact criteria."),
-            ("How much does a B2B lead list cost to build?", "With LinkFinder AI, about 11 credits per lead with an email: 1 to find the profile, 10 for the email. The Starter plan is $49 a month for 5,000 credits."),
+            ("How much does a B2B lead list cost to build?", "With LinkFinder AI, 15 credits per lead with an email, found in the same run. The Starter plan is $49 a month for 5,000 credits, about 330 leads with emails."),
             ("Are the emails verified?", "Yes. Work emails are checked before they are returned; leads without a verified address are marked so you can leave them out."),
         ],
         related=[

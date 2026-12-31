@@ -36,7 +36,7 @@ def cmp_table(name, rows):
     return (f'<table class="cmp"><tr><th></th><th>InstaFinder AI</th><th>{name}</th></tr>{body}</table>')
 
 
-OURS_BILLING = "Credits per result: 3 per email or phone found, 0.5 per follower exported, 1 per profile. Nothing on a miss."
+OURS_BILLING = "Credits per result: 7 per email or phone found, 0.5 per follower exported, 1 per profile. Nothing on a miss."
 
 
 def alternative(slug, name, title, desc, subtitle, them, rows, when_them, faq):
