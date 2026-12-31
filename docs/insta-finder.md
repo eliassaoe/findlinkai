@@ -266,3 +266,35 @@ Quality audit 30 Dec (50 accounts, v7): see `docs/insta-quality-audit-2026-12.md
 Checked live 30 Dec on the edge function with the owner's key: made-up key → 403; glossier email → gteam@glossier.com,
 3 credits; "Gary Vaynerchuk" → garyvee, 1 credit; hashtag veganbakery, 10 reserved → 9 accounts, 9 charged, 1 returned;
 bad type → 400. Test credits (13) given back.
+
+## Phone to Instagram (31 Dec 2026, `insta-finder` v14, action `phone`)
+
+Owner: "create the Instagram by phone number finder, the page and the app". SEMrush US: "find instagram by phone
+number" 1,000/month, KD 28 (`docs/seo/built-2026-12-31.md`).
+
+**What it does, and what it does not.** A **business** phone number → that business's Instagram account. Instagram does
+not publish who owns a personal number; we do not use leaks or the password-reset trick, and the page says so. A person's
+account comes back only if they show the number on their own profile.
+
+**How** (`phoneLookup` in `supabase/functions/insta-finder/index.ts`):
+1. Two Google pages in one `apidojo~google-search-scraper` run ($0.002 each, ~3 s): the number in its usual written form
+   (`phoneQuery`: `(212) 254-2246`, `01 42 72 73 86`…), and the same with `instagram OR facebook`. Country from the
+   calling code (`phoneCountry`). `apify/google-search-scraper` was tried first: >45 s per run, too slow.
+2. Candidates: the Instagram link on a site that shows the number (plain fetch; many sites refuse it, e.g. Katz's
+   answers 405, and we do not disguise the request), then Instagram profiles and Facebook handles in the results:
+   one profile read ($0.0026).
+3. Else an Instagram account search on the business's name taken from its site's title in Google (`nameFromTitle`,
+   3 rows, ~$0.008).
+4. **Check before charging** (`profileMatches`): the account's website is one of the sites found for the number, or
+   its bio / contact shows the last 7 digits. Otherwise no result, no charge.
+
+**Price**: 10 credits when found, 0 on a miss. Worst case ~$0.0146 → 70%+ at Professional, ~85% at Starter.
+
+**In the app**: InstaFinder "Instagram account" card → "Business phone number" (`company_name` → `linkedin_url` pair,
+answered by `insta/adapter.js`; `company_name` is used only because the app treats it as plain text). Deep link
+`/insta-finder?tool=by_phone&q=<number>`. API type `phone_to_instagram_url` (edge function directly; the API worker's
+master copy lists it, **the live worker still needs the paste in the Cloudflare dashboard**).
+
+**Live tests (owner account, credits put back to 80.05)**: +1 212-254-2246 → instagram.com/katzsdeli (method
+`name_search`, account links katzsdelicatessen.com), 10 credits charged. +33 1 45 48 55 26 → nothing found, nothing
+charged. Pinned by `tests/insta-phone.test.mjs`.

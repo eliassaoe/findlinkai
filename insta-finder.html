@@ -1400,7 +1400,7 @@ body.sp-has-pick #creditCost{display:none !important;}
             </div>
             <!-- No URLs? A Instagram search fills the list (10 Nov 2026,
                  docs/lead-search.md "App input"). Shown only when the input is
-                 a Instagram profile; 1 credit per profile found, then the usual
+                 a Instagram profile; 6 credits per profile found (30 Dec 2026 margin rule), then the usual
                  lookup runs on the list like any uploaded CSV. -->
             <div id="lfLiSearch" class="lf-li-search" style="display:none;">
                 <div class="lf-li-search-head"><i class="fab fa-instagram"></i> <strong>No Instagram URLs?</strong> Search Instagram and we build the list for you.</div>
@@ -1410,7 +1410,7 @@ body.sp-has-pick #creditCost{display:none !important;}
                     <select id="lfLiCount"><option value="25">25 profiles</option><option value="50" selected>50 profiles</option><option value="100">100 profiles</option><option value="200">200 profiles</option></select>
                     <button type="button" class="btn" id="lfLiBtn" onclick="lfLiSearchRun()"><i class="fas fa-search"></i> Find profiles</button>
                 </div>
-                <div class="lf-li-search-note" id="lfLiNote">1 credit per profile found, no Instagram account needed. The list then runs like an uploaded file.</div>
+                <div class="lf-li-search-note" id="lfLiNote">6 credits per profile found, no Instagram account needed. The list then runs like an uploaded file.</div>
             </div>
             <!-- Offered here rather than buried in a menu: this is the moment
                  someone is exporting a sheet, uploading it, and about to import
@@ -2268,6 +2268,9 @@ const dataConfigurations = {
     // CSV mapping and result tables work unchanged; insta/adapter.js answers them.
     lead_full_name: { label:"Enter Full Name + Company or City", placeholder:"e.g., Gary Vaynerchuk VaynerMedia, Melanie Perkins Canva", outputs:{linkedin_url:"Instagram Profile URL"} },
     linkedin_profile: { label:"Enter Instagram username or profile URL", placeholder:"e.g., glossier or instagram.com/glossier", outputs:{email:"Email Address",phone:"Phone Number",linkedin_info:"Instagram Profile Data"} },
+    // 31 Dec 2026: a business phone number -> its Instagram (edge fn insta-finder, action phone). The key is
+    // company_name only because the app treats it as plain text; insta/adapter.js answers it.
+    company_name: { label:"Enter a business phone number, with its country code", placeholder:"e.g., +1 212 254 2246", outputs:{linkedin_url:"Instagram Profile URL"} },
 };
 
 async function fetchWithTimeout(url, options={}, timeout=180000) {
@@ -3937,8 +3940,9 @@ function searchPickerCost(input, output) {
 // chosen inside the form ("I have: Name + company | Email"). One card per goal
 // instead of one card per input/output pair.
 const SEARCH_GOALS = [
-    { id: 'linkedin', title: 'Instagram account', icon: 'fab fa-instagram', sub: 'From a name + company or city', haves: [
+    { id: 'linkedin', title: 'Instagram account', icon: 'fab fa-instagram', sub: 'From a name + company, or a business phone number', haves: [
         { label: 'Name + company', pair: ['lead_full_name', 'linkedin_url'], example: ['Gary Vaynerchuk', 'VaynerMedia'] },
+        { label: 'Business phone number', pair: ['company_name', 'linkedin_url'], example: ['+1 212 254 2246'] },
     ]},
     { id: 'email', title: 'Email address', icon: 'fas fa-envelope', sub: 'From an Instagram username: contact button, bio, Linktree, website', haves: [
         { label: 'Instagram username', pair: ['linkedin_profile', 'email'], example: ['https://www.instagram.com/glossier/'] },
@@ -6577,6 +6581,32 @@ function checkAuth(){
             showAlert('Your enrichment is set up — select your CSV again to start.','warning');
         }
     },700);
+    // ?action=enrich_export: Export Leads hands over its list (lead-search.html,
+    // "Enrich this list", 31 Dec 2026). Same idea as clean_crm: pick the lookup
+    // the normal way (quickStartBulk), then put the CSV into the real file input.
+    else if(action==='enrich_export') setTimeout(()=>{
+        let csv=null, out=null;
+        try{
+            csv = sessionStorage.getItem('lf_export_csv'); out = sessionStorage.getItem('lf_export_out');
+            sessionStorage.removeItem('lf_export_csv'); sessionStorage.removeItem('lf_export_out');
+        }catch(e){}
+        if(['phone','linkedin_info','email'].indexOf(out) === -1) return;
+        try{ posthog.capture('export_enrich_landed',{output:out, had_file:!!csv}); }catch(e){}
+        try { if (typeof hideRouteChooser === 'function') hideRouteChooser(); } catch(e) {}
+        quickStartBulk('linkedin_profile', out);
+        if(!csv) return;
+        setTimeout(()=>{
+            try{
+                const input = document.getElementById('csvFile');
+                const dt = new DataTransfer();
+                dt.items.add(new File([csv], 'exported-leads.csv', { type:'text/csv' }));
+                input.files = dt.files;
+                input.dispatchEvent(new Event('change'));
+            }catch(e){
+                showAlert('Your enrichment is set up: select the CSV you downloaded from Export Leads to start.','warning');
+            }
+        },600);
+    },700);
     // ?action=sample / ?action=bulk: the bulk email's button. Opens list mode,
     // and with sample, loads the sample list so they can watch one run.
     else if(action==='sample' || action==='bulk') setTimeout(()=>{
@@ -7259,7 +7289,7 @@ async function lfLiSearchRun() {
         return;
     }
     try { posthog.capture('li_search_input_done', { profiles: urls.length, seconds: Math.round((Date.now() - t0) / 1000) }); } catch (e) {}
-    note.textContent = urls.length + ' profiles found (' + urls.length + ' credits). Check the list below, then run it.';
+    note.textContent = urls.length + ' profiles found (' + (urls.length * 6) + ' credits). Check the list below, then run it.';
     const q2 = v => '"' + String(v || '').replace(/"/g, '""') + '"';
     const csv = 'linkedin url,full name,job title,company,location\n' + (leads || []).filter(l => l.linkedin_url)
         .map(l => [l.linkedin_url, l.full_name, l.job_title, l.company, l.location].map(q2).join(',')).join('\n');
@@ -7928,7 +7958,7 @@ function showSavedPill(targetEl) {
     resultsSection.insertBefore(pill, resultsSection.firstChild);
 }
 
-const creditCosts={'lead_full_name_to_linkedin_url':6,'linkedin_profile_to_email':7,'linkedin_profile_to_phone':7,'linkedin_profile_to_linkedin_info':1,};
+const creditCosts={'lead_full_name_to_linkedin_url':6,'linkedin_profile_to_email':7,'linkedin_profile_to_phone':7,'linkedin_profile_to_linkedin_info':1,'company_name_to_linkedin_url':10,};
 // Instagram profile + email (8 Nov 2026): same table and CSV as "Instagram Profile Data", email always searched.
 function lfProfileOut(){ return currentOutputType === 'linkedin_info' || currentOutputType === 'profile_email'; }
 function getCreditCost(inputType,outputType){return creditCosts[generateCombinationType(inputType,outputType)]||1;}

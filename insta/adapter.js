@@ -9,6 +9,7 @@
 //                                        bio, Linktree, website)
 //   linkedin_profile_to_phone         -> username -> phone                    (edge fn, action contact, 7 credits if found)
 //   linkedin_profile_to_linkedin_info -> username -> profile card            (n8n instagram_profile_to_instagram_info, 1 credit)
+//   company_name_to_linkedin_url      -> business phone number -> Instagram  (edge fn, action phone, 10 credits if found)
 //
 // The pair keys stay the LinkedIn ones on purpose: that reuses the app's forms,
 // CSV column mapping and result tables as they are. docs/insta-finder.md.
@@ -86,6 +87,13 @@
                 return url ? respond(200, { result: url }) : respond(200, { result: '' });
             });
         }
+        if (type === 'company_name_to_linkedin_url') {
+            return fn({ action: 'phone', token: p.token, phone: String(p.input_data || '') }).then(function (x) {
+                if (x.status === 402) return credits403();
+                var url = x.data && x.data.instagram_url;
+                return respond(200, url ? { result: url, website: x.data.website || '' } : { result: '' });
+            });
+        }
         if (type === 'linkedin_profile_to_email' || type === 'linkedin_profile_to_phone') {
             var h = handleOf(p.input_data);
             if (!h) return respond(200, { result: '' });
@@ -117,14 +125,14 @@
     // (js/lf-ig-widget.js, instagram-email-finder.html) open that search pre-filled.
     try {
         var qp = new URLSearchParams(location.search), tool = qp.get('tool'), q = qp.get('q');
-        var pairs = { email: ['linkedin_profile', 'email'], phone: ['linkedin_profile', 'phone'], profile: ['linkedin_profile', 'linkedin_info'], name: ['lead_full_name', 'linkedin_url'] };
+        var pairs = { email: ['linkedin_profile', 'email'], phone: ['linkedin_profile', 'phone'], profile: ['linkedin_profile', 'linkedin_info'], name: ['lead_full_name', 'linkedin_url'], by_phone: ['company_name', 'linkedin_url'] };
         if (tool && tool === 'followers') location.replace('/insta-exports' + location.search);
         else if (tool && pairs[tool]) {
             var tries = 0, t = setInterval(function () {
                 if (typeof window.quickStart === 'function' && document.readyState === 'complete') {
                     clearInterval(t);
-                    var h = handleOf(q);
-                    window.quickStart(pairs[tool][0], pairs[tool][1], h ? 'https://www.instagram.com/' + h + '/' : undefined, undefined, false);
+                    var h = tool === 'by_phone' ? '' : handleOf(q);
+                    window.quickStart(pairs[tool][0], pairs[tool][1], tool === 'by_phone' ? (q || undefined) : (h ? 'https://www.instagram.com/' + h + '/' : undefined), undefined, false);
                 } else if (++tries > 40) clearInterval(t);
             }, 250);
         }

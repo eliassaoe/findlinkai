@@ -122,12 +122,16 @@ DATA_CONFIG = '''const dataConfigurations = {
     // CSV mapping and result tables work unchanged; insta/adapter.js answers them.
     lead_full_name: { label:"Enter Full Name + Company or City", placeholder:"e.g., Gary Vaynerchuk VaynerMedia, Melanie Perkins Canva", outputs:{linkedin_url:"Instagram Profile URL"} },
     linkedin_profile: { label:"Enter Instagram username or profile URL", placeholder:"e.g., glossier or instagram.com/glossier", outputs:{email:"Email Address",phone:"Phone Number",linkedin_info:"Instagram Profile Data"} },
+    // 31 Dec 2026: a business phone number -> its Instagram (edge fn insta-finder, action phone). The key is
+    // company_name only because the app treats it as plain text; insta/adapter.js answers it.
+    company_name: { label:"Enter a business phone number, with its country code", placeholder:"e.g., +1 212 254 2246", outputs:{linkedin_url:"Instagram Profile URL"} },
 };
 '''
 
 SEARCH_GOALS = '''const SEARCH_GOALS = [
-    { id: 'linkedin', title: 'Instagram account', icon: 'fab fa-instagram', sub: 'From a name + company or city', haves: [
+    { id: 'linkedin', title: 'Instagram account', icon: 'fab fa-instagram', sub: 'From a name + company, or a business phone number', haves: [
         { label: 'Name + company', pair: ['lead_full_name', 'linkedin_url'], example: ['Gary Vaynerchuk', 'VaynerMedia'] },
+        { label: 'Business phone number', pair: ['company_name', 'linkedin_url'], example: ['+1 212 254 2246'] },
     ]},
     { id: 'email', title: 'Email address', icon: 'fas fa-envelope', sub: 'From an Instagram username: contact button, bio, Linktree, website', haves: [
         { label: 'Instagram username', pair: ['linkedin_profile', 'email'], example: ['https://www.instagram.com/glossier/'] },
@@ -142,7 +146,7 @@ SEARCH_GOALS = '''const SEARCH_GOALS = [
 '''
 
 CREDIT_COSTS = ("const creditCosts={'lead_full_name_to_linkedin_url':6,'linkedin_profile_to_email':7,"
-                "'linkedin_profile_to_phone':7,'linkedin_profile_to_linkedin_info':1,};")
+                "'linkedin_profile_to_phone':7,'linkedin_profile_to_linkedin_info':1,'company_name_to_linkedin_url':10,};")
 
 EXPORTS_LINE = ('\'<div class="sp-more-wrap"><a class="sp-more-toggle" href="/insta-exports" style="text-decoration:none" '
                 'onclick="try{posthog.capture(\\\'insta_exports_link_clicked\\\')}catch(e){}"><span class="sp-more-plus">+</span> '

@@ -17,6 +17,7 @@
 //   list   {token}                    -> {runs, credits}
 //   name   {token, first_name, last_name, company?, location?} -> {instagram_url|null, credits_left}
 //   contact {token, username, want: 'email'|'phone'} -> {email, emails, phone, ...} (7 credits when found)
+//   phone  {token, phone} -> {instagram_url|null, website, method, credits_left} (10 credits when found)
 //
 // Public API (30 Dec 2026, docs: api-documentation.html#instagram): a body with
 // `type` + `input_data` and `Authorization: Bearer <API key>` (the key shown in
@@ -64,6 +65,106 @@ const NAME_COST = 6;
 // $0.005 per contact). Charged only when the asked-for contact is found.
 const CONTACT_COST = 7;
 const CONTACT_ACTOR = 'memo23~instagram-email-phone-scraper';
+// Phone number -> Instagram of a BUSINESS (31 Dec 2026, docs/insta-finder.md "Phone to Instagram").
+// Two Google pages for the number written the usual way (apidojo~google-search-scraper, $0.002 each,
+// ~3 s); candidates from the business's site and the Instagram / Facebook pages in the results, one
+// read (~$0.0026); else an Instagram account search on the business's name (3 rows, ~$0.008).
+// An account is kept only if its website is a site found for the number or its bio / contact shows
+// the number. Worst case ~$0.0146: 10 credits = $0.0495 at Professional (70%+), $0.098 at Starter (85%).
+// Instagram does not expose who owns a personal number, and we do not try to.
+const PHONE_COST = 10;
+const NOT_PROFILE = new Set(['p', 'reel', 'reels', 'tv', 'stories', 'explore', 'popular', 'channel', 'accounts', 'about', 'legal', 'developer', 'direct', 'sharer', 'share', 'web', 'instagram', 'oauth', 'tags', 'locations']);
+const DIRECTORY = /(^|\.)(google\.|yelp\.|tripadvisor\.|facebook\.com|instagram\.com|tiktok\.com|youtube\.com|linkedin\.com|x\.com|twitter\.com|pagesjaunes\.|yellowpages\.|bbb\.org|mapquest\.|foursquare\.|opentable\.|doordash\.|ubereats\.|grubhub\.|wikipedia\.|cash\.app|apple\.com|bing\.com|waze\.com|nymag\.com|timeout\.com|nyctourism\.com|wordpress\.com|blogspot\.|reddit\.com|pinterest\.)/i;
+
+export function phoneDigits(v: string) { return String(v || '').replace(/[^0-9+]/g, '').replace(/(?!^)\+/g, ''); }
+
+// The ways a business writes its own number on its site.
+export function phoneForms(typed: string): string[] {
+    const t = String(typed || '').trim().replace(/"/g, '');
+    let d = t.replace(/[^0-9]/g, '');
+    if (t.startsWith('00')) d = d.slice(2);
+    const forms = new Set<string>([t]);
+    const s = (t.startsWith('+') || t.startsWith('00')) ? splitCC(d) : (d.length === 10 && NANP.test(d) ? ['1', d] as [string, string] : null);
+    if (s) {
+        const [cc, nat] = s;
+        if (cc === '1') { forms.add(`${nat.slice(0, 3)}-${nat.slice(3, 6)}-${nat.slice(6)}`); forms.add(`(${nat.slice(0, 3)}) ${nat.slice(3, 6)}-${nat.slice(6)}`); }
+        else {
+            const n0 = '0' + nat;
+            forms.add(`+${cc} ${nat}`);
+            if (n0.length === 10) forms.add(n0.replace(/(\d{2})(?=\d)/g, '$1 ').trim());
+            forms.add(n0);
+        }
+    }
+    return [...forms].filter((f) => f.replace(/[^0-9]/g, '').length >= 7).slice(0, 4);
+}
+// The single form to search: how a business usually prints its number at home.
+export function phoneQuery(typed: string): string {
+    const f = phoneForms(typed);
+    const t = String(typed || '').trim().replace(/"/g, '');
+    const paren = f.find((x) => /^\(\d{3}\) \d{3}-\d{4}$/.test(x));
+    if (paren) return paren;
+    const spaced = f.find((x) => /^0\d( \d{2}){4}$/.test(x));
+    return spaced || f.find((x) => x.startsWith('0')) || t;
+}
+// Google country for the search, from the number's calling code (US when unknown).
+const CC_GL: Record<string, string> = { '1': 'us', '44': 'gb', '33': 'fr', '49': 'de', '34': 'es', '39': 'it', '31': 'nl', '32': 'be', '41': 'ch', '43': 'at',
+    '351': 'pt', '353': 'ie', '61': 'au', '64': 'nz', '971': 'ae', '966': 'sa', '91': 'in', '55': 'br', '52': 'mx', '27': 'za', '65': 'sg', '212': 'ma', '216': 'tn', '213': 'dz' };
+export function phoneCountry(typed: string): string {
+    const t = String(typed || '').trim();
+    let d = t.replace(/[^0-9]/g, '');
+    if (t.startsWith('00')) d = d.slice(2);
+    const s = (t.startsWith('+') || t.startsWith('00')) ? splitCC(d) : null;
+    return (s && CC_GL[s[0]]) || 'us';
+}
+// The business's name from its site's title in Google ("Katz's Delicatessen - Since 1888" -> "Katz's Delicatessen").
+export function nameFromTitle(t: string): string {
+    const n = String(t || '').split(/\s[-|–—:·]\s|\s\|\s?/)[0].replace(/\b(home|homepage|official site|welcome to)\b/gi, ' ')
+        .replace(/['’]/g, '').replace(/[!?.,:;\-+=*&%$#@/\\~^|<>()[\]{}"`]/g, ' ').replace(/\s+/g, ' ').trim();
+    return n.length >= 3 && n.length <= 60 ? n : '';
+}
+const hostOf = (u: string) => { try { return new URL(String(u)).hostname.replace(/^www\./, '').toLowerCase(); } catch { return ''; } };
+// Is this Instagram profile the business behind the number?
+export function profileMatches(p: any, digits: string, sites: string[]): boolean {
+    if (!p || !p.username) return false;
+    const last7 = String(digits).slice(-7);
+    const shown = [p.biography, p.businessPhoneNumber, p.contactPhoneNumber, p.public_phone_number].join(' ').replace(/[^0-9]/g, '');
+    if (last7.length === 7 && shown.includes(last7)) return true;
+    const ext = hostOf(p.externalUrl || p.external_url || '');
+    return !!ext && sites.some((s) => hostOf(s) === ext);
+}
+
+// Instagram profile handles linked from a page or a list of URLs, most frequent first.
+export function igHandlesIn(text: string): string[] {
+    const n = new Map<string, number>();
+    for (const m of String(text || '').matchAll(/instagram\.com\/([A-Za-z0-9._]{1,30})(?=[\/?"'#\s<]|$)/gi)) {
+        const h = m[1].toLowerCase().replace(/\.+$/, '');
+        if (!h || NOT_PROFILE.has(h)) continue;
+        n.set(h, (n.get(h) || 0) + 1);
+    }
+    return [...n.entries()].sort((a, b) => b[1] - a[1]).map((x) => x[0]);
+}
+
+// From Google results for the number: websites that are not directories (the business's own
+// site first), Instagram profiles listed, and Facebook pages (a business often uses the same
+// handle on both). Every candidate is checked against the public profile before it is used.
+export function pickFromSerp(results: any[]): { site: string | null; sites: string[]; direct: string | null; handles: string[] } {
+    const sites: string[] = [], ig: string[] = [], fb: string[] = [];
+    for (const r of results || []) {
+        const u = String(r && r.url || '');
+        let host = '';
+        try { host = new URL(u).hostname.replace(/^(www|m|web)\./, ''); } catch { continue; }
+        if (/instagram\.com$/i.test(host)) { const h = igHandlesIn(u)[0]; if (h && !ig.includes(h)) ig.push(h); continue; }
+        if (/facebook\.com$/i.test(host)) {
+            const m = new URL(u).pathname.match(/^\/([A-Za-z0-9.]{3,50})\/?$/);
+            const h = m ? m[1].toLowerCase().replace(/\./g, '') : '';
+            if (h && !['pages', 'profile', 'groups', 'events', 'people', 'watch', 'marketplace', 'sharer'].includes(h) && !fb.includes(h)) fb.push(h);
+            continue;
+        }
+        const o = new URL(u).origin + '/';
+        if (!DIRECTORY.test(host) && !sites.includes(o) && sites.length < 3) sites.push(o);
+    }
+    return { site: sites[0] || null, sites, direct: ig[0] || null, handles: [...ig, ...fb.filter((h) => !ig.includes(h))].slice(0, 4) };
+}
 
 function handleOf(v: string) {
     v = String(v || '').trim();
@@ -597,6 +698,59 @@ async function contact(token: string, b: any) {
 }
 
 
+async function phoneLookup(token: string, b: any) {
+    const user = await getUser(token);
+    if (!user) return json({ error: 'Sign in again: your session was not recognised.' }, 401);
+    const typed = String(b.phone || '').trim().slice(0, 40);
+    const digits = phoneDigits(typed).replace(/^\+/, '');
+    if (digits.length < 7 || digits.length > 15) return json({ error: 'Enter a phone number with its country code, like +1 212 254 2246.' }, 400);
+    if ((Number(user.credits) || 0) < PHONE_COST) return json({ error: 'insufficient_credits', credits: Number(user.credits) || 0, needed: PHONE_COST }, 402);
+    let results: any[] = [];
+    try {
+        // Two Google pages in one run ($0.002 each): the number alone (the business's site), and the
+        // number with instagram OR facebook (its social pages).
+        const q = `"${phoneQuery(typed)}"`;
+        const r = await apify(`/acts/apidojo~google-search-scraper/run-sync-get-dataset-items?timeout=45&maxTotalChargeUsd=0.05`, {
+            method: 'POST', body: JSON.stringify({ searchTerms: [q, `${q} instagram OR facebook`], countryCode: phoneCountry(typed), maxItems: 20 }) });
+        const arr = r.ok ? await r.json() : [];
+        results = (Array.isArray(arr) ? arr : []).filter((x: any) => x && x.link).map((x: any) => ({ url: x.link, title: x.title || '' }));
+    } catch { /* nothing found */ }
+    const { sites, handles } = pickFromSerp(results);
+    // Candidates: the Instagram linked from a site that shows the number (when the site lets a
+    // plain fetch in), then Instagram profiles and Facebook handles from the results.
+    const cands: string[] = [];
+    for (const u of sites) {
+        const html = await getText(u);
+        if (html && html.replace(/[^0-9]/g, '').includes(digits.slice(-7))) for (const c of igHandlesIn(html).slice(0, 1)) if (!cands.includes(c)) cands.push(c);
+    }
+    for (const c of handles) if (!cands.includes(c)) cands.push(c);
+    // One public profile read (~$0.0026). Kept only if the account's website is one of the sites
+    // found for this number, or its bio / contact shows the number.
+    let h = '', method = '';
+    if (cands.length) {
+        const p = await profileOf(cands[0]);
+        if (profileMatches(p, digits, sites)) { h = p.username.toLowerCase(); method = profileMatches(p, digits, []) ? 'phone_on_profile' : 'website_match'; }
+    }
+    // Else: search Instagram for the business's name and keep the account that links its site.
+    const site = sites[0] || null;
+    const siteRow = results.find((r: any) => site && hostOf(r.url) === hostOf(site));
+    const bizName = nameFromTitle(siteRow ? siteRow.title : '');
+    if (!h && bizName) {
+        try {
+            const r = await apify(`/acts/apify~instagram-search-scraper/run-sync-get-dataset-items?timeout=60&maxTotalChargeUsd=0.05`, {
+                method: 'POST', body: JSON.stringify({ search: bizName, searchType: 'user', searchLimit: 3 }) });
+            const rows = r.ok ? await r.json() : [];
+            for (const it of Array.isArray(rows) ? rows : []) {
+                if (profileMatches({ ...it, username: it.username }, digits, sites)) { h = String(it.username).toLowerCase(); method = 'name_search'; break; }
+            }
+        } catch { /* nothing */ }
+    }
+    if (!h) return json({ instagram_url: null, website: site, credits_left: Number(user.credits) || 0 });
+    const left = await addCredits(token, -PHONE_COST);
+    await history(token, 'phone_to_instagram_url', typed, `https://www.instagram.com/${h}/`, PHONE_COST);
+    return json({ instagram_url: `https://www.instagram.com/${h}/`, website: site, method, credits_left: left });
+}
+
 // ---- Public API ----
 // The app's API key is the account token, each character +7 in hex, joined by 'Z'
 // (lfApiKey() in app.html). n8n decodes it the same way.
@@ -610,6 +764,7 @@ export const INSTA_API_TYPES: Record<string, { kind?: string; cost: string; inpu
     instagram_profile_to_email: { cost: '7 credits when an email is found, 0 on a miss', input: 'Instagram username or profile URL' },
     instagram_profile_to_phone: { cost: '7 credits when a phone is found, 0 on a miss', input: 'Instagram username or profile URL' },
     lead_full_name_to_instagram_url: { cost: '6 credits when found, 0 on a miss', input: 'Full name, e.g. "Gary Vaynerchuk" (optional company, location)' },
+    phone_to_instagram_url: { cost: '10 credits when found, 0 on a miss', input: 'Business phone number with country code, e.g. "+1 212 254 2246"' },
     instagram_profile_to_followers: { kind: 'followers', cost: '0.5 credit per account returned', input: 'Instagram username or profile URL' },
     instagram_profile_to_following: { kind: 'following', cost: '0.5 credit per account returned', input: 'Instagram username or profile URL' },
     instagram_post_to_likers: { kind: 'likers', cost: '1 credit per account returned', input: 'Instagram post or reel URL' },
@@ -665,6 +820,10 @@ async function apiCall(key: string, b: any) {
         return out(await nameLookup(token, q), (d) => ({ status: d.instagram_url ? 'success' : 'not_found', result: { instagram_url: d.instagram_url },
             credits_used: d.instagram_url ? NAME_COST : 0, credits_left: d.credits_left }));
     }
+    if (type === 'phone_to_instagram_url') {
+        return out(await phoneLookup(token, { phone: String(input) }), (d) => ({ status: d.instagram_url ? 'success' : 'not_found',
+            result: { instagram_url: d.instagram_url, website: d.website, method: d.method }, credits_used: d.instagram_url ? PHONE_COST : 0, credits_left: d.credits_left }));
+    }
     if (type === 'instagram_export_status') {
         return out(await status(token, String(input)), (d) => ({ status: d.status === 'done' ? 'success' : d.status === 'running' ? 'processing' : d.status,
             job_id: d.id, kind: d.kind, target: d.target, items_count: d.items_count, max_results: d.max_items, credits_used: d.credits_charged,
@@ -692,6 +851,7 @@ Deno.serve(async (req) => {
         if (body.action === 'list') return await list(token);
         if (body.action === 'name') return await nameLookup(token, body);
         if (body.action === 'contact') return await contact(token, body);
+        if (body.action === 'phone') return await phoneLookup(token, body);
         return json({ error: 'unknown action' }, 400);
     } catch (e) {
         return json({ error: 'Something went wrong. Try again in a minute.', detail: String(e).slice(0, 200) }, 500);

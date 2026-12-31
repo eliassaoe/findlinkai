@@ -47,13 +47,14 @@ PAGES = [
         tool_html=widget("details"),
         script=WIDGET_JS,
         sections=[
-            ("Four ways to find an Instagram account", """
+            ("Five ways to find an Instagram account", """
       <div class="tbl-wrap"><table>
         <thead><tr><th>You have</th><th>Use</th><th>Cost</th></tr></thead>
         <tbody>
           <tr><td>A person's name (and their company or city)</td><td><a href="https://linkfinderai.com/instagram-profile-url-finder">Instagram profile finder</a>: returns their profile URL</td><td>6 credits per account found</td></tr>
           <tr><td>A topic or a niche (<em>yoga studio miami</em>)</td><td><a href="https://linkfinderai.com/instagram-keyword-search">Instagram keyword search</a>: the accounts matching it, as a list</td><td>3 credits per account</td></tr>
           <tr><td>A hashtag</td><td><a href="https://linkfinderai.com/instagram-hashtag-scraper">Instagram hashtag scraper</a>: accounts posting under it</td><td>3 credits per account</td></tr>
+          <tr><td>A business phone number</td><td><a href="https://linkfinderai.com/find-instagram-by-phone-number">Find Instagram by phone number</a>: the business's checked account</td><td>10 credits per account found</td></tr>
           <tr><td>A username or a profile link</td><td>The box above, or <a href="https://linkfinderai.com/instagram-username-search">Instagram username search</a></td><td>1 credit (first one free)</td></tr>
         </tbody></table></div>"""),
             ("From an account to a contact", """
@@ -299,5 +300,44 @@ PAGES = [
             ("ai-lead-finder", "AI lead finder", "New leads from one sentence"),
         ],
         cta=("Enrich your list of companies", "Upload company names, add the columns you need. Free account, no card."),
+    ),
+    dict(
+        slug="find-instagram-by-phone-number",
+        title="Find Instagram by Phone Number: Business Account Lookup",
+        description="Find the Instagram account of a business from its phone number. We match the number to the business, then check the account links its site. 10 credits.",
+        h1="Find an Instagram Account by Phone Number",
+        crumb="Find Instagram by Phone Number",
+        subtitle="Enter a business phone number and get the Instagram account of the business behind it. Every result is checked before you pay: the account must link the business's website or show the number.",
+        checks=[
+            "Business phone number in, Instagram profile out",
+            "Checked: the account links the business's website, or shows the number",
+            "10 credits when an account is found, nothing when not",
+            "Works on a whole list of numbers (CSV)",
+        ],
+        actions=[("Look up a number free", f"{S}/insta-finder?tool=by_phone"), ("Find Instagram by name", f"{S}/instagram-profile-url-finder")],
+        card_note="This finds businesses: shops, restaurants, studios, agencies. It does not find who owns a personal mobile number, and nothing does that legitimately.",
+        sections=[
+            ("How it works", """
+      <ol>
+        <li>We search the number the way businesses print it, for example <em>(212) 254-2246</em>, and find the business it belongs to: its website and its social pages.</li>
+        <li>We look for the business's Instagram account: the link on its site, the profile in the search results, or the account with its name.</li>
+        <li>We check the account before returning it: its website must be the business's site, or its bio or contact button must show the number. If nothing passes, you get no result and pay nothing.</li>
+      </ol>
+      <p>Example: <em>+1 212 254 2246</em> returns <strong>instagram.com/katzsdeli</strong>, the account of Katz's Delicatessen in New York, because it links katzsdelicatessen.com, the site that lists that number.</p>"""),
+            ("Personal numbers", """
+      <p>Instagram does not publish which account a personal number belongs to, and tools that claim to tell you rely on leaked data or on abusing the password-reset page. InstaFinder AI does neither. If a person shows their number in their own bio, the lookup can find it; otherwise it returns nothing.</p>
+      <p>Know the person's name instead? The <a href="https://linkfinderai.com/instagram-profile-url-finder">Instagram profile finder</a> searches by name and company or city.</p>"""),
+            ("Then get the contacts", """
+      <p>Once you have the account, <a href="https://linkfinderai.com/insta-finder">InstaFinder AI</a> adds its public email (contact button, bio, link-in-bio page, website) for 7 credits per email found, or the full profile for 1 credit. For a list of numbers, upload a CSV: every row is checked the same way.</p>"""),
+        ],
+        faq=[
+            ("Can I find someone's Instagram with their phone number?", "For a business, usually yes: the number leads to the business and its account. For a private person, only if they show the number on their own profile. Nothing legitimate reveals who owns a personal number."),
+            ("How much does it cost?", "10 credits when an account is found and checked, nothing when not. A free account comes with credits to try it."),
+            ("Which countries work?", "Any country, as long as you include the country code (for example +44 or +33). The search is run in that country's Google."),
+            ("How do I know the result is right?", "Each account is checked before it is returned: it must link the website found for the number, or show the number in its bio or contact button."),
+            ("Can I look up a list of numbers?", "Yes. Upload a CSV in InstaFinder AI and pick the phone column."),
+        ],
+        related=related("find-instagram-by-phone-number"),
+        cta=("Turn a list of business numbers into Instagram accounts", "Upload your numbers, get the checked accounts. Free account, no card."),
     ),
 ]

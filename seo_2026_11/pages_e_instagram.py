@@ -62,6 +62,7 @@ IG_RELATED = [
     ("instagram-finder", "Instagram finder", "Find accounts by name, keyword or username"),
     ("instagram-scraper", "Instagram scraper", "Every Instagram export in one place"),
     ("instagram-keyword-search", "Instagram keyword search", "Accounts matching a keyword, as CSV"),
+    ("find-instagram-by-phone-number", "Find Instagram by phone number", "The account behind a business number"),
 ]
 
 
