@@ -241,3 +241,23 @@ returns no email. Turn off per clone with `state.explee_email_fallback = false`.
 (62%), P'tit Logiciel 6/19 (32%), vs ~40% before. Leads already marked `no_email` before v7 were not retried.
 `daily_target` set to 500 on both clones to front-load the searches; the budget caps the spend (ISB 1,800, P'tit
 Logiciel 700). Set it back to 40 / 16 once `budget_credits` reaches 0.
+
+### 1 Jan 2027, 12:00 — every mailbox assigned, tracking on, Omlod added
+
+| Instantly campaign | Boxes | Emails/day |
+|---|---|---|
+| ISB industriel `d8334118…` | 20 energy domains + linkfinderai-with/-outbound/-sales (12) + 5 Google DFY (knitemboldennook) = 37 | 495 |
+| Omlod TISAX `34554990-78be-4da1-bbcd-26d8ba55a5d5` | linkfinderai-contact/-partnerships/-team/-marketing = 15 | 150 |
+| P'tit Logiciel `734f4504…` | agenceiacleenmain + unlimited-leads = 8 | 80 |
+
+All 60 boxes are used (owner: "il faut que tous les emails soient utilisés"; this overrides the 11:00 rule of
+keeping linkfinderai-* off client campaigns). Open tracking ON and text-only OFF on all three (owner: track
+everything for the first two weeks, then remove). Link tracking off (the emails have no links). Schedule Mon–Fri
+08:00–17:00 Paris.
+
+- `ptitlog-devis` `max_words` 60 → 70: the brief asks for 40–65 words, so most drafts failed the check.
+- Prescient not created: the `prescient-ecoles` clone had Swiss cantons in `company_filters.geo_subdivision` (removed),
+  but even on France the search returns universities and foundations (3 of 20 usable); `prescient-dtc` returns 1
+  person (exhausted after 10,963 Explee sends). Both disarmed. Follow-ups for écoles are approved (agenda line
+  replaced). Needs the Explee campaign's own lead pool or another source.
+- ~45% of found emails fail BounceVerify (`bad_email`, mostly catch-all domains): the largest loss in the pipe.
