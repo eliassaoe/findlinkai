@@ -6611,6 +6611,14 @@ function checkAuth(){
         try { if (typeof hideRouteChooser === 'function') hideRouteChooser(); } catch(e) {}
         if (typeof switchMode === 'function') switchMode('bulk', 'email_' + action);
         if (action === 'sample' && typeof useSampleCsv === 'function') setTimeout(()=>useSampleCsv(), 200);
+        // 1 Jan 2027: the next-use-case email names the lookup the person already runs one at a time
+        // (?action=bulk&pair=input__output), so the list opens on that lookup (workers/next-use-case).
+        const pm = /^([a-z_]{3,40})__([a-z_]{3,40})$/.exec(p.get('pair') || '');
+        if (action === 'bulk' && pm && typeof quickStartBulk === 'function') setTimeout(()=>quickStartBulk(pm[1], pm[2]), 250);
+    },600);
+    else if(action==='api') setTimeout(()=>{
+        try { posthog.capture('api_email_landed', { from: p.get('from') || '' }); } catch(e) {}
+        if (typeof navigateToPage === 'function') navigateToPage('api');
     },600);
     else if(action==='tasks') setTimeout(()=>{
         try { posthog.capture('tasks_email_landed'); } catch(e) {}
