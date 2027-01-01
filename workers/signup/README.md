@@ -205,3 +205,19 @@ Long-term fix: store an immutable `signup_tier` on the account at signup and tes
   email signup, to agree with ChatGPT before deploying. No change made.
 - Checkout from outside the allowlist: 2 users reached checkout, 1 payment succeeded, 1 failed (country approximated
   from PostHog GeoIP). Too early to read; next review 20 Dec (activation).
+
+## 1 Jan 2027: 0 free credits for India and the other low-conversion countries (owner)
+
+Owner: "for India give very little if not zero ... they are not going to pay anyway". Live state before the change
+(read from Cloudflare 1 Jan 2027): India signs up paid-only with `OUTSIDE_ALLOWLIST_CREDITS = 25` (raised from 0 on
+13 Dec so people could test); every other country outside `ALLOWED_COUNTRIES` also gets 25. Note: `worker.js` in this
+folder is older than the live Worker (no allowlist yet); the live code is the reference.
+
+One-line change in the dashboard editor (`linkfinderai-sign-up`), on the `const startingCredits =` line, prefix:
+
+```js
+const startingCredits = LOW_CONVERSION_COUNTRIES.has(country) ? 0 : (PAID_ONLY_COUNTRIES.has(country) || ...
+```
+
+`LOW_CONVERSION_COUNTRIES` is IN, PK, NG, BD, EG (55% of signups, 5% of revenue over 16 weeks in 2026). The other
+countries outside the allowlist keep 25. Rollback: remove the prefix. Existing accounts are not touched.
