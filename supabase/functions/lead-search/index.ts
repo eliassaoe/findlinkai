@@ -26,7 +26,7 @@
 //   preview_auto {input, page}     -> tool pages, no account: a few real profiles from a Sales Navigator
 //                                  link (10, no email), a LinkedIn search link or a sentence (5 each)
 
-import { buildInput, mapLead, hasEmail, maxUsdFor, KINDS, chargeFor, SALESNAV_ACTOR, buildSalesNav, mapSalesNav, maxUsdSalesNav, EMAIL_ACTOR, buildEmailInput, maxUsdEmails, mergeEmails, classifyInput, AI_SYSTEM, criteriaFromAi, buildSalesNavPreview, SNPREVIEW_PER_DAY } from './map.js';
+import { buildInput, mapLead, hasEmail, maxUsdFor, KINDS, chargeFor, SALESNAV_ACTOR, buildSalesNav, mapSalesNav, maxUsdSalesNav, EMAIL_ACTOR, buildEmailInput, maxUsdEmails, mergeEmails, classifyInput, AI_SYSTEM, criteriaFromAi, buildSalesNavPreview, SNPREVIEW_PER_DAY, TOOLPAGE_PREVIEW_PER_DAY, TOOLPAGE_PREVIEW_PER_IP } from './map.js';
 
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!;
 const SERVICE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
@@ -172,6 +172,15 @@ async function start(token: string, criteria: any, kind = 'leads') {
         if (kind === 'snpreview' && await countRuns(`user_token=like.anon:*&criteria->>_kind=eq.snpreview&created_at=gte.${day.toISOString()}`) >= SNPREVIEW_PER_DAY) {
             return json({ error: 'limit_day' }, 429);
         }
+        // Tool pages (criteria.page set): one preview per visitor a day, and a small daily budget of their own.
+        if (criteria && criteria.page) {
+            if (await countRuns(`user_token=eq.${encodeURIComponent(token)}&criteria->>page=not.is.null&created_at=gte.${since}`) >= TOOLPAGE_PREVIEW_PER_IP) {
+                return json({ error: 'limit_ip' }, 429);
+            }
+            if (kind === 'preview' && await countRuns(`user_token=like.anon:*&criteria->>_kind=eq.preview&criteria->>page=not.is.null&created_at=gte.${day.toISOString()}`) >= TOOLPAGE_PREVIEW_PER_DAY) {
+                return json({ error: 'limit_day' }, 429);
+            }
+        }
     }
     const built = kind === 'salesnav' ? buildSalesNav(criteria, K.max) : kind === 'snpreview' ? buildSalesNavPreview(criteria) : buildInput(criteria, K.withEmails, K.max);
     if ('error' in built) return json({ error: built.error }, 400);
@@ -278,7 +287,7 @@ async function previewAuto(req: Request, body: any) {
     const c = classifyInput(body.input);
     if ('error' in c) return json({ error: c.error }, 400);
     const ip = await ipKey(req);
-    const page = String(body.page || '').replace(/[^a-z0-9-]/g, '').slice(0, 60);
+    const page = String(body.page || '').replace(/[^a-z0-9-]/g, '').slice(0, 60) || 'tool-page';
     if (c.kind === 'salesnav') return await start(ip, { url: c.url, source: 'salesnav_url', page }, 'snpreview');
     if (c.kind === 'leads') return await start(ip, { ...c.criteria, maxItems: 5, source: 'linkedin_url', page }, 'preview');
     let crit: any;

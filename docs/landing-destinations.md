@@ -23,6 +23,7 @@ visitor lands.
 ## Live previews on the Export Leads tool pages
 `lead-search` action `preview_auto {input, page}`: a Sales Navigator link shows 10 real profiles
 (`snpreview`, step 1 only, ~$0.13), a LinkedIn search link or a sentence 5 (`preview`). No emails,
-no account, nothing billed. Caps: 2 previews per IP per day (shared with /liste-gratuite), 60
-anonymous runs a day, 30 Sales Navigator previews a day. Events: `tool_page_preview_started`,
+no account, nothing billed. Caps (owner, 1 Jan 2027: at most ~$2 a day): 1 tool-page preview per visitor
+a day, 10 Sales Navigator previews a day (~$1.30), 5 sentence / LinkedIn-link previews a day (~$0.75);
+the older caps still apply (2 per IP a day with /liste-gratuite, 60 anonymous runs a day). Events: `tool_page_preview_started`,
 `tool_page_preview_shown`, `tool_page_preview_limited`, `tool_page_signup_clicked`.

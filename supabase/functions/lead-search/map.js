@@ -122,10 +122,14 @@ export const KINDS = {
     salesnav: { withEmails: true, reservePer: SN_WITH_EMAIL, max: 1000, direct: true },
     preview: { withEmails: false, reservePer: 0, max: 50 },
     // 1 Jan 2027: the Sales Navigator tool pages show a few real profiles before signup.
-    // Anonymous, free, step 1 only (no emails), 10 profiles, ~$0.13 a run; capped per IP and per day.
+    // Anonymous, free, step 1 only (no emails), 10 profiles, ~$0.13 a run; capped per IP and per day (below).
     snpreview: { withEmails: false, reservePer: 0, max: 10, direct: true },
 };
-export const SNPREVIEW_PER_DAY = 30;
+// Owner, 1 Jan 2027: tool-page previews cost at most ~$2 a day in all.
+// 10 Sales Navigator previews (~$0.13 each) + 5 sentence / LinkedIn-link previews (~$0.15 each), 1 per visitor a day.
+export const SNPREVIEW_PER_DAY = 10;
+export const TOOLPAGE_PREVIEW_PER_DAY = 5;
+export const TOOLPAGE_PREVIEW_PER_IP = 1;
 export function buildSalesNavPreview(c) {
     const url = s(c && c.url);
     if (!SN_URL.test(url)) return { error: 'Paste a Sales Navigator people search link: it starts with https://www.linkedin.com/sales/search/people' };
