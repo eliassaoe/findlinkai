@@ -1037,3 +1037,19 @@ Owner wants paid list placements to be a real revenue line: $2,000–5,000. Pric
   in `resources/linkedin-scraping-claude-ai.html` (hand-made page), dofollow.
 - Theirs (pending): `/linkedin-url-finder`, anchor "LinkedIn profile finder", from their post about an AI agent that
   researches new sales leads. Reply sent in the MentionAgent thread asking for the URL once live.
+
+## 1 Jan 2027, ~16:30 Paris — MentionAgent widened (owner: "on n'envoie plus que 1 email par jour")
+State found: 1/40 sent today, last 5 runs made 0–2 drafts each, 4,690 keywords. No DR/traffic filter exists in the
+UI any more: targeting is the free-text "Who to target" box (max 600 characters) + keywords + profile.
+- Who to target (rewritten, 588 chars): roundups / comparisons / alternatives / how-tos where LinkFinder AI or Insta Finder
+  AI can be an entry, LinkedIn side (email finders, scrapers, Sales Navigator export and alternatives, lead finders,
+  B2B lead generation, phone finders, reverse email lookup) and Instagram side (scrapers, follower / likes / comments
+  export, Instagram email and phone finders, influencer search and outreach); B2B sales, cold email, growth, social media
+  marketing, CRM, recruiting, automation; "small blogs are fine if real and on topic".
+- Profile: niche "Lead generation and contact data: LinkedIn, Sales Navigator and Instagram" (was "B2B data enrichment
+  API"); competitors + Kaspr, Evaboot, Apify, Modash, IGLeads, Inflact, Snov.io, RocketReach; differentiator rewritten
+  (exports from a sentence / LinkedIn search / Sales Navigator link, Insta Finder AI exports, pay per result).
+  The 3 new audiences did not save (retry by hand: brands looking for influencers, Instagram marketers, Sales Navigator users).
+- Keywords 4,690 → 5,029: 100 hand-written (Instagram export / email / phone, influencer search, Sales Navigator, lead
+  finders, phone and email finders, social media lead gen) + "Suggest new" on 6 topics.
+Re-check in 2 days: sent per day should climb back toward 40.
