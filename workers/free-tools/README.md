@@ -12,7 +12,7 @@ connector.
   cap and no site-wide cap. One IP could run ~480 lookups a day on each tool.
 - If the `RATE_LIMIT_KV` binding is missing, the worker allowed everything.
 
-## Fix (owner pastes in Cloudflare)
+## Fix (live 2 Jan 2027, versions b8660ac4 then cad62b86)
 Three constants plus a block at the top of `fetch`, before forwarding:
 - `FREE_PER_IP_PER_DAY = 1`: one lookup per IP per day, all free tools together;
 - `FREE_GLOBAL_PER_DAY = 150`: site-wide ceiling per day;
@@ -20,8 +20,16 @@ Three constants plus a block at the top of `fetch`, before forwarding:
 - no `RATE_LIMIT_KV` binding → 503 (fails closed).
 Over the limit the worker answers 429 `free_limit` with "Create a free account to continue"; the pages already
 show their signup gate on an error. Keys: `free:ip:<ip>:<day>`, `free:all:<day>` (TTL 25 h).
-Check after pasting: Settings → Bindings shows `RATE_LIMIT_KV`; a second lookup from the same browser in
+Exception: `website_email_extractor` with a `token` (the website-email step of `/insta-exports` for signed-in
+users) is not capped and not counted. Checked live: 1st call 200, 2nd from the same browser 429.
+Side effect: the upload preview (`js/lf-upload-preview.js`, 3 sample rows sent as `is_bulk`) now gets 403,
+so the sample rows show locked.
+Check: Settings → Bindings shows `RATE_LIMIT_KV`; a second lookup from the same browser in
 incognito returns 429.
 Rollback: set `FREE_PER_IP_PER_DAY` back to a high number.
 
 Signed-up users are not affected: the app calls its own worker with credits.
+
+## Signup credits (linkfinderai-sign-up, live 2 Jan 2027, version 7d982d7d)
+`OUTSIDE_ALLOWLIST_CREDITS = 0` (was 25) and `PAID_ONLY_COUNTRY_CREDITS = 5` for India (`PAID_ONLY_COUNTRIES`).
+High-value allowlist countries keep 50. Rollback: 25 and drop the India branch in `startingCredits`.
