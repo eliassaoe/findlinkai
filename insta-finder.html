@@ -2484,6 +2484,8 @@ function renderPlansGrid() {
 
     // NEW: PAYG branch — render credit packs instead of subscription plans
     if (billingMode === 'payg') {
+        const gl = document.getElementById('annualGuaranteeLine');
+        if (gl) gl.style.display = 'none';
         grid.innerHTML = renderPaygCards();
         return;
     }
