@@ -205,3 +205,18 @@ Notes:
 - All clones disarmed again (budget 0). ISB Santé left aside (owner: industrial first).
 - Volume reference: 55 boxes × 10/day ≈ 550 emails/day; with 5 emails per lead, ~100 new leads/day in total.
   ~4.3 Explee credits (~$0.043) per sendable lead → ~100 leads/day ≈ 430 credits/day.
+
+### 1 Jan 2027, 10:00 — owner's campaign list and first quality read
+
+Owner's list for Instantly: P'tit Logiciel "Fabrication à la commande sur devis" (278496, ~$22 per hot reply on Explee),
+Prescient "DTC nutrition & beauté" (187263) + "Écoles & formation" (187262, clone `prescient-ecoles` prepared today),
+ISB industriel (`isb-pme`) + ISB santé (`isb-sante`). Omlod not in the list.
+
+- `people_filters.geo` was null on every clone: the search returned people anywhere. Copied from `company_filters.geo_include`.
+- Test searches, 20 people: `isb-pme` and `ptitlog-devis` on target (French decision makers of the right companies).
+  `isb-sante` returned national groups and public hospitals (Almaviva, AÉSIO, UGECAM, CH du Belvédère) although the
+  brief excludes them; `prescient-ecoles` returned only Swiss results, incl. a university and an NGO; `prescient-dtc`
+  returned 0. These three are disarmed until their filters are tightened.
+- Find rate (LinkFinder n8n, `linkedin_profile_to_email`): ~49% of people with a LinkedIn, ~40% of all searched.
+- Open question: does `/autogtm/campaigns/{id}/leads` also return pool leads Explee never emailed? If so they are in the
+  exclusion list today, and they could instead be imported directly (same targeting, no search cost).
