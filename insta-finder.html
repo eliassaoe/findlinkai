@@ -2523,6 +2523,8 @@ function renderPlansGrid() {
     if (billingMode === 'payg') {
         const gl = document.getElementById('annualGuaranteeLine');
         if (gl) gl.style.display = 'none';
+        const ne = document.getElementById('paygNeverExpireBanner');
+        if (ne) ne.style.display = 'none';
         grid.innerHTML = renderPaygCards();
         return;
     }
@@ -2828,7 +2830,7 @@ function renderPaygCards() {
         +   '<div class="lfc-note">Same lookups every month? A monthly plan costs less per credit.</div>'
         + '</div>'
         + '</div>';
-    setTimeout(lfCreditSliderUpdate, 0);
+    setTimeout(function () { const r = document.getElementById('lfCreditRange'); if (r) r.value = String(start); lfCreditSliderUpdate(); }, 0);
     // 1 Jan 2027 (owner): the slider replaces the three pack cards (same prices at 2,000 / 5,000 / 15,000).
     // The old pack products and proceedToPaygCheckout() stay: emails already sent link to them (?plan=payg_*).
     void packs;
