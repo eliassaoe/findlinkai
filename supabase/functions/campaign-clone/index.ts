@@ -261,8 +261,8 @@ async function find(c: any, n: number) {
   const acc = (await db(`linkfinderai_users?email=eq.${encodeURIComponent(accEmail)}&select=token`))[0];
   if (!acc?.token) throw new Error("account not found");
   // Leads with a LinkedIn URL first; then people Explee gave without one: name + company -> LinkedIn (1 credit) -> email.
-  let batch: any[] = await db(`clone_leads?clone_id=eq.${encodeURIComponent(c.id)}&stage=eq.new&select=id,linkedin_url&order=created_at&limit=${n}`);
-  if (!batch.length) batch = await db(`clone_leads?clone_id=eq.${encodeURIComponent(c.id)}&stage=eq.no_linkedin&company_name=not.is.null&select=id,first_name,last_name,company_name&order=created_at&limit=${n}`);
+  let batch: any[] = await db(`clone_leads?clone_id=eq.${encodeURIComponent(c.id)}&stage=eq.new&select=id,linkedin_url,first_name,last_name,company_name,company_domain&order=created_at&limit=${n}`);
+  if (!batch.length) batch = await db(`clone_leads?clone_id=eq.${encodeURIComponent(c.id)}&stage=eq.no_linkedin&company_name=not.is.null&select=id,first_name,last_name,company_name,company_domain&order=created_at&limit=${n}`);
   if (!batch.length) return { picked: 0 };
   await setStage(batch.map((l) => l.id), { stage: "finding" });
   const call = async (type: string, input: string) => {
@@ -282,6 +282,14 @@ async function find(c: any, n: number) {
       }
       if (li) email = pickEmail(await call("linkedin_profile_to_email", li));
     } catch (e) { err = String((e as Error).message).slice(0, 80); }
+    // Fallback (1 Jan 2027): LinkFinder found nothing -> Explee basic email from name + company domain,
+    // 1.5 credits charged only when found (~50% of the misses). Off with state.explee_email_fallback = false.
+    if (!email && c.state.explee_email_fallback !== false && l.first_name && l.last_name && l.company_domain) {
+      try {
+        const r = await ex("POST", "/enrich/email", { first_name: l.first_name, last_name: l.last_name, company_domain: l.company_domain, preset: "basic" });
+        if (r?.email && /@/.test(r.email)) { email = String(r.email).toLowerCase(); err = null; }
+      } catch (_) { /* keep LinkFinder's result */ }
+    }
     await setStage([l.id], email ? { stage: "email_found", email, error: null } : { stage: err ? "find_error" : (li ? "no_email" : "no_linkedin_found"), error: err });
   };
   // @ts-ignore EdgeRuntime is provided by Supabase
