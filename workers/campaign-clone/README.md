@@ -269,3 +269,24 @@ They had not stopped, they were slow: the cron pushes only what is `written`, an
 Logiciel) and 50 (ISB), `write_failed` put back to `verified`, manual `write` n=40 runs: ISB 211 → 310 pushed and
 P'tit Logiciel 76 → 119 in 5 minutes. P'tit Logiciel had run out of budget (+300). Omlod TISAX: Explee returns 0 new
 people (the segment is exhausted after 71 pushed); its 15 boxes need another Omlod segment (HDS 565702, NIS2 Lux 576232).
+
+### 1 Jan 2027, 13:15 — five client campaigns, a fifth of the boxes each (owner)
+
+| Clone(s) | Instantly campaign | Boxes (12 each) | Emails/day |
+|---|---|---|---|
+| `isb-pme` | `d8334118…` ISB industriel | chaleurconseil, ecoatelierpro, thermaexpertise | 145 |
+| `isb-sante` | `a2dd65c8-c260-419f-9978-4a9b36a1ad60` ISB santé | atelierthermo, renovsolis, linkfinderai-sales | 145 |
+| `ptitlog-devis` | `734f4504…` | agenceiacleenmain, unlimited-leads, linkfinderai-outbound | 145 |
+| `omlod-hds` (+ `omlod-tisax-hiring`, exhausted, 50/day) | `a8b14aa2-2094-403e-9b74-3a85e8d14847` HDS, `34554990…` TISAX | linkfinderai-contact/-partnerships/-team | 145 |
+| `prescient-dtc` + `prescient-ecoles` | `908c15c3-0b76-48c5-8af1-168276b002ad` (still named "Travaux haut de gamme" in Instantly; the rename did not save) | linkfinderai-with, -marketing (3), 5 Google DFY | 145 |
+
+Owner, 12:57: Prescient = DTC nutrition/beauty + schools; ISB = industry + health; Omlod is exploratory.
+Search fixes that made the sources work: `prescient-dtc` without `technologies`/`founded`/`size` and France only
+(→ French supplement brands: Nutripure, Nutergia, NHCO…); `prescient-ecoles` without the ads-proof criterion and with
+`exclude_companies` (universities, foundations, ESSEC, NEOMA, Afdas, UIMM); `isb-sante` with national groups and public
+hospitals in `exclude_companies` (→ private clinics). `prescient-travaux` prepared then disarmed (not in the owner's
+list). Both Prescient clones push into the same Instantly campaign (same follow-ups). Target ~460 leads per campaign for
+two weeks (725 emails/day × 10 days ≈ 7,250 emails ≈ 2,300 leads at ~3 touches each within 14 days).
+find-and-enrich works: 361 emails found for ISB, 235 for P'tit Logiciel in its first runs.
+Race to avoid: two calls that both save `state` (e.g. `followups_draft` and `search`) at once — the second overwrites
+the first's keys. Fire them one after the other.
