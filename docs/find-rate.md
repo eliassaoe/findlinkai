@@ -395,3 +395,19 @@ Saved with a REST PATCH of the workflow (draft versionId d61b1e09…; the live v
 - Both HTTP nodes reuse the `apify api key` credential, `onError: continueRegularOutput`, timeout 60 s, so an Apify
   failure falls through to the old not-found answer. No "outstanding invoices" error in the last 100 executions.
 - Rollback: n8n version history, the version before 28 Nov ("65ed0f17…").
+
+## Company name → LinkedIn page: re-check 2 Jan 2027 (enrichment_history, Jul–Dec 2026)
+- 4,701 lookups (inputs that were already LinkedIn URLs left out). Company **names**: 83.4% found.
+  **Domains** typed as the company: 2.9% found (374 lookups), mostly one list of small vape / cigar shops,
+  which often have no page; the search `"<domain> site:linkedin.com/company"` is also the wrong tool for a domain.
+- By month: Jul 61.4% (before the 7 Nov rescue), Nov 84.5% (3,067 lookups).
+- Wrong pages: a slug-vs-name check flags 130 of 3,619 finds (3.6%); about half are clearly another company
+  (e.g. a Chinese machinery group → a US hospital page), the rest are fine short brand slugs. Partial-name
+  matches that pass the check also exist (a Czech "a.s." → a Singapore "Pte Ltd" page). Estimate 3–6% wrong.
+- Real companies still missed: German "GmbH & Co. KG" and Belgian "Holding NV" names whose page uses the
+  short brand (the query keeps the legal form).
+- Next (needs the n8n editor, blocked by auto mode on 2 Jan): (1) domain inputs: read the homepage for a
+  `linkedin.com/company/` link first, then Serper with the brand from the domain; (2) second Serper query
+  without the legal form / "Holding" when the first finds nothing; (3) reject a pick whose title shares no
+  distinctive word with the input, or whose legal form is from another country. Replay on the Nov list
+  before publishing; save as a draft, owner publishes.
