@@ -120,6 +120,8 @@ Threads are in the Instantly Unibox (Affiliates campaign); no contact details he
   1 Jan 2027: Stripe only in the end, then a PayPal invoice; **owner paid $80 on 1 Jan (11:37, receipt in the thread)**.
   11:43 reply sent: full brief again in one email + asked which video and the publish date. Still waiting: his signup
   email (→ +1,000 credits + tracked link) and the date.
+  11:50 owner: the product must be central, not an end line → second email asked for a live demo, name + site said
+  aloud, pricing ($49/5,000 credits, ~10 credits per email, 500 bonus), his honest take, link in description + pinned comment.
 - Build With Hassan (TikTok @buildwithhassan6 + WhatsApp Channel, no YouTube): fixed fee only, quoted $50 (+$30 bio link).
   30 Dec: audience mostly Pakistan, Instagram reels 1–5k views, WhatsApp 5.4k followers with few reactions → advised to pass.
   TokPortal (scraped 30 Oct 2026): 9,037 followers, 160 videos, avg 121k views over the last 10 (likely skewed by one
