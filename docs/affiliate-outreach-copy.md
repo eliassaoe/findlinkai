@@ -117,6 +117,9 @@ Threads are in the Instantly Unibox (Affiliates campaign); no contact details he
   agency owners and consultants who run outreach. He signs up himself; we add 1,000 test credits and make his
   `?ref=` partner link (no account created on his behalf). Brief kept in `work/` (git-ignored). **Sent 31 Dec 00:13** with a request for a PayPal invoice instead of
   Stripe (owner's choice); owner pays the invoice. Next: his signup email → +1,000 test credits + `?ref=` partner row.
+  1 Jan 2027: Stripe only in the end, then a PayPal invoice; **owner paid $80 on 1 Jan (11:37, receipt in the thread)**.
+  11:43 reply sent: full brief again in one email + asked which video and the publish date. Still waiting: his signup
+  email (→ +1,000 credits + tracked link) and the date.
 - Build With Hassan (TikTok @buildwithhassan6 + WhatsApp Channel, no YouTube): fixed fee only, quoted $50 (+$30 bio link).
   30 Dec: audience mostly Pakistan, Instagram reels 1–5k views, WhatsApp 5.4k followers with few reactions → advised to pass.
   TokPortal (scraped 30 Oct 2026): 9,037 followers, 160 videos, avg 121k views over the last 10 (likely skewed by one
