@@ -220,3 +220,16 @@ ISB industriel (`isb-pme`) + ISB santé (`isb-sante`). Omlod not in the list.
 - Find rate (LinkFinder n8n, `linkedin_profile_to_email`): ~49% of people with a LinkedIn, ~40% of all searched.
 - Open question: does `/autogtm/campaigns/{id}/leads` also return pool leads Explee never emailed? If so they are in the
   exclusion list today, and they could instead be imported directly (same targeting, no search cost).
+
+### 1 Jan 2027, 11:00 — Instantly campaigns created (paused, as drafts)
+
+- `isb-pme` → Instantly `d8334118-f441-402c-9496-dc7db5448f4e`, 20 boxes on the energy domains (chaleurconseil,
+  ecoatelierpro, thermaexpertise, atelierthermo, renovsolis), 200 emails/day, daily_target 40, budget 300 credits.
+- `ptitlog-devis` → Instantly `734f4504-ac34-41b7-a421-19647be7755c`, 8 boxes (agenceiacleenmain.com,
+  unlimited-leads.net), 80 emails/day, daily_target 16, budget 120 credits.
+- Rule: client campaigns never send from the `linkfinderai-*` domains (27 boxes, LinkFinder's own) nor from the
+  English-named Google DFY boxes (knitemboldennook.com).
+- Mailboxes were attached in the Instantly UI (`instantly_create` was called with `mailboxes: []`); the daily limit
+  is emails, not leads (5 emails per lead), so it was raised by hand from the 50 the function sets.
+- Follow-ups approved as drafted; `autopush` on: the cron pushes every `written` lead into the paused campaign.
+- The owner activates both campaigns himself (Launch) on Monday 4 Jan.
