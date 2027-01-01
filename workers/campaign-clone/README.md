@@ -261,3 +261,11 @@ everything for the first two weeks, then remove). Link tracking off (the emails 
   person (exhausted after 10,963 Explee sends). Both disarmed. Follow-ups for écoles are approved (agenda line
   replaced). Needs the Explee campaign's own lead pool or another source.
 - ~45% of found emails fail BounceVerify (`bad_email`, mostly catch-all domains): the largest loss in the pipe.
+
+### 1 Jan 2027, 12:30 — "why did the leads stop?"
+
+They had not stopped, they were slow: the cron pushes only what is `written`, and writing was the bottleneck
+(15 per tick, ~50% of P'tit Logiciel drafts and ~27% of ISB's failing the word cap). `max_words` raised to 80 (P'tit
+Logiciel) and 50 (ISB), `write_failed` put back to `verified`, manual `write` n=40 runs: ISB 211 → 310 pushed and
+P'tit Logiciel 76 → 119 in 5 minutes. P'tit Logiciel had run out of budget (+300). Omlod TISAX: Explee returns 0 new
+people (the segment is exhausted after 71 pushed); its 15 boxes need another Omlod segment (HDS 565702, NIS2 Lux 576232).
