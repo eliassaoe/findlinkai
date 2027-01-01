@@ -12,11 +12,12 @@ currency: never sum `total_cents` across currencies.
 It also fires, once per key (`billing_events_log`), two PostHog events:
 - `billing_card_failed` — a subscription is `on_hold` (renewal declined) and the person has no active plan.
 - `billing_checkout_failed` — a first payment failed or was abandoned 30 min–3 days ago, nothing paid since.
-**Switched off** until the owner publishes workflows 35 and 36 (an event fired before its workflow exists is
-marked sent and never re-sent): `update dodo_sync_config set value='on' where key='events'` (insert the row).
-First run would send: 6 card-failed people (the 9 on_hold minus 3 with no account), 0 checkout-failed.
+**Live since 1 Jan 2027, 17:42 Paris** (owner: "publier"): workflows 35 and 36 enabled, `dodo_sync_config.events = 'on'`.
+First run: 6 card-failed people entered workflow 35 (the 9 on_hold minus 3 with no account), 0 checkout-failed.
+Each event carries `$set: {email}` so the workflow's `person.properties.email` is always filled (one of the six
+had no email on its PostHog person; set by hand before the first send). Switch off: set `events` to anything else.
 
-## Emails (PostHog drafts)
+## Emails (PostHog, active)
 - **35. Card declined — update your card** `01a2d218-7160-0000-808c-d80b7e871a0d`: +10 min, +2 d, +5 d, +9 d.
   Declined → still paused (API/Sheets stop) + packs need no subscription → "was it the card? reply why" →
   last reminder + history kept 30 days after a plan ends, packs keep it.

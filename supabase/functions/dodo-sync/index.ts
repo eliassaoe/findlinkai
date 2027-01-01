@@ -70,7 +70,7 @@ async function billingEvents(subs: any[], pays: any[]) {
     if (!token) continue;
     const recent = s.next_billing_date && Date.now() - new Date(s.next_billing_date).getTime() < 45 * 864e5;
     if (await fire(`hold:${s.subscription_id}:${s.next_billing_date}`, 'billing_card_failed', token, {
-      plan_amount: (s.recurring_pre_tax_amount ?? 0) / 100, fix_card_possible: !!recent, source: 'dodo_sync',
+      plan_amount: (s.recurring_pre_tax_amount ?? 0) / 100, fix_card_possible: !!recent, source: 'dodo_sync', $set: { email },
     })) card++;
   }
   const now = Date.now();
@@ -85,7 +85,7 @@ async function billingEvents(subs: any[], pays: any[]) {
     if (!token) continue;
     if (await fire(`ko:${email}:${new Date(t).toISOString().slice(0, 10)}`, 'billing_checkout_failed', token, {
       amount: (p.total_amount ?? 0) / 100, currency: p.currency, card_type: p.card_type ?? null,
-      is_subscription: !!p.subscription_id, source: 'dodo_sync',
+      is_subscription: !!p.subscription_id, source: 'dodo_sync', $set: { email },
     })) checkout++;
   }
   return { live: on, card_failed: card, checkout_failed: checkout };
