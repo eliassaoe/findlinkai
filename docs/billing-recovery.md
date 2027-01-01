@@ -37,7 +37,7 @@ Both exit on `checkout_payment_success`, `payg_credits_purchased`, `subscription
   `billing-grant-5min` is the safety net).
 
 ## Credit packs of any size — `supabase/functions/billing`
-Slider 1,000 → 100,000 credits in steps of 1,000. Price (`pricing.js`, same copy in app.html, test pins both):
+Slider 1,000 → 100,000 credits in steps of 1,000 (the only thing on the Pay as you go tab since 1 Jan 17:50: the three pack cards were removed, the old pack products stay for links already sent; presets 2k / 5k / 15k / 50k). Price (`pricing.js`, same copy in app.html, test pins both):
 anchors 1k $29 · 2k $50 · 5k $100 · 10k $175 · 15k $250 · 20k $310 · 30k $420 · 50k $625 · 100k $1,100,
 linear between them: degressive, the three old packs keep their price, always dearer per credit than Starter
 ($9.80 / 1,000). Shown as emails / phones / profiles it buys.
