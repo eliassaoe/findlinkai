@@ -317,6 +317,13 @@ textarea.fld{resize:vertical;min-height:84px;}
       + (credits != null && credits < n * hi ? ` <span style="color:#b91c1c">You have ${fmt(Math.floor(credits))}.</span>` : '');
   }
   showCost();
+  // 1 Jan 2027: the "[role] email list" pages hand over their search (?q= or localStorage lf_lead_prefill, 2 hours).
+  try {
+    let pre = new URLSearchParams(location.search).get('q');
+    if (!pre) { const j = JSON.parse(localStorage.getItem('lf_lead_prefill') || 'null'); if (j && j.q && Date.now() - (j.ts || 0) < 2 * 3600e3) pre = j.q; }
+    localStorage.removeItem('lf_lead_prefill');
+    if (pre) { pick('ai'); $('askAi').value = String(pre).slice(0, 500); track('export_prefill_used', { from: 'list_page' }); }
+  } catch (e) {}
   function setCredits(c) { if (c == null) return; credits = c; $('creditsCount').textContent = fmt(Math.floor(c)); showCost(); }
   function showErr(html) { $('formMsg').innerHTML = html; $('formMsg').classList.remove('hidden'); }
 

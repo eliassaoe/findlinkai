@@ -379,7 +379,9 @@
             if (!emailLink || !emailLink.parentNode) return;
 
             var google = document.createElement('a');
-            google.href = SIGN_UP + '?google=1&source=gate';
+            // keep the page's intent (e.g. intent=insta on the Instagram tool pages) so the new account lands on the right product
+            var im = (emailLink.getAttribute('href') || '').match(/[?&]intent=([a-z_]{1,20})/);
+            google.href = SIGN_UP + '?google=1&source=gate' + (im ? '&intent=' + im[1] : '');
             google.setAttribute('data-lf-method', 'google');
             google.style.cssText = 'display:flex;align-items:center;justify-content:center;gap:.6rem;background:#2563eb;' +
                 'color:#fff;padding:1rem;border-radius:8px;font-weight:600;font-size:1rem;text-decoration:none;margin-bottom:.75rem;';

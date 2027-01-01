@@ -6786,6 +6786,9 @@ function maybeShowRouteChooser() {
             // 29 Dec 2026 (owner): signed up from an Instagram page -> InstaFinder AI, the
             // Instagram product on this domain (insta-finder.html). Same account, same credits.
             if (intent === 'insta') { try { posthog.capture('onboarding_route_picked', { route: 'insta', source: 'intent' }); } catch (e) {} window.location.href = '/insta-finder'; return; }
+            // 1 Jan 2027 (owner): signed up from an "[role] email list" page -> Export Leads, with that page's search
+            // pre-filled (lead-search.html reads lf_lead_prefill).
+            if (intent === 'leads') { try { posthog.capture('onboarding_route_picked', { route: 'leads', source: 'intent' }); } catch (e) {} window.location.href = '/lead-search'; return; }
             // 9 Dec 2026 (docs/growth-sprint-2026-12.md): the homepage sells bulk LinkedIn profile finding.
             // ?intent=linkedin opens bulk mode with name + company -> LinkedIn URL already picked.
             if (intent === 'email_linkedin') {

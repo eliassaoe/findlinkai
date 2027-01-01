@@ -34,6 +34,7 @@ LF_RELATED = [
     ("bulk-linkedin-email-finder", "Bulk LinkedIn email finder", "Emails for a list of profiles"),
     ("linkedin-phone-number-finder", "LinkedIn phone number finder", "Direct dials from a profile"),
     ("b2b-lead-lists", "B2B lead lists", "Build one for your market"),
+    ("email-lists", "B2B email lists", "CFOs, CIOs, banks, hotels and more"),
 ]
 
 PAGES = [
