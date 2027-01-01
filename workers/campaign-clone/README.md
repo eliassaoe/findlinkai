@@ -233,3 +233,11 @@ ISB industriel (`isb-pme`) + ISB santé (`isb-sante`). Omlod not in the list.
   is emails, not leads (5 emails per lead), so it was raised by hand from the 50 the function sets.
 - Follow-ups approved as drafted; `autopush` on: the cron pushes every `written` lead into the paused campaign.
 - The owner activates both campaigns himself (Launch) on Monday 4 Jan.
+
+### 1 Jan 2027, 10:35 — Explee email fallback live (v7, owner's go)
+
+`find()` now tries Explee `POST /enrich/email` (preset basic, 1.5 credits, charged only when found) when LinkFinder
+returns no email. Turn off per clone with `state.explee_email_fallback = false`. First 5 minutes: ISB 18/29 found
+(62%), P'tit Logiciel 6/19 (32%), vs ~40% before. Leads already marked `no_email` before v7 were not retried.
+`daily_target` set to 500 on both clones to front-load the searches; the budget caps the spend (ISB 1,800, P'tit
+Logiciel 700). Set it back to 40 / 16 once `budget_credits` reaches 0.
