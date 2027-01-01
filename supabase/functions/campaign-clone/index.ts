@@ -254,6 +254,66 @@ async function search(c: any, n: number) {
   return { returned: got.length, new_leads: rows.length, excluded_companies: excluded, with_linkedin: rows.filter((r) => r.stage === "new").length, credits_est: Math.round(spent * 10) / 10 };
 }
 
+// ---------- 2b. find-and-enrich (1 Jan 2027, owner) ------------------------------------------------------------------
+// Explee searches for free and charges 1.5 credits only per email found. Tried first; any error, an empty batch or a
+// job stuck 30 min turns it off for 6 h and the normal search (2.) takes over, so it can never cost volume.
+// Off for good on a clone with state.fae = false.
+async function faeOff(c: any, why: string) {
+  await saveClone(c.id, { state: { ...c.state, fae_task: null, fae_off_until: new Date(Date.now() + 6 * 3600e3).toISOString(), fae_last_error: why } });
+  return { fae: "off", why };
+}
+async function faeStart(c: any, n: number) {
+  const s = c.state;
+  if (s.fae === false || (s.fae_off_until && Date.parse(s.fae_off_until) > Date.now())) return null;
+  n = Math.min(n, 500, Math.floor(Number(c.budget_credits) / 1.5));
+  if (n < 1) return null;
+  let own: string[] = s.own_dedup_ids ?? [];
+  if (own.length > 90) {
+    const all = await db(`clone_leads?clone_id=eq.${encodeURIComponent(c.id)}&select=first_name,last_name,company_domain,linkedin_url`);
+    own = [(await dedupList(`clone-${c.id}-own-merged-${Date.now()}`, all)).id];
+  }
+  try {
+    const r = await ex("POST", "/find-and-enrich", { people_filters: s.people_filters, company_filters: s.company_filters, max_contacts: n, preset: "basic",
+      exclude_lists: [s.explee_dedup_id, ...own].filter(Boolean) });
+    if (!r?.task_id) { await faeOff(c, "no task_id"); return null; }
+    await saveClone(c.id, { state: { ...s, own_dedup_ids: own, fae_task: { id: r.task_id, at: new Date().toISOString(), n } } });
+    return { fae: "started", n };
+  } catch (e) { await faeOff(c, "start: " + String((e as Error).message).slice(0, 150)); return null; }
+}
+async function faePoll(c: any) {
+  const s = c.state, t = s.fae_task;
+  if (!t) return null;
+  let r: any;
+  try { r = await ex("GET", `/find-and-enrich/${t.id}`); } catch (e) { return await faeOff(c, "poll: " + String((e as Error).message).slice(0, 150)); }
+  const st = r?.meta?.status;
+  if (st === "pending") return Date.now() - Date.parse(t.at) > 30 * 60000 ? await faeOff(c, "stuck") : { fae: "pending" };
+  if (st !== "completed") return await faeOff(c, "failed: " + JSON.stringify(r?.meta?.error ?? st).slice(0, 150));
+  const got: any[] = r.contacts ?? [];
+  const rows: any[] = []; const seen = new Set<string>();
+  const ex_names: string[] = (s.exclude_companies ?? []).map((x: string) => fold(x)).filter(Boolean);
+  let excluded = 0;
+  for (const p of got) {
+    const k = personKey(p);
+    if (!k || seen.has(k)) continue;
+    seen.add(k);
+    const cn = fold(p.company_name) + " " + fold(dom(p.company_domain).split(".")[0]);
+    if (ex_names.some((x) => cn.includes(x))) { excluded++; continue; }
+    const email = typeof p.email === "string" && /@/.test(p.email) ? p.email.trim().toLowerCase() : null;
+    rows.push({ clone_id: c.id, person_key: k, explee_person_id: null, first_name: p.first_name ?? null, last_name: p.last_name ?? null,
+      title: p.title ?? null, linkedin_url: p.linkedin_url ?? null, company_name: p.company_name ?? null, company_domain: dom(p.company_domain) || null,
+      company_city: null, email, stage: email ? "email_found" : (slug(p.linkedin_url) ? "new" : "no_linkedin") });
+  }
+  if (rows.length) await db("clone_leads?on_conflict=clone_id,person_key", { method: "POST", headers: { Prefer: "resolution=ignore-duplicates,return=minimal" }, body: JSON.stringify(rows) });
+  let own: string[] = s.own_dedup_ids ?? [];
+  if (got.length) own = [...own, (await dedupList(`clone-${c.id}-fae-${Date.now()}`, got.map((p: any) => ({ first_name: p.first_name, last_name: p.last_name,
+    company_domain: p.company_domain, linkedin_url: p.linkedin_url })))).id];
+  const charged = Number(r?.meta?.credits_charged ?? got.length * 1.5);
+  await saveClone(c.id, { budget_credits: Math.max(0, Number(c.budget_credits) - charged), state: { ...s, fae_task: null, own_dedup_ids: own,
+    searched: (s.searched ?? 0) + got.length, fae_found: (s.fae_found ?? 0) + rows.length,
+    ...(got.length ? {} : { fae_off_until: new Date(Date.now() + 6 * 3600e3).toISOString(), fae_last_error: "empty batch" }) } });
+  return { fae: "completed", found: got.length, new_leads: rows.length, excluded_companies: excluded, credits: charged };
+}
+
 // ---------- 3. find (LinkFinder's own n8n) ------------------------------------------------------------------------
 async function find(c: any, n: number) {
   const accEmail = c.state.account_email ?? (await db("ab_isb_runs?id=eq.findmail&select=state"))[0]?.state?.account_email;
@@ -459,7 +519,11 @@ async function tick(c: any) {
   const st = (await status(c)).stages;
   const pipe = (st.new ?? 0) + (st.finding ?? 0) + (st.email_found ?? 0) + (st.verifying ?? 0) + (st.verified ?? 0) + (st.written ?? 0);
   const target = Math.max(0, Number(c.daily_target) || 0);
-  if (target && pipe < target * 3 && Number(c.budget_credits) > 0) done.search = await search(c = await getClone(c.id), Math.min(250, target * 3 - pipe + 50));
+  if (c.state.fae_task) { const fp = await faePoll(c = await getClone(c.id)); if (fp) done.fae = fp; c = await getClone(c.id); }
+  if (target && pipe < target * 3 && Number(c.budget_credits) > 0 && !c.state.fae_task) {
+    const need = target * 3 - pipe + 50;
+    done.search = (await faeStart(c, Math.min(500, need))) ?? await search(c = await getClone(c.id), Math.min(250, need));
+  }
   done.find = await find(c, 10);
   if ((st.email_found ?? 0) >= 50) done.verify_start = await verifyStart(c = await getClone(c.id));
   if (st.verified) {
