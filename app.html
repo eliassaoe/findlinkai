@@ -293,6 +293,11 @@ window.__lfSanitize=function(p){['$current_url','$referrer','$initial_current_ur
     .lfc-price{font-size:2.8rem;font-weight:800;letter-spacing:-.03em;color:#0f172a;line-height:1.05;margin-top:.2rem;font-variant-numeric:tabular-nums;}
     .lfc-per{font-size:.8rem;color:#64748b;margin-top:.25rem;}
     .lfc-save{display:inline-block;align-self:flex-start;margin-top:.6rem;background:#dcfce7;color:#15803d;font-size:.72rem;font-weight:700;padding:.2rem .55rem;border-radius:6px;}
+    .lfc-sub{margin-top:1rem;border:1px dashed #c7d2fe;background:#fff;border-radius:10px;padding:.7rem .8rem;}
+    .lfc-sub-t{font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#4f46e5;}
+    .lfc-sub-p{font-size:.8rem;color:#334155;margin-top:.25rem;line-height:1.45;}
+    .lfc-sub-a{font-size:.78rem;margin-top:.35rem;}
+    .lfc-sub-a a{color:#2563eb;font-weight:600;cursor:pointer;text-decoration:underline;}
     .lfc-cta{margin-top:1.1rem;width:100%;border:none;border-radius:10px;padding:.85rem 1rem;font-size:.95rem;font-weight:700;color:#fff;cursor:pointer;font-family:inherit;
       background:linear-gradient(135deg,#2563eb,#4f46e5);box-shadow:0 8px 20px -8px rgba(37,99,235,.6);transition:transform .12s,box-shadow .12s;}
     .lfc-cta:hover{transform:translateY(-1px);box-shadow:0 12px 24px -8px rgba(37,99,235,.65);}
@@ -2680,6 +2685,12 @@ function lfCreditOffer(need) {
     return out;
 }
 function lfCreditSet(c) { const r = document.getElementById('lfCreditRange'); if (r) { r.value = Math.round(c / 1000); lfCreditSliderUpdate(); } try { posthog.capture('custom_credits_preset', { credits: c }); } catch (e) {} }
+function lfCreditToPlan(mode, el) {
+    const idx = typeof window.__lfCreditSubIdx === 'number' ? window.__lfCreditSubIdx : 0;
+    try { posthog.capture('custom_credits_switched_to_plan', { credits: lfCreditSliderValue(), plan: (plans[idx] || {}).key, billing: mode }); } catch (e) {}
+    billingMode = mode === 'annual' ? 'annual' : 'monthly';
+    return proceedToCheckoutDirect(idx, el);
+}
 function lfCreditSliderValue() { const r = document.getElementById('lfCreditRange'); return r ? Number(r.value) * 1000 : 5000; }
 function lfCreditSliderUpdate() {
     const r = document.getElementById('lfCreditRange');
@@ -2698,6 +2709,18 @@ function lfCreditSliderUpdate() {
     if (sv) { sv.textContent = save >= 5 ? 'You save ' + save + '% per credit' : ''; sv.style.visibility = save >= 5 ? 'visible' : 'hidden'; }
     set('lfCreditBuy', 'Buy ' + c.toLocaleString() + ' credits \u00b7 $' + usd.toLocaleString());
     r.style.setProperty('--lfc-fill', ((Number(r.value) - 1) / 99 * 100) + '%');
+    // Owner, 1 Jan 2027: before paying for credits, show what the same credits cost as a plan (the smallest plan
+    // whose monthly credits cover them), monthly and billed yearly, with a one-click switch.
+    const sub = document.getElementById('lfCreditSub');
+    if (sub && typeof plans !== 'undefined' && plans.length) {
+        let idx = plans.findIndex(p => Math.round(p.credits / 12) >= c);
+        if (idx === -1) idx = plans.length - 1;
+        const pl = plans[idx], mo = Math.round(pl.credits / 12), yr = Math.round(pl.monthlyPrice * 0.6);
+        window.__lfCreditSubIdx = idx;
+        sub.innerHTML = '<div class="lfc-sub-t">Same credits with a subscription</div>'
+            + '<div class="lfc-sub-p"><b>' + pl.name + '</b>: ' + mo.toLocaleString() + ' credits every month for <b>$' + pl.monthlyPrice + '/mo</b>, or $' + yr + '/mo billed yearly.</div>'
+            + '<div class="lfc-sub-a"><a onclick="lfCreditToPlan(\'monthly\', this)">Subscribe monthly</a> &middot; <a onclick="lfCreditToPlan(\'annual\', this)">Yearly, save 40%</a></div>';
+    }
     document.querySelectorAll('.lfc-chip').forEach(b => b.classList.toggle('active', Number(b.dataset.c) === c));
 }
 async function lfCustomCheckout(credits, reason, btnEl) {
@@ -2761,12 +2784,28 @@ async function lfFixCard(from) {
     // An old hold (months of arrears) or no hold found: start fresh, one-time pack first.
     lfOpenCredits('fix_card_fallback');
 }
+// From the 2nd one-time purchase on (owner, 1 Jan 2027): a plan is cheaper for someone who keeps buying.
+async function lfRepeatBuyerNudge() {
+    try {
+        const st = await (await fetch(LF_BILLING_FN, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'status', token: userToken }) })).json();
+        if (!st || st.subscribed || (st.packs_bought || 0) < 2 || document.getElementById('lfRepeatNudge')) return;
+        const el = document.createElement('div');
+        el.id = 'lfRepeatNudge';
+        el.style.cssText = 'position:fixed;right:1.25rem;bottom:1.25rem;max-width:340px;background:#fff;border:1px solid #c7d2fe;border-radius:14px;box-shadow:0 16px 40px -12px rgba(37,99,235,.35);padding:1rem 1.1rem;z-index:9999;font-size:.875rem;color:#1f2937;';
+        el.innerHTML = '<div style="font-weight:700;margin-bottom:.3rem;">Your credits are in. Thanks!</div>'
+            + '<div style="color:#475569;line-height:1.45;">This is your purchase number ' + st.packs_bought + '. If you buy credits most months, a plan gives you more for less: Professional is 20,000 credits a month for $99, or $59/mo billed yearly.</div>'
+            + '<div style="display:flex;gap:.5rem;margin-top:.7rem;"><button onclick="try{posthog.capture(\'repeat_buyer_nudge_clicked\')}catch(e){};document.getElementById(\'lfRepeatNudge\').remove();showPricingModal(\'repeat_buyer\')" style="background:#2563eb;color:#fff;border:none;border-radius:8px;padding:.45rem .8rem;font-weight:600;cursor:pointer;font-family:inherit;">See plans</button>'
+            + '<button onclick="document.getElementById(\'lfRepeatNudge\').remove()" style="background:none;border:none;color:#64748b;cursor:pointer;font-family:inherit;">Not now</button></div>';
+        document.body.appendChild(el);
+        try { posthog.capture('repeat_buyer_nudge_shown', { packs_bought: st.packs_bought }); } catch (e) {}
+    } catch (e) {}
+}
 async function lfConfirmCustomCredits() {
     if (!(await lfWaitToken())) return;
     for (let i = 0; i < 6; i++) {
         try {
             const j = await (await fetch(LF_BILLING_FN, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'confirm', token: userToken }) })).json();
-            if (j && j.granted > 0) { try { await fetchCredits(); } catch (e) {} return true; }
+            if (j && j.granted > 0) { try { await fetchCredits(); } catch (e) {} lfRepeatBuyerNudge(); return true; }
         } catch (e) {}
         await new Promise(r => setTimeout(r, 5000));
     }
@@ -2803,6 +2842,7 @@ function renderPaygCards() {
         +   '<div class="lfc-price" id="lfCreditPrice">$100</div>'
         +   '<div class="lfc-per" id="lfCreditPer">$20.00 per 1,000 credits</div>'
         +   '<div class="lfc-save" id="lfCreditSave"></div>'
+        +   '<div class="lfc-sub" id="lfCreditSub"></div>'
         +   '<button class="lfc-cta" id="lfCreditBuy" onclick="lfCustomCheckout(lfCreditSliderValue(), \'slider\', this)">Buy credits</button>'
         +   '<ul class="lfc-trust"><li><i class="fas fa-infinity"></i>Credits never expire</li><li><i class="fas fa-ban"></i>No subscription</li><li><i class="fas fa-lock"></i>Secure payment</li></ul>'
         +   '<div class="lfc-note">Same lookups every month? A monthly plan costs less per credit.</div>'

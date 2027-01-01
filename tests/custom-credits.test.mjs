@@ -44,7 +44,7 @@ test('the list banner leads with the one-time pack for exactly the list', () => 
 });
 
 test('billing function grants credits from our order table, not from payment metadata', () => {
-  const fn = readFileSync(new URL('../supabase/functions/billing/index.ts', import.meta.url), 'utf8');
+  const fn = readFileSync(new URL('../supabase/functions/billing/core.ts', import.meta.url), 'utf8');
   assert.match(fn, /custom_credit_orders\?session_id=eq\./);
   assert.match(fn, /p_credits: o\.credits/);
   assert.doesNotMatch(fn, /p_credits: Number\(p\.metadata/);

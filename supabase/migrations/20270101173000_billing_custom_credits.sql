@@ -17,11 +17,12 @@ create or replace function public.grant_custom_credits(p_payment_id text, p_toke
 returns boolean language plpgsql security definer set search_path = public as $$
 begin
   insert into custom_credit_grants(payment_id, user_token, credits, amount_cents) values (p_payment_id, p_token, p_credits, p_amount);
-  update linkfinderai_users set protected_credits = coalesce(protected_credits,0) + p_credits,
-    total_credit = coalesce(total_credit,0) + p_credits, is_unlimited = true where token = p_token;
+  -- total_credit is a generated column (credits + protected_credits): never set it.
+  update linkfinderai_users set protected_credits = coalesce(protected_credits,0) + p_credits, is_unlimited = true where token = p_token;
   if not found then raise exception 'no user for token'; end if;
   return true;
 exception when unique_violation then return false;
 end $$;
 revoke all on function public.grant_custom_credits(text,text,integer,integer) from public, anon, authenticated;
+grant execute on function public.grant_custom_credits(text,text,integer,integer) to service_role;
 -- Crons (pg_cron): dodo-sync-15min (*/15), billing-grant-5min (*/5).

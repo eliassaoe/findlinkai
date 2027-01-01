@@ -52,8 +52,21 @@ and stores it in `custom_credit_orders`. Credits are granted by `grant_custom_cr
 total_credit, is_unlimited = true — same as a pack from n8n) **only** for a succeeded payment whose
 `checkout_session_id` is one of our orders, with the credits from our table: a hand-made Dodo link with
 metadata cannot mint credits. n8n "upgrade dodo" maps the product ids it knows and does not know this one, so it
-does not grant twice — **to confirm with one real purchase** (owner's card, 1,000 credits $29, then refund in Dodo).
+does not grant twice.
+
+**Tested end to end in Dodo test mode (1 Jan 2027)** with the function `billing-test` (same `core.ts`, key
+`DODO_TEST_API_KEY`, test.dodopayments.com, its own test product, no PostHog events). Two bugs found and fixed in live too:
+Dodo's `/payments` returned nothing with `status` + `created_at_gte` query filters (the list is now filtered in code), and
+`grant_custom_credits` tried to set `total_credit`, a generated column. After the fix a 1,000-credit test purchase added
+exactly 1,000 credits and a second run added nothing (`already_granted`); the test credits were then removed.
+`grant` / `confirm` return `why` (skip counts) to debug a missing grant. The app's return page calls the live function,
+so a test-mode purchase is credited only by calling `billing-test` `confirm`.
 Tested 1 Jan: a session for 2,600 credits → 3,000 credits, $67, Dodo page showed €63.55 (local currency).
+
+## Before paying: the same credits as a plan
+The slider shows, above its buy button, the smallest plan whose monthly credits cover the amount (monthly and billed
+yearly) with one-click links (`lfCreditToPlan`). From the 2nd one-time purchase, a corner card after the return suggests
+a plan (`lfRepeatBuyerNudge`, `status.packs_bought`).
 
 ## History rule (confirmed by the owner 1 Jan 2027, 17:05 and 17:17)
 Lapsed subscriber (Dodo cancelled/on_hold, no active plan, never bought a pack): history kept one month after
