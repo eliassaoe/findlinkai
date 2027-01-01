@@ -126,7 +126,7 @@
     try {
         var qp = new URLSearchParams(location.search), tool = qp.get('tool'), q = qp.get('q');
         var pairs = { email: ['linkedin_profile', 'email'], phone: ['linkedin_profile', 'phone'], profile: ['linkedin_profile', 'linkedin_info'], name: ['lead_full_name', 'linkedin_url'], by_phone: ['company_name', 'linkedin_url'] };
-        if (tool && tool === 'followers') location.replace('/insta-exports' + location.search);
+        if (tool && /^(followers|following|likers|likes|commenters|comments|hashtag|keyword|search|export)$/.test(tool)) location.replace('/insta-exports' + location.search);
         else if (tool && pairs[tool]) {
             var tries = 0, t = setInterval(function () {
                 if (typeof window.quickStart === 'function' && document.readyState === 'complete') {

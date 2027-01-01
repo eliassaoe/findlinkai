@@ -121,12 +121,21 @@ export const KINDS = {
     // If the email step cannot run, leads are billed 10 (step 1 only, 70% on Pro).
     salesnav: { withEmails: true, reservePer: SN_WITH_EMAIL, max: 1000, direct: true },
     preview: { withEmails: false, reservePer: 0, max: 50 },
+    // 1 Jan 2027: the Sales Navigator tool pages show a few real profiles before signup.
+    // Anonymous, free, step 1 only (no emails), 10 profiles, ~$0.13 a run; capped per IP and per day.
+    snpreview: { withEmails: false, reservePer: 0, max: 10, direct: true },
 };
+export const SNPREVIEW_PER_DAY = 30;
+export function buildSalesNavPreview(c) {
+    const url = s(c && c.url);
+    if (!SN_URL.test(url)) return { error: 'Paste a Sales Navigator people search link: it starts with https://www.linkedin.com/sales/search/people' };
+    return { input: { searchUrls: [url], maxResults: 10 }, n: 10, url };
+}
 export function chargeFor(kind, rows, opts = {}) {
     if (kind === 'urls') return rows.length * KINDS.urls.reservePer;
     if (kind === 'salesnav') return opts.noEmail ? rows.length * SN_PROFILE_ONLY
         : rows.reduce((a, r) => a + (hasEmail(r) ? SN_WITH_EMAIL : SN_NO_EMAIL), 0);
-    if (kind === 'preview') return 0;
+    if (kind === 'preview' || kind === 'snpreview') return 0;
     return priceFor(rows);
 }
 

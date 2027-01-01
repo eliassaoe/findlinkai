@@ -54,9 +54,10 @@ test('app picks up lf_pending_plan once and opens checkout', () => {
     assert.match(block, /proceedToCheckoutDirect\(pending\.index/);
 });
 
-test('/agency visitors get annual plus a setup call, never a discount code', () => {
+test('/agency visitors get annual, no setup-call line at checkout, never a discount code', () => {
     assert.match(page, /localStorage\.setItem\('lf_agency_offer'/);
     assert.match(app, /id="agencyOfferBanner"/);
+    assert.doesNotMatch(app, /free 1:1 setup call/);   // owner, 1 Jan 2027: removed from checkout
     assert.match(app, /const agencyOffer = agencyOfferActive\(\) && billingMode === 'annual'/);
     const fn = app.match(/function agencyOfferActive\(\) \{([\s\S]*?)\n\}/)[1];
     assert.match(fn, /if \(isExistingSubscriber\) return false/);

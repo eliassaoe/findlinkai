@@ -23,8 +23,10 @@
 //                                  search link, or plain words read by an AI into search filters
 //   preview {criteria}             -> /liste-gratuite, no account: free, capped per IP and per day
 //   preview_status {id}            -> poll an anonymous preview
+//   preview_auto {input, page}     -> tool pages, no account: a few real profiles from a Sales Navigator
+//                                  link (10, no email), a LinkedIn search link or a sentence (5 each)
 
-import { buildInput, mapLead, hasEmail, maxUsdFor, KINDS, chargeFor, SALESNAV_ACTOR, buildSalesNav, mapSalesNav, maxUsdSalesNav, EMAIL_ACTOR, buildEmailInput, maxUsdEmails, mergeEmails, classifyInput, AI_SYSTEM, criteriaFromAi } from './map.js';
+import { buildInput, mapLead, hasEmail, maxUsdFor, KINDS, chargeFor, SALESNAV_ACTOR, buildSalesNav, mapSalesNav, maxUsdSalesNav, EMAIL_ACTOR, buildEmailInput, maxUsdEmails, mergeEmails, classifyInput, AI_SYSTEM, criteriaFromAi, buildSalesNavPreview, SNPREVIEW_PER_DAY } from './map.js';
 
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!;
 const SERVICE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
@@ -85,6 +87,7 @@ async function proxy(body: Record<string, unknown>) {
 const apify = (path: string, init: RequestInit = {}) =>
     fetch('https://api.apify.com/v2' + path, { ...init, headers: { Authorization: `Bearer ${Deno.env.get('APIFY_TOKEN')}`, 'Content-Type': 'application/json', ...(init.headers ?? {}) } });
 const isDirect = (row: any) => !!(row && row.criteria && row.criteria._kind === 'salesnav');
+const isSnPreview = (row: any) => !!(row && row.criteria && row.criteria._kind === 'snpreview');
 
 // Plain words -> search filters (OPENROUTER_API_KEY secret, as campaign-clone; < $0.001 a search).
 async function aiCriteria(prompt: string) {
@@ -152,7 +155,7 @@ async function countRuns(filter: string) {
 
 async function start(token: string, criteria: any, kind = 'leads') {
     const K = (KINDS as any)[kind] || KINDS.leads;
-    const anon = kind === 'preview';
+    const anon = kind === 'preview' || kind === 'snpreview';
     let user: any = null;
     if (!anon) {
         user = await getUser(token);
@@ -166,8 +169,11 @@ async function start(token: string, criteria: any, kind = 'leads') {
         if (await countRuns(`user_token=like.anon:*&created_at=gte.${day.toISOString()}`) >= PREVIEW_PER_DAY) {
             return json({ error: 'limit_day' }, 429);
         }
+        if (kind === 'snpreview' && await countRuns(`user_token=like.anon:*&criteria->>_kind=eq.snpreview&created_at=gte.${day.toISOString()}`) >= SNPREVIEW_PER_DAY) {
+            return json({ error: 'limit_day' }, 429);
+        }
     }
-    const built = kind === 'salesnav' ? buildSalesNav(criteria, K.max) : buildInput(criteria, K.withEmails, K.max);
+    const built = kind === 'salesnav' ? buildSalesNav(criteria, K.max) : kind === 'snpreview' ? buildSalesNavPreview(criteria) : buildInput(criteria, K.withEmails, K.max);
     if ('error' in built) return json({ error: built.error }, 400);
     const { input, n } = built as { input: Record<string, unknown>; n: number };
     const reserve = n * K.reservePer;
@@ -191,7 +197,7 @@ async function start(token: string, criteria: any, kind = 'leads') {
     const row = (await ins.json())[0];
     try {
         let d: any;
-        if (kind === 'salesnav') {
+        if (kind === 'salesnav' || kind === 'snpreview') {
             const r = await apify(`/acts/${SALESNAV_ACTOR}/runs?maxItems=${n}&maxTotalChargeUsd=${maxUsdSalesNav(n)}`, { method: 'POST', body: JSON.stringify(input) });
             d = (await r.json()).data;
             if (!r.ok) throw new Error('apify start ' + r.status);
@@ -254,6 +260,33 @@ async function toEmailStage(row: any, runStatus: string) {
     }
 }
 
+// Sales Navigator preview (tool pages, no account): keep the profiles, no email step, nothing billed.
+async function finishSnPreview(row: any, runStatus: string) {
+    const claimed = await patchRun(row.id, { status: 'finalizing' }, '&status=eq.running');
+    if (!claimed.length) return null;
+    let leads: any[];
+    try {
+        const arr = await (await apify(`/datasets/${row.dataset_id}/items?clean=true&limit=${row.max_items + 10}`)).json();
+        leads = dedupe(arr, row.max_items, mapSalesNav);
+    } catch (e) { return await fail(row, e); }
+    return await settle(row, leads, runStatus, { noEmail: true });
+}
+
+// Tool pages (1 Jan 2027): one box takes a Sales Navigator link, a LinkedIn search link or a sentence,
+// and shows a few real profiles before signup. Same caps as the /liste-gratuite preview.
+async function previewAuto(req: Request, body: any) {
+    const c = classifyInput(body.input);
+    if ('error' in c) return json({ error: c.error }, 400);
+    const ip = await ipKey(req);
+    const page = String(body.page || '').replace(/[^a-z0-9-]/g, '').slice(0, 60);
+    if (c.kind === 'salesnav') return await start(ip, { url: c.url, source: 'salesnav_url', page }, 'snpreview');
+    if (c.kind === 'leads') return await start(ip, { ...c.criteria, maxItems: 5, source: 'linkedin_url', page }, 'preview');
+    let crit: any;
+    try { crit = await aiCriteria(c.prompt); } catch { return json({ error: 'The AI could not read that. Try again in a minute.' }, 502); }
+    if (!crit.query && !crit.titles.length) return json({ error: 'Say which job or role you are looking for, for example: Heads of Sales in France.' }, 400);
+    return await start(ip, { ...crit, maxItems: 5, source: 'ai', prompt: c.prompt, page }, 'preview');
+}
+
 async function finalize(row: any, runStatus: string) {
     // Claim the run so two polls never bill it twice.
     const claimed = await patchRun(row.id, { status: 'finalizing' }, '&status=eq.running');
@@ -310,12 +343,13 @@ async function status(token: string, id: string) {
     if (row.status === 'running') {
         try {
             const emailRun = isDirect(row) && row.criteria._email_run;
-            const d = isDirect(row)
+            const d = isDirect(row) || isSnPreview(row)
                 ? (await (await apify(`/actor-runs/${emailRun || row.apify_run_id}`)).json()).data
                 : ((await proxy({ op: 'run', runId: row.apify_run_id }))[0] || {}).data;
             const st = d && d.status;
             if (st && !['READY', 'RUNNING', 'TIMING-OUT', 'ABORTING'].includes(st)) {
-                if (isDirect(row) && !emailRun) await toEmailStage(row, st);
+                if (isSnPreview(row)) await finishSnPreview(row, st);
+                else if (isDirect(row) && !emailRun) await toEmailStage(row, st);
                 else await finalize(row, st);
                 row = (await (await db(`lead_finder_runs?id=eq.${id}&select=*`)).json())[0];
             } else {
@@ -350,6 +384,7 @@ Deno.serve(async (req) => {
         if (body.action === 'start' && body.kind === 'auto') return await startAuto(token, body);
         if (body.action === 'start') return await start(token, body.criteria || {}, body.kind === 'urls' ? 'urls' : body.kind === 'salesnav' ? 'salesnav' : 'leads');
         if (body.action === 'preview') return await start(await ipKey(req), body.criteria || {}, 'preview');
+        if (body.action === 'preview_auto') return await previewAuto(req, body);
         if (body.action === 'preview_status') {
             const id = String(body.id || '');
             if (!/^[0-9a-f-]{36}$/.test(id)) return json({ error: 'bad id' }, 400);

@@ -321,10 +321,22 @@ textarea.fld{resize:vertical;min-height:84px;}
   showCost();
   // 1 Jan 2027: the "[role] email list" pages hand over their search (?q= or localStorage lf_lead_prefill, 2 hours).
   try {
-    let pre = new URLSearchParams(location.search).get('q');
-    if (!pre) { const j = JSON.parse(localStorage.getItem('lf_lead_prefill') || 'null'); if (j && j.q && Date.now() - (j.ts || 0) < 2 * 3600e3) pre = j.q; }
+    // 1 Jan 2027 (later): the tool pages (Sales Navigator, LinkedIn search, Lead Finder AI) hand over
+    // their source too (?src=sn|li|ai, or {src} in lf_lead_prefill), and a pasted link picks its own card.
+    const qp = new URLSearchParams(location.search);
+    let pre = qp.get('q'), psrc = qp.get('src'), pfrom = qp.get('from') || 'list_page';
+    if (!pre && !psrc) { const j = JSON.parse(localStorage.getItem('lf_lead_prefill') || 'null'); if (j && Date.now() - (j.ts || 0) < 2 * 3600e3) { pre = j.q || ''; psrc = j.src || null; pfrom = j.from || pfrom; } }
     localStorage.removeItem('lf_lead_prefill');
-    if (pre) { pick('ai'); $('askAi').value = String(pre).slice(0, 500); track('export_prefill_used', { from: 'list_page' }); }
+    pre = String(pre || '').trim().slice(0, 1000);
+    if (pre && /linkedin\.com\/sales\/search\/people/i.test(pre)) psrc = 'sn';
+    else if (pre && /linkedin\.com\/search\/results\/people/i.test(pre)) psrc = 'li';
+    if (!['sn', 'li', 'ai'].includes(psrc)) psrc = pre ? 'ai' : null;
+    if (psrc) {
+      pick(psrc);
+      if (pre) (psrc === 'ai' ? $('askAi') : $('askUrl')).value = pre;
+      try { (psrc === 'ai' ? $('askAi') : $('askUrl')).focus(); } catch (e) {}
+      track('export_prefill_used', { from: pfrom, src: psrc, filled: !!pre });
+    }
   } catch (e) {}
   function setCredits(c) { if (c == null) return; credits = c; $('creditsCount').textContent = fmt(Math.floor(c)); showCost(); }
   function showErr(html) { $('formMsg').innerHTML = html; $('formMsg').classList.remove('hidden'); }

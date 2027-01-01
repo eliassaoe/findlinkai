@@ -1512,7 +1512,6 @@ body.sp-has-pick #creditCost{display:none !important;}
     <button type="button" class="billing-btn" id="paygBtn" onclick="setBilling('payg')">Pay as you go</button>
 </div>
         <div id="agencyOfferBanner" style="display:none;align-items:center;justify-content:center;flex-wrap:wrap;gap:0.5rem 0.75rem;margin:0.75rem auto 1rem;padding:0.6rem 1rem;max-width:640px;border:2px dashed var(--primary);border-radius:10px;background:#eff6ff;font-size:0.85rem;text-align:center;">
-            <span><strong>Agencies on an annual plan get a free 1:1 setup call.</strong> We connect it to your stack and run your first client list with you. The booking link appears right after checkout.</span>
         </div>
         <div id="annualGuaranteeLine" style="display:none;text-align:center;margin:0.25rem auto 0.75rem;font-size:0.85rem;color:#15803d;font-weight:600;">
             &#10003; 30-day money-back guarantee on every annual plan. <a href="/refund-policy#annual-guarantee" target="_blank" rel="noopener" style="color:#15803d;">Details</a>
@@ -2470,7 +2469,8 @@ function renderPlansGrid() {
     const isAnnual = (billingMode === 'annual'); // local alias, replaces the old global boolean everywhere below
     const agencyOffer = agencyOfferActive() && billingMode === 'annual';
     const offerBanner = document.getElementById('agencyOfferBanner');
-    if (offerBanner) offerBanner.style.display = agencyOffer ? 'flex' : 'none';
+    // 1 Jan 2027 (owner): the agency setup-call line is no longer shown at checkout.
+    if (offerBanner) offerBanner.style.display = 'none';
     const guaranteeLine = document.getElementById('annualGuaranteeLine');
     if (guaranteeLine) guaranteeLine.style.display = isAnnual ? 'block' : 'none';
 
@@ -2540,9 +2540,6 @@ function renderPlansGrid() {
             + '<div class="plan-item-name">'+plan.name+'</div>'
             + '<div class="plan-item-price"><span class="plan-item-amount">$'+monthlyEquiv+'</span><span class="plan-item-period">/mo</span></div>'
             + (isAnnual ? '<div class="plan-item-annual">billed $'+annualTotal+'/year</div>' : '<div class="plan-item-annual">&nbsp;</div>')
-            + (agencyOffer && AGENCY_OFFER_PLAN_KEYS.includes(plan.key)
-                ? '<div class="plan-item-annual" style="color:#15803d;font-weight:600;">+ free 1:1 setup call</div>'
-                : '')
             + '<div class="plan-item-credits">'+creditsLabel+'</div>'
             + '<div class="plan-item-per-credit">&asymp; $'+perCredit+' / credit</div>'
             + valueAnchor
@@ -6783,6 +6780,12 @@ function maybeShowRouteChooser() {
             localStorage.removeItem('lf_intent');
             // Signed up from /lifetime-deal: send them straight back to buy.
             if (intent === 'ltd') { window.location.href = '/lifetime-deal'; return; }
+            // 1 Jan 2027 (owner): signed up from a tool page -> that exact tool (js/lf-attribution.js, lf_dest):
+            // a likers page opens the likers export, a Sales Navigator page the Sales Navigator card.
+            if (intent === 'dest' || intent === 'insta' || intent === 'leads') {
+                const dst = typeof window.lfTakeDest === 'function' ? window.lfTakeDest() : null;
+                if (dst) { try { posthog.capture('onboarding_route_picked', { route: 'dest', dest: dst.url, from_page: dst.from, intent: intent }); } catch (e) {} window.location.href = dst.url; return; }
+            }
             // 29 Dec 2026 (owner): signed up from an Instagram page -> InstaFinder AI, the
             // Instagram product on this domain (insta-finder.html). Same account, same credits.
             if (intent === 'insta') { try { posthog.capture('onboarding_route_picked', { route: 'insta', source: 'intent' }); } catch (e) {} window.location.href = '/insta-finder'; return; }

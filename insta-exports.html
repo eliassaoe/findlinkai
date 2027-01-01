@@ -262,8 +262,10 @@ function boot(){
   var tool=p.get('tool'),q=p.get('q');
   var run=p.get('run');
   if(run&&/^[0-9a-f-]{36}$/.test(run)){fn({action:'status',id:run}).then(function(y){var d=y.data||{};if(!d.kind)return;var g=d.kind==='likers'||d.kind==='commenters'?'engagers':d.kind==='hashtag'||d.kind==='search'?'discover':'followers';var gg=GOALS.filter(function(z){return z.id===g;})[0];pick(g,Math.max(0,gg.haves.findIndex(function(h){return h.run===d.kind;})));showRows(d.items||[],(KIND_NAME[d.kind]||'')+' '+(d.target||''),d.credits_charged,d.kind);});return;}
-  var map={email:'email',profile:'profile',name:'account',followers:'followers',export:'followers'};
-  if(tool&&map[tool]){pick(map[tool]);if(q&&$('fIn'))$('fIn').value=q;}
+  // 1 Jan 2027: every export has its own deep link, so a page about likers opens the likers export.
+  var map={email:['email',0],profile:['profile',0],name:['account',0],followers:['followers',0],export:['followers',0],following:['followers',1],likers:['engagers',0],likes:['engagers',0],commenters:['engagers',1],comments:['engagers',1],hashtag:['discover',0],keyword:['discover',1],search:['discover',1]};
+  if(!tool){try{var j=JSON.parse(localStorage.getItem('lf_ig_prefill')||'null');if(j&&Date.now()-(j.ts||0)<2*3600e3){tool=j.tool;q=q||j.q;}localStorage.removeItem('lf_ig_prefill');}catch(e){}}
+  if(tool&&map[tool]){pick(map[tool][0],map[tool][1]);if(q&&$('fIn'))$('fIn').value=String(q).slice(0,300);lfTrack('insta_deeplink_opened',{tool:tool,filled:!!q});}
 }
 function refreshCredits(){
   return fetch(CREDITS,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:token})})

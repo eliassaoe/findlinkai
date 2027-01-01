@@ -498,3 +498,70 @@ window.lfMeta = function (eventName, params, eventId, custom) {
         window.fbq(custom ? 'trackCustom' : 'track', eventName, params || {}, opts);
     } catch (e) {}
 };
+
+// ---- Landing destination (1 Jan 2027, owner: "la personne arrive directement au bon endroit") ----
+// A visitor who signs up from a tool page lands on THAT tool, not on the generic app: an Instagram
+// likers page opens the likers export, a Sales Navigator page opens Export Leads on the Sales
+// Navigator card. The page's destination is remembered (lf_dest, 2 h) and app.html follows it right
+// after signup. Already signed in? The page's sign-up buttons go straight to the tool.
+// One map for every page, generated or not. docs/landing-destinations.md.
+(function () {
+    try {
+        var IGX = '/insta-exports?tool=', IGF = '/insta-finder?tool=', LS = '/lead-search?src=';
+        var D = {
+            'export-instagram-followers': IGX + 'followers', 'instagram-follower-scraper': IGX + 'followers',
+            'best-instagram-follower-export-tools': IGX + 'followers', 'instagram-followers-export': IGX + 'followers',
+            'export-instagram-followers-to-csv': IGX + 'followers', 'instagram-follower-export-tool': IGX + 'followers',
+            'export-instagram-following': IGX + 'following', 'instagram-following-export': IGX + 'following',
+            'export-instagram-likes': IGX + 'likers', 'instagram-likes-export': IGX + 'likers', 'instagram-likers-scraper': IGX + 'likers',
+            'instagram-comment-exporter': IGX + 'commenters', 'instagram-comments-export': IGX + 'commenters', 'instagram-comment-scraper': IGX + 'commenters',
+            'instagram-hashtag-scraper': IGX + 'hashtag', 'instagram-hashtag-export': IGX + 'hashtag',
+            'instagram-keyword-search': IGX + 'keyword', 'instagram-lead-generation': IGX + 'hashtag',
+            'instagram-email-finder': IGF + 'email', 'instagram-email-scraper': IGF + 'email', 'bulk-instagram-email-finder': IGF + 'email',
+            'best-instagram-email-finders': IGF + 'email', 'how-to-find-someones-email-on-instagram': IGF + 'email',
+            'instagram-phone-number-finder': IGF + 'phone', 'bulk-instagram-phone-number-finder': IGF + 'phone', 'find-instagram-by-phone-number': IGF + 'by_phone',
+            'instagram-profile-scraper': IGF + 'profile', 'bulk-instagram-profile-scraper': IGF + 'profile',
+            'instagram-account-details-by-url': IGF + 'profile', 'instagram-profile-analyzer': IGF + 'profile', 'instagram-id-finder': IGF + 'profile',
+            'instagram-profile-url-finder': IGF + 'name', 'bulk-instagram-profile-url-finder': IGF + 'name',
+            'instagram-username-search': IGF + 'name', 'instagram-finder': IGF + 'name', 'linkedin-to-instagram': IGF + 'name',
+            'export-sales-navigator-leads': LS + 'sn', 'sales-navigator-scraper': LS + 'sn', 'enrich-sales-navigator-export': LS + 'sn',
+            'linkedin-sales-navigator-api': LS + 'sn', 'linkedin-sales-navigator-cost': LS + 'sn', 'sales-navigator-export-tool': LS + 'sn',
+            'sales-navigator-to-csv': LS + 'sn', 'sales-navigator-email-finder': LS + 'sn', 'sales-navigator-lead-extractor': LS + 'sn',
+            'export-sales-navigator-to-excel': LS + 'sn', 'sales-navigator-without-cookies': LS + 'sn', 'sales-navigator-leads-with-emails': LS + 'sn',
+            'export-linkedin-search-results': LS + 'li', 'linkedin-search-scraper': LS + 'li', 'linkedin-search-export': LS + 'li',
+            'linkedin-people-search-scraper': LS + 'li', 'scrape-linkedin-search-results': LS + 'li', 'linkedin-lead-extractor': LS + 'li',
+            'ai-lead-finder': LS + 'ai', 'lead-finder-ai': LS + 'ai', 'ai-lead-generation-tool': LS + 'ai', 'b2b-lead-lists': LS + 'ai',
+            'lead-search-tool': LS + 'ai', 'ai-prospecting-tool': LS + 'ai'
+        };
+        var slug = location.pathname.replace(/^\/+|\.html$|\/+$/g, '');
+        var APP = /^(app|sign-up|signup|login|lead-search|insta-[a-z-]+|account|auth[a-z-]*|redeem[a-z-]*|talk-to-sales)$/;
+        var dest = D[slug] || (document.body && document.body.getAttribute('data-lf-dest')) || null;
+        if (dest && /^\/(insta-exports|insta-finder|lead-search)(\?[a-z=&]*)?$/.test(dest)) {
+            localStorage.setItem('lf_dest', JSON.stringify({ url: dest, ts: Date.now(), from: slug }));
+            var signedIn = !!(localStorage.getItem('linkFinderToken') || localStorage.getItem('lf_token_backup'));
+            if (!signedIn && !localStorage.getItem('lf_intent')) localStorage.setItem('lf_intent', 'dest');
+            if (signedIn) {
+                var fix = function () {
+                    var a = document.querySelectorAll('a[href*="/sign-up"]');
+                    for (var i = 0; i < a.length; i++) a[i].setAttribute('href', dest);
+                };
+                if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fix); else fix();
+            }
+        } else if (!APP.test(slug)) {
+            // A page with no tool of its own: forget an older page's destination, unless a signup is under way.
+            var o = JSON.parse(localStorage.getItem('lf_dest') || 'null');
+            if (o && Date.now() - (o.ts || 0) > 10 * 60 * 1000) localStorage.removeItem('lf_dest');
+        }
+    } catch (e) {}
+})();
+
+// Used by app.html right after signup: the remembered tool page, or null.
+window.lfTakeDest = function () {
+    try {
+        var o = JSON.parse(localStorage.getItem('lf_dest') || 'null');
+        localStorage.removeItem('lf_dest');
+        if (o && o.url && Date.now() - (o.ts || 0) < 2 * 3600 * 1000 &&
+            /^\/(insta-exports|insta-finder|lead-search)(\?[a-z=&]*)?$/.test(o.url)) return o;
+    } catch (e) {}
+    return null;
+};
