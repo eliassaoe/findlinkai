@@ -335,13 +335,13 @@ body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:
 </div>
 <script>
 (function(){
-  var KN={followers:'Followers of @',following:'Accounts followed by @',likers:'Likers of ',commenters:'Commenters on ',hashtag:'Accounts posting #',search:'Accounts matching '};
+  var KN={followers:'Followers of @',following:'Accounts followed by @',likers:'Likers of ',commenters:'Commenters on ',hashtag:'Accounts posting #',search:'Accounts matching ',influencers:'Influencers for ',reels:'Reels of @'};
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
   var tok=null;try{tok=new URLSearchParams(location.search).get('token')||localStorage.getItem('linkFinderToken');}catch(e){}
   if(!tok)return;
   fetch('https://snxhsboboatjywgwdeds.supabase.co/functions/v1/insta-finder',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'list',token:tok})})
     .then(function(r){return r.json();}).then(function(d){
-      var runs=(d&&d.runs)||[];if(!runs.length)return;
+      var runs=((d&&d.runs)||[]).filter(function(r){return !r.preview;});if(!runs.length)return;
       document.getElementById('igExportsCard').style.display='';
       document.getElementById('igExportsList').innerHTML='<table style="width:100%;border-collapse:collapse;font-size:.85rem"><thead><tr style="text-align:left;color:var(--gray-500)"><th style="padding:.4rem">Export</th><th>Date</th><th>Status</th><th>Accounts</th><th>Credits</th><th></th></tr></thead><tbody>'+runs.map(function(r){
         return '<tr style="border-top:1px solid var(--gray-200)"><td style="padding:.5rem .4rem">'+esc((KN[r.kind]||r.kind)+(r.target||''))+'</td><td>'+esc(String(r.created_at||'').slice(0,10))+'</td><td>'+esc(r.status)+'</td><td>'+(r.items_count==null?'–':r.items_count)+'</td><td>'+(r.credits_charged==null?esc(r.credits_reserved)+' set aside':esc(r.credits_charged))+'</td><td>'+(r.status==='done'&&r.items_count?'<a href="/insta-exports?run='+encodeURIComponent(r.id)+'">Open</a>':'')+'</td></tr>';}).join('')+'</tbody></table>';

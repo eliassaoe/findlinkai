@@ -221,3 +221,15 @@ const startingCredits = LOW_CONVERSION_COUNTRIES.has(country) ? 0 : (PAID_ONLY_C
 
 `LOW_CONVERSION_COUNTRIES` is IN, PK, NG, BD, EG (55% of signups, 5% of revenue over 16 weeks in 2026). The other
 countries outside the allowlist keep 25. Rollback: remove the prefix. Existing accounts are not touched.
+
+**Superseded 1 Jan 2027, 21:27 (owner): 0 credits for every low-value country, not only those five.** "Don't give any
+credit" outside the paying markets; do not block them. Every country outside `ALLOWED_COUNTRIES` (the high-income
+list, built from where payments come from) is already paid-only and gets `OUTSIDE_ALLOWLIST_CREDITS`, so the whole
+change is one value in the dashboard editor:
+
+```js
+const PAID_ONLY_EVERYWHERE_ELSE = true; const OUTSIDE_ALLOWLIST_CREDITS = 0;
+```
+
+The prefix above is then unnecessary. They can still sign up, see the free previews (capped per day by the
+`insta-finder` / `lead-search` functions) and buy. Rollback: `OUTSIDE_ALLOWLIST_CREDITS = 25`.

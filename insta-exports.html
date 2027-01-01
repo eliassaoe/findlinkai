@@ -172,6 +172,7 @@ var APP='https://linkfinderapp.hamoureliasse.workers.dev/';
 var FREE='https://linkfinder-free-tools.hamoureliasse.workers.dev/';
 var CREDITS='https://linkfinderaicredits.hamoureliasse.workers.dev/';
 var FN='https://snxhsboboatjywgwdeds.supabase.co/functions/v1/insta-finder';
+var BILLING='https://snxhsboboatjywgwdeds.supabase.co/functions/v1/billing';
 var token=null,credits=null,goal=null,have=null,mode='single',lastRows=[],csvData=null;
 function $(id){return document.getElementById(id);}
 window.lfTrack=function(e,p){try{posthog.capture(e,Object.assign({product:'insta_finder'},p||{}));}catch(x){}};
@@ -194,14 +195,21 @@ var GOALS=[
   {id:'engagers',title:'Post engagers',sub:'People who liked or commented on a post',icon:'fas fa-heart',cost:'1 credit per liker, 3 per commenter',haves:[
     {label:'Post likers',run:'likers',exp:true,example:''},
     {label:'Post commenters',run:'commenters',exp:true,example:''}]},
+  {id:'influencers',title:'Find influencers',sub:'Creators in a niche, by followers, engagement and email',icon:'fas fa-star',cost:'15 credits per influencer',haves:[
+    {label:'Niche or #hashtag',run:'influencers',exp:true,example:'fitness coach paris'}]},
+  {id:'reels',title:'Reels',sub:'Every reel of an account with views, likes and captions',icon:'fas fa-film',cost:'2 credits per reel',haves:[
+    {label:'Reels of',run:'reels',exp:true,example:'nike'}]},
   {id:'discover',title:'Find accounts',sub:'By hashtag or by keyword',icon:'fas fa-hashtag',cost:'3 credits per account',haves:[
     {label:'Hashtag',run:'hashtag',exp:true,example:'veganrecipes'},
     {label:'Keyword',run:'search',exp:true,example:'yoga studio miami'}]}
 ];
 var EX={followers:{per:.5,min:25,max:5000,label:'Instagram username',ph:'e.g., nike'},following:{per:.5,min:25,max:5000,label:'Instagram username',ph:'e.g., nike'},
   likers:{per:1,min:10,max:100,label:'Instagram post or reel URL',ph:'e.g., instagram.com/p/ABC123/'},commenters:{per:3,min:10,max:2000,label:'Instagram post or reel URL',ph:'e.g., instagram.com/p/ABC123/'},
-  hashtag:{per:3,min:10,max:1000,label:'Hashtag',ph:'e.g., veganrecipes'},search:{per:3,min:5,max:250,label:'Keyword',ph:'e.g., yoga studio miami'}};
-var KIND_NAME={followers:'Followers of',following:'Followed by',likers:'Likers of',commenters:'Commenters on',hashtag:'Posting #',search:'Matching'};
+  hashtag:{per:3,min:10,max:1000,label:'Hashtag',ph:'e.g., veganrecipes'},search:{per:3,min:5,max:250,label:'Keyword',ph:'e.g., yoga studio miami'},
+  influencers:{per:15,min:5,max:500,label:'Niche or #hashtag',ph:'e.g., fitness coach paris, or #veganrecipes',step:5,def:50},
+  reels:{per:2,min:10,max:1000,label:'Instagram username',ph:'e.g., nike',step:10,def:100}};
+var KIND_NAME={followers:'Followers of',following:'Followed by',likers:'Likers of',commenters:'Commenters on',hashtag:'Posting #',search:'Matching',influencers:'Influencers for',reels:'Reels of @'};
+function goalOfKind(k){return k==='likers'||k==='commenters'?'engagers':k==='hashtag'||k==='search'?'discover':k==='influencers'?'influencers':k==='reels'?'reels':'followers';}
 
 function renderGoals(){
   $('goals').innerHTML=GOALS.filter(function(g){return g.haves[0].exp;}).map(function(g){return '<button class="goal" data-g="'+g.id+'"><i class="'+g.icon+'"></i><b>'+esc(g.title)+'</b><span>'+esc(g.sub)+'</span><small>'+esc(g.cost)+'</small></button>';}).join('');
@@ -232,7 +240,11 @@ function renderSingle(){
   }else if(have.exp){
     var k=EX[r];
     h='<label for="fIn">'+esc(k.label)+'</label><input type="text" id="fIn" placeholder="'+esc(k.ph)+'" autocomplete="off">'+
-      '<label for="fMax">How many at most?</label><input type="number" id="fMax" min="'+k.min+'" max="'+k.max+'" step="25" value="'+Math.max(k.min,100)+'"><p class="hint" id="fCost"></p>';
+      (r==='influencers'?'<div class="row"><div><label for="fFol">Followers</label><select id="fFol"><option value="1000-10000">1K – 10K (nano / micro)</option><option value="10000-100000" selected>10K – 100K (micro)</option><option value="100000-1000000">100K – 1M (mid-tier)</option><option value="1000000-0">1M+ (macro)</option><option value="0-0">Any size</option></select></div>'+
+        '<div><label for="fEr">Engagement rate at least</label><select id="fEr"><option value="0">Any</option><option value="1">1%</option><option value="2">2%</option><option value="3">3%</option><option value="5">5%</option></select></div></div>'+
+        '<div class="row"><div><label for="fLang">Language</label><select id="fLang"><option value="any">Any</option><option>English</option><option>French</option><option>Spanish</option><option>German</option><option>Italian</option><option>Portuguese</option><option>Dutch</option><option>Arabic</option><option>Turkish</option><option>Polish</option></select></div>'+
+        '<div><label style="display:flex;gap:.5rem;align-items:center;margin-top:1.9rem"><input type="checkbox" id="fMail" checked style="width:auto"> Public email required</label></div></div>':'')+
+      '<label for="fMax">How many at most?</label><input type="number" id="fMax" min="'+k.min+'" max="'+k.max+'" step="'+(k.step||25)+'" value="'+(k.def||Math.max(k.min,100))+'"><p class="hint" id="fCost"></p>';
   }else{
     h='<label for="fIn">Enter Instagram username or profile URL</label><input type="text" id="fIn" placeholder="e.g., instagram.com/garyvee" autocomplete="off">';
   }
@@ -260,10 +272,11 @@ function boot(){
   renderGoals();refreshCredits();lfTrack('insta_finder_opened');
   // Deep links from the Instagram pages: ?tool=email|profile|name|followers&q=handle
   var tool=p.get('tool'),q=p.get('q');
+  if(p.get('credits_paid')==='1'){p.delete('credits_paid');history.replaceState(null,'',location.pathname+(p.toString()?'?'+p.toString():''));resumeAfterPayment();return;}
   var run=p.get('run');
-  if(run&&/^[0-9a-f-]{36}$/.test(run)){fn({action:'status',id:run}).then(function(y){var d=y.data||{};if(!d.kind)return;var g=d.kind==='likers'||d.kind==='commenters'?'engagers':d.kind==='hashtag'||d.kind==='search'?'discover':'followers';var gg=GOALS.filter(function(z){return z.id===g;})[0];pick(g,Math.max(0,gg.haves.findIndex(function(h){return h.run===d.kind;})));showRows(d.items||[],(KIND_NAME[d.kind]||'')+' '+(d.target||''),d.credits_charged,d.kind);});return;}
+  if(run&&/^[0-9a-f-]{36}$/.test(run)){fn({action:'status',id:run}).then(function(y){var d=y.data||{};if(!d.kind)return;var g=goalOfKind(d.kind);var gg=GOALS.filter(function(z){return z.id===g;})[0];pick(g,Math.max(0,gg.haves.findIndex(function(h){return h.run===d.kind;})));showRows(d.items||[],(KIND_NAME[d.kind]||'')+' '+(d.target||''),d.credits_charged,d.kind);});return;}
   // 1 Jan 2027: every export has its own deep link, so a page about likers opens the likers export.
-  var map={email:['email',0],profile:['profile',0],name:['account',0],followers:['followers',0],export:['followers',0],following:['followers',1],likers:['engagers',0],likes:['engagers',0],commenters:['engagers',1],comments:['engagers',1],hashtag:['discover',0],keyword:['discover',1],search:['discover',1]};
+  var map={email:['email',0],profile:['profile',0],name:['account',0],followers:['followers',0],export:['followers',0],following:['followers',1],likers:['engagers',0],likes:['engagers',0],commenters:['engagers',1],comments:['engagers',1],hashtag:['discover',0],keyword:['discover',1],search:['discover',1],influencers:['influencers',0],influencer:['influencers',0],reels:['reels',0],reel:['reels',0]};
   try{var j=JSON.parse(localStorage.getItem('lf_ig_prefill')||'null');if(j&&Date.now()-(j.ts||0)<2*3600e3&&(!tool||tool===j.tool)){tool=j.tool;q=q||j.q;}localStorage.removeItem('lf_ig_prefill');}catch(e){}
   if(tool&&map[tool]){pick(map[tool][0],map[tool][1]);if(q&&$('fIn'))$('fIn').value=String(q).slice(0,300);lfTrack('insta_deeplink_opened',{tool:tool,filled:!!q});}
 }
@@ -346,37 +359,106 @@ function runName(){
 }
 
 // Exports (edge function insta-finder).
-function runExport(){
+function exportOpts(){
+  if(have.run!=='influencers')return {};
+  var f=String(($('fFol')||{}).value||'0-0').split('-');
+  return {min_followers:+f[0]||0,max_followers:+f[1]||0,min_engagement:+(($('fEr')||{}).value||0),language:($('fLang')||{}).value||'any',email:!!(($('fMail')||{}).checked)};
+}
+// 1 Jan 2027 (docs/instagram-monetization-plan-2027-01.md): not enough credits -> a free preview of the first rows,
+// then "Unlock all N" = a one-time pack for exactly what the export needs (billing function, rounded up to 1,000).
+function runExport(opt){
   var r=have.run,k=EX[r],target=$('fIn').value.trim();
   if(!target){msg('err','Fill in the '+k.label.toLowerCase()+'.');return;}
-  var n=clampN(k);busy(true,'Starting…');
-  fn({action:'start',kind:r,target:target,max:n}).then(function(x){
+  var n=clampN(k),opts=exportOpts(),need=Math.ceil(n*k.per);
+  if(credits!==null&&credits<need&&!(opt&&opt.full))return runPreview(r,target,n,opts);
+  busy(true,'Starting…');
+  fn({action:'start',kind:r,target:target,max:n,opts:opts}).then(function(x){
     var d=x.data||{};
-    if(x.status===402){busy(false);msg('err','This export sets aside '+d.needed+' credits and you have '+Math.floor(d.credits||0)+'. Ask for fewer (about '+(d.max_affordable||0)+' fit) or <a href="/app#pricing"><b>buy credits</b></a>.');return;}
+    if(x.status===402){busy(false);return runPreview(r,target,n,opts);}
     if(x.status!==200||!d.id){busy(false);msg('err',esc(d.error||'The export could not start. No credits were used.'));return;}
     lfTrack('insta_export_started',{kind:r,max:n});refreshCredits();poll(d.id,0);
   }).catch(function(){busy(false);msg('err','Something went wrong. Try again in a moment.');});
+}
+function runPreview(r,target,n,opts){
+  busy(true,'Preparing a free preview…');lfTrack('insta_preview_started',{kind:r,max:n});
+  pending={kind:r,target:target,max:n,opts:opts};
+  fn({action:'preview',kind:r,target:target,max:n,opts:opts}).then(function(x){
+    var d=x.data||{};
+    if(x.status===429){busy(false);unlockBox([],r,n);return;}
+    if(x.status!==200||!d.id){busy(false);msg('err',esc(d.error||'The preview could not start.'));return;}
+    poll(d.id,0);
+  }).catch(function(){busy(false);msg('err','Something went wrong. Try again in a moment.');});
+}
+var pending=null;
+function unlockBox(rows,kind,n){
+  var k=EX[kind],need=Math.ceil(n*k.per),have_=Math.floor(credits||0),buy=Math.max(1000,Math.ceil(Math.max(0,need-have_)/1000)*1000);
+  var noun=kind==='reels'?'reels':kind==='influencers'?'influencers':'accounts';
+  var h=(rows.length?'<div class="msg msg--ok"><b>Free preview:</b> the first '+rows.length+' '+noun+'. The full export asks for up to <b>'+n.toLocaleString('en-US')+'</b>.</div>'+table(rows):'<div class="msg msg--info">Free previews are used up for today, but the full export is ready to run.</div>')+
+    '<div class="unlock" style="border:2px solid #8134af;border-radius:14px;padding:1.1rem 1.2rem;margin-top:1rem;background:#faf5ff">'+
+    '<div style="font-weight:700;font-size:1.05rem">Unlock all '+n.toLocaleString('en-US')+' '+noun+'</div>'+
+    '<p class="hint" style="margin:.35rem 0 .8rem">Up to '+need.toLocaleString('en-US')+' credits ('+k.per+' per '+noun.replace(/s$/,'')+'). You have '+have_.toLocaleString('en-US')+'. You pay only for rows actually returned; the rest stays in your balance for LinkFinder AI and InstaFinder AI.</p>'+
+    '<button class="btn" id="unlockBtn"><i class="fas fa-lock-open"></i> Unlock for <span id="unlockUsd">…</span> one-time</button> '+
+    '<a class="btn btn--ghost" href="/app#pricing" id="unlockSub">Or subscribe: 5,000 credits for $49/month</a>'+
+    '<p class="hint" style="margin:.7rem 0 0"><i class="fas fa-shield-alt"></i> Secure payment · credits never expire · CSV right after payment</p></div>';
+  $('out').innerHTML=h;
+  lfTrack('insta_paywall_viewed',{kind:kind,rows_shown:rows.length,need:need,buy:buy});
+  post(BILLING,{action:'quote',credits:buy}).then(function(q){var u=q.data&&q.data.usd;$('unlockUsd').textContent=u?'$'+u:'a one-time price';$('unlockBtn').dataset.usd=u||'';});
+  $('unlockSub').onclick=function(){lfTrack('insta_unlock_subscribe_clicked',{kind:kind});};
+  $('unlockBtn').onclick=function(){
+    var b=this;b.disabled=true;b.innerHTML='<i class="fas fa-spinner fa-spin"></i> Opening payment…';
+    lfTrack('insta_unlock_clicked',{kind:kind,credits:buy,usd:+b.dataset.usd||null});
+    try{localStorage.setItem('lf_ig_pending',JSON.stringify(Object.assign({ts:Date.now()},pending||{kind:kind,target:$('fIn').value.trim(),max:n,opts:exportOpts()})));}catch(e){}
+    post(BILLING,{action:'checkout',token:token,credits:buy,reason:'insta_unlock_'+kind,return_path:'/insta-exports'}).then(function(x){
+      if(x.data&&x.data.checkout_url){location.href=x.data.checkout_url;return;}
+      throw new Error('no checkout');
+    }).catch(function(){b.disabled=false;b.innerHTML='<i class="fas fa-lock-open"></i> Unlock';msg('err','The payment page did not open. Try again, or email support@linkfinderai.com.');});
+  };
+}
+// Back from the payment page: wait for the credits, then run the export that was waiting.
+function resumeAfterPayment(){
+  var p=null;try{p=JSON.parse(localStorage.getItem('lf_ig_pending')||'null');}catch(e){}
+  msg('info','<i class="fas fa-spinner fa-spin"></i> Payment received. Adding your credits…');
+  var tries=0;
+  (function again(){
+    post(BILLING,{action:'confirm',token:token}).then(function(x){
+      var g=x.data&&x.data.granted;
+      if(g>0||tries>=6){
+        refreshCredits().then(function(){
+          lfTrack('insta_unlock_paid',{granted:g||0,kind:p&&p.kind});
+          if(!p||Date.now()-(p.ts||0)>6*3600e3){msg('ok','Your credits are in. Pick an export to run.');return;}
+          try{localStorage.removeItem('lf_ig_pending');}catch(e){}
+          pick(goalOfKind(p.kind),Math.max(0,(GOALS.filter(function(z){return z.id===goalOfKind(p.kind);})[0]||{haves:[]}).haves.findIndex(function(h){return h.run===p.kind;})));
+          $('fIn').value=p.target;if($('fMax'))$('fMax').value=p.max;
+          if(p.kind==='influencers'&&p.opts){var o=p.opts;if($('fFol'))$('fFol').value=(o.min_followers||0)+'-'+(o.max_followers||0);if($('fEr'))$('fEr').value=String(o.min_engagement||0);if($('fLang'))$('fLang').value=o.language||'any';if($('fMail'))$('fMail').checked=o.email!==false;}
+          runExport({full:true});
+        });
+        return;
+      }
+      tries++;setTimeout(again,5000);
+    }).catch(function(){tries++;setTimeout(again,5000);});
+  })();
 }
 function poll(id,tries){
   fn({action:'status',id:id}).then(function(x){
     var d=x.data||{};
     if(d.status==='running'){msg('info','<i class="fas fa-spinner fa-spin"></i> Exporting… usually 20 seconds to a few minutes. You can leave: it finishes on its own and waits for you in History.');if(tries<300)setTimeout(function(){poll(id,tries+1);},6000);return;}
     busy(false);refreshCredits();
-    if(d.status==='done'){showRows(d.items||[],(KIND_NAME[d.kind]||'')+' '+(d.target||''),d.credits_charged,d.kind,d.note||d.error);}
+    if(d.status==='done'&&d.preview){lfTrack('insta_preview_shown',{kind:d.kind,rows:(d.items||[]).length});unlockBox(d.items||[],d.kind,(d.full&&d.full.max_items)||d.max_items);}
+    else if(d.status==='done'){showRows(d.items||[],(KIND_NAME[d.kind]||'')+' '+(d.target||''),d.credits_charged,d.kind,d.note||d.error);}
     else msg('err','The export failed'+(d.error?' ('+esc(d.error)+')':'')+'. Your credits are back.');
   }).catch(function(){setTimeout(function(){poll(id,tries+1);},8000);});
 }
 
 // Results table (exports and lists).
 function table(rows){
-  var cols=['username','first_name','last_name','full_name','followers','engagement_rate','email','website','category','comment','post_url','status'].filter(function(c){return rows.some(function(r){return r[c]!=null&&r[c]!=='';});});
-  return '<table><thead><tr>'+cols.map(function(c){return '<th>'+esc(c.replace(/_/g,' '))+'</th>';}).join('')+'</tr></thead><tbody>'+rows.slice(0,200).map(function(r){return '<tr>'+cols.map(function(c){var v=r[c];if(c==='username'&&v)return '<td><a href="https://www.instagram.com/'+esc(v)+'/" target="_blank" rel="noopener">@'+esc(v)+'</a></td>';return '<td>'+esc(v==null?'':(c==='followers'?fmt(v):String(v).slice(0,140)))+'</td>';}).join('')+'</tr>';}).join('')+'</tbody></table>'+(rows.length>200?'<p class="hint" style="margin-top:.5rem">Showing 200 of '+rows.length.toLocaleString('en-US')+'. The CSV has all of them.</p>':'');
+  var cols=['username','first_name','last_name','full_name','followers','engagement_rate','quality','email','phone','website','category','reel_url','views','likes','comments','caption','comment','post_url','status'].filter(function(c){return rows.some(function(r){return r[c]!=null&&r[c]!=='';});});
+  return '<table><thead><tr>'+cols.map(function(c){return '<th>'+esc(c.replace(/_/g,' '))+'</th>';}).join('')+'</tr></thead><tbody>'+rows.slice(0,200).map(function(r){return '<tr>'+cols.map(function(c){var v=r[c];if(c==='username'&&v)return '<td><a href="https://www.instagram.com/'+esc(v)+'/" target="_blank" rel="noopener">@'+esc(v)+'</a></td>';if(c==='reel_url'&&v)return '<td><a href="'+esc(v)+'" target="_blank" rel="noopener">Open</a></td>';return '<td>'+esc(v==null?'':(c==='followers'||c==='views'||c==='likes'?fmt(v):String(v).slice(0,140)))+'</td>';}).join('')+'</tr>';}).join('')+'</tbody></table>'+(rows.length>200?'<p class="hint" style="margin-top:.5rem">Showing 200 of '+rows.length.toLocaleString('en-US')+'. The CSV has all of them.</p>':'');
 }
 function showRows(rows,title,charged,kind,note){
   lastRows=rows;
   if(!rows.length){msg('info',note||'No accounts came back. Nothing was charged.');return;}
-  $('out').innerHTML='<div class="msg msg--ok"><b>'+rows.length.toLocaleString('en-US')+'</b> accounts · '+esc(title)+(charged!=null?' · '+charged+' credits':'')+(note?'<br><span style="font-weight:400">'+esc(note)+'</span>':'')+'</div>'+
-    '<div class="actions"><button class="btn" id="csvBtn"><i class="fas fa-download"></i> Export CSV</button>'+(kind?'<button class="btn btn--ghost" id="enrichBtn"><i class="fas fa-envelope"></i> Find their emails (7 credits per email found)</button>':'')+'</div>'+table(rows);
+  $('out').innerHTML='<div class="msg msg--ok"><b>'+rows.length.toLocaleString('en-US')+'</b> '+(kind==='reels'?'reels':kind==='influencers'?'influencers':'accounts')+' · '+esc(title)+(charged!=null?' · '+charged+' credits':'')+(note?'<br><span style="font-weight:400">'+esc(note)+'</span>':'')+'</div>'+
+    '<div class="actions"><button class="btn" id="csvBtn"><i class="fas fa-download"></i> Export CSV</button>'+(kind&&kind!=='influencers'&&kind!=='reels'?'<button class="btn btn--ghost" id="enrichBtn"><i class="fas fa-envelope"></i> Find their emails (7 credits per email found)</button>':'')+'</div>'+table(rows);
   $('csvBtn').onclick=function(){csv(lastRows,'insta-finder-'+(kind||'list'));};
   if($('enrichBtn'))$('enrichBtn').onclick=function(){var list=lastRows.slice(0,500).map(function(r){return r.username;}).join('\n');pick('email',0,'bulk');$('pasteIn').value=list;lfTrack('insta_export_to_bulk',{rows:Math.min(500,lastRows.length)});window.scrollTo(0,0);};
   if(kind)lfTrack('insta_export_done',{kind:kind,rows:rows.length});
@@ -472,10 +554,10 @@ function runBulk(){
 function renderHistory(){
   $('histExports').innerHTML='<p class="hint" style="margin:0">Loading exports…</p>';
   fn({action:'list'}).then(function(x){
-    var runs=(x.data&&x.data.runs)||[];
+    var runs=((x.data&&x.data.runs)||[]).filter(function(r){return !r.preview;});
     $('histExports').innerHTML='<h3 style="font-size:1rem;margin:0 0 .3rem">Exports</h3>'+(runs.length?'<table><thead><tr><th>Export</th><th>Date</th><th>Status</th><th>Accounts</th><th>Credits</th><th></th></tr></thead><tbody>'+runs.map(function(r){
       return '<tr><td>'+esc(KIND_NAME[r.kind]||r.kind)+' '+esc(r.target||'')+'</td><td>'+esc(String(r.created_at||'').slice(0,10))+'</td><td>'+esc(r.status)+'</td><td>'+(r.items_count==null?'–':r.items_count)+'</td><td>'+(r.credits_charged==null?r.credits_reserved+' set aside':r.credits_charged)+'</td><td>'+(r.status==='done'&&r.items_count?'<a href="#" data-run="'+esc(r.id)+'">Open</a>':'')+'</td></tr>';}).join('')+'</tbody></table>':'<p class="hint" style="margin:0">No exports yet.</p>');
-    Array.prototype.forEach.call($('histExports').querySelectorAll('[data-run]'),function(a){a.onclick=function(e){e.preventDefault();fn({action:'status',id:a.getAttribute('data-run')}).then(function(y){var d=y.data||{};show('enrich');var g=d.kind==='likers'||d.kind==='commenters'?'engagers':d.kind==='hashtag'||d.kind==='search'?'discover':'followers';var gg=GOALS.filter(function(z){return z.id===g;})[0];pick(g,Math.max(0,gg.haves.findIndex(function(h){return h.run===d.kind;})));showRows(d.items||[],(KIND_NAME[d.kind]||'')+' '+(d.target||''),d.credits_charged,d.kind);});};});
+    Array.prototype.forEach.call($('histExports').querySelectorAll('[data-run]'),function(a){a.onclick=function(e){e.preventDefault();fn({action:'status',id:a.getAttribute('data-run')}).then(function(y){var d=y.data||{};show('enrich');var g=goalOfKind(d.kind);var gg=GOALS.filter(function(z){return z.id===g;})[0];pick(g,Math.max(0,gg.haves.findIndex(function(h){return h.run===d.kind;})));showRows(d.items||[],(KIND_NAME[d.kind]||'')+' '+(d.target||''),d.credits_charged,d.kind);});};});
   }).catch(function(){$('histExports').innerHTML='';});
   var loc=[];try{loc=JSON.parse(localStorage.getItem('lf_insta_history')||'[]');}catch(e){}
   $('histLocal').innerHTML='<h3 style="font-size:1rem;margin:1.4rem 0 .3rem">Lookups in this browser</h3>'+(loc.length?'<table><thead><tr><th>Search</th><th>Input</th><th>Result</th><th>Date</th></tr></thead><tbody>'+loc.map(function(x){return '<tr><td>'+esc(x.what)+'</td><td>'+esc(x.input)+'</td><td>'+esc(x.result)+'</td><td>'+esc(String(x.at).slice(0,10))+'</td></tr>';}).join('')+'</tbody></table>':'<p class="hint" style="margin:0">No lookups yet.</p>');

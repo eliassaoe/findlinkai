@@ -313,3 +313,29 @@ Three days after launch, 35 of the day's 42 signups came from Instagram pages (/
 Fix 2: the start-screen examples are now free (`DEMO_HANDLES`, `DEMO_PHONES`, `isDemoName`; keep in step with
 `SEARCH_GOALS`). Still charged-check first: an account with fewer credits than the lookup cost cannot run the example.
 Pinned by `tests/insta-audit-2027-01.test.mjs`. insta-finder v17, deployed copy diffed identical to the repo.
+
+## Preview, pay-to-unlock, influencer search, reels (1 Jan 2027, `insta-finder` v19)
+
+Plan and reasons: `docs/instagram-monetization-plan-2027-01.md`. Tests: `tests/insta-monetize.test.mjs`.
+
+- **Free preview** (`action: 'preview'`): the first 5 rows of any export (3 for influencers) at 0 credits. Capped at
+  3 previews per account per day and ~$2 of Apify spend per day in total (sum of each run's `input.usd_cap`).
+  Preview runs carry `input.preview = true` and are hidden from History.
+- **Unlock**: `insta-exports.html` runs a preview when the balance is short, then shows "Unlock all N · $X one-time"
+  = a custom pack from the `billing` function for exactly the missing credits (rounded up to 1,000), with
+  `return_path: '/insta-exports'` (whitelisted in `billing/core.ts` `RETURN_PATHS`). Back from Dodo (`?credits_paid=1`)
+  the page calls `billing` `confirm`, then re-runs the saved export (`lf_ig_pending`). Crediting does not depend on
+  the return page: `billing-grant-5min` grants anyway.
+- **Influencer search** (kind `influencers`, `afanasenko~instagram-influencer-search`, keyword mode): niche or
+  #hashtag, follower range, minimum engagement rate, language, public email required by default. 15 credits per
+  influencer returned. Live run: the production Apify account is on a paid plan, so creators outside the follower
+  range and contact-filter rejects are free; only delivered creators are charged ($0.015 each = 80% margin at
+  Professional). Candidates read = 15 x asked (max 2,000); spend cap = 1.5 x asked x $0.018.
+- **Reels** (kind `reels`, `apify~instagram-reel-scraper`): link, views, likes, comments, caption, date, length.
+  2 credits per reel. Collab reels can show the co-author as `username`.
+- API types `instagram_niche_to_influencers` and `instagram_profile_to_reels` (also forwarded by the API worker:
+  `workers/api-worker/worker.js` INSTA_API_TYPES, **the live Cloudflare copy still needs the two names added**).
+- Demos (Gary Vaynerchuk, @glossier, @playstudio_miami, the Katz's number) now run with 0 credits.
+- **Deploying this function**: the file is over the Supabase MCP 64 KB reference limit and is flagged as
+  "looks like a credential", so it is pasted inline in the deploy call, then diffed against the repo with
+  `get_edge_function` (only a trailing newline may differ).

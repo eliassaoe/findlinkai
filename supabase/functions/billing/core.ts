@@ -62,6 +62,11 @@ async function setup() {
   return { product_id: id, existed: false };
 }
 
+// Where Dodo sends the buyer back. Only our own app pages (1 Jan 2027: InstaFinder exports unlock a list and come back
+// to it). Anything else falls back to /app. Crediting does not depend on this page: billing-grant-5min grants anyway.
+export const RETURN_PATHS = new Set(['/app', '/insta-exports', '/insta-finder', '/lead-search']);
+export function returnPath(p: unknown) { const v = String(p ?? ''); return RETURN_PATHS.has(v) ? v : '/app'; }
+
 async function checkout(body: any) {
   const u = await userByToken(body.token);
   if (!u) return json({ error: 'sign in first' }, 401);
@@ -73,7 +78,7 @@ async function checkout(body: any) {
   const s = await dodo('/checkouts', { method: 'POST', body: JSON.stringify({
     product_cart: [{ product_id: product, quantity: 1, amount: usd * 100 }],
     customer: { email: u.email, name: [u.first_name, u.last_name].filter(Boolean).join(" ") || u.email },
-    return_url: `${SITE}/app?credits_paid=1${TEST ? '&billing_test=1' : ''}`,
+    return_url: `${SITE}${returnPath(body.return_path)}?credits_paid=1${TEST ? '&billing_test=1' : ''}`,
     metadata: { user_token: u.token, product: 'custom_credits', credits: String(credits), reason },
   }) });
   await db('custom_credit_orders', { method: 'POST', body: JSON.stringify({ session_id: s.session_id, user_token: u.token, credits, amount_cents: usd * 100, reason }) });

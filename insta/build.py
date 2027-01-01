@@ -87,13 +87,13 @@ EXPORTS_HISTORY = '''<div class="card" id="igExportsCard" style="display:none;ma
 </div>
 <script>
 (function(){
-  var KN={followers:'Followers of @',following:'Accounts followed by @',likers:'Likers of ',commenters:'Commenters on ',hashtag:'Accounts posting #',search:'Accounts matching '};
+  var KN={followers:'Followers of @',following:'Accounts followed by @',likers:'Likers of ',commenters:'Commenters on ',hashtag:'Accounts posting #',search:'Accounts matching ',influencers:'Influencers for ',reels:'Reels of @'};
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
   var tok=null;try{tok=new URLSearchParams(location.search).get('token')||localStorage.getItem('linkFinderToken');}catch(e){}
   if(!tok)return;
   fetch('https://snxhsboboatjywgwdeds.supabase.co/functions/v1/insta-finder',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'list',token:tok})})
     .then(function(r){return r.json();}).then(function(d){
-      var runs=(d&&d.runs)||[];if(!runs.length)return;
+      var runs=((d&&d.runs)||[]).filter(function(r){return !r.preview;});if(!runs.length)return;
       document.getElementById('igExportsCard').style.display='';
       document.getElementById('igExportsList').innerHTML='<table style="width:100%;border-collapse:collapse;font-size:.85rem"><thead><tr style="text-align:left;color:var(--gray-500)"><th style="padding:.4rem">Export</th><th>Date</th><th>Status</th><th>Accounts</th><th>Credits</th><th></th></tr></thead><tbody>'+runs.map(function(r){
         return '<tr style="border-top:1px solid var(--gray-200)"><td style="padding:.5rem .4rem">'+esc((KN[r.kind]||r.kind)+(r.target||''))+'</td><td>'+esc(String(r.created_at||'').slice(0,10))+'</td><td>'+esc(r.status)+'</td><td>'+(r.items_count==null?'–':r.items_count)+'</td><td>'+(r.credits_charged==null?esc(r.credits_reserved)+' set aside':esc(r.credits_charged))+'</td><td>'+(r.status==='done'&&r.items_count?'<a href="/insta-exports?run='+encodeURIComponent(r.id)+'">Open</a>':'')+'</td></tr>';}).join('')+'</tbody></table>';
@@ -150,7 +150,7 @@ CREDIT_COSTS = ("const creditCosts={'lead_full_name_to_linkedin_url':6,'linkedin
 
 EXPORTS_LINE = ('\'<div class="sp-more-wrap"><a class="sp-more-toggle" href="/insta-exports" style="text-decoration:none" '
                 'onclick="try{posthog.capture(\\\'insta_exports_link_clicked\\\')}catch(e){}"><span class="sp-more-plus">+</span> '
-                '<span><strong>Export lists</strong> <span class="sp-more-hint">· followers, following, post likers, commenters, hashtags…</span></span></a>\'')
+                '<span><strong>Export lists</strong> <span class="sp-more-hint">· find influencers, followers, reels, post likers, commenters, hashtags…</span></span></a>\'')
 
 
 # InstaFinder AI's own Dodo products (docs/insta-finder.md). Plan keys are the app's.
@@ -286,6 +286,8 @@ INSTA_API_CARD = """
                 <tr><td><code>instagram_post_to_likers</code> / <code>_commenters</code></td><td>post URL, max_results</td><td style="text-align:right">1 / liker, 3 / commenter</td></tr>
                 <tr><td><code>instagram_hashtag_to_accounts</code></td><td>hashtag, max_results</td><td style="text-align:right">3 / account</td></tr>
                 <tr><td><code>instagram_keyword_to_accounts</code></td><td>keyword, max_results</td><td style="text-align:right">3 / account</td></tr>
+                <tr><td><code>instagram_niche_to_influencers</code></td><td>niche or #hashtag, max_results, min_followers, max_followers, min_engagement, email, language</td><td style="text-align:right">15 / influencer</td></tr>
+                <tr><td><code>instagram_profile_to_reels</code></td><td>username, max_results</td><td style="text-align:right">2 / reel</td></tr>
                 <tr><td><code>instagram_export_status</code></td><td>job_id of an export</td><td style="text-align:right">free</td></tr>
             </table>
             <pre style="background:#0f172a;color:#e2e8f0;border-radius:8px;padding:.8rem;font-size:.75rem;white-space:pre-wrap;word-break:break-all">curl -X POST https://api.linkfinderai.com \\

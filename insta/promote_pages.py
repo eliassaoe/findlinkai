@@ -51,7 +51,48 @@ LINKS = [
     ("bulk-instagram-profile-scraper", "Bulk Instagram profile scraper"), ("igleads-alternative", "IGLeads alternative"),
     ("inflact-alternative", "Inflact alternative"), ("apify-instagram-scraper-alternative", "Apify Instagram scraper alternative"),
     ("mailerfind-alternative", "MailerFind alternative"),
+    ("instagram-influencer-search", "Instagram influencer search"), ("find-micro-influencers", "Find micro influencers"),
+    ("influencer-email-list", "Influencer email list"), ("modash-alternative", "Modash alternative"),
+    ("instagram-reel-scraper", "Instagram reel scraper"),
 ]
+
+# 1 Jan 2027 (docs/instagram-monetization-plan-2027-01.md): the buyer pages on page 2 of Google get the tools and the
+# prices at the top, so a visitor from Apify / PhantomBuster sees what to run and what 1,000 rows cost.
+BSTART, BEND = "<!-- insta-buyer -->", "<!-- /insta-buyer -->"
+PRO = 99 / 20000  # $ per credit on the Professional plan
+JOBS = [  # (label, deep link tool, credits per row, what comes back)
+    ("Find influencers by niche", "influencers", 15, "followers, engagement rate, quality, public email"),
+    ("Export followers or following", "followers", 0.5, "username, name, profile link"),
+    ("Export reels of an account", "reels", 2, "views, likes, comments, caption"),
+    ("Export post likers", "likers", 1, "up to ~100 per post"),
+    ("Export post commenters", "commenters", 3, "username and the comment"),
+    ("Accounts behind a hashtag or keyword", "hashtag", 3, "username, name, post"),
+    ("Email of an account", "email", 7, "charged only when found"),
+]
+BUYER = {  # page -> (heading, intro)
+    "best-instagram-scrapers.html": ("Run an Instagram scraper now, no setup",
+        "Every job below runs in the browser, needs no Instagram login and shows the first rows free before you pay."),
+    "best-instagram-api-for-automations.html": ("The same jobs by API",
+        "Each job is one call to <code>api.linkfinderai.com</code> with your key (<a href=\"/api-documentation#instagram\">docs</a>), or one click in the app. Same prices."),
+    "instagram-email-finder.html": ("Emails of Instagram accounts, one or a whole list",
+        "Paste one username or a list, or find influencers with a public email in a niche. Nothing is charged when no email is found."),
+}
+
+
+def buyer_block(rel):
+    head, intro = BUYER[rel]
+    rows = "".join(
+        f'<tr><td><a href="/insta-exports?tool={t}">{lab}</a></td><td>{str(per).rstrip("0").rstrip(".") if isinstance(per, float) else per} / row</td>'
+        f'<td>{int(per * 1000):,} credits · ${per * 1000 * PRO:,.2f}</td><td>{out}</td></tr>'
+        for lab, t, per, out in JOBS)
+    return (BSTART + """
+<style>.lfib{font-family:Inter,system-ui,sans-serif;max-width:1100px;margin:1.5rem auto;padding:0 1.25rem}.lfib__c{border:2px solid #e9d5ff;border-radius:14px;padding:1.25rem 1.4rem;background:#fff}.lfib h2{font-size:1.25rem;margin:0 0 .3rem;color:#4a1d6b}.lfib p{margin:.2rem 0 .9rem;color:#4b5563;font-size:.95rem}.lfib table{width:100%;border-collapse:collapse;font-size:.88rem}.lfib th,.lfib td{text-align:left;padding:.5rem .45rem;border-top:1px solid #f3e8ff}.lfib th{color:#6b7280;font-weight:600}.lfib td a{color:#8134af;font-weight:600}.lfib__go{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}.lfib__go a{font-weight:700;font-size:.9rem;padding:.6rem 1rem;border-radius:9px;text-decoration:none}.lfib__a{background:#8134af;color:#fff!important}.lfib__b{border:1px solid #e9d5ff;color:#8134af!important}.lfib small{display:block;color:#6b7280;margin-top:.7rem}</style>
+<section class="lfib"><div class="lfib__c"><h2>""" + head + "</h2><p>" + intro + """</p>
+<div style="overflow-x:auto"><table><thead><tr><th>Job</th><th>Price</th><th>1,000 rows</th><th>What you get</th></tr></thead><tbody>""" + rows + """</tbody></table></div>
+<div class="lfib__go"><a class="lfib__a" href="/sign-up?intent=insta" onclick="try{posthog.capture('insta_buyer_block_clicked',{page:location.pathname,cta:'signup'})}catch(e){}">Try it: first rows free</a><a class="lfib__b" href="/insta-exports" onclick="try{posthog.capture('insta_buyer_block_clicked',{page:location.pathname,cta:'exports'})}catch(e){}">Open the exports</a></div>
+<small>Dollar figures use the Professional plan ($99 a month for 20,000 credits). One-time packs of any size start at $29 for 1,000 credits. Unlike Apify there is no actor to configure, and unlike PhantomBuster nothing uses your Instagram session cookie; you pay per row returned.</small>
+</div></section>
+""" + BEND)
 
 
 def links_block(rel):
@@ -80,7 +121,9 @@ def fix(s, rel=""):
     m = re.search(r"</header>", s) or re.search(r"<body[^>]*>", s)
     if not m:
         raise SystemExit("no <body>")
-    return s[:m.end()] + "\n" + BLOCK + "\n" + s[m.end():]
+    s = re.sub(r"\n?" + re.escape(BSTART) + r".*?" + re.escape(BEND) + r"\n?", "", s, flags=re.S)
+    extra = ("\n" + buyer_block(rel)) if rel in BUYER else ""
+    return s[:m.end()] + "\n" + BLOCK + extra + "\n" + s[m.end():]
 
 
 def main():

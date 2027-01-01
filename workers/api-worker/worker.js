@@ -4,7 +4,8 @@ const INSTA_API_TYPES = [
   'instagram_profile_to_email', 'instagram_profile_to_phone', 'lead_full_name_to_instagram_url',
   'instagram_profile_to_followers', 'instagram_profile_to_following', 'instagram_post_to_likers',
   'instagram_post_to_commenters', 'instagram_hashtag_to_accounts', 'instagram_keyword_to_accounts',
-  'instagram_export_status', 'phone_to_instagram_url'
+  'instagram_export_status', 'phone_to_instagram_url',
+  'instagram_niche_to_influencers', 'instagram_profile_to_reels'  // 1 Jan 2027
 ];
 
 // Cloudflare worker "linkedfinderapiaccess" — serves https://api.linkfinderai.com

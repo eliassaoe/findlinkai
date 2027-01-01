@@ -12,7 +12,9 @@
 // a failed start gives everything back.
 //
 // Actions (POST JSON, auth = the app token):
-//   start  {token, kind, target, max} -> {id, reserved, credits_left}
+//   start  {token, kind, target, max, opts?} -> {id, reserved, credits_left}
+//   preview {token, kind, target, max, opts?} -> same, free, first 3-5 rows (capped per day), plus `full` = the
+//          credits the whole export needs, for the "Unlock all" button
 //   status {token, id}                -> {status, items?, credits_charged?}
 //   list   {token}                    -> {runs, credits}
 //   name   {token, first_name, last_name, company?, location?} -> {instagram_url|null, credits_left}
@@ -48,7 +50,8 @@ const apify = (path: string, init: RequestInit = {}) =>
 // Credits per person returned, and the Apify actor behind each export.
 // Apify cost per row (29 Dec 2026): followers $0.00085, likers $0.00155,
 // comments $0.0026, hashtag $0.0026, search $0.0027.
-export const KINDS: Record<string, { actor: string; per: number; min: number; max: number; label: string }> = {
+// `usd` = worst-case Apify cost per row fetched, used for the run's spending cap.
+export const KINDS: Record<string, { actor: string; per: number; min: number; max: number; label: string; usd?: number }> = {
     followers: { actor: 'scraping_solutions~instagram-scraper-followers-following-no-cookies', per: 0.5, min: 25, max: 5000, label: 'Followers of @' },
     following: { actor: 'scraping_solutions~instagram-scraper-followers-following-no-cookies', per: 0.5, min: 25, max: 5000, label: 'Accounts followed by @' },
     // Likers: Instagram shows ~100 likers per post to a logged-out reader (export audit 30 Dec 2026: 100 on every post tried).
@@ -56,7 +59,21 @@ export const KINDS: Record<string, { actor: string; per: number; min: number; ma
     commenters: { actor: 'apify~instagram-comment-scraper', per: 3, min: 10, max: 2000, label: 'Commenters on ' },
     hashtag: { actor: 'apify~instagram-hashtag-scraper', per: 3, min: 10, max: 1000, label: 'Accounts posting #' },
     search: { actor: 'apify~instagram-search-scraper', per: 3, min: 5, max: 250, label: 'Accounts matching ' },
+    // 1 Jan 2027 (docs/instagram-monetization-plan-2027-01.md). Influencer search: niche keyword or #hashtag ->
+    // creators with follower range, engagement rate and (by default) a public email. $0.015 per profile checked;
+    // on a paid Apify plan the profiles our filters reject are free. 15 credits per influencer delivered:
+    // $0.074 at Professional (80% margin if every check is delivered), $0.053 at Scale.
+    influencers: { actor: 'afanasenko~instagram-influencer-search', per: 15, min: 5, max: 500, label: 'Influencers for ', usd: 0.015 },
+    // Reels of an account: views, likes, comments, caption. $0.0026 per reel + $0.001 per run: 2 credits
+    // ($0.0099 at Professional, 74% margin).
+    reels: { actor: 'apify~instagram-reel-scraper', per: 2, min: 10, max: 1000, label: 'Reels of @', usd: 0.0026 },
 };
+// Free previews (1 Jan 2027): the first rows of any export at no charge, then "Unlock all". Capped so that
+// previews cost at most ~$2 a day in total (owner rule for tool-page previews) and 3 a day per account.
+export const PREVIEW_ROWS: Record<string, number> = { influencers: 3, reels: 5 };
+export const PREVIEW_DEFAULT_ROWS = 5;
+const PREVIEW_DAILY_USD = 2;
+const PREVIEW_PER_USER = 3;
 // Prices (owner rule 30 Dec 2026): at least 70% margin on a Professional credit ($99/20,000),
 // 80-90% on Starter ($49/5,000), from production Apify prices. docs/insta-pricing.md.
 const NAME_COST = 6;
@@ -180,7 +197,55 @@ function postOf(v: string) {
 
 // `fetch` = rows asked from the provider: more than n where one person can appear several times
 // (several posts under a hashtag, several comments), so the user still gets n different accounts.
-export function buildInput(kind: string, target: string, n: number): { input: Record<string, unknown>; target: string; fetch?: number } | { error: string } {
+// Where the search looks. Instagram's user search gives ~40 accounts per phrase and a long phrase can give 1
+// (5-niche test, 1 Jan 2027: "skincare creator london" found 1 account, "travel blogger" 40, "#veganrecipes" plenty).
+// So a niche is also searched as shorter phrases and as hashtags (the authors of their top posts). Discovery is free;
+// only creators that pass the filters are charged.
+export function influencerSeeds(q: string, tag: string) {
+    const words = (q || tag).toLowerCase().split(' ').filter(Boolean);
+    const queries = new Set<string>(), hashtags = new Set<string>();
+    const ht = (w: string[]) => { const t = w.join('').replace(/[^\p{L}\p{N}_]/gu, ''); if (t.length >= 3 && t.length <= 40) hashtags.add(t); };
+    if (tag) { hashtags.add(tag); queries.add(tag); }
+    else {
+        queries.add(q);
+        if (words.length > 1) { queries.add(words.slice(0, -1).join(' ')); queries.add([words[0], words[words.length - 1]].join(' ')); queries.add(words[0]); }
+        ht(words);
+        if (words.length > 1) { ht([words[0], words[words.length - 1]]); ht(words.slice(0, 2)); ht([words[0]]); }
+    }
+    return { queries: [...queries].slice(0, 4), hashtags: [...hashtags].slice(0, 4) };
+}
+
+export function influencerInput(target: string, n: number, opts: any = {}) {
+    const raw = String(target || '').trim();
+    const tag = raw.startsWith('#') ? raw.slice(1).toLowerCase() : '';
+    const q = tag ? '' : raw.replace(/[!?.,:;+=*&%$@/\\~^|<>()[\]{}"'`]/g, ' ').replace(/\s+/g, ' ').trim();
+    if (tag && !/^[\p{L}\p{N}_]{1,60}$/u.test(tag)) return { error: 'Enter one hashtag without spaces, like #veganrecipes, or a niche like "fitness coach paris".' };
+    if (!tag && (q.length < 2 || q.length > 60)) return { error: 'Enter a niche like "fitness coach paris" or a hashtag like #veganrecipes.' };
+    const num = (v: unknown, lo: number, hi: number) => { const x = Math.floor(Number(v) || 0); return x < lo ? 0 : Math.min(hi, x); };
+    const minF = num(opts.min_followers, 0, 100_000_000), maxF = num(opts.max_followers, 0, 1_000_000_000);
+    const needEmail = opts.email !== false;
+    const LANGS = ['English', 'Spanish', 'German', 'French', 'Italian', 'Portuguese', 'Dutch', 'Arabic', 'Turkish', 'Polish', 'Russian', 'Japanese', 'Indonesian', 'Hindi'];
+    const lang = LANGS.includes(String(opts.language)) ? String(opts.language) : 'any';
+    // Candidates read. Live test 1 Jan 2027 (paid Apify plan): 12 candidates, 11 outside the follower range (free),
+    // 1 delivered and charged. Rejects cost nothing, so read wide; spend is capped per influencer in start().
+    const checks = Math.min(2000, Math.max(30, n * 15));
+    const { queries, hashtags } = influencerSeeds(q, tag);
+    return { target: tag ? '#' + tag : q, fetch: checks, input: {
+        searchMode: 'classic', searchQueries: queries, searchHashtags: hashtags, maxCountDiscovery: checks,
+        minFollowers: minF, maxFollowers: maxF && maxF > minF ? maxF : 0, minEngagementRate: num(opts.min_engagement, 0, 50),
+        contactInfoType: needEmail ? 'emailOnly' : 'any', profileLanguage: lang, analyzeQuality: true, extractEmail: true,
+        extractPhoneNumber: true, extractWebsiteUrl: true, extractBusinessCategory: true, maxSearchPagesPerQuery: Math.min(50, 5 + Math.ceil(n / 10)),
+        clearSavedData: true, skipDelivered: 'off' },
+        filters: { min_followers: minF, max_followers: maxF, min_engagement: num(opts.min_engagement, 0, 50), email: needEmail, language: lang } };
+}
+
+export function buildInput(kind: string, target: string, n: number, opts: any = {}): { input: Record<string, unknown>; target: string; fetch?: number; filters?: any } | { error: string } {
+    if (kind === 'influencers') return influencerInput(target, n, opts);
+    if (kind === 'reels') {
+        const h = handleOf(target);
+        if (!h) return { error: 'Enter the Instagram username whose reels you want, like nike.' };
+        return { target: h, input: { username: [h], resultsLimit: n, skipPinnedPosts: false } };
+    }
     if (kind === 'followers' || kind === 'following') {
         const h = handleOf(target);
         if (!h) return { error: 'Enter the Instagram username to export, like nike.' };
@@ -212,7 +277,24 @@ export function mapRow(kind: string, it: any) {
     if (!it || typeof it !== 'object') return null;
     const pick = (...ks: string[]) => { for (const k of ks) { const v = k.split('.').reduce((o: any, p) => (o == null ? o : o[p]), it); if (v != null && v !== '') return v; } return null; };
     let username: any, row: Record<string, unknown> = {};
-    if (kind === 'commenters') {
+    if (kind === 'influencers') {
+        const acc = String(pick('Account') || '');
+        const m = acc.match(/instagram\.com\/([A-Za-z0-9._]{1,30})/i);
+        if (!m) return null;
+        const na = (v: any) => (v == null || v === 'N/A' || v === '' ? null : v);
+        username = m[1];
+        row = { full_name: na(pick('Full Name')), followers: na(pick('Followers Count')), engagement_rate: na(pick('Median ER')), quality: na(pick('Quality')),
+            email: na(pick('Email')), email_source: na(pick('Email Source')), phone: na(pick('Phone')), website: na(pick('External URL')),
+            category: na(pick('Category')), avg_likes: na(pick('Avg Likes')), posts_per_month: na(pick('Posts per Month')),
+            language: na(pick('Detected Language')), account_type: na(pick('Account Type')), bio: na(pick('Biography')) };
+    } else if (kind === 'reels') {
+        username = pick('ownerUsername', 'owner.username');
+        const url = pick('url') || (pick('shortCode') ? `https://www.instagram.com/reel/${pick('shortCode')}/` : null);
+        if (!url) return null;
+        const cap = pick('caption');
+        row = { reel_url: url, views: pick('videoPlayCount', 'videoViewCount', 'playCount'), likes: pick('likesCount'), comments: pick('commentsCount'),
+            posted_at: pick('timestamp'), duration_s: pick('videoDuration'), caption: cap ? String(cap).slice(0, 500) : null };
+    } else if (kind === 'commenters') {
         username = pick('ownerUsername', 'owner.username', 'username');
         row = { full_name: pick('owner.full_name', 'ownerFullName'), id: pick('owner.id', 'ownerId'), is_verified: pick('owner.is_verified'), comment: pick('text'), commented_at: pick('timestamp') };
     } else if (kind === 'hashtag') {
@@ -503,29 +585,53 @@ async function history(token: string, type: string, input: string, result: strin
 }
 function pub(r: any) {
     return { id: r.id, kind: r.kind, target: r.input && r.input.target, status: r.status, max_items: r.max_items, items_count: r.items_count,
-        credits_reserved: r.credits_reserved, credits_charged: r.credits_charged, created_at: r.created_at, error: r.error };
+        credits_reserved: r.credits_reserved, credits_charged: r.credits_charged, created_at: r.created_at, error: r.error,
+        preview: !!(r.input && r.input.preview) || undefined, filters: (r.input && r.input.filters) || undefined,
+        full: r.input && r.input.preview && KINDS[r.kind] ? { max_items: Number(r.input.asked) || r.max_items, credits: Math.ceil((Number(r.input.asked) || r.max_items) * KINDS[r.kind].per), per: KINDS[r.kind].per } : undefined };
 }
 
-async function start(token: string, kind: string, target: string, max: number) {
+// Today's previews: how many this account ran, and their worst-case cost for everyone.
+async function previewBudget(token: string) {
+    const since = new Date(); since.setUTCHours(0, 0, 0, 0);
+    const r = await db(`insta_finder_runs?created_at=gte.${since.toISOString()}&input->>preview=eq.true&select=user_token,input`);
+    const rows = r.ok ? await r.json() : [];
+    let usd = 0, mine = 0;
+    for (const x of rows || []) { usd += Number(x.input && x.input.usd_cap) || 0; if (x.user_token === token) mine++; }
+    return { usd, mine };
+}
+
+async function start(token: string, kind: string, target: string, max: number, opts: any = {}, preview = false) {
     const K = KINDS[kind];
     if (!K) return json({ error: 'Unknown export.' }, 400);
     const user = await getUser(token);
     if (!user) return json({ error: 'Sign in again: your session was not recognised.' }, 401);
-    const n = Math.max(K.min, Math.min(K.max, Math.floor(Number(max) || K.min)));
-    const built = buildInput(kind, target, n);
+    const asked = Math.max(K.min, Math.min(K.max, Math.floor(Number(max) || K.min)));
+    const n = preview ? (PREVIEW_ROWS[kind] || PREVIEW_DEFAULT_ROWS) : asked;
+    const built = buildInput(kind, target, n, opts);
     if ('error' in built) return json({ error: built.error }, 400);
-    const reserve = Math.ceil(n * K.per);
+    const fetchN = built.fetch || n;
+    // Cap Apify spend: the actor's real price per row when we know it, else roughly 3x the list price.
+    // Influencers: only creators that pass the filters are charged, so the cap follows the number asked for.
+    const capRows = kind === 'influencers' ? n * 1.5 : fetchN;
+    const maxUsd = Math.max(preview ? 0.05 : 0.5, Math.round(capRows * (K.usd ? K.usd * 1.2 : 0.008) * 100 + 5) / 100);
+    const reserve = preview ? 0 : Math.ceil(n * K.per);
     const credits = Number(user.credits) || 0;
-    if (credits < reserve) return json({ error: 'insufficient_credits', credits, needed: reserve, max_affordable: Math.floor(credits / K.per) }, 402);
-    const left = await addCredits(token, -reserve);
+    if (preview) {
+        const b = await previewBudget(token);
+        if (b.mine >= PREVIEW_PER_USER) return json({ error: 'preview_limit', message: 'You used your 3 free previews today. Unlock the full export, or come back tomorrow.' }, 429);
+        if (b.usd + maxUsd > PREVIEW_DAILY_USD) return json({ error: 'preview_limit', message: 'Free previews are paused for today. You can still run the full export.' }, 429);
+    } else if (credits < reserve) {
+        return json({ error: 'insufficient_credits', credits, needed: reserve, max_affordable: Math.floor(credits / K.per), per: K.per }, 402);
+    }
+    const left = reserve ? await addCredits(token, -reserve) : credits;
     if (left == null || left < 0) { await addCredits(token, reserve); return json({ error: 'insufficient_credits', credits, needed: reserve }, 402); }
+    const input: Record<string, unknown> = { target: built.target };
+    if (built.filters) input.filters = built.filters;
+    if (preview) { input.preview = true; input.usd_cap = maxUsd; input.asked = asked; }
     const ins = await db('insta_finder_runs', { method: 'POST', headers: { Prefer: 'return=representation' },
-        body: JSON.stringify({ user_token: token, kind, input: { target: built.target }, max_items: n, credits_reserved: reserve, status: 'starting' }) });
+        body: JSON.stringify({ user_token: token, kind, input, max_items: n, credits_reserved: reserve, status: 'starting' }) });
     const row = (await ins.json())[0];
     try {
-        // Cap Apify spend at roughly 3x the list price of the rows asked for.
-        const fetchN = built.fetch || n;
-        const maxUsd = Math.max(0.5, Math.round(fetchN * 0.008 * 100) / 100);
         const r = await apify(`/acts/${K.actor}/runs?maxItems=${fetchN}&maxTotalChargeUsd=${maxUsd}`, { method: 'POST', body: JSON.stringify(built.input) });
         const d = (await r.json()).data;
         if (!r.ok || !d || !d.id) throw new Error('apify start ' + r.status);
@@ -535,7 +641,8 @@ async function start(token: string, kind: string, target: string, max: number) {
         await patchRun(row.id, { status: 'failed', error: String(e).slice(0, 300), credits_charged: 0 });
         return json({ error: 'The export could not start. No credits were used.', id: row.id }, 502);
     }
-    return json({ id: row.id, max_items: n, reserved: reserve, credits_left: left });
+    return json({ id: row.id, max_items: n, reserved: reserve, credits_left: left, preview: preview || undefined,
+        full: preview ? { max_items: asked, credits: Math.ceil(asked * K.per), per: K.per } : undefined });
 }
 
 async function finalize(row: any, runStatus: string) {
@@ -549,8 +656,10 @@ async function finalize(row: any, runStatus: string) {
         const seen = new Set<string>();
         for (const it of Array.isArray(arr) ? arr : []) {
             const m = mapRow(row.kind, it);
-            if (!m || seen.has(m.username)) continue;
-            seen.add(m.username);
+            if (!m) continue;
+            const key = String((m as any).reel_url || m.username);
+            if (seen.has(key)) continue;
+            seen.add(key);
             items.push(m);
             if (items.length >= row.max_items) break;
         }
@@ -568,7 +677,7 @@ async function finalize(row: any, runStatus: string) {
         : !items.length ? 'Nothing public was found for this input. No credits were used.' : null;
     await patchRun(row.id, { status: items.length || runStatus === 'SUCCEEDED' ? 'done' : 'failed', items, items_count: items.length, credits_charged: charged,
         error: runStatus === 'SUCCEEDED' ? emptyNote : `provider run ${runStatus}` });
-    await history(row.user_token, 'instagram_' + row.kind + '_export', String(row.input && row.input.target), `${items.length} accounts`, charged);
+    if (!(row.input && row.input.preview)) await history(row.user_token, 'instagram_' + row.kind + '_export', String(row.input && row.input.target), `${items.length} ${row.kind === 'reels' ? 'reels' : 'accounts'}`, charged);
 }
 
 async function status(token: string, id: string) {
@@ -616,14 +725,15 @@ async function nameLookup(token: string, b: any) {
     if (!user) return json({ error: 'Sign in again: your session was not recognised.' }, 401);
     const first = String(b.first_name || '').trim().slice(0, 60), last = String(b.last_name || '').trim().slice(0, 60);
     if (!first && !last) return json({ error: 'Enter at least a first or last name.' }, 400);
-    if ((Number(user.credits) || 0) < NAME_COST) return json({ error: 'insufficient_credits', credits: Number(user.credits) || 0, needed: NAME_COST }, 402);
-    const cfg = Object.fromEntries(((await (await db('insta_finder_config?select=key,value')).json()) || []).map((x: any) => [x.key, x.value]));
-    if (!cfg.name_webhook_url) return json({ error: 'Not configured.' }, 500);
     const company = String(b.company || '').slice(0, 100);
+    // The examples work with 0 credits too (1 Jan 2027: signups outside the paying countries start at 0).
     if (isDemoName(first, last)) {
         await history(token, 'lead_full_name_to_instagram_url', `${first} ${last} ${company}`.trim(), 'https://www.instagram.com/garyvee/', 0);
         return json({ instagram_url: 'https://www.instagram.com/garyvee/', method: 'example', example: true, credits_left: Number(user.credits) || 0 });
     }
+    if ((Number(user.credits) || 0) < NAME_COST) return json({ error: 'insufficient_credits', credits: Number(user.credits) || 0, needed: NAME_COST }, 402);
+    const cfg = Object.fromEntries(((await (await db('insta_finder_config?select=key,value')).json()) || []).map((x: any) => [x.key, x.value]));
+    if (!cfg.name_webhook_url) return json({ error: 'Not configured.' }, 500);
     let d: any = null;
     try {
         const r = await fetch(cfg.name_webhook_url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(45000),
@@ -696,7 +806,7 @@ async function contact(token: string, b: any) {
     const h = handleOf(String(b.username || ''));
     if (!h) return json({ error: 'Enter an Instagram username or profile URL.' }, 400);
     const want = b.want === 'phone' ? 'phone' : 'email';
-    if ((Number(user.credits) || 0) < CONTACT_COST) return json({ error: 'insufficient_credits', credits: Number(user.credits) || 0, needed: CONTACT_COST }, 402);
+    if (!DEMO_HANDLES.has(h.toLowerCase()) && (Number(user.credits) || 0) < CONTACT_COST) return json({ error: 'insufficient_credits', credits: Number(user.credits) || 0, needed: CONTACT_COST }, 402);
     const d = await contactOf(h);
     const hit = want === 'phone' ? !!d.phone : !!d.email;
     let left = Number(user.credits) || 0;
@@ -715,7 +825,7 @@ async function phoneLookup(token: string, b: any) {
     const typed = String(b.phone || '').trim().slice(0, 40);
     const digits = phoneDigits(typed).replace(/^\+/, '');
     if (digits.length < 7 || digits.length > 15) return json({ error: 'Enter a phone number with its country code, like +1 212 254 2246.' }, 400);
-    if ((Number(user.credits) || 0) < PHONE_COST) return json({ error: 'insufficient_credits', credits: Number(user.credits) || 0, needed: PHONE_COST }, 402);
+    if (!DEMO_PHONES.has(digits) && (Number(user.credits) || 0) < PHONE_COST) return json({ error: 'insufficient_credits', credits: Number(user.credits) || 0, needed: PHONE_COST }, 402);
     let results: any[] = [];
     try {
         // Two Google pages in one run ($0.002 each): the number alone (the business's site), and the
@@ -789,6 +899,8 @@ export const INSTA_API_TYPES: Record<string, { kind?: string; cost: string; inpu
     instagram_post_to_commenters: { kind: 'commenters', cost: '3 credits per account returned', input: 'Instagram post or reel URL' },
     instagram_hashtag_to_accounts: { kind: 'hashtag', cost: '3 credits per account returned', input: 'Hashtag, with or without #' },
     instagram_keyword_to_accounts: { kind: 'search', cost: '3 credits per account returned', input: 'Keyword, e.g. "vegan bakery paris"' },
+    instagram_niche_to_influencers: { kind: 'influencers', cost: '15 credits per influencer returned', input: 'Niche keyword ("fitness coach paris") or #hashtag; options min_followers, max_followers, min_engagement, email (default true), language' },
+    instagram_profile_to_reels: { kind: 'reels', cost: '2 credits per reel returned', input: 'Instagram username or profile URL' },
     instagram_export_status: { cost: 'free', input: 'job_id returned by an export' },
 };
 
@@ -796,7 +908,10 @@ export const INSTA_API_TYPES: Record<string, { kind?: string; cost: string; inpu
 export function exportNote(d: any): string | undefined {
     if (!d || d.status !== 'done' || !d.items_count || d.items_count >= d.max_items) return undefined;
     if (d.kind === 'followers' || d.kind === 'following') return 'Instagram shows only part of the list of very large accounts to a logged-out reader; this is everything it showed. You paid only for these accounts.';
+    if (d.preview) return undefined;
     if (d.kind === 'likers') return 'Instagram shows about 100 likers per post; export other posts or the commenters for more.';
+    if (d.kind === 'influencers') return 'These are all the creators that matched your filters. You paid only for these. Widen the follower range or turn off "email required" for more.';
+    if (d.kind === 'reels') return 'This is every reel the account shows publicly. You paid only for these.';
     return 'This is every different account found. You paid only for these.';
 }
 
@@ -847,7 +962,7 @@ async function apiCall(key: string, b: any) {
             job_id: d.id, kind: d.kind, target: d.target, items_count: d.items_count, max_results: d.max_items, credits_used: d.credits_charged,
             note: exportNote(d), result: d.items || [], error: d.error || undefined }));
     }
-    return out(await start(token, spec.kind!, String(input), Number(b.max_results ?? b.max ?? 100)), (d) => ({
+    return out(await start(token, spec.kind!, String(input), Number(b.max_results ?? b.max ?? 100), b), (d) => ({
         status: 'processing', job_id: d.id, max_results: d.max_items, credits_reserved: d.reserved, credits_left: d.credits_left,
         message: 'Exports run in the background (usually 1-5 minutes). Poll with type "instagram_export_status" and input_data = job_id. Unused reserved credits are given back.' }));
 }
@@ -864,7 +979,8 @@ Deno.serve(async (req) => {
             const auth = req.headers.get('authorization') || '';
             return await apiCall(auth.replace(/^bearer\s+/i, ''), body);
         }
-        if (body.action === 'start') return await start(token, String(body.kind || ''), String(body.target || ''), Number(body.max));
+        if (body.action === 'start') return await start(token, String(body.kind || ''), String(body.target || ''), Number(body.max), body.opts || {});
+        if (body.action === 'preview') return await start(token, String(body.kind || ''), String(body.target || ''), Number(body.max), body.opts || {}, true);
         if (body.action === 'status') return await status(token, String(body.id || ''));
         if (body.action === 'list') return await list(token);
         if (body.action === 'name') return await nameLookup(token, body);

@@ -292,7 +292,7 @@ PAGES = [
             "Then each follower's email, in one click",
         ],
         actions=[("Export followers now", f"{S}/insta-exports"), ("How to export followers", f"{S}/export-instagram-followers")],
-        card_note="0.5 credit per follower exported, no Instagram login. You set the maximum before it runs.",
+        card_note="0.5 credit per follower (500 for 1,000), no Instagram login. First 5 followers free before you pay.",
         sections=[
             ("How follower scrapers work", """
       <p>A follower list is visible on any public account. Scrapers read it page by page and save each follower. The difference between tools is how they read it:</p>
@@ -303,6 +303,9 @@ PAGES = [
             ("What you get from our export", """
       <p>For a public account you name, a CSV with each follower's username and name. From there, <a href="https://linkfinderai.com/insta-finder">InstaFinder AI</a> adds each follower's email (7 credits per email found) or full profile (1 credit each), so you can filter for business accounts or a follower range.</p>
       <div class="note">Private accounts' follower lists are not visible, so they cannot be exported by anyone.</div>"""),
+            ("Price per 1,000 followers, and the free preview", """
+      <p>0.5 credit per follower returned: <strong>500 credits for 1,000 followers</strong>, which is about $2.48 on the Professional plan ($99 a month for 20,000 credits) or part of a one-time pack (from $29 for 1,000 credits). Without enough credits, the export shows the <strong>first 5 followers free</strong>, then offers a one-time pack sized to the list you asked for. Unused credits set aside for an export come straight back.</p>
+      <p>Compared with Apify there is no actor to pick or configure, and compared with PhantomBuster nothing runs with your Instagram session cookie. The same export runs from the <a href="https://linkfinderai.com/best-instagram-api-for-automations">API</a>.</p>"""),
             ("After the export: reaching the followers", """
       <p>A follower list is only useful once you contact people. Add the emails of the accounts that publish one with <a href="https://linkfinderai.com/instagram-email-scraper">the email scraper</a>, and for the rest, reach them where they already are: in their Instagram DMs. <a href="https://instantdm.com/">InstantDM</a> automates Instagram DM replies and follow-ups, so a list of followers can turn into conversations without sending every message by hand.</p>"""),
             ("Your own followers", """

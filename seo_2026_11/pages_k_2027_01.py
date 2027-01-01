@@ -15,14 +15,13 @@ from pages_j_2027_01 import CSS, G, IG_JS, LEADS_JS, ig_box, leads_box, rel, S, 
 
 HASHTAG_PRICE = """
       <div class="tbl-wrap"><table>
-        <thead><tr><th>Step</th><th>Credits</th><th>For 100 accounts</th></tr></thead>
+        <thead><tr><th>Step</th><th>Credits</th><th>For 100 influencers</th></tr></thead>
         <tbody>
-          <tr><td>Accounts posting a hashtag (10 to 1,000 per export)</td><td>3 per account</td><td>300</td></tr>
-          <tr><td>Accounts matching a keyword (5 to 250 per export)</td><td>3 per account</td><td>300</td></tr>
-          <tr><td>Profile data: followers, bio, category, engagement rate</td><td>1 per account</td><td>100</td></tr>
-          <tr><td>Public email of the account</td><td>7 if one is found</td><td>7 per email found</td></tr>
+          <tr><td><b>Influencer search</b>: niche or hashtag, follower range, engagement rate, language, public email included (5 to 500 per search)</td><td>15 per influencer returned</td><td>1,500</td></tr>
+          <tr><td>Accounts posting a hashtag (10 to 1,000 per export), without filters</td><td>3 per account</td><td>300</td></tr>
+          <tr><td>Public email of one account you already have</td><td>7 if one is found</td><td>7 per email found</td></tr>
         </tbody></table></div>
-      <p style="margin-top:1rem;">New accounts get free credits. Packs start at $50 for 2,000 credits; the Starter plan is $49 a month for 5,000. One credit wallet for LinkFinder AI and InstaFinder AI.</p>"""
+      <p style="margin-top:1rem;">The first 3 influencers of any search are shown free, before you pay. Then you unlock the full list with a one-time pack sized to it (from $29 for 1,000 credits) or a plan (Starter $49 a month for 5,000 credits). You pay only for influencers actually returned. One credit wallet for LinkFinder AI and InstaFinder AI.</p>"""
 
 JUDGE = """
       <ul>
@@ -34,10 +33,10 @@ JUDGE = """
 
 INF_HOW = """
       <ol>
-        <li><b>Pick 2 or 3 hashtags</b> that creators in the niche really use, or a keyword (for example "fitness coach miami").</li>
-        <li><b>Export the accounts</b> posting them, up to 1,000 per hashtag.</li>
-        <li><b>Add profile data</b> to the list: follower count, bio, category, engagement rate. Sort and keep the range you want.</li>
-        <li><b>Add the emails</b> of the accounts you keep, then contact them.</li>
+        <li><b>Type the niche</b> ("fitness coach miami") or a hashtag creators really use (#homeworkout).</li>
+        <li><b>Pick the follower range</b> (nano, micro, mid-tier, macro), a minimum engagement rate and the language. "Public email required" is on by default.</li>
+        <li><b>See the first 3 influencers free</b>: name, followers, engagement rate, quality, email, website.</li>
+        <li><b>Unlock the full list</b> (up to 500 per search) and download the CSV, ready for outreach.</li>
       </ol>"""
 
 INF_REL = [("find-instagram-influencers", "Find Instagram influencers", "Every niche, one method"),
@@ -58,7 +57,7 @@ def inf_page(slug, niche, title, desc, h1, subtitle, tags, who, extra_faq, ex_kw
     tag_list = ", ".join("#" + t for t in tags)
     return dict(
         slug=slug, title=title, description=desc, h1=h1, crumb=h1, subtitle=subtitle,
-        tool_html=ig_box(slug, "hashtag", IGX + "hashtag", f"Which {niche} hashtag?", f"e.g. {tags[0]}", tags[:3], "Find the accounts with Google"),
+        tool_html=ig_box(slug, "influencers", IGX + "influencers", f"Which {niche} niche or hashtag?", f"e.g. {ex_kw}", [ex_kw] + ["#" + t for t in tags[:2]], "Find influencers with Google"),
         script=IG_JS,
         sections=[
             (f"How to find {niche} influencers on Instagram", INF_HOW),
@@ -69,11 +68,12 @@ def inf_page(slug, niche, title, desc, h1, subtitle, tags, who, extra_faq, ex_kw
         ],
         faq=[
             (f"Is this a ready-made list of top {niche} influencers?", "No. You build it from the hashtags and keywords of your niche, so it holds the creators posting now, including the small ones no ranking article lists."),
-            ("Can I filter by follower count?", "Yes: the profile data gives each account's follower count and engagement rate, so you keep the range you want, for example 10K to 100K."),
+            ("Can I filter by follower count and engagement?", "Yes, in the search itself: pick a follower range (for example 10K to 100K) and a minimum engagement rate, and only the creators that pass are returned and charged."),
+            ("Do I get their emails?", "By default only creators with a public email (contact button, bio or the site their bio links to) are returned, so every row can be contacted. Turn it off to see every creator."),
             ("Does it use my Instagram account?", "No. Nothing logs in to Instagram and nothing is posted, liked or followed."),
         ] + extra_faq,
         related=rel(INF_REL, slug),
-        cta=(f"Build your {niche} influencer list", "Free credits, no card. Your hashtag is kept and the export opens directly."),
+        cta=(f"Build your {niche} influencer list", "See the first 3 influencers free. Your search is kept and opens directly."),
         signup_query="?google=1&source=tool_page&intent=insta",
     )
 
@@ -146,31 +146,31 @@ PAGES = [
 
 PAGES.append(dict(
     slug="instagram-influencer-search",
-    title="Instagram Influencer Search: Filter by Niche and Follower Count",
-    description="Search Instagram influencers by hashtag or keyword, then filter by follower count and engagement rate. Emails included. No subscription.",
+    title="Instagram Influencer Search: Filter by Niche, Followers and Engagement",
+    description="Search Instagram influencers by niche or hashtag, filtered by follower range, engagement rate and language, with public emails. First 3 free, no subscription.",
     h1="Instagram Influencer Search", crumb="Instagram Influencer Search",
-    subtitle="Type a keyword or a hashtag, get the accounts, keep the follower range you want. Pay per account, no yearly platform fee.",
-    tool_html=ig_box("instagram-influencer-search", "keyword", IGX + "keyword", "Search influencers by keyword", "e.g. yoga teacher london", ["yoga teacher london", "vegan recipes", "streetwear"], "Search with Google"),
+    subtitle="Type a niche or a hashtag, pick the follower range and engagement, get creators with their emails. Pay per influencer, no yearly platform fee.",
+    tool_html=ig_box("instagram-influencer-search", "influencers", IGX + "influencers", "Search influencers by niche or hashtag", "e.g. yoga teacher london", ["yoga teacher london", "#veganrecipes", "streetwear"], "Search with Google"),
     script=IG_JS,
     sections=[
         ("How the search works", """
       <ol>
-        <li><b>A keyword</b> finds accounts whose name or bio matches (5 to 250 per search). <b>A hashtag</b> finds accounts posting under it (10 to 1,000).</li>
-        <li><b>Profile data</b> adds follower count, engagement rate, category and bio to every account.</li>
-        <li><b>Filter</b> by follower range and engagement in the CSV, or straight in the results table.</li>
-        <li><b>Emails</b>: run the accounts you keep through the email step.</li>
+        <li><b>A niche keyword</b> ("yoga teacher london") finds creators whose name or bio matches; <b>a hashtag</b> finds the creators behind its top posts.</li>
+        <li><b>Filters run during the search</b>: follower range, minimum engagement rate, language, public email required. Creators that fail them are not returned and not charged.</li>
+        <li><b>Every row</b> has the follower count, median engagement rate, a quality grade, average likes, posts per month, category, website, and the email with where it was found.</li>
+        <li><b>The first 3 are free</b>, then you unlock up to 500 per search and download the CSV.</li>
       </ol>"""),
         ("How to judge the accounts", JUDGE),
         ("What it costs", HASHTAG_PRICE),
         ("Search tool or influencer platform?", "<p>Influencer platforms keep a database and charge a yearly subscription to search it. This search runs on Instagram when you ask and charges per account found, so it suits brands that run a few campaigns a year or want creators no database lists yet.</p>"),
     ],
     faq=[
-        ("Is there a free Instagram influencer search?", "The free credits of a new account cover a first search. After that you pay 3 credits per account found."),
-        ("Can I filter by follower count before searching?", "You search by keyword or hashtag first, then filter on the follower counts that come back."),
+        ("Is there a free Instagram influencer search?", "Every search shows its first 3 influencers free. The full list costs 15 credits per influencer returned, with a public email by default."),
+        ("Can I filter by follower count before searching?", "Yes: pick nano (1K to 10K), micro (10K to 100K), mid-tier (100K to 1M) or macro (1M+), and a minimum engagement rate. Only creators in the range are returned."),
         ("Which niches work?", "Any niche people tag or describe in their bio: fitness, beauty, food, travel, fashion, pets, parenting, local businesses."),
     ],
     related=rel(INF_REL, "instagram-influencer-search"),
-    cta=("Search influencers now", "Free credits, no card."),
+    cta=("Search influencers now", "First 3 influencers free, no card."),
     signup_query="?google=1&source=tool_page&intent=insta",
 ))
 
@@ -180,8 +180,8 @@ PAGES.append(dict(
     title="How to Find Instagram Influencers in Any Niche (With Emails)",
     description="How to find influencers on Instagram in any niche: export accounts by hashtag or keyword, filter by follower count and engagement, get their emails.",
     h1="Find Instagram Influencers", crumb="Find Instagram Influencers",
-    subtitle="One method for every niche: hashtag or keyword, then follower count and engagement, then the email. Start with your niche's main hashtag.",
-    tool_html=ig_box("find-instagram-influencers", "hashtag", IGX + "hashtag", "Your niche's main hashtag", "e.g. veganrecipes", ["veganrecipes", "fitnesscoach", "skincareroutine"], "Find the accounts with Google"),
+    subtitle="One search for every niche: type the niche or a hashtag, pick the follower range and engagement, get creators with their emails.",
+    tool_html=ig_box("find-instagram-influencers", "influencers", IGX + "influencers", "Your niche, or its main hashtag", "e.g. vegan recipes", ["vegan recipes", "#fitnesscoach", "skincare creator"], "Find influencers with Google"),
     script=IG_JS,
     sections=[
         ("The method", INF_HOW),
@@ -190,7 +190,7 @@ PAGES.append(dict(
         ("What it costs", HASHTAG_PRICE),
     ],
     faq=[
-        ("Can I find influencers without a platform subscription?", "Yes: the exports charge per account found, with no yearly plan."),
+        ("Can I find influencers without a platform subscription?", "Yes: the search charges 15 credits per influencer returned, with no yearly plan, and shows the first 3 free."),
         ("Does it work for TikTok or YouTube?", "Not yet: InstaFinder covers Instagram."),
     ],
     related=rel(INF_REL, "find-instagram-influencers", 8),
@@ -204,12 +204,12 @@ PAGES.append(dict(
     description="Build an influencer email list for your niche: accounts from Instagram hashtags and keywords, follower counts, engagement rate and public emails. Pay per account.",
     h1="Influencer Email List", crumb="Influencer Email List",
     subtitle="Bought influencer databases are old the day you get them. Build the list from the creators posting in your niche this week, with their public emails.",
-    tool_html=ig_box("influencer-email-list", "hashtag", IGX + "hashtag", "Which hashtag is your niche?", "e.g. skincareroutine", ["skincareroutine", "homeworkout", "travelblogger"], "Build the list with Google"),
+    tool_html=ig_box("influencer-email-list", "influencers", IGX + "influencers", "Which niche or hashtag?", "e.g. skincare creator", ["skincare creator", "#homeworkout", "travel blogger"], "Build the list with Google"),
     script=IG_JS,
     sections=[("How the list is built", INF_HOW), ("What it costs", HASHTAG_PRICE),
               ("Why build it instead of buying a database", "<p>Cheap influencer databases are scraped once and resold: accounts change niche, go private or stop posting. A list built from a hashtag you chose holds the accounts active in it now, and only the emails creators show publicly.</p>")],
     faq=[("Where do the emails come from?", "From the public contact details of the account. Accounts without a public email are not guessed."),
-         ("How many emails will I get?", "It depends on the niche: creator and business accounts show an email more often than personal ones. Run 100 accounts first and count.")],
+         ("How many emails will I get?", "With \"public email required\" on (the default), every influencer returned has one; you pay only for those. Niches with many business and creator accounts fill a list faster.")],
     related=rel(INF_REL, "influencer-email-list"),
     cta=("Build your influencer list", "Free credits, no card."),
     signup_query="?google=1&source=tool_page&intent=insta",
@@ -242,8 +242,8 @@ ALT_COMPARE = lambda name, what: f"""
       <div class="tbl-wrap"><table>
         <thead><tr><th></th><th>{name}</th><th>InstaFinder AI</th></tr></thead>
         <tbody>
-          <tr><td>What it is</td><td>{what}</td><td>Exports on demand: accounts of a hashtag or keyword, followers, likers, commenters, profile data, public emails and phones</td></tr>
-          <tr><td>How you pay</td><td>A subscription (see their site for current plans)</td><td>Credits per result, packs from $50, plans from $49 a month</td></tr>
+          <tr><td>What it is</td><td>{what}</td><td>Influencer search on demand (niche or hashtag, follower range, engagement rate, language, public email), plus followers, likers, commenters, reels and profile exports</td></tr>
+          <tr><td>How you pay</td><td>A subscription (see their site for current plans)</td><td>15 credits per influencer returned, first 3 of every search free; one-time packs sized to your list from $29, plans from $49 a month</td></tr>
           <tr><td>Data freshness</td><td>A database kept up to date by the vendor</td><td>Read from Instagram when you run the export</td></tr>
           <tr><td>Best for</td><td>Teams running influencer programs all year</td><td>Brands and agencies with a few campaigns, or who want creators no database lists yet</td></tr>
         </tbody></table></div>"""
@@ -255,16 +255,17 @@ for slug, name, what, kw in [
     PAGES.append(dict(
         slug=slug,
         title=f"{name} Alternative: Influencers and Emails, Pay per Result",
-        description=f"A {name} alternative: find Instagram influencers and their emails without a yearly plan. Hashtag and keyword exports, follower counts, engagement.",
+        description=f"A {name} alternative: search Instagram influencers by niche, follower range and engagement rate, with their emails, without a yearly plan. First 3 free.",
         h1=f"{name} Alternative", crumb=f"{name} Alternative",
         subtitle=f"{name} is a subscription platform. If you need creators and their emails for a few campaigns, InstaFinder AI finds them on demand and charges per result.",
-        tool_html=ig_box(slug, "hashtag", IGX + "hashtag", "Try it: a hashtag from your niche", "e.g. skincareroutine", ["skincareroutine", "fitnesscoach"], "Find creators with Google"),
+        tool_html=ig_box(slug, "influencers", IGX + "influencers", "Try it: your niche or a hashtag", "e.g. skincare creator", ["skincare creator", "#fitnesscoach"], "Find influencers with Google"),
         script=IG_JS,
         sections=[(f"{name} and InstaFinder AI side by side", ALT_COMPARE(name, what)),
                   ("How to find influencers with InstaFinder", INF_HOW), ("What it costs", HASHTAG_PRICE),
                   (f"When to keep {name}", f"<p>If you run influencer campaigns every month and use campaign tracking, reporting or payments inside {name}, a platform is worth its fee. If you mostly need a list and the emails, pay per result instead.</p>")],
         faq=[(f"Is InstaFinder an influencer platform like {name}?", "No: it finds and exports accounts and their public contact data. Campaign management stays in your email tool or spreadsheet."),
-             ("Does it find emails?", "Yes, the public email of the account when it shows one, 7 credits per email found.")],
+             ("Does it find emails?", "Yes: by default the search returns only creators with a public email (contact button, bio, or the site their bio links to), and the price includes it."),
+             ("What does it not do?", "It has no audience demographics (where followers live, their age) and no fake-follower audit; it gives the engagement rate and a quality grade from recent posts.")],
         related=rel(INF_REL, slug),
         cta=("Try it on your niche", "Free credits, no card."),
         signup_query="?google=1&source=tool_page&intent=insta",
