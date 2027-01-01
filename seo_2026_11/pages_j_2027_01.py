@@ -153,7 +153,7 @@ def ig_box(slug, tool, dest, label, placeholder, examples, button):
             f'<div class="tb__ex">Try:{ex}</div>'
             f'<div class="tb__row"><a href="{S}/sign-up?google=1&source=tool_page&intent=insta" class="tb__btn tb__go ig" data-tb="google"><span class="tb__g">{G}</span>{button}</a></div>'
             f'<a href="{S}/sign-up?intent=insta" class="tb__email" data-tb="email">or sign up with email</a>'
-            '<p class="tb__fine">Free credits to start, no card. Your search is kept and opens the export directly.</p>'
+            '<p class="tb__fine">First rows free, no card. Your search is kept and opens the export directly.</p>'
             '</div></div>\n')
 
 
