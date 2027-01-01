@@ -605,6 +605,12 @@ async function list(token: string) {
 // Name (+ company, city) -> Instagram URL. Same n8n branch as the free tool
 // (instagram_profile_finder), reached server-side so it is charged: 1 credit
 // when an account is found, nothing on a miss.
+// The start screen's examples (insta-finder.html SEARCH_GOALS) are free: the 1 Jan 2027 audit found 13 people paying 6
+// credits each for the Gary Vaynerchuk demo and 6 paying 7 for @playstudio_miami. Keep this list in step with the examples.
+export const DEMO_HANDLES = new Set(['glossier', 'playstudio_miami', 'garyvee']);
+export const DEMO_PHONES = new Set(['12122542246']);
+export const isDemoName = (first: string, last: string) => `${first} ${last}`.toLowerCase().replace(/\s+/g, ' ').trim() === 'gary vaynerchuk';
+
 async function nameLookup(token: string, b: any) {
     const user = await getUser(token);
     if (!user) return json({ error: 'Sign in again: your session was not recognised.' }, 401);
@@ -614,6 +620,10 @@ async function nameLookup(token: string, b: any) {
     const cfg = Object.fromEntries(((await (await db('insta_finder_config?select=key,value')).json()) || []).map((x: any) => [x.key, x.value]));
     if (!cfg.name_webhook_url) return json({ error: 'Not configured.' }, 500);
     const company = String(b.company || '').slice(0, 100);
+    if (isDemoName(first, last)) {
+        await history(token, 'lead_full_name_to_instagram_url', `${first} ${last} ${company}`.trim(), 'https://www.instagram.com/garyvee/', 0);
+        return json({ instagram_url: 'https://www.instagram.com/garyvee/', method: 'example', example: true, credits_left: Number(user.credits) || 0 });
+    }
     let d: any = null;
     try {
         const r = await fetch(cfg.name_webhook_url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(45000),
@@ -690,11 +700,12 @@ async function contact(token: string, b: any) {
     const d = await contactOf(h);
     const hit = want === 'phone' ? !!d.phone : !!d.email;
     let left = Number(user.credits) || 0;
+    const demo = DEMO_HANDLES.has(h.toLowerCase());
     if (hit) {
-        left = (await addCredits(token, -CONTACT_COST)) ?? left;
-        await history(token, 'instagram_profile_to_' + want, '@' + h, String(want === 'phone' ? d.phone : d.email), CONTACT_COST);
+        if (!demo) left = (await addCredits(token, -CONTACT_COST)) ?? left;
+        await history(token, 'instagram_profile_to_' + want, '@' + h, String(want === 'phone' ? d.phone : d.email), demo ? 0 : CONTACT_COST);
     }
-    return json({ ...d, charged: hit ? CONTACT_COST : 0, credits_left: left });
+    return json({ ...d, charged: hit && !demo ? CONTACT_COST : 0, example: demo || undefined, credits_left: left });
 }
 
 
@@ -719,20 +730,26 @@ async function phoneLookup(token: string, b: any) {
     // Candidates: the Instagram linked from a site that shows the number (when the site lets a
     // plain fetch in), then Instagram profiles and Facebook handles from the results.
     const cands: string[] = [];
+    // Only a site whose page really shows the number counts (1 Jan 2027 audit: a personal Jordanian number
+    // returned @unitednations because Google listed un.org for it and the account links un.org).
+    const verified: string[] = [];
     for (const u of sites) {
         const html = await getText(u);
-        if (html && html.replace(/[^0-9]/g, '').includes(digits.slice(-7))) for (const c of igHandlesIn(html).slice(0, 1)) if (!cands.includes(c)) cands.push(c);
+        if (html && html.replace(/[^0-9]/g, '').includes(digits.slice(-7))) {
+            verified.push(u);
+            for (const c of igHandlesIn(html).slice(0, 1)) if (!cands.includes(c)) cands.push(c);
+        }
     }
     for (const c of handles) if (!cands.includes(c)) cands.push(c);
-    // One public profile read (~$0.0026). Kept only if the account's website is one of the sites
-    // found for this number, or its bio / contact shows the number.
+    // One public profile read (~$0.0026). Kept only if the account's website is a site that shows this
+    // number, or its bio / contact shows the number.
     let h = '', method = '';
     if (cands.length) {
         const p = await profileOf(cands[0]);
-        if (profileMatches(p, digits, sites)) { h = p.username.toLowerCase(); method = profileMatches(p, digits, []) ? 'phone_on_profile' : 'website_match'; }
+        if (profileMatches(p, digits, verified)) { h = p.username.toLowerCase(); method = profileMatches(p, digits, []) ? 'phone_on_profile' : 'website_match'; }
     }
     // Else: search Instagram for the business's name and keep the account that links its site.
-    const site = sites[0] || null;
+    const site = verified[0] || null;
     const siteRow = results.find((r: any) => site && hostOf(r.url) === hostOf(site));
     const bizName = nameFromTitle(siteRow ? siteRow.title : '');
     if (!h && bizName) {
@@ -741,13 +758,14 @@ async function phoneLookup(token: string, b: any) {
                 method: 'POST', body: JSON.stringify({ search: bizName, searchType: 'user', searchLimit: 3 }) });
             const rows = r.ok ? await r.json() : [];
             for (const it of Array.isArray(rows) ? rows : []) {
-                if (profileMatches({ ...it, username: it.username }, digits, sites)) { h = String(it.username).toLowerCase(); method = 'name_search'; break; }
+                if (profileMatches({ ...it, username: it.username }, digits, verified)) { h = String(it.username).toLowerCase(); method = 'name_search'; break; }
             }
         } catch { /* nothing */ }
     }
     if (!h) return json({ instagram_url: null, website: site, credits_left: Number(user.credits) || 0 });
-    const left = await addCredits(token, -PHONE_COST);
-    await history(token, 'phone_to_instagram_url', typed, `https://www.instagram.com/${h}/`, PHONE_COST);
+    const demo = DEMO_PHONES.has(digits);
+    const left = demo ? (Number(user.credits) || 0) : await addCredits(token, -PHONE_COST);
+    await history(token, 'phone_to_instagram_url', typed, `https://www.instagram.com/${h}/`, demo ? 0 : PHONE_COST);
     return json({ instagram_url: `https://www.instagram.com/${h}/`, website: site, method, credits_left: left });
 }
 

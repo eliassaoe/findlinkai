@@ -298,3 +298,18 @@ master copy lists it, **the live worker still needs the paste in the Cloudflare 
 **Live tests (owner account, credits put back to 80.05)**: +1 212-254-2246 → instagram.com/katzsdeli (method
 `name_search`, account links katzsdelicatessen.com), 10 credits charged. +33 1 45 48 55 26 → nothing found, nothing
 charged. Pinned by `tests/insta-phone.test.mjs`.
+
+## First real users — audit 1 Jan 2027
+
+Three days after launch, 35 of the day's 42 signups came from Instagram pages (/instagram-id-finder 24,
+/instagram-account-details-by-url 8, /instagram-profile-url-finder 3), 23 of them from India via Google. 31 people ran
+49 Instagram lookups (single lookups only, no export, no payment). Every result was checked by hand:
+- Profile from URL (29): correct, numeric-ID URLs resolve to the account. 3 "Profile does not exist" (real), 1 credit each.
+- Email (3) / phone (6): correct, but 7 of 9 were the start-screen examples, paid for.
+- Name → Instagram (13): all the "Gary Vaynerchuk VaynerMedia" example, paid 6 credits each.
+- Phone → Instagram (1): **wrong** (a personal Jordanian number → @unitednations). Cause: a site Google listed for the
+  number counted as a match without its page showing the number. Fixed: only sites whose page shows the number count
+  (`verified` in `phoneLookup`). The 10 credits were refunded.
+Fix 2: the start-screen examples are now free (`DEMO_HANDLES`, `DEMO_PHONES`, `isDemoName`; keep in step with
+`SEARCH_GOALS`). Still charged-check first: an account with fewer credits than the lookup cost cannot run the example.
+Pinned by `tests/insta-audit-2027-01.test.mjs`. insta-finder v17, deployed copy diffed identical to the repo.
