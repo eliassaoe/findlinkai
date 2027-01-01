@@ -1053,3 +1053,6 @@ UI any more: targeting is the free-text "Who to target" box (max 600 characters)
 - Keywords 4,690 → 5,029: 100 hand-written (Instagram export / email / phone, influencer search, Sales Navigator, lead
   finders, phone and email finders, social media lead gen) + "Suggest new" on 6 topics.
 Re-check in 2 days: sent per day should climb back toward 40.
+- 16:10, owner: keep a floor — "Only sites with DR 20+ and at least 1,000 visits a month" added to Who to target
+  (MentionAgent has no numeric filter any more, so the rule lives in that text; saved and re-checked). Replies from
+  sites under DR 20 or ~1,000 visits/month (MentionAgent's figures) are archived without a reply.
