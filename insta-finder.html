@@ -2643,6 +2643,107 @@ function openEnterpriseCall(source) {
 }
 
 // NEW: PAYG card renderer — reuses your exact plan-item-* class names so styling matches automatically
+// ---- Credit packs of any size (owner, 1 Jan 2027; docs/billing-recovery.md) ----
+// Copy of supabase/functions/billing/pricing.js (the server computes the price it charges; this one is for
+// display). tests/custom-credits.test.mjs checks both give the same prices.
+const LF_CREDIT_ANCHORS = [[1000, 29], [2000, 50], [5000, 100], [10000, 175], [15000, 250], [20000, 310], [30000, 420], [50000, 625], [100000, 1100]];
+function lfRoundCredits(n) { return Math.min(Math.ceil(Math.max(Number(n) || 0, 1000) / 1000) * 1000, 100000); }
+function lfCreditPrice(credits) {
+    const c = lfRoundCredits(credits), A = LF_CREDIT_ANCHORS;
+    for (let i = 1; i < A.length; i++) if (c <= A[i][0]) return Math.round(A[i-1][1] + (A[i][1] - A[i-1][1]) * (c - A[i-1][0]) / (A[i][0] - A[i-1][0]));
+    return A[A.length - 1][1];
+}
+function lfCreditOffer(need) {
+    const exact = lfRoundCredits(need);
+    const next = LF_CREDIT_ANCHORS.map(a => a[0]).find(c => c > exact);
+    const out = { exact: { credits: exact, usd: lfCreditPrice(exact) } };
+    if (next && lfCreditPrice(next) <= lfCreditPrice(exact) * 1.5) out.upsell = { credits: next, usd: lfCreditPrice(next) };
+    return out;
+}
+function lfCreditSliderValue() { const r = document.getElementById('lfCreditRange'); return r ? Number(r.value) * 1000 : 5000; }
+function lfCreditSliderUpdate() {
+    const c = lfCreditSliderValue(), usd = lfCreditPrice(c);
+    const $ = id => document.getElementById(id);
+    if (!$('lfCreditPrice')) return;
+    $('lfCreditPrice').textContent = '$' + usd.toLocaleString();
+    $('lfCreditCount').textContent = c.toLocaleString() + ' credits';
+    $('lfCreditWhat').innerHTML = '&asymp; ' + Math.floor(c / 10).toLocaleString() + ' work emails, or ' + Math.floor(c / 50).toLocaleString()
+        + ' phone numbers, or ' + c.toLocaleString() + ' Instagram profiles &middot; $' + (usd / c * 1000).toFixed(2) + ' per 1,000 credits';
+}
+async function lfCustomCheckout(credits, reason, btnEl) {
+    credits = lfRoundCredits(credits);
+    try { posthog.capture('custom_credits_checkout_clicked', { credits: credits, usd: lfCreditPrice(credits), reason: reason || 'slider' }); } catch (e) {}
+    if (!userToken) { try { showPricingModal('custom_credits_signed_out'); } catch (e) {} return; }
+    const label = btnEl ? btnEl.innerHTML : '';
+    if (btnEl) { btnEl.disabled = true; btnEl.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Opening payment…'; }
+    try {
+        const r = await fetch(LF_BILLING_FN, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ action: 'checkout', token: userToken, credits: credits, reason: reason || 'slider' }) });
+        const j = await r.json();
+        if (j && j.checkout_url) {
+            try { sessionStorage.setItem('lf_checkout_value', JSON.stringify({ value: j.usd, plan: 'custom_credits' })); } catch (e) {}
+            window.location.href = j.checkout_url; return;
+        }
+        throw new Error((j && j.error) || 'no checkout');
+    } catch (e) {
+        try { posthog.capture('custom_credits_checkout_failed', { credits: credits, error: String(e).slice(0, 120) }); } catch (x) {}
+        if (btnEl) { btnEl.disabled = false; btnEl.innerHTML = label; }
+        alert('The payment page did not open. Please try again, or email support@linkfinderai.com.');
+    }
+}
+const LF_BILLING_FN = 'https://snxhsboboatjywgwdeds.supabase.co/functions/v1/billing';
+async function lfWaitToken(ms) { for (let t = 0; !userToken && t < (ms || 10000); t += 250) await new Promise(r => setTimeout(r, 250)); return userToken; }
+// Card declined on a renewal, or a payment that didn't go through: a bar at the top of the app with the fix,
+// on every visit until it is solved (dodo-sync keeps the Dodo status fresh every 15 minutes).
+async function lfBillingStatusBar() {
+    if (!(await lfWaitToken())) return;
+    let st = null;
+    try { st = await (await fetch(LF_BILLING_FN, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'status', token: userToken }) })).json(); } catch (e) { return; }
+    if (!st || !(st.card_failed || st.checkout_failed)) return;
+    if (document.getElementById('lfBillingBar')) return;
+    const bar = document.createElement('div');
+    bar.id = 'lfBillingBar';
+    bar.style.cssText = 'background:#fef2f2;border-bottom:1px solid #fecaca;color:#991b1b;padding:0.6rem 1rem;font-size:0.875rem;display:flex;flex-wrap:wrap;gap:0.5rem 1rem;align-items:center;justify-content:center;position:relative;z-index:50;';
+    const b = 'background:#dc2626;color:#fff;border:none;padding:0.4rem 0.9rem;border-radius:6px;font-weight:600;cursor:pointer;font-family:inherit;font-size:0.8125rem;';
+    if (st.card_failed) {
+        bar.innerHTML = '<span><strong>Your card was declined</strong> on your last renewal, so your plan is paused. Your credits and history are still here.</span>'
+            + '<button style="' + b + '" onclick="lfFixCard(\'bar\')">Update my card</button>'
+            + '<a style="color:#991b1b;text-decoration:underline;cursor:pointer;" onclick="lfOpenCredits(\'card_bar\')">or buy a one-time pack</a>';
+    } else {
+        bar.innerHTML = '<span><strong>Your payment didn\'t go through.</strong> Nothing was charged. Try again, or use another card.</span>'
+            + '<button style="' + b + '" onclick="try{posthog.capture(\'payment_retry_clicked\',{surface:\'bar\'})}catch(e){};showPricingModal(\'payment_retry\')">Try again</button>';
+    }
+    document.body.insertBefore(bar, document.body.firstChild);
+    try { posthog.capture('billing_bar_shown', { card_failed: !!st.card_failed, checkout_failed: !!st.checkout_failed }); } catch (e) {}
+}
+function lfOpenCredits(from) {
+    try { posthog.capture('custom_credits_opened', { from: from || '' }); } catch (e) {}
+    showPricingModal('custom_credits');
+    setBilling('payg');
+}
+async function lfFixCard(from) {
+    try { posthog.capture('fix_card_clicked', { from: from || '' }); } catch (e) {}
+    if (!(await lfWaitToken())) return;
+    try {
+        const j = await (await fetch(LF_BILLING_FN, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'fix_card', token: userToken }) })).json();
+        if (j && j.url) { window.location.href = j.url; return; }
+    } catch (e) {}
+    // An old hold (months of arrears) or no hold found: start fresh, one-time pack first.
+    lfOpenCredits('fix_card_fallback');
+}
+async function lfConfirmCustomCredits() {
+    if (!(await lfWaitToken())) return;
+    for (let i = 0; i < 6; i++) {
+        try {
+            const j = await (await fetch(LF_BILLING_FN, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'confirm', token: userToken }) })).json();
+            if (j && j.granted > 0) { try { await fetchCredits(); } catch (e) {} return true; }
+        } catch (e) {}
+        await new Promise(r => setTimeout(r, 5000));
+    }
+    try { await fetchCredits(); } catch (e) {}
+    return false;
+}
+
 function renderPaygCards() {
    const packs = [
     { name: 'Credit Pack — Essential', credits: 2000,  price: 50,  perCredit: '0.0250' },
@@ -2650,7 +2751,20 @@ function renderPaygCards() {
     { name: 'Credit Pack — Volume',    credits: 15000, price: 250, perCredit: '0.0167' }
 ];
 
-    return packs.map(function(pack, index) {
+    // 1 Jan 2027 (owner): any size, in steps of 1,000 credits, price per credit falling as the pack grows
+    // (LF_CREDIT_ANCHORS, same curve as supabase/functions/billing/pricing.js). The three packs stay below it.
+    const slider = '<div class="plan-item lf-credit-slider" style="grid-column:1/-1;text-align:left;">'
+        + '<div class="plan-item-name">Choose exactly how many credits you need</div>'
+        + '<input type="range" id="lfCreditRange" min="1" max="100" step="1" value="' + Math.max(1, Math.min(100, Math.ceil((window.__lfCustomNeed || 5000) / 1000))) + '" oninput="lfCreditSliderUpdate()" style="width:100%;margin:0.75rem 0;accent-color:var(--primary);">'
+        + '<div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0.5rem;">'
+        + '<div><span class="plan-item-amount" id="lfCreditPrice">$</span> <span style="color:var(--gray-500);font-size:0.875rem;">one-time &middot; never expires</span></div>'
+        + '<div style="font-weight:600;" id="lfCreditCount"></div></div>'
+        + '<div class="plan-item-per-credit" id="lfCreditWhat" style="margin-top:0.35rem;"></div>'
+        + '<button class="plan-item-cta plan-item-cta-popular" id="lfCreditBuy" onclick="lfCustomCheckout(lfCreditSliderValue(), \'slider\', this)" style="margin-top:0.75rem;">Buy these credits</button>'
+        + '<div style="font-size:0.75rem;color:var(--gray-500);margin-top:0.5rem;">Same lookups every month? A monthly plan costs less per credit.</div>'
+        + '</div>';
+    setTimeout(lfCreditSliderUpdate, 0);
+    return slider + packs.map(function(pack, index) {
         return '<div class="plan-item '+(pack.featured ? 'plan-item-popular' : '')+'">'
             + (pack.featured ? '<div class="plan-popular-badge">Recommended</div>' : '')
             + '<div class="plan-item-name">'+pack.name+'</div>'
@@ -5850,10 +5964,16 @@ function lfGateButtonsHTML(sized, lockedCount, totalCount, legacyButtonHTML) {
     // off keeps them. Monthly stays one button away, same direct checkout.
     const annualMo = Math.round(sized.plan.monthlyPrice * 0.6);
     const annualTotal = Math.round(sized.plan.monthlyPrice * 0.6 * 12);
+    // 1 Jan 2027 (owner: "d'abord le paiement unique"): the first button pays for exactly this list, rounded
+    // up to the next 1,000 credits, one time; the next bigger round pack is offered when it costs at most 50%
+    // more. Plans stay beside it (cheaper per credit for the next list). Replaces the fixed 3-pack button.
+    const offer = lfCreditOffer(sized.needed);
+    window.__lfCustomNeed = sized.needed;
     return '<div class="lf-gate-actions" style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;">'
-        + '<button class="lf-gate-annual" onclick="lfGateCheckout(\'annual\', this)" style="' + btn + '"><i class="fas fa-rocket"></i> Finish my list &middot; ' + sized.plan.name + ' $' + annualMo + '/mo, billed yearly ($' + annualTotal + ') &middot; save 40%</button>'
+        + '<button class="lf-gate-custom" onclick="lfGateCheckout(\'custom\', this)" style="' + btn + '"><i class="fas fa-bolt"></i> Finish this list &middot; $' + offer.exact.usd + ' one-time (' + offer.exact.credits.toLocaleString() + ' credits, no subscription)</button>'
+        + (offer.upsell ? '<button class="lf-gate-upsell" onclick="lfGateCheckout(\'upsell\', this)" style="' + btn2 + '">' + offer.upsell.credits.toLocaleString() + ' credits &middot; $' + offer.upsell.usd + ' (better value)</button>' : '')
+        + '<button class="lf-gate-annual" onclick="lfGateCheckout(\'annual\', this)" style="' + btn2 + '">' + sized.plan.name + ' $' + annualMo + '/mo, billed yearly &middot; save 40%</button>'
         + '<button class="lf-gate-sub" onclick="lfGateCheckout(\'plan\', this)" style="' + btn2 + '">Monthly &middot; $' + sized.plan.monthlyPrice + '/mo</button>'
-        + (pack ? '<button class="lf-gate-pack" onclick="lfGateCheckout(\'pack\', this)" style="' + btn2 + '">$' + pack.price + ' one-time &middot; ' + pack.credits.toLocaleString() + ' credits</button>' : '')
         + '<a onclick="lfGateCheckout(\'all\', this)" style="font-size:0.8125rem;color:var(--gray-600);cursor:pointer;text-decoration:underline;">See all plans</a>'
         + '</div>';
 }
@@ -5876,6 +5996,11 @@ async function lfGateCheckout(choice, btnEl) {
         });
     } catch (e) {}
     window.__lfPricingTrigger = 'bulk_credits_gated';
+    if (choice === 'custom' || choice === 'upsell') {
+        const offer = lfCreditOffer(gate.credits || 1);
+        const pick = choice === 'upsell' && offer.upsell ? offer.upsell : offer.exact;
+        return lfCustomCheckout(pick.credits, 'list_' + choice, btnEl);
+    }
     if (choice === 'pack') {
         const pack = lfGatePackFor(gate.credits || 1);
         if (pack) return proceedToPaygCheckout(pack.index, btnEl);
@@ -6502,7 +6627,13 @@ function checkAuth(){
     }
 
     const action=p.get('action');
-    if(action==='buy_credits') setTimeout(()=>showPricingModal('buy_credits_btn'),500);
+    // 1 Jan 2027: billing recovery (docs/billing-recovery.md). Emails 35/36 link here.
+    if (p.get('credits_paid') === '1') setTimeout(()=>{ try { posthog.capture('custom_credits_returned'); } catch(e) {} lfConfirmCustomCredits(); }, 800);
+    if (p.get('card_updated') === '1') setTimeout(()=>{ try { posthog.capture('card_updated_returned'); } catch(e) {} try { fetchCredits(); } catch(e) {} }, 800);
+    setTimeout(()=>{ try { lfBillingStatusBar(); } catch(e) {} }, 1500);
+    if(action==='fixcard') setTimeout(()=>lfFixCard('email'),600);
+    else if(action==='credits') setTimeout(()=>lfOpenCredits('email'),600);
+    else if(action==='buy_credits') setTimeout(()=>showPricingModal('buy_credits_btn'),500);
     else if(action==='upgrade'){
         // With a plan attached this is the email's "Finish upgrading" click, so
         // skip the modal and mint the payment session now. Without one - or with
