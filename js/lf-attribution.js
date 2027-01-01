@@ -533,12 +533,22 @@ window.lfMeta = function (eventName, params, eventId, custom) {
             'export-linkedin-search-results': LS + 'li', 'linkedin-search-scraper': LS + 'li', 'linkedin-search-export': LS + 'li',
             'linkedin-people-search-scraper': LS + 'li', 'scrape-linkedin-search-results': LS + 'li', 'linkedin-lead-extractor': LS + 'li',
             'ai-lead-finder': LS + 'ai', 'lead-finder-ai': LS + 'ai', 'ai-lead-generation-tool': LS + 'ai', 'b2b-lead-lists': LS + 'ai',
-            'lead-search-tool': LS + 'ai', 'ai-prospecting-tool': LS + 'ai'
+            'lead-search-tool': LS + 'ai', 'ai-prospecting-tool': LS + 'ai',
+            // 1 Jan 2027, SEO plan 2027 (pages_k_2027_01.py)
+            'find-fitness-influencers': IGX + 'hashtag', 'find-fashion-influencers': IGX + 'hashtag', 'find-beauty-influencers': IGX + 'hashtag',
+            'find-travel-influencers': IGX + 'hashtag', 'find-food-influencers': IGX + 'hashtag', 'find-pet-influencers': IGX + 'hashtag',
+            'find-mom-influencers': IGX + 'hashtag', 'find-local-influencers': IGX + 'hashtag', 'find-micro-influencers': IGX + 'hashtag',
+            'find-instagram-influencers': IGX + 'hashtag', 'instagram-influencer-search': IGX + 'keyword', 'influencer-email-list': IGX + 'hashtag',
+            'influencer-outreach-email-template': IGX + 'hashtag', 'modash-alternative': IGX + 'hashtag', 'influencers-club-alternative': IGX + 'hashtag',
+            'instagram-following-list': IGX + 'following', 'instagram-followers-list': IGX + 'followers',
+            'best-b2b-lead-scraper': LS + 'ai', 'b2b-lead-generation-tool': LS + 'ai', 'apollo-alternatives': LS + 'ai',
+            'linkedin-sales-navigator-alternatives': LS + 'ai',
+            'export-linkedin-connections': '/app?action=bulk&pair=linkedin_profile__email'
         };
         var slug = location.pathname.replace(/^\/+|\.html$|\/+$/g, '');
         var APP = /^(app|sign-up|signup|login|lead-search|insta-[a-z-]+|account|auth[a-z-]*|redeem[a-z-]*|talk-to-sales)$/;
         var dest = D[slug] || (document.body && document.body.getAttribute('data-lf-dest')) || null;
-        if (dest && /^\/(insta-exports|insta-finder|lead-search)(\?[A-Za-z0-9=&%._-]*)?$/.test(dest)) {
+        if (dest && /^\/(insta-exports|insta-finder|lead-search|app)(\?[A-Za-z0-9=&%._-]*)?$/.test(dest)) {
             localStorage.setItem('lf_dest', JSON.stringify({ url: dest, ts: Date.now(), from: slug }));
             var signedIn = !!(localStorage.getItem('linkFinderToken') || localStorage.getItem('lf_token_backup'));
             if (!signedIn && !localStorage.getItem('lf_intent')) localStorage.setItem('lf_intent', 'dest');
@@ -563,7 +573,7 @@ window.lfTakeDest = function () {
         var o = JSON.parse(localStorage.getItem('lf_dest') || 'null');
         localStorage.removeItem('lf_dest');
         if (o && o.url && Date.now() - (o.ts || 0) < 2 * 3600 * 1000 &&
-            /^\/(insta-exports|insta-finder|lead-search)(\?[A-Za-z0-9=&%._-]*)?$/.test(o.url)) return o;
+            /^\/(insta-exports|insta-finder|lead-search|app)(\?[A-Za-z0-9=&%._-]*)?$/.test(o.url)) return o;
     } catch (e) {}
     return null;
 };
