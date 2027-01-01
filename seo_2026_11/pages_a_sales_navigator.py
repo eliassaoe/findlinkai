@@ -67,6 +67,7 @@ PAGES = [
         related=[
             ("enrich-sales-navigator-export", "Enrich a Sales Navigator export", "Upload the CSV, get emails and phones back"),
             ("sales-navigator-scraper", "Sales Navigator scrapers", "How they work and the cookie-free option"),
+            ("sales-navigator-export-tool", "Sales Navigator export tool", "Paste a search, get the leads"),
             ("linkedin-sales-navigator-cost", "Sales Navigator cost", "Every plan, and what you get for it"),
             ("bulk-linkedin-email-finder", "Bulk LinkedIn email finder", "Emails for a whole list of profile URLs"),
             ("export-linkedin-search-results", "Export LinkedIn search results", "Without Sales Navigator"),

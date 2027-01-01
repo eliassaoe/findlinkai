@@ -63,6 +63,14 @@ IG_RELATED = [
     ("instagram-scraper", "Instagram scraper", "Every Instagram export in one place"),
     ("instagram-keyword-search", "Instagram keyword search", "Accounts matching a keyword, as CSV"),
     ("find-instagram-by-phone-number", "Find Instagram by phone number", "The account behind a business number"),
+    # 1 Jan 2027 (pages_j_2027_01.py): tool pages that open their own export after signup
+    ("instagram-follower-export-tool", "Instagram follower export tool", "Followers of any account to CSV"),
+    ("instagram-following-export-tool", "Instagram following export tool", "Who an account follows"),
+    ("instagram-post-scraper", "Instagram post scraper", "Likers and commenters of a post"),
+    ("scrape-instagram-profiles-by-niche", "Scrape 1,000 profiles in a niche", "From hashtags to a list"),
+    ("instagram-profile-scraper", "Instagram profile scraper", "Bio, followers, website"),
+    ("instagram-account-scraper", "Instagram account scraper", "One account or a list"),
+    ("instagram-data-scraper", "Instagram data scraper", "Every export and its price"),
 ]
 
 

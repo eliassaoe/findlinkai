@@ -512,7 +512,9 @@ window.lfMeta = function (eventName, params, eventId, custom) {
             'export-instagram-followers': IGX + 'followers', 'instagram-follower-scraper': IGX + 'followers',
             'best-instagram-follower-export-tools': IGX + 'followers', 'instagram-followers-export': IGX + 'followers',
             'export-instagram-followers-to-csv': IGX + 'followers', 'instagram-follower-export-tool': IGX + 'followers',
-            'export-instagram-following': IGX + 'following', 'instagram-following-export': IGX + 'following',
+            'export-instagram-following': IGX + 'following', 'instagram-following-export-tool': IGX + 'following',
+            'instagram-post-scraper': IGX + 'commenters', 'scrape-instagram-profiles-by-niche': IGX + 'hashtag',
+            'instagram-account-scraper': IGF + 'profile', 'instagram-data-scraper': IGF + 'profile', 'instagram-following-export': IGX + 'following',
             'export-instagram-likes': IGX + 'likers', 'instagram-likes-export': IGX + 'likers', 'instagram-likers-scraper': IGX + 'likers',
             'instagram-comment-exporter': IGX + 'commenters', 'instagram-comments-export': IGX + 'commenters', 'instagram-comment-scraper': IGX + 'commenters',
             'instagram-hashtag-scraper': IGX + 'hashtag', 'instagram-hashtag-export': IGX + 'hashtag',
@@ -536,7 +538,7 @@ window.lfMeta = function (eventName, params, eventId, custom) {
         var slug = location.pathname.replace(/^\/+|\.html$|\/+$/g, '');
         var APP = /^(app|sign-up|signup|login|lead-search|insta-[a-z-]+|account|auth[a-z-]*|redeem[a-z-]*|talk-to-sales)$/;
         var dest = D[slug] || (document.body && document.body.getAttribute('data-lf-dest')) || null;
-        if (dest && /^\/(insta-exports|insta-finder|lead-search)(\?[a-z=&]*)?$/.test(dest)) {
+        if (dest && /^\/(insta-exports|insta-finder|lead-search)(\?[A-Za-z0-9=&%._-]*)?$/.test(dest)) {
             localStorage.setItem('lf_dest', JSON.stringify({ url: dest, ts: Date.now(), from: slug }));
             var signedIn = !!(localStorage.getItem('linkFinderToken') || localStorage.getItem('lf_token_backup'));
             if (!signedIn && !localStorage.getItem('lf_intent')) localStorage.setItem('lf_intent', 'dest');
@@ -561,7 +563,7 @@ window.lfTakeDest = function () {
         var o = JSON.parse(localStorage.getItem('lf_dest') || 'null');
         localStorage.removeItem('lf_dest');
         if (o && o.url && Date.now() - (o.ts || 0) < 2 * 3600 * 1000 &&
-            /^\/(insta-exports|insta-finder|lead-search)(\?[a-z=&]*)?$/.test(o.url)) return o;
+            /^\/(insta-exports|insta-finder|lead-search)(\?[A-Za-z0-9=&%._-]*)?$/.test(o.url)) return o;
     } catch (e) {}
     return null;
 };

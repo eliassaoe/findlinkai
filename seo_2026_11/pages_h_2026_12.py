@@ -30,6 +30,9 @@ LEADS = f"{S}/lead-search"
 LF_RELATED = [
     ("lead-search", "Export Leads", "Leads with emails from a sentence or a link"),
     ("export-sales-navigator-leads", "Export Sales Navigator leads", "Every filter kept, emails included"),
+    ("sales-navigator-export-tool", "Sales Navigator export tool", "Leads to Excel with emails"),
+    ("sales-navigator-email-finder", "Sales Navigator email finder", "Emails for a whole search"),
+    ("lead-finder", "Lead finder", "One sentence, real leads"),
     ("linkedin-lead-extractor", "LinkedIn lead extractor", "Profiles and emails, no cookies"),
     ("bulk-linkedin-email-finder", "Bulk LinkedIn email finder", "Emails for a list of profiles"),
     ("linkedin-phone-number-finder", "LinkedIn phone number finder", "Direct dials from a profile"),
