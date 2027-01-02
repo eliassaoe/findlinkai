@@ -187,3 +187,10 @@ mobile /app users ever started a lookup vs 46% on desktop. Re-check the gap ~10 
 Pinned by `tests/hidden-card-no-taps.test.mjs`.
 Same day, owner's call: the founder-call card is removed entirely (almost no bookings, booked calls no-showed).
 `showCallPrompt()` returns at once, so its callers (first success, bulk halfway) stay but show nothing.
+
+## 2 Jan 2027 — Export Leads: profile URLs pasted as a LinkedIn search return 0 leads (monthly review, not fixed)
+30 days to 2 Jan: 31 `linkedin_search_to_linkedin_url` runs, 19 with 0 leads; 18 of those had a `linkedin.com/in/<profile>`
+URL as the query (one paying user pasting profiles one by one). Not charged (credits = leads returned), but the user got
+nothing. Fix to make (app + `supabase/functions/lead-search`): detect `/in/` URLs and route them to LinkedIn profile → email
+or full profile, or say "this is a profile link — use Enrich Data". Also: domain → employees gets emails, company names
+and `www`/scheme duplicates as input — normalise before the call. Details: `docs/monthly/2027-01.md`.
